@@ -133,6 +133,9 @@ interface ScienceNoteDao {
 
     @Query("DELETE FROM science_notes WHERE id = :id")
     suspend fun deleteNote(id: Int)
+
+    @Query("DELETE FROM science_notes WHERE id < :minProtectedId")
+    suspend fun deleteNotesBelowId(minProtectedId: Int = 1000)
 }
 
 @Dao

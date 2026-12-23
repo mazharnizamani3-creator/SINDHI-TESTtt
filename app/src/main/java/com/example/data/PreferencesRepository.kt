@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -41,11 +42,13 @@ class PreferencesRepository(private val context: Context) {
         val SUPPORT_WHATSAPP = stringPreferencesKey("support_whatsapp")
         val NOTIFIED_ECOSYSTEM_IDS = stringSetPreferencesKey("notified_ecosystem_ids")
         val SUPPORT_REPORTS_JSON = stringPreferencesKey("support_reports_json")
+        val NOTES_LAST_SYNC_AT = longPreferencesKey("notes_last_sync_at")
     }
 
     val preferences: Flow<UserPreferences> = context.dataStore.data.map { prefs ->
         val cityName = prefs[Keys.SELECTED_CITY] ?: SindhCity.JAMSHORO.name
         val city = SindhCity.entries.firstOrNull { it.name == cityName } ?: SindhCity.JAMSHORO
+        val savedNotesUrl = prefs[Keys.REMOTE_NOTES_URL]?.trim().orEmpty()
         UserPreferences(
             language = AppLanguage.fromCode(prefs[Keys.LANGUAGE] ?: AppLanguage.SINDHI.code),
             darkMode = prefs[Keys.DARK_MODE] ?: false,
@@ -55,7 +58,7 @@ class PreferencesRepository(private val context: Context) {
             isLoggedIn = prefs[Keys.IS_LOGGED_IN] ?: false,
             geminiApiKey = prefs[Keys.GEMINI_API_KEY] ?: "",
             selectedCity = city,
-            remoteNotesUrl = prefs[Keys.REMOTE_NOTES_URL] ?: "",
+            remoteNotesUrl = savedNotesUrl.ifBlank { DEFAULT_REMOTE_NOTES_URL },
             remoteMcqsUrl = prefs[Keys.REMOTE_MCQS_URL] ?: "",
             remoteConfigUrl = prefs[Keys.REMOTE_CONFIG_URL] ?: "",
             supabaseUrl = prefs[Keys.SUPABASE_URL] ?: "",
@@ -70,7 +73,8 @@ class PreferencesRepository(private val context: Context) {
             supportEmail = prefs[Keys.SUPPORT_EMAIL] ?: "support@sindhtesttayari.edu.pk",
             supportWhatsapp = prefs[Keys.SUPPORT_WHATSAPP] ?: "+923000000000",
             notifiedEcosystemIds = prefs[Keys.NOTIFIED_ECOSYSTEM_IDS] ?: emptySet(),
-            supportReportsJson = prefs[Keys.SUPPORT_REPORTS_JSON] ?: "[]"
+            supportReportsJson = prefs[Keys.SUPPORT_REPORTS_JSON] ?: "[]",
+            notesLastSyncAt = prefs[Keys.NOTES_LAST_SYNC_AT] ?: 0L
         )
     }
 
@@ -160,5 +164,9 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun saveSupportReportsJson(json: String) {
         context.dataStore.edit { it[Keys.SUPPORT_REPORTS_JSON] = json }
+    }
+
+    suspend fun setNotesLastSyncAt(timestamp: Long) {
+        context.dataStore.edit { it[Keys.NOTES_LAST_SYNC_AT] = timestamp }
     }
 }

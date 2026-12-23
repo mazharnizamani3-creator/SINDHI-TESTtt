@@ -241,6 +241,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     init {
         viewModelScope.launch {
             repository.ensureSeeded()
+            // Automatically fetch latest notes.json from GitHub when online; falls back to cache/assets offline
+            repository.autoUpdateNotesFromGitHub()
         }
     }
 

@@ -114,18 +114,27 @@ class IslamicWeatherApiClient {
         }
     }
 
-    suspend fun fetchRemoteNotes(url: String): Result<List<ScienceNoteEntity>> = withContext(Dispatchers.IO) {
-        runCatching {
-            require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
-            val request = Request.Builder().url(url).get().build()
-            client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val body = resp.body?.string().orEmpty()
-                AssetContentLoader.parseScienceNotesJson(body)
-                    .also { if (it.isEmpty()) error("No valid notes found in JSON") }
+    suspend fun fetchRemoteNotesRaw(url: String): Result<Pair<String, List<ScienceNoteEntity>>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
+                val request = Request.Builder()
+                    .url(url)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = AssetContentLoader.parseScienceNotesJson(body)
+                    if (parsed.isEmpty()) error("No valid notes found in JSON")
+                    body to parsed
+                }
             }
         }
-    }
+
+    suspend fun fetchRemoteNotes(url: String): Result<List<ScienceNoteEntity>> =
+        fetchRemoteNotesRaw(url).map { it.second }
 
     suspend fun fetchRemoteQuestions(url: String): Result<List<QuestionEntity>> = withContext(Dispatchers.IO) {
         runCatching {

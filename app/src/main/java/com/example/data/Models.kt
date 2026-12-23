@@ -83,6 +83,9 @@ enum class SindhCity(
     fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.SINDHI) nameSd else nameEn
 }
 
+const val DEFAULT_REMOTE_NOTES_URL =
+    "https://raw.githubusercontent.com/mazharnizamani3-creator/SINDHI-TESTII/main/app/src/main/assets/notes.json"
+
 data class UserPreferences(
     val language: AppLanguage = AppLanguage.SINDHI,
     val darkMode: Boolean = false,
@@ -92,7 +95,7 @@ data class UserPreferences(
     val isLoggedIn: Boolean = false,
     val geminiApiKey: String = "",
     val selectedCity: SindhCity = SindhCity.JAMSHORO,
-    val remoteNotesUrl: String = "",
+    val remoteNotesUrl: String = DEFAULT_REMOTE_NOTES_URL,
     val remoteMcqsUrl: String = "",
     val remoteConfigUrl: String = "",
     val supabaseUrl: String = "",
@@ -107,7 +110,8 @@ data class UserPreferences(
     val supportEmail: String = "support@sindhtesttayari.edu.pk",
     val supportWhatsapp: String = "+923000000000",
     val notifiedEcosystemIds: Set<String> = emptySet(),
-    val supportReportsJson: String = "[]"
+    val supportReportsJson: String = "[]",
+    val notesLastSyncAt: Long = 0L
 )
 
 data class SupportReportItem(

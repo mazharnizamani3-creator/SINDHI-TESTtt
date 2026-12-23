@@ -113,30 +113,110 @@ object AssetContentLoader {
         return buildList {
             for (i in 0 until arr.length()) {
                 val obj = arr.optJSONObject(i) ?: continue
+                val categoryStr = obj.optString("categoryId").ifBlank { obj.optString("category") }
+                val categoryId = mapCategoryId(categoryStr)
+                val grade = obj.optString("grade", "Class 6").ifBlank { "Class 6" }
+                val chapterNumber = when {
+                    obj.has("chapterNumber") -> obj.optInt("chapterNumber", i + 1)
+                    obj.has("chapter") -> obj.optInt("chapter", i + 1)
+                    else -> i + 1
+                }
+                val section = obj.optString("section").trim()
+
+                val titleEn = obj.optString("titleEn").ifBlank { obj.optString("title") }.trim()
+                val titleSd = obj.optString("titleSd").ifBlank { titleEn }.trim()
+                if (titleEn.isBlank() && titleSd.isBlank()) continue
+
+                val summaryEn = obj.optString("summaryEn").ifBlank { obj.optString("summary") }.trim()
+                val summarySd = obj.optString("summarySd").ifBlank { summaryEn }.trim()
+
+                val coreIdeasEn = parseStringOrArray(obj, "coreIdeasEn")
+                    .ifBlank { parseStringOrArray(obj, "coreIdeas") }
+                val coreIdeasSd = parseStringOrArray(obj, "coreIdeasSd")
+                    .ifBlank { coreIdeasEn }
+
+                val rawModelEn = obj.optString("labelledModelTitleEn")
+                    .ifBlank { obj.optString("model") }
+                    .trim()
+                val rawModelSd = obj.optString("labelledModelTitleSd")
+                    .ifBlank { rawModelEn }
+                    .trim()
+                val modelLabelsEn = obj.optString("labelledModelLabelsEn")
+                    .ifBlank { splitModelLabels(rawModelEn) }
+                val modelLabelsSd = obj.optString("labelledModelLabelsSd")
+                    .ifBlank { splitModelLabels(rawModelSd).ifBlank { modelLabelsEn } }
+                val modelHeadingEn = if (obj.has("labelledModelTitleEn")) {
+                    obj.optString("labelledModelTitleEn")
+                } else {
+                    if (section.isNotBlank()) "$section Flow" else titleEn
+                }
+                val modelHeadingSd = obj.optString("labelledModelTitleSd").ifBlank { modelHeadingEn }
+
+                val activityEn = obj.optString("activityEn").ifBlank { obj.optString("activity") }.trim()
+                val activitySd = obj.optString("activitySd").ifBlank { activityEn }.trim()
+
+                val selfCheckEn = parseStringOrArray(obj, "selfCheckEn")
+                    .ifBlank { parseStringOrArray(obj, "selfCheck") }
+                val selfCheckSd = parseStringOrArray(obj, "selfCheckSd")
+                    .ifBlank { selfCheckEn }
+
                 add(
                     ScienceNoteEntity(
                         id = obj.optInt("id", i + 1),
-                        categoryId = obj.optString("categoryId", ScienceNoteCategory.GENERAL_SCIENCE.name),
-                        grade = obj.optString("grade", "6–8"),
-                        chapterNumber = obj.optInt("chapterNumber", i + 1),
-                        titleSd = obj.optString("titleSd"),
-                        titleEn = obj.optString("titleEn"),
-                        summarySd = obj.optString("summarySd"),
-                        summaryEn = obj.optString("summaryEn"),
-                        coreIdeasSd = obj.optString("coreIdeasSd"),
-                        coreIdeasEn = obj.optString("coreIdeasEn"),
-                        labelledModelTitleSd = obj.optString("labelledModelTitleSd"),
-                        labelledModelTitleEn = obj.optString("labelledModelTitleEn"),
-                        labelledModelLabelsSd = obj.optString("labelledModelLabelsSd"),
-                        labelledModelLabelsEn = obj.optString("labelledModelLabelsEn"),
-                        activitySd = obj.optString("activitySd"),
-                        activityEn = obj.optString("activityEn"),
-                        selfCheckSd = obj.optString("selfCheckSd"),
-                        selfCheckEn = obj.optString("selfCheckEn")
+                        categoryId = categoryId,
+                        grade = grade,
+                        chapterNumber = chapterNumber,
+                        titleSd = titleSd,
+                        titleEn = titleEn,
+                        summarySd = summarySd,
+                        summaryEn = summaryEn,
+                        coreIdeasSd = coreIdeasSd,
+                        coreIdeasEn = coreIdeasEn,
+                        labelledModelTitleSd = modelHeadingSd,
+                        labelledModelTitleEn = modelHeadingEn,
+                        labelledModelLabelsSd = modelLabelsSd,
+                        labelledModelLabelsEn = modelLabelsEn,
+                        activitySd = activitySd,
+                        activityEn = activityEn,
+                        selfCheckSd = selfCheckSd,
+                        selfCheckEn = selfCheckEn
                     )
                 )
             }
         }
+    }
+
+    private fun mapCategoryId(raw: String): String {
+        val norm = raw.trim().lowercase()
+        return when {
+            norm.contains("bio") -> ScienceNoteCategory.BIOLOGY.name
+            norm.contains("chem") -> ScienceNoteCategory.CHEMISTRY.name
+            norm.contains("phys") -> ScienceNoteCategory.PHYSICS.name
+            else -> ScienceNoteCategory.GENERAL_SCIENCE.name
+        }
+    }
+
+    private fun parseStringOrArray(obj: JSONObject, key: String): String {
+        if (!obj.has(key) || obj.isNull(key)) return ""
+        val arr = obj.optJSONArray(key)
+        if (arr != null) {
+            return buildList {
+                for (j in 0 until arr.length()) {
+                    val line = arr.optString(j).trim()
+                    if (line.isNotEmpty()) add(line)
+                }
+            }.joinToString("\n")
+        }
+        return obj.optString(key).trim()
+    }
+
+    private fun splitModelLabels(model: String): String {
+        if (model.isBlank()) return ""
+        val parts = model
+            .split("->", "|", "\n")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        return if (parts.size > 1) parts.joinToString("\n") else model
     }
 
     fun exportScienceNotesJson(notes: List<ScienceNoteEntity>): String {

@@ -1,8 +1,14 @@
 package com.example.data
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.security.MessageDigest
 import java.security.SecureRandom
 
@@ -65,9 +71,9 @@ class SindhTestRepository(
             }
         }
         if (noteDao.getNotesCount() == 0) {
-            val notes = AssetContentLoader.loadScienceNotesFromAssets(context)
-            if (notes.isNotEmpty()) {
-                noteDao.insertNotes(notes)
+            val localNotes = loadCachedOrBundledNotes()
+            if (localNotes.isNotEmpty()) {
+                noteDao.insertNotes(localNotes)
             }
         }
         if (textbookDao.getBookCount() == 0) {
@@ -193,7 +199,7 @@ class SindhTestRepository(
         if (title.isBlank() || summary.isBlank()) {
             return Result.failure(IllegalArgumentException("Please enter chapter title and summary"))
         }
-        val nextId = (noteDao.getMaxNoteId() + 1).coerceAtLeast(100)
+        val nextId = (noteDao.getMaxNoteId() + 1).coerceAtLeast(1000)
         noteDao.insertNote(
             ScienceNoteEntity(
                 id = nextId,
@@ -259,10 +265,62 @@ class SindhTestRepository(
     suspend fun toggleAnnouncement(id: Int, active: Boolean) = announcementDao.setActive(id, active)
     suspend fun deleteAnnouncement(id: Int) = announcementDao.deleteAnnouncement(id)
 
+    private fun cachedNotesFile(): File = File(context.filesDir, "cached_notes.json")
+
+    private suspend fun loadCachedOrBundledNotes(): List<ScienceNoteEntity> = withContext(Dispatchers.IO) {
+        val cached = runCatching {
+            val file = cachedNotesFile()
+            if (file.exists() && file.length() > 2L) {
+                AssetContentLoader.parseScienceNotesJson(file.readText())
+            } else {
+                emptyList()
+            }
+        }.getOrDefault(emptyList())
+        if (cached.isNotEmpty()) cached else AssetContentLoader.loadScienceNotesFromAssets(context)
+    }
+
+    private fun isNetworkAvailable(): Boolean {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    /**
+     * Automatically fetches the latest notes.json from GitHub Raw URL whenever internet is available,
+     * caches it in internal storage for offline reuse, and falls back gracefully to cached JSON
+     * or bundled assets/notes.json if offline or if the remote fetch fails.
+     */
+    suspend fun autoUpdateNotesFromGitHub(): Result<Int> {
+        val prefs = prefsRepo.preferences.first()
+        val url = prefs.remoteNotesUrl.trim().ifBlank { DEFAULT_REMOTE_NOTES_URL }
+        if (!isNetworkAvailable()) {
+            val fallback = loadCachedOrBundledNotes()
+            if (fallback.isNotEmpty()) {
+                noteDao.deleteNotesBelowId(1000)
+                noteDao.insertNotes(fallback)
+            }
+            return Result.failure(IllegalStateException("Offline — using cached/bundled notes"))
+        }
+        return syncRemoteNotes(url).onFailure {
+            if (noteDao.getNotesCount() == 0) {
+                val fallback = loadCachedOrBundledNotes()
+                if (fallback.isNotEmpty()) noteDao.insertNotes(fallback)
+            }
+        }
+    }
+
     suspend fun syncRemoteNotes(url: String): Result<Int> {
-        val result = remoteApi.fetchRemoteNotes(url)
-        return result.map { notes ->
+        val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_NOTES_URL }
+        val result = remoteApi.fetchRemoteNotesRaw(targetUrl)
+        return result.map { (rawJson, notes) ->
+            withContext(Dispatchers.IO) {
+                runCatching { cachedNotesFile().writeText(rawJson) }
+            }
+            noteDao.deleteNotesBelowId(1000)
             noteDao.insertNotes(notes)
+            prefsRepo.setNotesLastSyncAt(System.currentTimeMillis())
             notes.size
         }
     }
