@@ -5,15 +5,25 @@
     "chapter": 1,
     "section": "Life Science",
     "title": "Cellular Organization of Plants and Animals",
-    "summary": "A cell is the basic structural and functional unit of all living things. Living organisms may be unicellular (made of one cell, like Amoeba) or multicellular (made of many cells, like plants and humans).",
+    "summary": "All living organisms—from tiny bacteria to giant trees and humans—are made of cells. A cell is the smallest basic structural and functional unit of life. This chapter covers cell discovery, light microscope parts, detailed structures and functions of plant and animal cells, specialized cells, and how cells organize into tissues, organs, organ systems, and complete organisms.",
     "coreIdeas": [
-      "Main parts of a cell: cell membrane (controls what enters and leaves), cytoplasm (jelly-like fluid where reactions occur), nucleus (control centre containing DNA), and mitochondria (releases usable energy).",
-      "Plant cells have a rigid cell wall, green chloroplasts for photosynthesis, and a large central vacuole. Animal cells do not have a cell wall or chloroplasts and usually have small vacuoles.",
-      "Unicellular organisms perform all life functions in one cell. Multicellular organisms organize cells into tissues, tissues into organs, organs into organ systems, and organ systems into an organism."
+      "1. Discovery & Cell Theory: In 1665, Robert Hooke observed thin slices of cork under a simple microscope and named the tiny compartments 'cells'. Cell theory states all living things are made of cells, the cell is the basic unit of life, and new cells come from existing cells.",
+      "2. Unicellular vs Multicellular: Unicellular organisms consist of one cell performing all life functions (Amoeba, Paramecium, Euglena, Bacteria). Multicellular organisms have many specialized cells (plants, animals, humans).",
+      "3. Light Microscope: Main parts are Eyepiece lens (10x), Objective lenses (4x, 10x, 40x), Stage, Clips, Light source/Mirror, Diaphragm, Coarse and Fine adjustment knobs. Total Magnification = Eyepiece Power × Objective Power.",
+      "4. Cell Membrane: Thin, flexible, selectively permeable outer layer in BOTH plant and animal cells that controls entry and exit of substances.",
+      "5. Cytoplasm: Jelly-like fluid between the cell membrane and nucleus where organelles float and most chemical reactions occur.",
+      "6. Nucleus: Control centre of the cell containing chromosomes (DNA) which regulate growth, repair, and heredity.",
+      "7. Mitochondria: Bean-shaped 'powerhouse of the cell' that breaks down glucose with oxygen to release energy (ATP).",
+      "8. Vacuoles: Storage sacs for water, food, and wastes. Plant cells have ONE large central vacuole (keeps plant turgid); animal cells have small/few or no vacuoles.",
+      "9. Cell Wall (Plants Only): Rigid outer layer made of cellulose outside the cell membrane providing shape, strength, and protection.",
+      "10. Chloroplasts (Plants Only): Green organelles containing chlorophyll that trap sunlight for photosynthesis.",
+      "11. Plant vs Animal Cell: Plant cell = rectangular, cell wall + chloroplasts + large central vacuole. Animal cell = irregular/round, NO cell wall, NO chloroplasts, small vacuoles.",
+      "12. Specialized Cells: RBCs (carry oxygen, no nucleus), WBCs (fight germs), Nerve cells/neurons (carry electrical messages), Muscle cells (movement), Root hair cells (absorb water), Xylem (transports water upward), Phloem (transports food in all directions).",
+      "13. Organization Levels: Similar cells form a Tissue -> different tissues form an Organ -> organs form an Organ System -> systems form an Organism."
     ],
-    "model": "Cell -> Tissue -> Organ -> Organ System -> Organism",
-    "activity": "Observe a thin onion peel under a microscope with your teacher. Draw the rectangular cells and label the cell wall, cytoplasm, and nucleus.",
-    "selfCheck": "Q: Give two differences between a plant cell and an animal cell.\nMCQ 1: Which part controls all activities of a cell? A) Vacuole B) Nucleus C) Cell wall D) Cytoplasm (Ans: B)\nMCQ 2: Which structure is found ONLY in plant cells? A) Cell membrane B) Nucleus C) Chloroplast D) Mitochondria (Ans: C)\nMCQ 3: A group of similar cells working together is called a: A) Tissue B) Organ C) System D) Organism (Ans: A)"
+    "model": "Organelle -> Cell -> Tissue -> Organ -> Organ System -> Organism",
+    "activity": "Test Tip: Compare onion peel (rectangular plant cells with wall) vs human cheek cells (irregular animal cells). Memorize: Xylem = Water, Phloem = Food.",
+    "selfCheck": "Q1: Write four differences between plant and animal cells.\nQ2: Define tissue, organ, and organ system with examples.\nMCQ 1: Who discovered the cell in 1665? A) Robert Brown B) Robert Hooke C) Darwin D) Pasteur (Ans: B)\nMCQ 2: Powerhouse of the cell is: A) Nucleus B) Vacuole C) Mitochondria D) Ribosome (Ans: C)\nMCQ 3: Plant cell wall is made of: A) Starch B) Cellulose C) Protein D) Lipid (Ans: B)\nMCQ 4: Total magnification with 10x eyepiece and 40x objective is: A) 50x B) 400x C) 30x D) 4000x (Ans: B)\nMCQ 5: Which cell lacks a nucleus and carries oxygen? A) Nerve cell B) WBC C) RBC D) Muscle cell (Ans: C)\nMCQ 6: Which tissue transports water in plants? A) Phloem B) Xylem C) Epidermis D) Cortex (Ans: B)"
   },
   {
     "category": "General Science (6–8)",
@@ -21,16 +31,18 @@
     "chapter": 2,
     "section": "Life Science",
     "title": "Sense Organs",
-    "summary": "Humans have five sense organs—eyes, ears, nose, tongue, and skin—that detect changes in our surroundings and send signals to the brain through nerves.",
+    "summary": "Humans have five sense organs—eyes, ears, nose, tongue, and skin—that detect stimuli from the environment and send electrical impulses through sensory nerves to the brain. This chapter covers the detailed internal structure, working, and care of each sense organ.",
     "coreIdeas": [
-      "Eyes detect light and colour; the cornea and lens focus light onto the retina, and the optic nerve sends images to the brain.",
-      "Ears detect sound and help balance the body; sound waves vibrate the eardrum and tiny bones (hammer, anvil, stirrup) pass vibrations to the cochlea.",
-      "The nose detects smells through tiny receptors in the nasal cavity. The tongue senses sweet, sour, salty, bitter, and umami tastes through taste buds.",
-      "Skin is the largest sense organ and detects touch, pressure, pain, heat, and cold."
+      "1. Working: Stimulus -> Receptor in Sense Organ -> Sensory Nerve -> Brain -> Response.",
+      "2. Eye (Sight): Cornea (transparent front window bending light), Iris (coloured part controlling pupil size), Pupil (opening letting light in), Lens (convex lens focusing light), Retina (light-sensitive screen with rods for dim light and cones for colour; real, inverted image forms here), Optic nerve (carries signals to brain).",
+      "3. Ear (Hearing & Balance): Outer ear = Pinna (collects sound) + Ear canal. Middle ear = Eardrum/Tympanum + 3 ossicles: Hammer (malleus), Anvil (incus), Stirrup (stapes—smallest bone in human body). Inner ear = Cochlea (snail-shaped fluid-filled tube converting vibrations to nerve impulses), Auditory nerve, and Semi-circular canals (control body balance).",
+      "4. Nose (Smell): Olfactory receptors in the upper nasal cavity detect chemicals dissolved in mucus and send signals via the olfactory nerve.",
+      "5. Tongue (Taste): Tiny bumps (papillae) hold taste buds detecting 5 tastes: sweet (tip), salty (front sides), sour (sides), bitter (back), and umami (savoury).",
+      "6. Skin (Touch): Largest sense organ of the body. Detects touch, pressure, pain, heat, and cold. Fingertips and lips are most sensitive."
     ],
-    "model": "Stimulus -> Sense Organ -> Sensory Nerve -> Brain -> Response",
-    "activity": "With a blindfolded partner, test the tongue or fingertip sensitivity safely using clean samples of lemon, sugar, and warm/cool water (teacher or parent supervised).",
-    "selfCheck": "Q: Which nerve connects the eye to the brain? Which sense organ also helps keep balance?\nMCQ 1: Which part of the eye forms the image? A) Iris B) Retina C) Pupil D) Eyelid (Ans: B)\nMCQ 2: Sound waves first cause vibration in the: A) Cochlea B) Optic nerve C) Eardrum D) Tongue (Ans: C)\nMCQ 3: The largest sense organ in the human body is the: A) Eye B) Nose C) Ear D) Skin (Ans: D)"
+    "model": "Stimulus -> Sense Organ (Receptor) -> Sensory Nerve -> Brain -> Response",
+    "activity": "Test Tip: Memorize the 3 nerves: Eye = Optic nerve, Ear = Auditory nerve, Nose = Olfactory nerve. Body balance is controlled by the INNER EAR (semi-circular canals).",
+    "selfCheck": "Q1: List the three tiny bones of the middle ear.\nQ2: Why does food seem tasteless during a cold?\nMCQ 1: On which part of the eye does an image form? A) Cornea B) Iris C) Retina D) Pupil (Ans: C)\nMCQ 2: Which part controls pupil size? A) Lens B) Iris C) Retina D) Optic nerve (Ans: B)\nMCQ 3: Smallest bone in the human body is: A) Hammer B) Anvil C) Stirrup (Stapes) D) Femur (Ans: C)\nMCQ 4: Organ converting sound vibrations to nerve impulses: A) Pinna B) Cochlea C) Eardrum D) Cornea (Ans: B)\nMCQ 5: Body balance is controlled by: A) Outer ear B) Eardrum C) Semi-circular canals D) Iris (Ans: C)\nMCQ 6: Largest sense organ of the human body: A) Eye B) Ear C) Skin D) Nose (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -38,16 +50,18 @@
     "chapter": 3,
     "section": "Life Science",
     "title": "Photosynthesis and Respiration in Plants",
-    "summary": "Green plants make their own food by photosynthesis using sunlight, carbon dioxide, and water. Plants also carry out respiration day and night to release energy from food.",
+    "summary": "Green plants make their own food via photosynthesis using sunlight, CO2, and water, and release usable energy via respiration day and night. This chapter covers leaf anatomy, stomata, equations, factors, and differences between both processes.",
     "coreIdeas": [
-      "Photosynthesis happens in chloroplasts containing green chlorophyll. Equation: Carbon dioxide + Water -> (Sunlight, Chlorophyll) -> Glucose + Oxygen.",
-      "Tiny pores on leaves called stomata allow gases (CO2 and O2) and water vapour to enter and leave.",
-      "Respiration breaks down glucose using oxygen to release usable energy, carbon dioxide, and water. It takes place continuously in plant cells, day and night.",
-      "Photosynthesis stores energy and releases oxygen; respiration releases energy and gives out carbon dioxide."
+      "1. Photosynthesis Equation: 6CO2 + 6H2O + Sunlight + Chlorophyll -> C6H12O6 (Glucose) + 6O2 (Oxygen). Excess glucose is stored as STARCH (turns iodine blue-black). Happens only in green cells in light.",
+      "2. Leaf Structure: Upper/lower epidermis with waxy cuticle, Palisade mesophyll (packed with chloroplasts—main photosynthesis site), Spongy mesophyll (air spaces for gas diffusion), Vascular bundles (xylem brings water, phloem carries food), Stomata (pores mainly on lower surface).",
+      "3. Guard Cells: Two bean-shaped cells around each stoma that swell to open it in daytime and close it at night to prevent water loss.",
+      "4. Factors Affecting Photosynthesis: Sunlight intensity, CO2 concentration, water supply, temperature (best ~25–35°C), and chlorophyll.",
+      "5. Respiration Equation: C6H12O6 + 6O2 -> 6CO2 + 6H2O + Energy (ATP). Occurs in MITOCHONDRIA of ALL living plant cells day and night (24/7).",
+      "6. Key Comparison: Photosynthesis stores energy, uses CO2, releases O2 (chloroplasts, light only). Respiration releases energy, uses O2, releases CO2 (mitochondria, 24/7)."
     ],
-    "model": "Sunlight + CO2 + Water -> [Chloroplast / Chlorophyll] -> Glucose + Oxygen",
-    "activity": "Place a green potted leaf partly covered with black paper in sunlight for a day. Discuss with your teacher why only the uncovered part turns blue-black in a starch test.",
-    "selfCheck": "Q: Write the word equation for photosynthesis. Why do stomata matter?\nMCQ 1: Which green pigment traps sunlight in leaves? A) Haemoglobin B) Chlorophyll C) Melanin D) Starch (Ans: B)\nMCQ 2: Which gas is released during photosynthesis? A) Nitrogen B) Carbon dioxide C) Oxygen D) Hydrogen (Ans: C)\nMCQ 3: When does respiration happen in plants? A) Only at night B) Only in sunlight C) Only in winter D) Day and night (Ans: D)"
+    "model": "Day: Photosynthesis (O2 out) > Respiration | Night: Respiration ONLY (O2 in, CO2 out)",
+    "activity": "Test Tip: In the starch test, boiling in alcohol removes chlorophyll, and iodine solution turns BLUE-BLACK where starch is present.",
+    "selfCheck": "Q1: Write the chemical equation for photosynthesis.\nQ2: Differentiate between photosynthesis and respiration.\nMCQ 1: Green pigment trapping sunlight is: A) Haemoglobin B) Chlorophyll C) Melanin D) Starch (Ans: B)\nMCQ 2: Gas released during photosynthesis: A) CO2 B) Oxygen C) Nitrogen D) Hydrogen (Ans: B)\nMCQ 3: Excess glucose in plants is stored as: A) Protein B) Starch C) Fat D) Cellulose (Ans: B)\nMCQ 4: Opening/closing of stomata is controlled by: A) Root hairs B) Guard cells C) Xylem D) Cuticle (Ans: B)\nMCQ 5: Cellular respiration occurs in: A) Chloroplast B) Vacuole C) Mitochondria D) Cell wall (Ans: C)\nMCQ 6: Plants perform respiration: A) Only at night B) Only in day C) Day and night D) Only in winter (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -55,16 +69,16 @@
     "chapter": 4,
     "section": "Life Science",
     "title": "Environment and Interactions",
-    "summary": "An environment consists of living (biotic) and non-living (abiotic) components that interact continuously to support life in ecosystems such as deserts, forests, and rivers.",
+    "summary": "An environment consists of living (biotic) and non-living (abiotic) components interacting continuously to sustain ecosystems like deserts, rivers, and forests. Exam focus: trophic levels, food chains/webs, and symbiotic relationships.",
     "coreIdeas": [
-      "Biotic components include plants (producers), animals (consumers), and bacteria/fungi (decomposers). Abiotic components include sunlight, water, air, soil, and temperature.",
-      "Producers make their own food; herbivores eat plants, carnivores eat animals, and omnivores eat both. Decomposers recycle nutrients back into soil.",
-      "A food chain shows energy transfer: Grass -> Grasshopper -> Frog -> Snake. Multiple connected food chains form a food web.",
-      "Relationships in nature include predation, parasitism, and mutualism (both organisms benefit, e.g., bees and flowers)."
+      "1. Components: Biotic (living) = Producers (plants), Consumers (animals), Decomposers (bacteria & fungi). Abiotic (non-living) = Sunlight, water, air, soil, temperature, minerals.",
+      "2. Types of Consumers: Herbivores (eat plants—goat, cow), Carnivores (eat animals—lion, snake), Omnivores (eat both—humans, crow). Decomposers break down dead matter and recycle nutrients.",
+      "3. Food Chain vs Food Web: Food chain shows one linear path of energy transfer (e.g., Grass -> Grasshopper -> Frog -> Snake -> Eagle). Interconnected food chains form a Food Web.",
+      "4. Ecological Interactions: Predation (predator hunts prey), Parasitism (parasite benefits, host harmed—e.g., mosquito, tapeworm, lice), Mutualism (both benefit—e.g., bees and flowers, bacteria in gut)."
     ],
-    "model": "Sun -> Producer (Plant) -> Herbivore -> Carnivore -> Decomposer",
-    "activity": "Draw a local Sindh ecosystem (Indus River or Thar Desert) and label three biotic and three abiotic factors plus one food chain.",
-    "selfCheck": "Q: Differentiate between biotic and abiotic components with two examples each.\nMCQ 1: Which organism is a producer? A) Goat B) Grass C) Lion D) Fungus (Ans: B)\nMCQ 2: Which of these is an abiotic factor? A) Fish B) Tree C) Sunlight D) Insect (Ans: C)\nMCQ 3: Bacteria and fungi act as: A) Producers B) Herbivores C) Carnivores D) Decomposers (Ans: D)"
+    "model": "Sun -> Producer -> Primary Consumer (Herbivore) -> Secondary Consumer (Carnivore) -> Decomposer",
+    "activity": "Test Tip: The Sun is the primary source of energy for almost every ecosystem. Fungi and bacteria are DECOMPOSERS, not producers.",
+    "selfCheck": "Q1: Differentiate between biotic and abiotic factors with examples.\nQ2: Define mutualism and parasitism with one example each.\nMCQ 1: Which of these is an abiotic factor? A) Grass B) Fish C) Sunlight D) Fungus (Ans: C)\nMCQ 2: Bacteria and fungi act as: A) Producers B) Herbivores C) Carnivores D) Decomposers (Ans: D)\nMCQ 3: Relationship where both organisms benefit: A) Parasitism B) Predation C) Mutualism D) Competition (Ans: C)\nMCQ 4: Primary source of energy in an ecosystem: A) Water B) Soil C) Sun D) Wind (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -72,16 +86,17 @@
     "chapter": 5,
     "section": "Physical Science",
     "title": "Atoms, Molecules, Mixtures and Compounds",
-    "summary": "All matter is made of tiny atoms. Atoms combine to form molecules. Pure substances are elements or compounds, while mixtures combine substances physically without chemical bonding.",
+    "summary": "All matter is made of tiny atoms that combine to form molecules. This chapter covers elements, symbols, compounds, mixtures, and physical separation techniques frequently tested in PST/JEST/NTS exams.",
     "coreIdeas": [
-      "An atom is the smallest particle of an element that takes part in a chemical reaction. An element contains only one kind of atom (e.g., O, H, C, Fe).",
-      "A compound forms when two or more different elements combine chemically in a fixed ratio (e.g., water H2O, carbon dioxide CO2, salt NaCl).",
-      "A mixture combines two or more substances physically in any ratio. Each part keeps its properties and can be separated physically (e.g., sand + salt, air).",
-      "Methods to separate mixtures include filtration, evaporation, sieving, magnetic separation, and distillation."
+      "1. Atoms & Molecules: An atom is the smallest particle of an element that takes part in a chemical reaction. Two or more atoms chemically bonded form a molecule (e.g., O2, H2O).",
+      "2. Elements & Symbols: Pure substances made of only ONE type of atom. Common exam symbols: H (Hydrogen), O (Oxygen), C (Carbon), N (Nitrogen), Fe (Iron), Na (Sodium), Cl (Chlorine), Au (Gold), Ag (Silver), Cu (Copper).",
+      "3. Compounds: Two or more different elements chemically combined in a FIXED ratio (e.g., Water H2O, Carbon dioxide CO2, Common salt NaCl). Properties differ from parent elements; cannot be separated physically.",
+      "4. Mixtures: Two or more substances physically mixed in ANY ratio. Components retain their original properties and can be separated physically (e.g., air, sand + salt, brass).",
+      "5. Separation Methods: Filtration (insoluble solid from liquid—sand/water), Evaporation (soluble solid from liquid—salt/water), Magnetic separation (iron filings from sand), Distillation (pure liquid from solution), Sublimation (solid directly to gas—camphor, naphthalene), Chromatography (separating dyes/inks)."
     ],
-    "model": "Atoms -> Molecule -> Element (same atoms) | Compound (fixed ratio) | Mixture (physical blend)",
-    "activity": "Use coloured beads or paper circles to build models of an element (O2), a compound (H2O), and a mixture (red + blue beads unjoined).",
-    "selfCheck": "Q: Give two differences between a compound and a mixture.\nMCQ 1: Water (H2O) is an example of a: A) Element B) Compound C) Mixture D) Metal (Ans: B)\nMCQ 2: Which symbol represents Iron? A) Ir B) I C) Fe D) In (Ans: C)\nMCQ 3: Sand and iron filings can be separated easily by: A) Magnet B) Evaporation C) Boiling D) Melting (Ans: A)"
+    "model": "Atoms -> Molecule | Element (1 type of atom) | Compound (Fixed chemical ratio) | Mixture (Physical blend)",
+    "activity": "Test Tip: Memorize Latin symbols: Sodium = Na (Natrium), Iron = Fe (Ferrum), Gold = Au (Aurum), Silver = Ag (Argentum), Potassium = K (Kalium).",
+    "selfCheck": "Q1: Write three differences between a compound and a mixture.\nQ2: Which method separates salt from sea water?\nMCQ 1: Chemical symbol for Iron is: A) Ir B) I C) Fe D) In (Ans: C)\nMCQ 2: Water (H2O) is a: A) Element B) Compound C) Mixture D) Alloy (Ans: B)\nMCQ 3: Air is an example of a: A) Element B) Compound C) Mixture D) Metal (Ans: C)\nMCQ 4: Sand and iron filings are separated by: A) Magnet B) Evaporation C) Distillation D) Boiling (Ans: A)\nMCQ 5: Chemical symbol for Sodium is: A) So B) Sd C) Na D) N (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -89,16 +104,18 @@
     "chapter": 6,
     "section": "Physical Science",
     "title": "Air",
-    "summary": "Air is an invisible mixture of gases surrounding Earth called the atmosphere. It is essential for breathing, burning, plant food-making, and regulating Earth's temperature.",
+    "summary": "Air is an invisible mixture of gases forming Earth's atmosphere. It is vital for respiration, burning, photosynthesis, weather formation, and protecting Earth from harmful radiation.",
     "coreIdeas": [
-      "Composition of dry air: Nitrogen (~78%), Oxygen (~21%), Argon (~0.9%), Carbon dioxide (~0.03–0.04%), plus variable water vapour and dust.",
-      "Nitrogen helps control rapid burning and is important for plant growth. Oxygen supports respiration and combustion (burning).",
-      "Carbon dioxide is used by plants for photosynthesis and helps extinguish fires. Water vapour creates clouds, rain, and dew.",
-      "Air occupies space, exerts pressure, and has mass."
+      "1. Composition of Dry Air: Nitrogen (N2) ~78%, Oxygen (O2) ~21%, Argon & noble gases ~0.93%, Carbon dioxide (CO2) ~0.03–0.04%, plus variable water vapour and dust.",
+      "2. Nitrogen (78%): Does not support burning directly; controls rapid combustion and is essential for protein formation/plant growth.",
+      "3. Oxygen (21%): Supports both respiration (breathing) and combustion (burning). Used in hospitals and welding.",
+      "4. Carbon Dioxide (0.04%): Used by plants for photosynthesis, turns lime water milky, and is used in fire extinguishers.",
+      "5. Rare Gases: Argon (used in electric bulbs), Neon (advertising glow signs), Helium (lightweight balloons).",
+      "6. Properties of Air: Has mass, occupies space, exerts atmospheric pressure, and expands when heated."
     ],
-    "model": "Dry Air -> Nitrogen 78% | Oxygen 21% | Argon & Others 0.96% | CO2 0.04%",
-    "activity": "With teacher supervision, place a glass jar over a small burning candle in shallow water. Notice the candle goes out when oxygen is used up and water rises slightly.",
-    "selfCheck": "Q: Why does a burning candle go out when covered with a glass jar?\nMCQ 1: Which gas makes up about 78% of dry air? A) Oxygen B) Nitrogen C) Carbon dioxide D) Hydrogen (Ans: B)\nMCQ 2: Which gas is required for burning and breathing? A) Oxygen B) Nitrogen C) Argon D) Helium (Ans: A)\nMCQ 3: Which gas do plants absorb from air to make food? A) Oxygen B) Neon C) Carbon dioxide D) Nitrogen (Ans: C)"
+    "model": "Dry Air = N2 (78%) + O2 (21%) + Argon/Noble Gases (0.96%) + CO2 (0.04%)",
+    "activity": "Test Tip: If a candle is covered with a glass jar, it extinguishes once oxygen is consumed. Lime water test confirms CO2 (turns milky).",
+    "selfCheck": "Q1: State the percentage composition of dry air.\nQ2: Name two uses each of oxygen, nitrogen, and carbon dioxide.\nMCQ 1: Most abundant gas in dry air: A) Oxygen B) Nitrogen C) CO2 D) Argon (Ans: B)\nMCQ 2: Percentage of oxygen in dry air is about: A) 78% B) 21% C) 10% D) 0.04% (Ans: B)\nMCQ 3: Which gas turns lime water milky? A) Oxygen B) Nitrogen C) Carbon dioxide D) Hydrogen (Ans: C)\nMCQ 4: Gas used inside electric filament bulbs: A) Argon B) Oxygen C) CO2 D) Methane (Ans: A)"
   },
   {
     "category": "General Science (6–8)",
@@ -106,16 +123,16 @@
     "chapter": 7,
     "section": "Physical Science",
     "title": "Solutions and Suspensions",
-    "summary": "When a substance dissolves completely in a liquid, it forms a clear solution. When insoluble particles stay spread out and settle later, they form a cloudy suspension.",
+    "summary": "A solution is a clear, uniform (homogeneous) mixture where a solute dissolves completely in a solvent. A suspension is a cloudy, non-uniform (heterogeneous) mixture where insoluble particles settle over time.",
     "coreIdeas": [
-      "In a solution, the solute (e.g., sugar or salt) dissolves in the solvent (e.g., water). A solution is uniform (homogeneous) and transparent.",
-      "Water is called the universal solvent because it dissolves many substances.",
-      "A dilute solution has little solute; a concentrated solution has more solute. A saturated solution cannot dissolve any more solute at that temperature.",
-      "A suspension (e.g., chalk or mud in water) is cloudy, non-uniform, can be separated by filtration, and settles at the bottom over time."
+      "1. Solution Components: Solute (substance that dissolves—e.g., sugar, salt) + Solvent (liquid that dissolves—e.g., water). Water is called the 'universal solvent'.",
+      "2. Types of Solutions: Dilute (small amount of solute), Concentrated (large amount of solute), Saturated (cannot dissolve any more solute at that temperature). Heating generally increases solubility of solids in liquids.",
+      "3. Aqueous Solution: Any solution in which water is the solvent.",
+      "4. Suspension: Insoluble solid particles dispersed in a liquid (e.g., muddy water, chalk in water). It is cloudy, particles can be seen and filtered out, and settle at the bottom when left undisturbed."
     ],
     "model": "Solute + Solvent -> Clear Solution | Insoluble Solid + Liquid -> Cloudy Suspension",
-    "activity": "Stir salt into one glass of water and chalk powder into another. Shine a torch through both and leave them undisturbed for 10 minutes to compare.",
-    "selfCheck": "Q: Explain solute, solvent, and saturated solution with examples.\nMCQ 1: Which of these is known as the universal solvent? A) Oil B) Petrol C) Water D) Milk (Ans: C)\nMCQ 2: Muddy water is an example of a: A) Solution B) Suspension C) Element D) Compound (Ans: B)\nMCQ 3: A solution that cannot dissolve more solute at a given temperature is: A) Dilute B) Empty C) Saturated D) Filtered (Ans: C)"
+    "activity": "Test Tip: Solution = transparent, passes through filter paper. Suspension = cloudy, leaves residue on filter paper, settles down.",
+    "selfCheck": "Q1: Differentiate between a dilute, concentrated, and saturated solution.\nQ2: Give two differences between a solution and a suspension.\nMCQ 1: The universal solvent is: A) Petrol B) Alcohol C) Water D) Oil (Ans: C)\nMCQ 2: In sugar water, sugar is the: A) Solvent B) Solute C) Suspension D) Residue (Ans: B)\nMCQ 3: Muddy water is an example of a: A) Solution B) Suspension C) Compound D) Element (Ans: B)\nMCQ 4: A solution that cannot dissolve more solute at a given temperature: A) Dilute B) Saturated C) Aqueous D) Filtered (Ans: B)"
   },
   {
     "category": "General Science (6–8)",
@@ -123,16 +140,17 @@
     "chapter": 8,
     "section": "Physical Science",
     "title": "Energy and Its Forms",
-    "summary": "Energy is the capacity to do work or cause change. It exists in different forms, can transform from one form to another, and is conserved.",
+    "summary": "Energy is the ability to do work. It exists in many forms, transforms from one form to another, and is always conserved according to the Law of Conservation of Energy.",
     "coreIdeas": [
-      "Major forms of energy: kinetic (motion), potential (stored/position), chemical (food/fuel/battery), heat (thermal), light, sound, and electrical energy.",
-      "Law of Conservation of Energy: energy cannot be created or destroyed, only changed from one form to another.",
-      "Renewable energy sources (sunlight, wind, flowing water) replenish naturally. Non-renewable sources (coal, oil, natural gas) can run out and cause pollution.",
-      "Everyday example: a solar panel changes light energy into electrical energy; a fan changes electrical energy into kinetic energy."
+      "1. Kinetic vs Potential Energy: Kinetic energy = energy of motion (moving car, flowing water, wind). Potential energy = stored energy due to position or state (stretched spring, water behind a dam, stone on a hill).",
+      "2. Other Forms: Chemical (food, battery, fuels), Heat/Thermal, Light, Sound, Electrical, and Nuclear energy.",
+      "3. Law of Conservation of Energy: Energy cannot be created or destroyed; it can only be converted from one form to another.",
+      "4. Common Conversions: Solar panel (light -> electrical), Electric fan (electrical -> kinetic), Battery/Torch (chemical -> electrical -> light + heat), Microphone (sound -> electrical), Loudspeaker (electrical -> sound).",
+      "5. Renewable vs Non-renewable: Renewable (replenish naturally—solar, wind, hydro, biomass). Non-renewable (limited supply, pollute—coal, petroleum, natural gas)."
     ],
-    "model": "Chemical (Fuel/Battery) -> Electrical -> Light / Heat / Kinetic Energy",
-    "activity": "List five appliances in your home and write the energy transformation each one performs.",
-    "selfCheck": "Q: State the Law of Conservation of Energy with one daily-life example.\nMCQ 1: A moving bicycle has: A) Kinetic energy B) Chemical energy C) Nuclear energy D) Sound energy (Ans: A)\nMCQ 2: Which of the following is a renewable energy source? A) Coal B) Petrol C) Solar energy D) Natural gas (Ans: C)\nMCQ 3: A dry cell (battery) stores: A) Light energy B) Chemical energy C) Sound energy D) Wind energy (Ans: B)"
+    "model": "Chemical (Fuel/Battery) -> Electrical -> Kinetic / Light / Heat / Sound",
+    "activity": "Test Tip: Always check whether the exam asks for energy stored in food/batteries (= Chemical) vs height/dam water (= Potential).",
+    "selfCheck": "Q1: State the Law of Conservation of Energy.\nQ2: Differentiate between renewable and non-renewable energy sources.\nMCQ 1: Energy possessed by a moving object is: A) Potential B) Kinetic C) Chemical D) Nuclear (Ans: B)\nMCQ 2: A dry battery stores: A) Light energy B) Chemical energy C) Sound energy D) Heat energy (Ans: B)\nMCQ 3: Which is a renewable energy source? A) Coal B) Petrol C) Wind energy D) Natural gas (Ans: C)\nMCQ 4: An electric bulb converts electrical energy into: A) Sound B) Light & heat C) Chemical D) Potential (Ans: B)"
   },
   {
     "category": "General Science (6–8)",
@@ -140,16 +158,18 @@
     "chapter": 9,
     "section": "Physical Science",
     "title": "Forces and Machines",
-    "summary": "A force is a push or pull that can start, stop, speed up, slow down, or change the shape of an object. Simple machines make work easier and faster.",
+    "summary": "A force is a push or pull that changes an object's motion or shape. Simple machines make work easier by reducing effort, increasing speed, or changing the direction of force.",
     "coreIdeas": [
-      "Types of simple machines: lever, inclined plane, wheel and axle, pulley, wedge, and screw.",
-      "A lever pivots on a fulcrum. Examples: seesaw, scissors, wheelbarrow, and bottle opener.",
-      "A pulley uses a grooved wheel and rope to lift heavy loads (e.g., drawing water from a well or hoisting a flag).",
-      "Gears transfer motion and change speed or direction in bicycles, clocks, and machines."
+      "1. Six Simple Machines: Lever, Inclined Plane, Wheel and Axle, Pulley, Wedge, and Screw.",
+      "2. Lever: Rigid bar turning around a fixed point (fulcrum). Examples: seesaw, scissors, wheelbarrow, bottle opener, tweezers.",
+      "3. Pulley: Grooved wheel with a rope used to lift heavy loads or change direction of force (flagpole, water well, crane).",
+      "4. Wheel & Axle: Large wheel attached to a smaller axle (steering wheel, doorknob, bicycle wheel).",
+      "5. Inclined Plane, Wedge & Screw: Ramp (inclined plane), knife/axe (wedge), jar lid/bolt (screw).",
+      "6. Gears: Toothed wheels that transfer motion and change speed or direction (watches, bicycles, engines)."
     ],
-    "model": "Effort Force -> Simple Machine (Lever / Pulley / Inclined Plane) -> Load Moved Easier",
-    "activity": "Compare lifting a small book straight up versus sliding it up a slanted wooden ruler (inclined plane). Notice how it feels easier.",
-    "selfCheck": "Q: Name any four simple machines and give one everyday example of each.\nMCQ 1: A flagpole uses which simple machine to raise the flag? A) Wedge B) Pulley C) Screw D) Gear (Ans: B)\nMCQ 2: A pair of scissors is an example of a: A) Lever B) Pulley C) Wheel D) Inclined plane (Ans: A)\nMCQ 3: A ramp used to load heavy boxes onto a truck is a(n): A) Screw B) Gear C) Inclined plane D) Wedge (Ans: C)"
+    "model": "Effort Force -> Simple Machine -> Easier Load Movement",
+    "activity": "Test Tip: Memorize real-life examples: Scissors = Lever, Knife/Axe = Wedge, Ramp = Inclined Plane, Flagpole/Well = Pulley.",
+    "selfCheck": "Q1: Name the six simple machines with one example each.\nQ2: What is the function of gears?\nMCQ 1: A flagpole uses a: A) Wedge B) Pulley C) Screw D) Gear (Ans: B)\nMCQ 2: A ramp for loading a truck is a(n): A) Lever B) Inclined plane C) Wheel D) Wedge (Ans: B)\nMCQ 3: A knife blade is an example of a: A) Pulley B) Screw C) Wedge D) Gear (Ans: C)\nMCQ 4: The fixed point around which a lever turns is: A) Effort B) Load C) Fulcrum D) Axle (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -157,16 +177,17 @@
     "chapter": 10,
     "section": "Physical Science",
     "title": "Properties of Light",
-    "summary": "Light is a form of energy that travels in straight lines. It enables us to see objects through reflection, forms shadows, and bends (refracts) when moving between media.",
+    "summary": "Light is a form of energy that travels in straight lines, forms shadows, reflects off mirrors, and enables vision. This chapter covers luminous objects, optical materials, reflection, and simple instruments.",
     "coreIdeas": [
-      "Luminous objects emit their own light (Sun, bulb, candle); non-luminous objects reflect light (Moon, books, chairs).",
-      "Transparent materials let all light pass (clear glass), translucent let some light pass (frosted glass), and opaque block light and form shadows (wood, brick).",
-      "Reflection: light bounces back off smooth shiny surfaces like mirrors. Angle of incidence equals angle of reflection.",
-      "A periscope uses two flat mirrors tilted at 45 degrees to see over obstacles."
+      "1. Luminous vs Non-luminous: Luminous objects emit their own light (Sun, star, bulb, candle). Non-luminous reflect light (Moon, book, mirror, planet).",
+      "2. Materials: Transparent (allows all light—clear glass, air), Translucent (allows some light—frosted glass, butter paper), Opaque (blocks all light and casts shadows—wood, brick, metal).",
+      "3. Laws of Reflection: (1) Angle of incidence (i) = Angle of reflection (r). (2) Incident ray, reflected ray, and normal lie in the same plane.",
+      "4. Plane Mirror Image: Virtual, upright, same size as object, and laterally inverted (left appears right).",
+      "5. Periscope & Kaleidoscope: A periscope uses TWO plane mirrors tilted at 45° to see over obstacles or from submarines. A kaleidoscope uses three mirrors to form symmetrical patterns."
     ],
-    "model": "Light Source -> Straight Ray -> Smooth Mirror -> Reflected Ray (Angle i = Angle r)",
-    "activity": "Line up three cardboard cards with tiny pinholes and shine a torch through the first. Observe that light only passes through when all holes align straight.",
-    "selfCheck": "Q: Explain transparent, translucent, and opaque materials with one example each.\nMCQ 1: How does light travel in a uniform medium? A) Curved lines B) Zigzag lines C) Straight lines D) Circular path (Ans: C)\nMCQ 2: Which object is non-luminous? A) Sun B) Burning candle C) Moon D) Electric bulb (Ans: C)\nMCQ 3: A mirror forms images by: A) Absorption B) Reflection C) Refraction D) Vibration (Ans: B)"
+    "model": "Incident Ray -> Smooth Mirror -> Reflected Ray (Angle i = Angle r)",
+    "activity": "Test Tip: Common exam trick—the MOON is non-luminous (it reflects sunlight). Angle of mirror inside a periscope is 45°.",
+    "selfCheck": "Q1: Differentiate between transparent, translucent, and opaque materials.\nQ2: State the laws of reflection.\nMCQ 1: How does light travel in a uniform medium? A) Curved B) Zigzag C) Straight line D) Circular (Ans: C)\nMCQ 2: Which object is non-luminous? A) Sun B) Moon C) Candle D) Star (Ans: B)\nMCQ 3: Mirrors in a periscope are tilted at: A) 30° B) 45° C) 60° D) 90° (Ans: B)\nMCQ 4: Image formed by a plane mirror is: A) Inverted B) Magnified C) Laterally inverted & virtual D) Smaller (Ans: C)"
   },
   {
     "category": "General Science (6–8)",
@@ -174,16 +195,16 @@
     "chapter": 11,
     "section": "Physical Science",
     "title": "Investigating Sound",
-    "summary": "Sound is produced by vibrating objects and travels as waves through solids, liquids, and gases—but it cannot travel through a vacuum.",
+    "summary": "Sound is a form of energy produced by vibrating objects. It travels as longitudinal waves through solids, liquids, and gases—but CANNOT travel through a vacuum.",
     "coreIdeas": [
-      "Vibrations push air particles back and forth, creating sound waves that reach our ears.",
-      "Sound travels fastest in solids, slower in liquids, and slowest in gases because particles are packed closest in solids.",
-      "Loudness depends on the size (amplitude) of vibrations; pitch (shrillness) depends on speed (frequency) of vibrations.",
-      "Unpleasant, loud sound is noise pollution. Soft materials like curtains and carpets absorb sound and reduce echoes."
+      "1. Production: Every sound starts with a vibration (vocal cords, guitar strings, drum skin).",
+      "2. Medium & Speed: Sound needs a material medium. Speed order: Fastest in SOLIDS (~5000 m/s in steel) > slower in LIQUIDS (~1500 m/s in water) > slowest in GASES (~343 m/s in air). Cannot travel in a VACUUM (empty space).",
+      "3. Loudness & Pitch: Loudness depends on AMPLITUDE (size of vibration), measured in decibels (dB). Pitch (shrillness) depends on FREQUENCY (vibrations per second), measured in Hertz (Hz).",
+      "4. Echo & Noise Pollution: An echo is a reflected sound wave from a hard surface. Soft materials (curtains, carpets) absorb sound. Unpleasant loud sound causes noise pollution."
     ],
-    "model": "Vibrating Object -> Sound Waves (Solid > Liquid > Gas) -> Eardrum -> Brain",
-    "activity": "Stretch a rubber band around an empty box and pluck it gently then harder. Observe how stronger vibrations make a louder sound.",
-    "selfCheck": "Q: Why can astronauts not hear each other directly in space?\nMCQ 1: Sound is produced by: A) Light rays B) Vibrating objects C) Still air D) Magnetic force (Ans: B)\nMCQ 2: Sound travels fastest through: A) Solids B) Liquids C) Gases D) Vacuum (Ans: A)\nMCQ 3: Through which of these can sound NOT travel? A) Steel B) Water C) Air D) Vacuum (Ans: D)"
+    "model": "Vibration -> Sound Waves (Solid > Liquid > Gas; NOT Vacuum) -> Ear -> Brain",
+    "activity": "Test Tip: Astronauts on the Moon cannot hear each other directly because there is no air (vacuum) in space.",
+    "selfCheck": "Q1: Why can sound not travel in space?\nQ2: Differentiate between loudness and pitch.\nMCQ 1: Sound is produced by: A) Still air B) Vibrating objects C) Light rays D) Heat (Ans: B)\nMCQ 2: Sound travels fastest in: A) Solids B) Liquids C) Gases D) Vacuum (Ans: A)\nMCQ 3: Through which medium can sound NOT travel? A) Steel B) Water C) Air D) Vacuum (Ans: D)\nMCQ 4: Unit of frequency is: A) Decibel B) Hertz C) Watt D) Joule (Ans: B)"
   },
   {
     "category": "General Science (6–8)",
@@ -191,15 +212,15 @@
     "chapter": 12,
     "section": "Earth & Space",
     "title": "Space and Satellites",
-    "summary": "Outer space contains planets, moons, asteroids, comets, and artificial satellites launched by humans for communication, weather forecasting, navigation, and research.",
+    "summary": "Outer space contains planets, natural satellites (moons), asteroids, comets, meteors, and man-made artificial satellites launched for communication, weather forecasting, navigation, and research.",
     "coreIdeas": [
-      "Natural satellites orbit planets naturally—Earth's natural satellite is the Moon. The Solar System has 8 planets orbiting the Sun due to gravity.",
-      "Artificial satellites are man-made machines placed in orbit around Earth (e.g., Pakistan's Badr-1, PakSat-1R, and PRSS-1).",
-      "Uses of satellites: TV/internet communication, weather alerts and cyclone tracking, GPS navigation, and mapping farms/rivers.",
-      "Comets are icy bodies with glowing tails near the Sun; asteroids are rocky bodies mostly between Mars and Jupiter; meteors burn brightly as 'shooting stars' in Earth's atmosphere."
+      "1. Natural Satellites: Bodies that orbit planets naturally due to gravity. Earth's natural satellite is the Moon. The Solar System has 8 planets orbiting the Sun.",
+      "2. Artificial Satellites: Man-made machines placed in orbit around Earth. First ever satellite: Sputnik-1 (1957). Pakistan's first satellite: Badr-1 (launched in 1990). Others: PakSat-1R (communication), PRSS-1 (remote sensing).",
+      "3. Uses of Satellites: TV/internet/mobile communication, weather forecasting and cyclone alerts, GPS navigation, mapping agriculture, forests, and rivers.",
+      "4. Other Space Bodies: Asteroids (rocky bodies mostly in the Asteroid Belt between Mars and Jupiter), Comets (icy bodies with glowing tails near the Sun, e.g., Halley's Comet), Meteors (small rocks burning in Earth's atmosphere—'shooting stars'), Meteorites (meteors that land on Earth)."
     ],
-    "model": "Earth -> Gravity Orbit -> Natural Satellite (Moon) & Artificial Satellites (Weather / GPS / Comms)",
-    "activity": "Use a globe and a ball to model Earth orbiting the Sun and the Moon orbiting Earth. Discuss how satellites help forecast Sindh monsoon rains.",
-    "selfCheck": "Q: What is the difference between a natural satellite and an artificial satellite?\nMCQ 1: Which is Earth's natural satellite? A) Mars B) Moon C) Sun D) Comet (Ans: B)\nMCQ 2: Where is the asteroid belt mainly located? A) Between Earth and Venus B) Between Mars and Jupiter C) Near Neptune D) Inside the Sun (Ans: B)\nMCQ 3: Which Pakistani satellite was launched first in 1990? A) PakSat-1R B) Badr-1 C) Apollo-11 D) Sputnik-1 (Ans: B)"
+    "model": "Earth -> Gravity Orbit -> Moon (Natural) & Satellites (GPS / Weather / Comms)",
+    "activity": "Test Tip: Memorize these 3 dates/names: First satellite = Sputnik-1 (1957); Pakistan's first = Badr-1 (1990); Asteroid Belt = between Mars & Jupiter.",
+    "selfCheck": "Q1: Differentiate between natural and artificial satellites.\nQ2: Name two Pakistani artificial satellites and state their uses.\nMCQ 1: Earth's natural satellite is the: A) Mars B) Moon C) Sun D) Comet (Ans: B)\nMCQ 2: Pakistan's first artificial satellite launched in 1990 was: A) PakSat-1R B) Badr-1 C) Sputnik-1 D) PRSS-1 (Ans: B)\nMCQ 3: The asteroid belt is located between: A) Earth & Mars B) Mars & Jupiter C) Jupiter & Saturn D) Venus & Earth (Ans: B)\nMCQ 4: Icy bodies that form a glowing tail near the Sun are: A) Asteroids B) Comets C) Meteors D) Planets (Ans: B)"
   }
 ]
