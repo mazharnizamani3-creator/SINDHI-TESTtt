@@ -58,8 +58,11 @@ class SindhTestRepository(
     fun observeUser(userId: Int): Flow<LocalUserEntity?> = userDao.observeUserById(userId)
 
     suspend fun ensureSeeded() {
-        if (questionDao.getQuestionCount() == 0) {
-            questionDao.insertQuestions(QuestionBank.allQuestions)
+        // Remove legacy 6-per-subject hardcoded sample rows (ids 1..48) so quizzes.json is the primary source
+        questionDao.deleteLegacySampleQuestions()
+        val localQuizzesResult = loadCachedOrBundledQuizzesStrict()
+        localQuizzesResult.onSuccess { bundle ->
+            syncQuizQuestionsIntoRoom(bundle)
         }
         val extraQuestions = AssetContentLoader.loadExtraQuestionsFromAssets(context)
         if (extraQuestions.isNotEmpty()) {
@@ -359,29 +362,77 @@ class SindhTestRepository(
 
     private fun cachedQuizzesFile(): File = File(context.filesDir, "cached_quizzes.json")
 
-    suspend fun loadCachedOrBundledQuizzes(): QuizzesCatalogBundle = withContext(Dispatchers.IO) {
-        val cached = runCatching {
-            val file = cachedQuizzesFile()
-            if (file.exists() && file.length() > 2L) {
-                QuizCatalogParser.parse(file.readText())
-            } else {
-                QuizzesCatalogBundle()
-            }
-        }.getOrDefault(QuizzesCatalogBundle())
-        if (cached.quizzes.isNotEmpty()) cached else QuizCatalogParser.loadFromAssets(context)
+    suspend fun clearQuizzesCache() = withContext(Dispatchers.IO) {
+        runCatching { cachedQuizzesFile().delete() }
     }
 
-    suspend fun autoUpdateQuizzesFromGitHub(url: String = DEFAULT_REMOTE_QUIZZES_URL): Result<QuizzesCatalogBundle> {
+    suspend fun syncQuizQuestionsIntoRoom(bundle: QuizzesCatalogBundle) {
+        val synced = bundle.quizzes.flatMap { it.questions }
+        if (synced.isEmpty()) return
+        val existingBookmarkedIds = questionDao.getBookmarkedQuestions().map { it.id }.toSet()
+        val merged = synced.map { q ->
+            if (existingBookmarkedIds.contains(q.id)) q.copy(isBookmarked = true) else q
+        }
+        questionDao.insertQuestions(merged)
+    }
+
+    suspend fun loadCachedOrBundledQuizzesStrict(): Result<QuizzesCatalogBundle> = withContext(Dispatchers.IO) {
+        val file = cachedQuizzesFile()
+        if (file.exists() && file.length() > 2L) {
+            val cachedResult = runCatching { QuizCatalogParser.parse(file.readText()) }
+            if (cachedResult.isSuccess && cachedResult.getOrNull()?.quizzes?.isNotEmpty() == true) {
+                return@withContext cachedResult
+            }
+            // If cached file is corrupt, clear it and try bundled asset strictly
+            runCatching { file.delete() }
+        }
+        QuizCatalogParser.loadFromAssetsStrict(context)
+    }
+
+    suspend fun loadCachedOrBundledQuizzes(): QuizzesCatalogBundle =
+        loadCachedOrBundledQuizzesStrict().getOrDefault(QuizzesCatalogBundle())
+
+    suspend fun autoUpdateQuizzesFromGitHub(
+        url: String = DEFAULT_REMOTE_QUIZZES_URL,
+        forceRefresh: Boolean = false
+    ): Result<QuizzesCatalogBundle> {
         val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_QUIZZES_URL }
         if (!isNetworkAvailable()) {
-            return Result.failure(IllegalStateException("Offline — using cached/bundled quizzes"))
+            return Result.failure(IllegalStateException("Offline — no internet connection"))
         }
-        return remoteApi.fetchRemoteQuizzesRaw(targetUrl).map { (rawJson, bundle) ->
-            withContext(Dispatchers.IO) {
-                runCatching { cachedQuizzesFile().writeText(rawJson) }
+        val previousRaw = withContext(Dispatchers.IO) {
+            val f = cachedQuizzesFile()
+            if (f.exists() && f.length() > 2L) runCatching { f.readText() }.getOrNull() else null
+        }
+        if (forceRefresh) {
+            clearQuizzesCache()
+        }
+        val requestUrl = if (forceRefresh) {
+            val sep = if (targetUrl.contains("?")) "&" else "?"
+            "${targetUrl}${sep}t=${System.currentTimeMillis()}"
+        } else {
+            targetUrl
+        }
+        val result = remoteApi.fetchRemoteQuizzesRaw(requestUrl)
+        return result.fold(
+            onSuccess = { (rawJson, bundle) ->
+                withContext(Dispatchers.IO) {
+                    runCatching { cachedQuizzesFile().writeText(rawJson) }
+                }
+                questionDao.deleteLegacySampleQuestions()
+                syncQuizQuestionsIntoRoom(bundle)
+                Result.success(bundle)
+            },
+            onFailure = { err ->
+                // Restore previous cached file if force refresh failed so offline fallback stays intact
+                if (forceRefresh && !previousRaw.isNullOrBlank()) {
+                    withContext(Dispatchers.IO) {
+                        runCatching { cachedQuizzesFile().writeText(previousRaw) }
+                    }
+                }
+                Result.failure(err)
             }
-            bundle
-        }
+        )
     }
 
     private fun mistakeNotebookFile(): File = File(context.filesDir, "mistake_notebook.json")
@@ -430,17 +481,46 @@ class SindhTestRepository(
         }
     }
 
-    suspend fun autoUpdateUpdatesFromGitHub(url: String = DEFAULT_REMOTE_UPDATES_URL): Result<AppUpdatesBundle> {
+    suspend fun clearUpdatesCache() = withContext(Dispatchers.IO) {
+        runCatching { cachedUpdatesFile().delete() }
+    }
+
+    suspend fun autoUpdateUpdatesFromGitHub(
+        url: String = DEFAULT_REMOTE_UPDATES_URL,
+        forceRefresh: Boolean = false
+    ): Result<AppUpdatesBundle> {
         val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_UPDATES_URL }
         if (!isNetworkAvailable()) {
-            return Result.failure(IllegalStateException("Offline — using cached/bundled updates"))
+            return Result.failure(IllegalStateException("Offline — no internet connection"))
         }
-        return remoteApi.fetchRemoteUpdatesRaw(targetUrl).map { (rawJson, bundle) ->
-            withContext(Dispatchers.IO) {
-                runCatching { cachedUpdatesFile().writeText(rawJson) }
+        val previousRaw = withContext(Dispatchers.IO) {
+            val f = cachedUpdatesFile()
+            if (f.exists() && f.length() > 2L) runCatching { f.readText() }.getOrNull() else null
+        }
+        if (forceRefresh) clearUpdatesCache()
+        val requestUrl = if (forceRefresh) {
+            val sep = if (targetUrl.contains("?")) "&" else "?"
+            "${targetUrl}${sep}t=${System.currentTimeMillis()}"
+        } else {
+            targetUrl
+        }
+        val result = remoteApi.fetchRemoteUpdatesRaw(requestUrl)
+        return result.fold(
+            onSuccess = { (rawJson, bundle) ->
+                withContext(Dispatchers.IO) {
+                    runCatching { cachedUpdatesFile().writeText(rawJson) }
+                }
+                Result.success(bundle)
+            },
+            onFailure = { err ->
+                if (forceRefresh && !previousRaw.isNullOrBlank()) {
+                    withContext(Dispatchers.IO) {
+                        runCatching { cachedUpdatesFile().writeText(previousRaw) }
+                    }
+                }
+                Result.failure(err)
             }
-            bundle
-        }
+        )
     }
 
     private fun cachedPricingFile(): File = File(context.filesDir, "cached_pricing.json")

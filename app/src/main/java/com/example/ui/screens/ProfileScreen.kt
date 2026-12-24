@@ -84,10 +84,8 @@ fun ProfileScreen(
     onOpenSupport: () -> Unit = {},
     onOpenAdmin: () -> Unit = {}
 ) {
-    val context = LocalContext.current
+    val onAdminFiveTap = rememberAdminFiveTapHandler(onOpenAdmin)
     var showContactDialog by remember { mutableStateOf(false) }
-    var versionTapCount by remember { mutableIntStateOf(0) }
-    var lastTapTimeMs by remember { mutableLongStateOf(0L) }
 
     Column(
         modifier = Modifier
@@ -163,6 +161,12 @@ fun ProfileScreen(
                     .size(92.dp)
                     .align(Alignment.BottomCenter)
                     .offset(y = (-6).dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onAdminFiveTap
+                    )
+                    .testTag("profile_app_logo_avatar")
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -325,28 +329,12 @@ fun ProfileScreen(
                     .fillMaxWidth()
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) {
-                        val now = System.currentTimeMillis()
-                        if (now - lastTapTimeMs <= 3000L) {
-                            versionTapCount += 1
-                        } else {
-                            versionTapCount = 1
-                        }
-                        lastTapTimeMs = now
-                        when (versionTapCount) {
-                            4 -> Toast.makeText(context, "1 more tap for Admin", Toast.LENGTH_SHORT).show()
-                            5 -> {
-                                versionTapCount = 0
-                                onOpenAdmin()
-                            }
-                        }
-                    }
-                    .padding(vertical = 14.dp)
+                        indication = null,
+                        onClick = onAdminFiveTap
+                    )
+                    .padding(top = 14.dp, bottom = 80.dp)
                     .testTag("profile_version_footer")
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 

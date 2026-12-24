@@ -26,6 +26,7 @@ import com.example.data.PreferencesRepository
 import com.example.data.PricingCatalogUiState
 import com.example.data.PricingFeatureItem
 import com.example.data.QuestionEntity
+import com.example.data.QuizzesCatalogBundle
 import com.example.data.QuizDifficulty
 import com.example.data.QuizMode
 import com.example.data.QuizReviewItem
@@ -308,13 +309,28 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
         viewModelScope.launch {
             _mistakeNotebook.value = repository.loadMistakeNotebook()
-            val localQuizzes = repository.loadCachedOrBundledQuizzes()
-            _quizzesCatalogState.value = QuizzesCatalogUiState(
-                bundle = localQuizzes,
-                isSyncing = true,
-                isOfflineFallback = true
+            val localResult = repository.loadCachedOrBundledQuizzesStrict()
+            localResult.fold(
+                onSuccess = { localQuizzes ->
+                    _quizzesCatalogState.value = QuizzesCatalogUiState(
+                        bundle = localQuizzes,
+                        isSyncing = true,
+                        isOfflineFallback = true,
+                        parseError = null
+                    )
+                },
+                onFailure = { err ->
+                    val errMsg = "quizzes.json parse error: ${err.localizedMessage ?: err.message ?: err}"
+                    _quizzesCatalogState.value = QuizzesCatalogUiState(
+                        bundle = QuizzesCatalogBundle(),
+                        isSyncing = true,
+                        isOfflineFallback = true,
+                        parseError = errMsg
+                    )
+                    _toastMessage.value = errMsg
+                }
             )
-            refreshQuizzesCatalog(showToastOnDone = false)
+            refreshQuizzesCatalog(showToastOnDone = false, forceRefresh = false)
         }
         viewModelScope.launch {
             _pendingPayments.value = repository.loadPendingPayments()
@@ -464,28 +480,86 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun exportUpdatedPricingJson(): String =
         FeaturePricingParser.exportPricingJson(_pricingCatalogState.value.bundle)
 
-    fun refreshQuizzesCatalog(showToastOnDone: Boolean = true) {
+    fun refreshQuizzesCatalog(
+        showToastOnDone: Boolean = true,
+        forceRefresh: Boolean = showToastOnDone
+    ) {
         viewModelScope.launch {
             val currentBundle = _quizzesCatalogState.value.bundle
             _quizzesCatalogState.update { it.copy(isSyncing = true) }
-            if (showToastOnDone) delay(450)
-            repository.autoUpdateQuizzesFromGitHub().fold(
+            if (showToastOnDone) delay(250)
+            repository.autoUpdateQuizzesFromGitHub(forceRefresh = forceRefresh).fold(
                 onSuccess = { remote ->
                     _quizzesCatalogState.value = QuizzesCatalogUiState(
                         bundle = remote,
                         isSyncing = false,
                         isSyncedRemote = true,
-                        isOfflineFallback = false
+                        isOfflineFallback = false,
+                        parseError = null
                     )
                     if (showToastOnDone) {
-                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
-                            "آن لائين ماڪ ٽيسٽ اپڊيٽ ٿي ويا!"
-                        } else {
-                            "Mock tests synced from GitHub!"
-                        }
+                        _toastMessage.value = "Synced successfully! Latest MCQs loaded."
                     }
                 },
-                onFailure = {
+                onFailure = { err ->
+                    val errDetail = err.localizedMessage ?: err.message ?: "Sync failed"
+                    val fallbackResult = if (currentBundle.quizzes.isNotEmpty()) {
+                        Result.success(currentBundle)
+                    } else {
+                        repository.loadCachedOrBundledQuizzesStrict()
+                    }
+                    fallbackResult.fold(
+                        onSuccess = { fallback ->
+                            _quizzesCatalogState.value = QuizzesCatalogUiState(
+                                bundle = fallback,
+                                isSyncing = false,
+                                isSyncedRemote = false,
+                                isOfflineFallback = true,
+                                parseError = if (fallback.quizzes.isEmpty()) errDetail else null
+                            )
+                            if (showToastOnDone) {
+                                _toastMessage.value = "Sync failed ($errDetail). Keeping cached data."
+                            }
+                        },
+                        onFailure = { parseErr ->
+                            val parseMsg = "quizzes.json parse error: ${parseErr.localizedMessage ?: parseErr.message ?: parseErr}"
+                            _quizzesCatalogState.value = QuizzesCatalogUiState(
+                                bundle = QuizzesCatalogBundle(),
+                                isSyncing = false,
+                                isSyncedRemote = false,
+                                isOfflineFallback = true,
+                                parseError = parseMsg
+                            )
+                            _toastMessage.value = parseMsg
+                        }
+                    )
+                }
+            )
+        }
+    }
+
+    fun syncAllDataFromGitHub() {
+        viewModelScope.launch {
+            _quizzesCatalogState.update { it.copy(isSyncing = true) }
+            val updRes = repository.autoUpdateUpdatesFromGitHub(forceRefresh = true)
+            updRes.onSuccess { remoteUpd ->
+                _updatesBundleState.value = remoteUpd
+            }
+            val currentBundle = _quizzesCatalogState.value.bundle
+            val quizRes = repository.autoUpdateQuizzesFromGitHub(forceRefresh = true)
+            quizRes.fold(
+                onSuccess = { remote ->
+                    _quizzesCatalogState.value = QuizzesCatalogUiState(
+                        bundle = remote,
+                        isSyncing = false,
+                        isSyncedRemote = true,
+                        isOfflineFallback = false,
+                        parseError = null
+                    )
+                    _toastMessage.value = "Synced successfully! Latest MCQs loaded."
+                },
+                onFailure = { err ->
+                    val errDetail = err.localizedMessage ?: err.message ?: "Network error"
                     val fallback = if (currentBundle.quizzes.isNotEmpty()) {
                         currentBundle
                     } else {
@@ -495,15 +569,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                         bundle = fallback,
                         isSyncing = false,
                         isSyncedRemote = false,
-                        isOfflineFallback = true
+                        isOfflineFallback = true,
+                        parseError = if (fallback.quizzes.isEmpty()) errDetail else null
                     )
-                    if (showToastOnDone) {
-                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
-                            "آف لائين / محفوظ ٿيل ماڪ ٽيسٽ ڏيکاريا پيا وڃن"
-                        } else {
-                            "Showing offline mock tests"
-                        }
-                    }
+                    _toastMessage.value = "Sync error ($errDetail). Keeping cached data."
                 }
             )
         }
@@ -1462,7 +1531,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             startModeQuiz(QuizMode.MOCK_TEST, onReady)
             return
         }
-        val totalSec = questions.size * 15
+        val perQSec = mockQuiz.timePerQuestionSeconds.coerceIn(5, 180)
+        val totalSec = questions.size * perQSec
         val cfg = QuizSessionConfig(
             titleSd = mockQuiz.titleSd,
             titleEn = mockQuiz.titleEn,
@@ -1477,7 +1547,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             remainingSeconds = totalSec,
             totalDurationSeconds = totalSec,
             perQuestionTimerEnabled = true, // Strictly ON by default in Mock Test Mode
-            perQuestionSecondsLeft = 15,
+            perQuestionSecondsLeft = perQSec,
             negativeMarkingEnabled = neg,
             isLoading = false
         )

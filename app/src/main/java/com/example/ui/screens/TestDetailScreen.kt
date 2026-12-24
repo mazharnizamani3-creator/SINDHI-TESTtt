@@ -32,12 +32,14 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -93,7 +95,10 @@ fun TestDetailScreen(
     onOpenPastPapersQuiz: () -> Unit,
     allQuestions: List<QuestionEntity> = emptyList(),
     mockQuizzes: List<MockQuizItem> = emptyList(),
-    onToggleBookmark: (Int, Boolean) -> Unit = { _, _ -> }
+    onToggleBookmark: (Int, Boolean) -> Unit = { _, _ -> },
+    isSyncing: Boolean = false,
+    parseError: String? = null,
+    onRefresh: () -> Unit = {}
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     var showSolvedSyllabusMode by remember(test.id) { mutableStateOf(false) }
@@ -114,7 +119,20 @@ fun TestDetailScreen(
         EmeraldHeaderBar(
             title = test.code,
             onBackClick = onBack,
-            roundedBottom = false
+            roundedBottom = false,
+            trailingContent = {
+                IconButton(
+                    onClick = onRefresh,
+                    enabled = !isSyncing,
+                    modifier = Modifier.testTag("test_detail_sync_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Sync,
+                        contentDescription = "Sync latest MCQs",
+                        tint = GoldBright
+                    )
+                }
+            }
         )
 
         // Hero Banner
@@ -251,7 +269,10 @@ fun TestDetailScreen(
                     allQuestions = allQuestions,
                     mockQuizzes = mockQuizzes,
                     onToggleBookmark = onToggleBookmark,
-                    onExitToOverview = { showSolvedSyllabusMode = false }
+                    onExitToOverview = { showSolvedSyllabusMode = false },
+                    isSyncing = isSyncing,
+                    parseError = parseError,
+                    onRefresh = onRefresh
                 )
             }
             return@Column

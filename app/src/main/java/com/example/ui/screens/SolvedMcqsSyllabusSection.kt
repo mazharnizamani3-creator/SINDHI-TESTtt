@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -36,6 +37,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -100,6 +102,7 @@ fun syllabusFoldersFor(test: ExamTestItem): List<SyllabusFolder> {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SolvedMcqsSyllabusBrowser(
     language: AppLanguage,
@@ -107,18 +110,26 @@ fun SolvedMcqsSyllabusBrowser(
     allQuestions: List<QuestionEntity>,
     mockQuizzes: List<MockQuizItem>,
     onToggleBookmark: (Int, Boolean) -> Unit,
-    onExitToOverview: () -> Unit = {}
+    onExitToOverview: () -> Unit = {},
+    isSyncing: Boolean = false,
+    parseError: String? = null,
+    onRefresh: () -> Unit = {}
 ) {
     val folders = remember(test.id) { syllabusFoldersFor(test) }
     var activeFolder by remember(test.id) { mutableStateOf<SyllabusFolder?>(null) }
     var searchQuery by remember(activeFolder?.id) { mutableStateOf("") }
 
-    // Combine quizzes.json + Room questions deduplicated by text
+    // Primary source is quizzes.json (mockQuizzes) plus non-sample Room items (past papers/admin MCQs)
     val combinedPool = remember(allQuestions, mockQuizzes) {
-        val fromQuizzes = mockQuizzes.flatMap { it.questions }
+        val bookmarkMap = allQuestions.associate { it.id to it.isBookmarked }
+        val fromQuizzes = mockQuizzes.flatMap { it.questions }.map { q ->
+            val bm = bookmarkMap[q.id] ?: q.isBookmarked
+            if (bm != q.isBookmarked) q.copy(isBookmarked = bm) else q
+        }
+        val extraRoomQuestions = allQuestions.filter { it.id !in 1..48 }
         val seen = mutableSetOf<String>()
         buildList {
-            (fromQuizzes + allQuestions).forEach { q ->
+            (fromQuizzes + extraRoomQuestions).forEach { q ->
                 val key = q.questionEn.ifBlank { q.questionSd }.trim().lowercase()
                 if (key.isNotBlank() && seen.add(key)) add(q)
             }
@@ -141,11 +152,10 @@ fun SolvedMcqsSyllabusBrowser(
             } else {
                 subjectMatch
             }
-            // Prefer questions matching this exam category first
-            val catSorted = keywordMatch.sortedByDescending {
+            // Group matching category questions first
+            keywordMatch.sortedByDescending {
                 if (it.categoryId.equals(test.categoryId, ignoreCase = true)) 1 else 0
             }
-            if (catSorted.isNotEmpty()) catSorted else combinedPool.take(15)
         }
 
         val filtered = remember(folderQuestions, searchQuery) {
@@ -207,31 +217,95 @@ fun SolvedMcqsSyllabusBrowser(
                     .testTag("solved_mcqs_search_input")
             )
 
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            PullToRefreshBox(
+                isRefreshing = isSyncing,
+                onRefresh = onRefresh,
+                modifier = Modifier.weight(1f)
             ) {
-                itemsIndexed(filtered, key = { idx, item -> "${item.id}_$idx" }) { index, q ->
-                    ReadAndReviseMcqCard(
-                        number = index + 1,
-                        question = q,
-                        language = language,
-                        onToggleBookmark = { onToggleBookmark(q.id, q.isBookmarked) }
-                    )
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    if (!parseError.isNullOrBlank()) {
+                        item {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color(0xFFFEE2E2),
+                                border = BorderStroke(1.dp, Color(0xFFDC2626))
+                            ) {
+                                Text(
+                                    text = parseError,
+                                    color = Color(0xFF991B1B),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                    modifier = Modifier.padding(12.dp)
+                                )
+                            }
+                        }
+                    }
+                    if (filtered.isEmpty() && !isSyncing) {
+                        item {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = if (language == AppLanguage.SINDHI) {
+                                        "هن فولڊر لاءِ quizzes.json ۾ سوال موجود نه آهن. اپڊيٽ ڪرڻ لاءِ هيٺ ڇڪيو."
+                                    } else {
+                                        "No MCQs found for this subject in quizzes.json. Pull down to sync latest data."
+                                    },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.padding(16.dp)
+                                )
+                            }
+                        }
+                    } else {
+                        itemsIndexed(filtered, key = { idx, item -> "${item.id}_$idx" }) { index, q ->
+                            ReadAndReviseMcqCard(
+                                number = index + 1,
+                                question = q,
+                                language = language,
+                                onToggleBookmark = { onToggleBookmark(q.id, q.isBookmarked) }
+                            )
+                        }
+                    }
+                    item { Spacer(Modifier.height(24.dp)) }
                 }
-                item { Spacer(Modifier.height(24.dp)) }
             }
         }
     } else {
-        LazyColumn(
+        PullToRefreshBox(
+            isRefreshing = isSyncing,
+            onRefresh = onRefresh,
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 680.dp),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .widthIn(max = 680.dp)
         ) {
-            item {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (!parseError.isNullOrBlank()) {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = Color(0xFFFEE2E2),
+                            border = BorderStroke(1.dp, Color(0xFFDC2626))
+                        ) {
+                            Text(
+                                text = parseError,
+                                color = Color(0xFF991B1B),
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                modifier = Modifier.padding(12.dp)
+                            )
+                        }
+                    }
+                }
+                item {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = GoldAccent.copy(alpha = 0.16f),
@@ -330,7 +404,8 @@ fun SolvedMcqsSyllabusBrowser(
                 }
             }
 
-            item { Spacer(Modifier.height(20.dp)) }
+                item { Spacer(Modifier.height(20.dp)) }
+            }
         }
     }
 }

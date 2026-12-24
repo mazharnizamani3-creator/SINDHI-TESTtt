@@ -139,7 +139,18 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    val questionCountsBySubject = allQuestions.groupingBy { it.subjectId }.eachCount()
+    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes) {
+        val fromQuizzes = quizzesCatalogState.bundle.quizzes.flatMap { it.questions }
+        val extraRoom = allQuestions.filter { it.id !in 1..48 }
+        val seen = mutableSetOf<String>()
+        (fromQuizzes + extraRoom)
+            .filter { q ->
+                val key = q.questionEn.ifBlank { q.questionSd }.trim().lowercase()
+                key.isNotBlank() && seen.add(key)
+            }
+            .groupingBy { it.subjectId }
+            .eachCount()
+    }
 
     SindhTestTayariTheme(
         darkTheme = preferences.darkMode,
@@ -350,7 +361,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) },
                             onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
                             agricultureFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" },
-                            novelFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "novel_reader" }
+                            novelFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "novel_reader" },
+                            isSyncingData = quizzesCatalogState.isSyncing,
+                            onSyncData = { viewModel.syncAllDataFromGitHub() },
+                            onOpenAdmin = { showAdminPinDialog = true }
                         )
                     }
 
@@ -419,7 +433,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 mockQuizzes = quizzesCatalogState.bundle.quizzes,
                                 onToggleBookmark = { id, isBookmarked ->
                                     viewModel.toggleBookmarkById(id, isBookmarked)
-                                }
+                                },
+                                isSyncing = quizzesCatalogState.isSyncing,
+                                parseError = quizzesCatalogState.parseError,
+                                onRefresh = { viewModel.refreshQuizzesCatalog(showToastOnDone = true, forceRefresh = true) }
                             )
                         }
                     }
@@ -693,7 +710,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             questionCountsBySubject = questionCountsBySubject,
                             quizzesCatalogState = quizzesCatalogState,
                             mistakeCount = mistakeNotebook.size,
-                            onRefreshQuizzes = { viewModel.refreshQuizzesCatalog(showToastOnDone = true) },
+                            onRefreshQuizzes = { viewModel.refreshQuizzesCatalog(showToastOnDone = true, forceRefresh = true) },
                             onStartMockQuiz = { mockQuiz, negMarking ->
                                 viewModel.startOnlineMockQuiz(mockQuiz, overrideNegativeMarking = negMarking) {
                                     navController.navigate(NavRoutes.PRACTICE)

@@ -43,6 +43,12 @@ interface QuestionDao {
 
     @Query("UPDATE questions SET isBookmarked = :bookmarked WHERE id = :questionId")
     suspend fun setBookmarked(questionId: Int, bookmarked: Boolean)
+
+    @Query("DELETE FROM questions WHERE id BETWEEN 1 AND 48")
+    suspend fun deleteLegacySampleQuestions()
+
+    @Query("DELETE FROM questions WHERE id >= 50000")
+    suspend fun deleteSyncedQuizQuestions()
 }
 
 @Dao

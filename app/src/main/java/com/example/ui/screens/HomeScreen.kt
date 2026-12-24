@@ -44,6 +44,7 @@ import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Spellcheck
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TrackChanges
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.Work
@@ -155,8 +156,12 @@ fun HomeScreen(
     onOpenPricingPlans: () -> Unit = {},
     onOpenAgriculture: () -> Unit = onOpenPricingPlans,
     agricultureFeature: PricingFeatureItem? = null,
-    novelFeature: PricingFeatureItem? = null
+    novelFeature: PricingFeatureItem? = null,
+    isSyncingData: Boolean = false,
+    onSyncData: () -> Unit = {},
+    onOpenAdmin: () -> Unit = {}
 ) {
+    val onLogoTap = rememberAdminFiveTapHandler(onOpenAdmin)
     var searchQuery by remember { mutableStateOf("") }
     var showAlertsDialog by remember { mutableStateOf(false) }
     var showWordDialog by remember { mutableStateOf(false) }
@@ -241,14 +246,40 @@ fun HomeScreen(
             EmeraldHeaderBar(
                 title = AppText.appName(language),
                 leadingContent = {
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("home_menu_button")
-                    ) {
-                        Icon(Icons.Filled.Menu, contentDescription = "Settings menu", tint = Color.White)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = onLogoTap,
+                            modifier = Modifier.testTag("home_app_logo_button")
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(CircleShape)
+                                    .background(GoldAccent.copy(alpha = 0.22f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = AppText.appName(language),
+                                    tint = GoldBright,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
                     }
                 },
                 trailingContent = {
+                    IconButton(
+                        onClick = onSyncData,
+                        enabled = !isSyncingData,
+                        modifier = Modifier.testTag("home_sync_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Sync,
+                            contentDescription = "Sync / Refresh Data",
+                            tint = GoldBright
+                        )
+                    }
                     IconButton(
                         onClick = onOpenSupport,
                         modifier = Modifier.testTag("home_help_button")
@@ -256,14 +287,14 @@ fun HomeScreen(
                         Icon(
                             Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = AppText.supportCenterTitle(language),
-                            tint = GoldBright
+                            tint = Color.White
                         )
                     }
                     IconButton(
-                        onClick = { showAlertsDialog = true },
-                        modifier = Modifier.testTag("home_notifications_button")
+                        onClick = onOpenSettings,
+                        modifier = Modifier.testTag("home_menu_button")
                     ) {
-                        Icon(Icons.Filled.Notifications, contentDescription = "Study reminders", tint = Color.White)
+                        Icon(Icons.Filled.Menu, contentDescription = "Settings menu", tint = Color.White)
                     }
                 }
             )

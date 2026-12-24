@@ -155,16 +155,16 @@ fun TopicsScreen(
                 onBackClick = onBack,
                 roundedBottom = false,
                 trailingContent = {
-                    if (selectedTab == 1) {
-                        IconButton(onClick = onRefreshQuizzes) {
-                            Icon(
-                                imageVector = Icons.Filled.Refresh,
-                                contentDescription = "Refresh mock tests",
-                                tint = GoldBright
-                            )
-                        }
-                    } else {
-                        Spacer(modifier = Modifier.size(48.dp))
+                    IconButton(
+                        onClick = onRefreshQuizzes,
+                        enabled = !quizzesCatalogState.isSyncing,
+                        modifier = Modifier.testTag("topics_sync_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Refresh,
+                            contentDescription = "Sync / Refresh Data",
+                            tint = GoldBright
+                        )
                     }
                 }
             )
@@ -215,12 +215,34 @@ fun TopicsScreen(
                         .widthIn(max = 640.dp)
                         .align(Alignment.CenterHorizontally)
                 ) {
-                    LazyColumn(
-                        modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    PullToRefreshBox(
+                        isRefreshing = quizzesCatalogState.isSyncing,
+                        onRefresh = onRefreshQuizzes,
+                        modifier = Modifier.weight(1f)
                     ) {
-                        // Mistake Notebook quick access
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            if (!quizzesCatalogState.parseError.isNullOrBlank()) {
+                                item {
+                                    Surface(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = Color(0xFFFEE2E2),
+                                        border = BorderStroke(1.dp, Color(0xFFDC2626)),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(
+                                            text = quizzesCatalogState.parseError,
+                                            color = Color(0xFF991B1B),
+                                            style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                            modifier = Modifier.padding(12.dp)
+                                        )
+                                    }
+                                }
+                            }
+                            // Mistake Notebook quick access
                         item {
                             MistakeNotebookCard(
                                 language = language,
@@ -341,7 +363,7 @@ fun TopicsScreen(
 
                         // 8 Core Subjects
                         items(SubjectId.entries) { subject ->
-                            val count = questionCountsBySubject[subject.name] ?: 6
+                            val count = questionCountsBySubject[subject.name] ?: 0
                             SubjectRowCard(
                                 subject = subject,
                                 language = language,
@@ -357,7 +379,8 @@ fun TopicsScreen(
                             )
                         }
 
-                        item { Spacer(modifier = Modifier.height(60.dp)) }
+                            item { Spacer(modifier = Modifier.height(60.dp)) }
+                        }
                     }
 
                     // Bottom action buttons: AI MCQ Generator + Full Mock Test
@@ -459,6 +482,24 @@ fun TopicsScreen(
                                             selectedLabelColor = GoldBright
                                         ),
                                         modifier = Modifier.testTag("mock_filter_${filter.lowercase().replace("/", "_").replace(" ", "_")}")
+                                    )
+                                }
+                            }
+                        }
+
+                        if (!quizzesCatalogState.parseError.isNullOrBlank()) {
+                            item {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = Color(0xFFFEE2E2),
+                                    border = BorderStroke(1.dp, Color(0xFFDC2626)),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = quizzesCatalogState.parseError,
+                                        color = Color(0xFF991B1B),
+                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                        modifier = Modifier.padding(12.dp)
                                     )
                                 }
                             }
