@@ -7,6 +7,9 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -41,10 +44,14 @@ import com.example.ui.screens.AiMcqGeneratorDialog
 import com.example.ui.screens.AiTutorScreen
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.BookmarksScreen
+import com.example.ui.screens.CalendarScreen
+import com.example.ui.screens.DiscoverCareerScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.IslamicWeatherScreen
 import com.example.ui.screens.LecturesScreen
+import com.example.ui.screens.LibraryHubScreen
+import com.example.ui.screens.ManualPaymentDialog
 import com.example.ui.screens.McqPracticeScreen
 import com.example.ui.screens.OtpVerificationScreen
 import com.example.ui.screens.ProfileScreen
@@ -55,7 +62,10 @@ import com.example.ui.parseSupportReports
 import com.example.ui.screens.SettingsScreen
 import com.example.ui.screens.SplashScreen
 import com.example.ui.screens.SupportCenterScreen
+import com.example.ui.screens.TestDetailScreen
+import com.example.ui.screens.TestsHubScreen
 import com.example.ui.screens.TopicsScreen
+import com.example.ui.screens.VeterinaryInfoScreen
 import com.example.ui.theme.SindhTestTayariTheme
 
 class MainActivity : ComponentActivity() {
@@ -85,6 +95,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val activeAnnouncements by viewModel.activeAnnouncements.collectAsStateWithLifecycle()
     val totalUsersCount by viewModel.totalUsersCount.collectAsStateWithLifecycle()
     val selectedNote by viewModel.selectedNote.collectAsStateWithLifecycle()
+    val testsCatalogState by viewModel.testsCatalogState.collectAsStateWithLifecycle()
+    val selectedExamTest by viewModel.selectedExamTest.collectAsStateWithLifecycle()
+    val quizzesCatalogState by viewModel.quizzesCatalogState.collectAsStateWithLifecycle()
+    val mistakeNotebook by viewModel.mistakeNotebook.collectAsStateWithLifecycle()
+    val updatesBundleState by viewModel.updatesBundleState.collectAsStateWithLifecycle()
+    val pricingCatalogState by viewModel.pricingCatalogState.collectAsStateWithLifecycle()
+    val pendingPayments by viewModel.pendingPayments.collectAsStateWithLifecycle()
     val noteAiState by viewModel.noteAiState.collectAsStateWithLifecycle()
     val islamicWeatherState by viewModel.islamicWeatherState.collectAsStateWithLifecycle()
     val otpSession by viewModel.otpSession.collectAsStateWithLifecycle()
@@ -96,7 +113,19 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     var showAiGeneratorDialog by remember { mutableStateOf(false) }
     var showAdminPinDialog by remember { mutableStateOf(false) }
+    var isAdminUnlocked by remember { mutableStateOf(false) }
     var dismissUpdateDialog by remember { mutableStateOf(false) }
+    var guestPromptMessage by remember { mutableStateOf<String?>(null) }
+    var vetPaymentDialogOpen by remember { mutableStateOf(false) }
+    val isGuestUser = currentUser?.isGuest == true
+
+    val requireSignedIn: (String, () -> Unit) -> Unit = { message, action ->
+        if (isGuestUser) {
+            guestPromptMessage = message
+        } else {
+            action()
+        }
+    }
 
     LaunchedEffect(toastMessage) {
         toastMessage?.let { msg ->
@@ -117,9 +146,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
 
         val showBottomBar = currentRoute in setOf(
             NavRoutes.HOME,
+            NavRoutes.TESTS,
+            NavRoutes.LIBRARY,
             NavRoutes.TOPICS,
-            NavRoutes.PROFILE,
-            NavRoutes.SETTINGS
+            NavRoutes.PROFILE
         )
 
         val navigateTopLevel: (String) -> Unit = { target ->
@@ -151,7 +181,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
             ) {
                 NavHost(
                     navController = navController,
-                    startDestination = NavRoutes.SPLASH
+                    startDestination = NavRoutes.SPLASH,
+                    enterTransition = { fadeIn(animationSpec = tween(220)) },
+                    exitTransition = { fadeOut(animationSpec = tween(180)) },
+                    popEnterTransition = { fadeIn(animationSpec = tween(220)) },
+                    popExitTransition = { fadeOut(animationSpec = tween(180)) }
                 ) {
                     composable(NavRoutes.SPLASH) {
                         SplashScreen(
@@ -247,10 +281,26 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
-                            onOpenAiTutor = { navController.navigate(NavRoutes.AI_TUTOR) },
+                            onOpenAiTutor = {
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "AI استاد استعمال ڪرڻ لاءِ مهرباني ڪري مفت اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Please sign in or create a free account to chat with AI Ustad."
+                                    }
+                                ) { navController.navigate(NavRoutes.AI_TUTOR) }
+                            },
                             onOpenAiGenerator = {
-                                viewModel.clearAiGeneratorError()
-                                showAiGeneratorDialog = true
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "AI نوان سوال ٺاهڻ لاءِ مهرباني ڪري اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Please sign in or create a free account to generate custom AI MCQs."
+                                    }
+                                ) {
+                                    viewModel.clearAiGeneratorError()
+                                    showAiGeneratorDialog = true
+                                }
                             },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onToggleLanguage = {
@@ -267,7 +317,111 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             weatherIsDay = islamicWeatherState.weather?.isDayTime,
                             onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
                             notifiedEcosystemIds = preferences.notifiedEcosystemIds,
-                            onToggleEcosystemNotify = { viewModel.toggleEcosystemNotify(it) }
+                            onToggleEcosystemNotify = { viewModel.toggleEcosystemNotify(it) },
+                            userName = currentUser?.name,
+                            updatesBundle = updatesBundleState,
+                            allAttempts = allAttempts,
+                            allScienceNotes = allScienceNotes,
+                            allLectures = allLectures,
+                            onStartDailyQuiz = {
+                                viewModel.startDailyQuiz {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenTestsHub = { navigateTopLevel(NavRoutes.TESTS) },
+                            onOpenSubject = { subject ->
+                                viewModel.startSubjectQuiz(subject) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenScienceNote = { note ->
+                                viewModel.selectScienceNote(note)
+                                navController.navigate(NavRoutes.SCIENCE_NOTE_DETAIL)
+                            },
+                            onOpenCalendar = { navController.navigate(NavRoutes.CALENDAR) },
+                            onOpenDiscoverHub = { navController.navigate(NavRoutes.DISCOVER_HUB) },
+                            onOpenCareerHub = { navController.navigate(NavRoutes.CAREER_HUB) },
+                            onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) }
+                        )
+                    }
+
+                    composable(NavRoutes.TESTS) {
+                        TestsHubScreen(
+                            language = preferences.language,
+                            pastPapersCount = viewModel.pastPapers.size,
+                            catalogState = testsCatalogState,
+                            onRefreshCatalog = { viewModel.refreshTestsCatalog(showToastOnDone = true) },
+                            onOpenTestDetail = { testItem ->
+                                viewModel.selectExamTest(testItem)
+                                navController.navigate(NavRoutes.TEST_DETAIL)
+                            },
+                            onStartDailyQuiz = {
+                                viewModel.startDailyQuiz {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenMockTest = {
+                                viewModel.startModeQuiz(QuizMode.MOCK_TEST) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenPastPapers = {
+                                viewModel.startModeQuiz(QuizMode.PAST_PAPERS) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenAiGenerator = {
+                                viewModel.clearAiGeneratorError()
+                                showAiGeneratorDialog = true
+                            },
+                            onOpenCategory = { category ->
+                                viewModel.startCategoryQuiz(category) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.TEST_DETAIL) {
+                        val activeTest = selectedExamTest
+                            ?: testsCatalogState.bundle.categories.firstOrNull()?.tests?.firstOrNull()
+                        if (activeTest != null) {
+                            TestDetailScreen(
+                                language = preferences.language,
+                                test = activeTest,
+                                onBack = { navController.popBackStack() },
+                                onStartCategoryQuiz = { category ->
+                                    viewModel.startCategoryQuiz(category) {
+                                        navController.navigate(NavRoutes.PRACTICE)
+                                    }
+                                },
+                                onOpenSubjectQuiz = { subject ->
+                                    viewModel.startSubjectQuiz(subject) {
+                                        navController.navigate(NavRoutes.PRACTICE)
+                                    }
+                                },
+                                onOpenScienceNotes = { navController.navigate(NavRoutes.SCIENCE_NOTES) },
+                                onOpenPastPapersQuiz = {
+                                    viewModel.startModeQuiz(QuizMode.PAST_PAPERS) {
+                                        navController.navigate(NavRoutes.PRACTICE)
+                                    }
+                                }
+                            )
+                        }
+                    }
+
+                    composable(NavRoutes.LIBRARY) {
+                        LibraryHubScreen(
+                            language = preferences.language,
+                            scienceNotesCount = allScienceNotes.size,
+                            lecturesCount = allLectures.size,
+                            bookmarkedCount = bookmarkedQuestions.size,
+                            onOpenScienceNotes = { navController.navigate(NavRoutes.SCIENCE_NOTES) },
+                            onOpenLectures = { navController.navigate(NavRoutes.LECTURES) },
+                            onOpenBookmarks = { navController.navigate(NavRoutes.BOOKMARKS) },
+                            onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
+                            onOpenAiTutor = { navController.navigate(NavRoutes.AI_TUTOR) }
                         )
                     }
 
@@ -333,43 +487,144 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         )
                     }
 
-                    composable(NavRoutes.ADMIN_DASHBOARD) {
-                        AdminDashboardScreen(
+                    composable(NavRoutes.CALENDAR) {
+                        CalendarScreen(
                             language = preferences.language,
-                            preferences = preferences,
-                            totalUsers = totalUsersCount,
-                            totalMcqs = allQuestions.size,
-                            totalNotes = allScienceNotes.size,
-                            announcements = allAnnouncements,
-                            textbooks = allTextbooks,
+                            hijriOverride = islamicWeatherState.prayers?.hijriDate,
+                            events = updatesBundleState.calendarEvents,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.DISCOVER_HUB) {
+                        DiscoverCareerScreen(
+                            language = preferences.language,
+                            initialTab = 0,
+                            isGuest = isGuestUser,
+                            userName = currentUser?.name,
+                            updatesBundle = updatesBundleState,
+                            pricingState = pricingCatalogState,
+                            pendingPayments = pendingPayments,
                             onBack = { navController.popBackStack() },
-                            onAddNote = { cat, ch, t, s, c, mt, ml, a, sc, cb ->
-                                viewModel.addAdminScienceNote(cat, ch, t, s, c, mt, ml, a, sc, cb)
-                            },
-                            onAddMcq = { subj, q, a, b, c, d, idx, exp, cb ->
-                                viewModel.addAdminMcq(subj, q, a, b, c, d, idx, exp, cb)
-                            },
-                            onAddLecture = { subj, t, teacher, dur, url, desc, cb ->
-                                viewModel.addAdminLecture(subj, t, teacher, dur, url, desc, cb)
-                            },
-                            onAddTextbook = { g, t, u, cb -> viewModel.addTextbookLink(g, t, u, cb) },
-                            onDeleteTextbook = { viewModel.deleteTextbookLink(it) },
-                            onAddAnnouncement = { t, b, badge, cb -> viewModel.addAnnouncement(t, b, badge, cb) },
-                            onToggleAnnouncement = { id, active -> viewModel.toggleAnnouncement(id, active) },
-                            onDeleteAnnouncement = { viewModel.deleteAnnouncement(it) },
-                            onSyncNotes = { url, cb -> viewModel.syncRemoteNotes(url, cb) },
-                            onSyncMcqs = { url, cb -> viewModel.syncRemoteMcqs(url, cb) },
-                            onSyncConfig = { url, cb -> viewModel.syncRemoteConfig(url, cb) },
-                            onExportNotesJson = { cb -> viewModel.exportScienceNotesJson(cb) },
-                            onExportQuestionsJson = { cb -> viewModel.exportQuestionsJson(cb) },
-                            onExportLecturesJson = { cb -> viewModel.exportLecturesJson(cb) },
-                            onSaveConfig = { nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl ->
-                                viewModel.saveRemoteConfig(
-                                    nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl
-                                ) {}
+                            onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
+                            onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onRequireSignIn = { msg -> guestPromptMessage = msg },
+                            onSubmitPayment = { feature, method, txnId, done ->
+                                viewModel.submitManualPayment(feature, method, txnId, done)
                             },
                             onShowToast = { viewModel.showToast(it) }
                         )
+                    }
+
+                    composable(NavRoutes.CAREER_HUB) {
+                        DiscoverCareerScreen(
+                            language = preferences.language,
+                            initialTab = 1,
+                            isGuest = isGuestUser,
+                            userName = currentUser?.name,
+                            updatesBundle = updatesBundleState,
+                            pricingState = pricingCatalogState,
+                            pendingPayments = pendingPayments,
+                            onBack = { navController.popBackStack() },
+                            onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
+                            onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onRequireSignIn = { msg -> guestPromptMessage = msg },
+                            onSubmitPayment = { feature, method, txnId, done ->
+                                viewModel.submitManualPayment(feature, method, txnId, done)
+                            },
+                            onShowToast = { viewModel.showToast(it) }
+                        )
+                    }
+
+                    composable(NavRoutes.PRICING_PLANS) {
+                        DiscoverCareerScreen(
+                            language = preferences.language,
+                            initialTab = 2,
+                            isGuest = isGuestUser,
+                            userName = currentUser?.name,
+                            updatesBundle = updatesBundleState,
+                            pricingState = pricingCatalogState,
+                            pendingPayments = pendingPayments,
+                            onBack = { navController.popBackStack() },
+                            onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
+                            onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onRequireSignIn = { msg -> guestPromptMessage = msg },
+                            onSubmitPayment = { feature, method, txnId, done ->
+                                viewModel.submitManualPayment(feature, method, txnId, done)
+                            },
+                            onShowToast = { viewModel.showToast(it) }
+                        )
+                    }
+
+                    composable(NavRoutes.VETERINARY_INFO) {
+                        val vetFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "veterinary_info" }
+                        VeterinaryInfoScreen(
+                            language = preferences.language,
+                            feature = vetFeature,
+                            onBack = { navController.popBackStack() },
+                            onUnlockClick = {
+                                if (isGuestUser) {
+                                    guestPromptMessage = if (preferences.language == AppLanguage.SINDHI) {
+                                        "وٽرنري معلومات ان لاڪ ڪرڻ لاءِ پهرين مفت اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Please sign in or create a free account before requesting payment verification."
+                                    }
+                                } else {
+                                    vetPaymentDialogOpen = true
+                                }
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.ADMIN_DASHBOARD) {
+                        if (!isAdminUnlocked) {
+                            LaunchedEffect(Unit) {
+                                navController.navigate(NavRoutes.HOME) {
+                                    popUpTo(NavRoutes.ADMIN_DASHBOARD) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            }
+                        } else {
+                            AdminDashboardScreen(
+                                language = preferences.language,
+                                preferences = preferences,
+                                totalUsers = totalUsersCount,
+                                totalMcqs = allQuestions.size,
+                                totalNotes = allScienceNotes.size,
+                                announcements = allAnnouncements,
+                                textbooks = allTextbooks,
+                                onBack = {
+                                    isAdminUnlocked = false
+                                    navController.popBackStack()
+                                },
+                                onAddNote = { cat, ch, t, s, c, mt, ml, a, sc, cb ->
+                                    viewModel.addAdminScienceNote(cat, ch, t, s, c, mt, ml, a, sc, cb)
+                                },
+                                onAddMcq = { subj, q, a, b, c, d, idx, exp, cb ->
+                                    viewModel.addAdminMcq(subj, q, a, b, c, d, idx, exp, cb)
+                                },
+                                onAddLecture = { subj, t, teacher, dur, url, desc, cb ->
+                                    viewModel.addAdminLecture(subj, t, teacher, dur, url, desc, cb)
+                                },
+                                onAddTextbook = { g, t, u, cb -> viewModel.addTextbookLink(g, t, u, cb) },
+                                onDeleteTextbook = { viewModel.deleteTextbookLink(it) },
+                                onAddAnnouncement = { t, b, badge, cb -> viewModel.addAnnouncement(t, b, badge, cb) },
+                                onToggleAnnouncement = { id, active -> viewModel.toggleAnnouncement(id, active) },
+                                onDeleteAnnouncement = { viewModel.deleteAnnouncement(it) },
+                                onSyncNotes = { url, cb -> viewModel.syncRemoteNotes(url, cb) },
+                                onSyncMcqs = { url, cb -> viewModel.syncRemoteMcqs(url, cb) },
+                                onSyncConfig = { url, cb -> viewModel.syncRemoteConfig(url, cb) },
+                                onExportNotesJson = { cb -> viewModel.exportScienceNotesJson(cb) },
+                                onExportQuestionsJson = { cb -> viewModel.exportQuestionsJson(cb) },
+                                onExportLecturesJson = { cb -> viewModel.exportLecturesJson(cb) },
+                                onSaveConfig = { nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl ->
+                                    viewModel.saveRemoteConfig(
+                                        nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl
+                                    ) {}
+                                },
+                                onShowToast = { viewModel.showToast(it) }
+                            )
+                        }
                     }
 
                     composable(NavRoutes.LECTURES) {
@@ -387,9 +642,44 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         TopicsScreen(
                             language = preferences.language,
                             questionCountsBySubject = questionCountsBySubject,
+                            quizzesCatalogState = quizzesCatalogState,
+                            mistakeCount = mistakeNotebook.size,
+                            onRefreshQuizzes = { viewModel.refreshQuizzesCatalog(showToastOnDone = true) },
+                            onStartMockQuiz = { mockQuiz, negMarking ->
+                                viewModel.startOnlineMockQuiz(mockQuiz, overrideNegativeMarking = negMarking) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onStartMistakes = {
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "غلطين جي نوٽ بڪ محفوظ رکڻ لاءِ اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Sign in to save and review your Mistake Notebook."
+                                    }
+                                ) {
+                                    viewModel.startMistakePractice {
+                                        navController.navigate(NavRoutes.PRACTICE)
+                                    }
+                                }
+                            },
+                            onClearMistakes = { viewModel.clearMistakeNotebook() },
                             onBack = { navigateTopLevel(NavRoutes.HOME) },
-                            onSelectSubject = { subject ->
-                                viewModel.startSubjectQuiz(subject) {
+                            onSelectSubject = { subject, timerEnabled, negMarking, difficulty ->
+                                viewModel.startSubjectQuiz(
+                                    subject = subject,
+                                    perQuestionTimerEnabled = timerEnabled,
+                                    negativeMarkingEnabled = negMarking,
+                                    difficultyFilter = difficulty
+                                ) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onStartRandomPractice = { timerEnabled, negMarking ->
+                                viewModel.startRandomPractice(
+                                    perQuestionTimerEnabled = timerEnabled,
+                                    negativeMarkingEnabled = negMarking
+                                ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
@@ -399,10 +689,26 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onOpenAiGenerator = {
-                                viewModel.clearAiGeneratorError()
-                                showAiGeneratorDialog = true
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "AI نوان سوال ٺاهڻ لاءِ اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Sign in to generate custom AI MCQs."
+                                    }
+                                ) {
+                                    viewModel.clearAiGeneratorError()
+                                    showAiGeneratorDialog = true
+                                }
                             },
-                            onOpenAiTutor = { navController.navigate(NavRoutes.AI_TUTOR) }
+                            onOpenAiTutor = {
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "AI استاد استعمال ڪرڻ لاءِ اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Sign in to chat with AI Ustad."
+                                    }
+                                ) { navController.navigate(NavRoutes.AI_TUTOR) }
+                            }
                         )
                     }
 
@@ -455,6 +761,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         ResultsScreen(
                             language = preferences.language,
                             attempt = quizState.resultAttempt,
+                            finalScore = quizState.finalScore,
+                            timedOutCount = quizState.timedOutCount,
+                            mistakesSavedCount = quizState.mistakesSavedCount,
+                            reviewItems = quizState.reviewItems,
                             onTryAgain = {
                                 viewModel.retryLastQuiz {
                                     navController.navigate(NavRoutes.PRACTICE) {
@@ -481,8 +791,24 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             user = currentUser,
                             summary = studySummary,
                             bookmarkedCount = bookmarkedQuestions.size,
-                            onOpenHistory = { navController.navigate(NavRoutes.HISTORY) },
-                            onOpenBookmarks = { navController.navigate(NavRoutes.BOOKMARKS) },
+                            onOpenHistory = {
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "ٽيسٽ هسٽري محفوظ ڪرڻ ۽ ڏسڻ لاءِ مهرباني ڪري اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Sign in to save and view your full test history."
+                                    }
+                                ) { navController.navigate(NavRoutes.HISTORY) }
+                            },
+                            onOpenBookmarks = {
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "بڪ مارڪس محفوظ ڪرڻ لاءِ مهرباني ڪري اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Sign in to save and access your bookmarked MCQs."
+                                    }
+                                ) { navController.navigate(NavRoutes.BOOKMARKS) }
+                            },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) }
                         )
@@ -532,6 +858,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onLogout = {
+                                isAdminUnlocked = false
                                 viewModel.logout {
                                     navController.navigate(NavRoutes.AUTH) {
                                         popUpTo(0) { inclusive = true }
@@ -570,9 +897,59 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     onDismiss = { showAdminPinDialog = false },
                     onUnlocked = {
                         showAdminPinDialog = false
+                        isAdminUnlocked = true
                         navController.navigate(NavRoutes.ADMIN_DASHBOARD)
                     }
                 )
+            }
+
+            guestPromptMessage?.let { msg ->
+                AlertDialog(
+                    onDismissRequest = { guestPromptMessage = null },
+                    title = {
+                        Text(
+                            if (preferences.language == AppLanguage.SINDHI) "اڪائونٽ گهربل آهي" else "Sign In Required"
+                        )
+                    },
+                    text = { Text(msg) },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                guestPromptMessage = null
+                                navController.navigate(NavRoutes.AUTH) {
+                                    popUpTo(0) { inclusive = true }
+                                }
+                            }
+                        ) {
+                            Text(if (preferences.language == AppLanguage.SINDHI) "لاگ ان / رجسٽر" else "Sign In / Register")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { guestPromptMessage = null }) {
+                            Text(if (preferences.language == AppLanguage.SINDHI) "بطور مهمان جاري" else "Continue as Guest")
+                        }
+                    }
+                )
+            }
+
+            if (vetPaymentDialogOpen) {
+                val vetFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "veterinary_info" }
+                if (vetFeature != null) {
+                    ManualPaymentDialog(
+                        language = preferences.language,
+                        feature = vetFeature,
+                        config = pricingCatalogState.bundle.paymentConfig,
+                        userName = currentUser?.name ?: "Student",
+                        onDismiss = { vetPaymentDialogOpen = false },
+                        onSubmit = { method, txnId, done ->
+                            viewModel.submitManualPayment(vetFeature, method, txnId) { ok ->
+                                done(ok)
+                                if (ok) vetPaymentDialogOpen = false
+                            }
+                        },
+                        onShowToast = { viewModel.showToast(it) }
+                    )
+                }
             }
 
             if (preferences.maintenanceMode && currentRoute != NavRoutes.ADMIN_DASHBOARD) {

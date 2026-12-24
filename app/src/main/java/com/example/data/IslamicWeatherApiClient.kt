@@ -136,6 +136,84 @@ class IslamicWeatherApiClient {
     suspend fun fetchRemoteNotes(url: String): Result<List<ScienceNoteEntity>> =
         fetchRemoteNotesRaw(url).map { it.second }
 
+    suspend fun fetchRemoteTestsRaw(url: String): Result<Pair<String, TestsCatalogBundle>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
+                val request = Request.Builder()
+                    .url(url)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = TestCatalogParser.parse(body)
+                    if (parsed.categories.isEmpty()) error("No valid exam categories in tests.json")
+                    body to parsed
+                }
+            }
+        }
+
+    suspend fun fetchRemoteQuizzesRaw(url: String): Result<Pair<String, QuizzesCatalogBundle>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
+                val request = Request.Builder()
+                    .url(url)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = QuizCatalogParser.parse(body)
+                    if (parsed.quizzes.isEmpty()) error("No valid mock tests in quizzes.json")
+                    body to parsed
+                }
+            }
+        }
+
+    suspend fun fetchRemoteUpdatesRaw(url: String): Result<Pair<String, AppUpdatesBundle>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
+                val request = Request.Builder()
+                    .url(url)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = AssetContentLoader.parseUpdatesJson(body)
+                    if (parsed.announcements.isEmpty() && parsed.calendarEvents.isEmpty() && parsed.careerHub.isEmpty()) {
+                        error("No valid updates in updates.json")
+                    }
+                    body to parsed
+                }
+            }
+        }
+
+    suspend fun fetchRemotePricingRaw(url: String): Result<Pair<String, PricingCatalogBundle>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                require(url.startsWith("https://")) { "Only https:// URLs are allowed" }
+                val request = Request.Builder()
+                    .url(url)
+                    .header("Cache-Control", "no-cache")
+                    .get()
+                    .build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = FeaturePricingParser.parse(body)
+                    if (parsed.features.isEmpty()) error("No valid features in pricing.json")
+                    body to parsed
+                }
+            }
+        }
+
     suspend fun fetchRemoteQuestions(url: String): Result<List<QuestionEntity>> = withContext(Dispatchers.IO) {
         runCatching {
             require(url.startsWith("https://")) { "Only https:// URLs are allowed" }

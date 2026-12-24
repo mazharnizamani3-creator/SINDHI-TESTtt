@@ -1,0 +1,338 @@
+{
+  "announcements": [
+    {
+      "id": "stbb-class6",
+      "badge": "NEW",
+      "titleSd": "ڪلاس 6 سائنس جا سڀ 12 باب شامل!",
+      "titleEn": "All 12 Class 6 Science Chapters Added!",
+      "bodySd": "سيلولر آرگنائيزيشن کان وٺي خلا ۽ سيٽلائيٽس تائين نوٽس ۽ MCQs آن لائن خودڪار اپڊيٽ سان دستياب.",
+      "bodyEn": "Complete STBB Class 6 Science notes and sample MCQs with automatic offline caching."
+    },
+    {
+      "id": "daily-quiz",
+      "badge": "STS",
+      "titleSd": "روزانو 10 سوالن جو مشقي ڪوئز",
+      "titleEn": "Daily 10-MCQ Quick Practice",
+      "bodySd": "روزانو پنهنجي اسٽريڪ برقرار رکو ۽ STS، SPSC ۽ IBA سکر جي امتحانن لاءِ تياري پختي ڪريو.",
+      "bodyEn": "Keep your daily study streak alive with rapid bilingual quizzes tailored for Sindh tests."
+    },
+    {
+      "id": "phase4-hub",
+      "badge": "NEW",
+      "titleSd": "3-ان-1 ڪئلينڊر، ڳوليو ۽ ڪيريئر هب",
+      "titleEn": "3-in-1 Calendar, Discover & Career Hub",
+      "bodySd": "سنڌي، اسلامي ۽ انگريزي ڪئلينڊر، اڄ جو دماغي چئلينج، سنڌ جي تاريخ ۽ تصديق ٿيل پورٽلز هڪ ئي هنڌ.",
+      "bodyEn": "Explore Gregorian-Hijri-Sindhi dates, daily brain puzzles, Sindh heritage & official career portals."
+    }
+  ],
+  "todaysFocus": {
+    "subjectId": "SCIENCE",
+    "subjectSd": "جنرل سائنس (ڪلاس 6)",
+    "subjectEn": "General Science (Class 6)",
+    "topicSd": "فوٽوسنٿيسس، ساهه کڻڻ ۽ توانائي جون شڪليون",
+    "topicEn": "Photosynthesis, Respiration & Forms of Energy",
+    "tipSd": "اڄ گهٽ ۾ گهٽ 10 سائنس MCQs حل ڪريو ۽ سٽوماٽا ۽ ڪلوروفيل جا فرق ياد رکو.",
+    "tipEn": "Solve 10 Science MCQs today and revise the key difference between stomata and chlorophyll.",
+    "recommendedQuestions": 10
+  },
+  "wordOfTheDay": {
+    "wordSd": "ڏاهپ",
+    "wordEn": "Wisdom",
+    "transliteration": "Dahap",
+    "meaningSd": "علم، تجربي ۽ سمجھه سان درست فيصلو ڪرڻ جي صلاحيت.",
+    "meaningEn": "The ability to make sound decisions using knowledge, experience, and good judgment.",
+    "exampleSd": "استاد جي ڏاهپ شاگردن جي ڪاميابي جو رستو روشن ڪري ٿي.",
+    "exampleEn": "A teacher's wisdom lights the path to student success."
+  },
+  "discoverSindh": {
+    "titleSd": "موهن جو دڙو — سنڌو تهذيب",
+    "titleEn": "Moen jo Daro — Indus Valley Civilization",
+    "summarySd": "لاڙڪاڻي ويجهو 4,500 سال پراڻو هي شهر دنيا جي قديم ترين منصوبابندي وارن شهرن مان هڪ آهي، جتي پڪيون سرون، ناليون ۽ وڏو غسل خانو موجود هو.",
+    "summaryEn": "Located near Larkana, this 4,500-year-old UNESCO World Heritage city featured baked-brick houses, advanced drainage, and the famous Great Bath.",
+    "highlightFactSd": "شاھ عبداللطيف ڀٽائي جي شاعري ۽ سنڌو درياھه سنڌ جي سڃاڻپ آهن.",
+    "highlightFactEn": "UNESCO inscribed Moen jo Daro as a World Heritage Site in 1980."
+  },
+  "calendarEvents": [
+    {
+      "id": "sindh-culture-day",
+      "dateLabel": "06 Dec",
+      "month": 12,
+      "day": 6,
+      "type": "SINDHI",
+      "titleSd": "سنڌي ثقافت جو ڏهاڙو",
+      "titleEn": "Sindhi Cultural Day (Ekta Day)",
+      "noteSd": "اجرڪ، سنڌي ٽوپي، امن ۽ ڀائيچاري جو عالمي جشن.",
+      "noteEn": "Celebrated worldwide with Ajrak, Sindhi Topi, and cultural harmony."
+    },
+    {
+      "id": "pakistan-day",
+      "dateLabel": "23 Mar",
+      "month": 3,
+      "day": 23,
+      "type": "NATIONAL",
+      "titleSd": "يومِ پاڪستان",
+      "titleEn": "Pakistan Day",
+      "noteSd": "23 مارچ 1940ع جي لاهور قرارداد جي ياد ۾ قومي ڏينهن.",
+      "noteEn": "Commemorating the Lahore Resolution of 1940."
+    },
+    {
+      "id": "sindh-cheti-chand",
+      "dateLabel": "14 Mar",
+      "month": 3,
+      "day": 14,
+      "type": "SINDHI",
+      "titleSd": "چيٽ مهيـني جي شروعات",
+      "titleEn": "Start of Sindhi Month Chait (چيٽ)",
+      "noteSd": "سنڌي ديسي سال جي پهرين مهيني چيٽ جي آمد.",
+      "noteEn": "Beginning of the traditional Sindhi solar year."
+    },
+    {
+      "id": "independence-day",
+      "dateLabel": "14 Aug",
+      "month": 8,
+      "day": 14,
+      "type": "NATIONAL",
+      "titleSd": "يومِ آزادي پاڪستان",
+      "titleEn": "Independence Day of Pakistan",
+      "noteSd": "آزادي جي نعمت ۽ قومي عهد جو ڏينهن.",
+      "noteEn": "National Independence Day celebrated across Pakistan."
+    },
+    {
+      "id": "shah-latif-urs",
+      "dateLabel": "14 Safar (Hijri)",
+      "month": 0,
+      "day": 0,
+      "type": "ISLAMIC",
+      "titleSd": "شاھ عبداللطيف ڀٽائي جو ساليانو عرس",
+      "titleEn": "Annual Urs of Shah Abdul Latif Bhittai",
+      "noteSd": "ڀٽ شاهه، ضلعو مٽياري ۾ سنڌي ادب ۽ امن جي پيغام جو اجتماع.",
+      "noteEn": "Observed on 14 Safar at Bhit Shah, Matiari celebrating peace & poetry."
+    },
+    {
+      "id": "ramadan-note",
+      "dateLabel": "1 Ramadan (Hijri)",
+      "month": 0,
+      "day": 0,
+      "type": "ISLAMIC",
+      "titleSd": "رمضان المبارڪ جي شروعات",
+      "titleEn": "Start of Ramadan Mubarak",
+      "noteSd": "چنڊ نظر اچڻ تي دارومدار — اسلامي مهينو روزن ۽ عبادت جو.",
+      "noteEn": "Subject to moon sighting — blessed month of fasting and reflection."
+    },
+    {
+      "id": "exam-prep-milestone",
+      "dateLabel": "Monthly",
+      "month": 0,
+      "day": 0,
+      "type": "EXAM",
+      "titleSd": "STS / SPSC / IBA سکر پورٽل چيڪ ڪريو",
+      "titleEn": "Check Official STS / SPSC / IBA Portals",
+      "noteSd": "نئين امتحانن جي تاريخن ۽ رول نمبر سلپس لاءِ هميشه سرڪاري ويب سائيٽ ڏسو.",
+      "noteEn": "Always verify test dates and slip announcements on official testing portals."
+    }
+  ],
+  "brainChallenges": [
+    {
+      "id": "bc-1",
+      "category": "LOGIC",
+      "questionSd": "اهڙي ڪهڙي شيءِ آهي جيڪا جيترو وڌيڪ ونڊيو، اوتري وڌيڪ وڌندي آهي؟",
+      "questionEn": "What increases the more you share it with others?",
+      "hintSd": "اها اسڪول ۽ ڪتابن سان لاڳاپيل آهي.",
+      "hintEn": "It is what every student gathers from books and teachers.",
+      "answerSd": "علم (Knowledge) — علم ونڊڻ سان گهٽ نه ٿيندو پر وڌندو آهي.",
+      "answerEn": "Knowledge! Sharing knowledge helps both you and others grow."
+    },
+    {
+      "id": "bc-2",
+      "category": "GK",
+      "questionSd": "پاڪستان جو سڀ کان وڏو درياھه ڪهڙو آهي ۽ اهو سنڌ ۾ ڪٿان داخل ٿئي ٿو؟",
+      "questionEn": "Which is Pakistan's longest river, and where does it flow through Sindh?",
+      "hintSd": "موهن جو دڙو ۽ سکر بئراج هن درياھه تي واقع آهن.",
+      "hintEn": "Sukkur Barrage, Guddu Barrage, and Kotri Barrage stand on it.",
+      "answerSd": "سنڌو درياھه (Indus River) — گڊو، سکر ۽ ڪوٽڙي بئراج سنڌ ۾ هن درياھه تي آهن.",
+      "answerEn": "The Indus River (Sindhu Darya), feeding Guddu, Sukkur, and Kotri Barrages in Sindh."
+    },
+    {
+      "id": "bc-3",
+      "category": "RIDDLE",
+      "questionSd": "2، 6، 12، 20، 30 — ايندڙ انگ ڪهڙو هوندو؟",
+      "questionEn": "Number Sequence: 2, 6, 12, 20, 30, __. What comes next?",
+      "hintSd": "فرق ڏسو: +4، +6، +8، +10...",
+      "hintEn": "Look at the differences between consecutive terms: +4, +6, +8, +10...",
+      "answerSd": "42 (30 + 12 = 42). هي n × (n + 1) جو نمونو آهي.",
+      "answerEn": "42 (30 + 12 = 42). Each term follows n × (n + 1)."
+    }
+  ],
+  "dailyMotivation": [
+    {
+      "id": "mot-1",
+      "quoteSd": "محنت ڪڏهن به ضايع ناهي ويندي؛ اڄ جو هڪ ڪلاڪ پڙهائي سڀاڻي جي ڪاميابي آهي.",
+      "quoteEn": "Consistency beats intensity. One focused hour today builds tomorrow's success.",
+      "authorSd": "سنڌ ٽيسٽ تياري",
+      "authorEn": "Sindh Test Preparation",
+      "storySd": "ڪيترائي PST ۽ JEST ڪامياب اميدوار صرف 20–30 MCQs روزانو حل ڪري ميرٽ لسٽ ۾ آيا.",
+      "storyEn": "Many top PST & JEST candidates reached merit simply by practicing 20–30 MCQs daily without skipping a day."
+    },
+    {
+      "id": "mot-2",
+      "quoteSd": "شڪار نه ٿيو، جستجو جاري رکو — علم ئي اصل دولت آهي.",
+      "quoteEn": "Seek knowledge with patience — discipline opens doors that luck never can.",
+      "authorSd": "سنڌي دانائي",
+      "authorEn": "Sindhi Wisdom",
+      "storySd": "جيڪڏهن ڪنهن سوال ۾ غلطي ٿئي ته ان کي غلطين جي نوٽ بڪ ۾ دهرايو، اها توهان جي سڀ کان وڏي طاقت بڻجندي.",
+      "storyEn": "Every wrong MCQ saved in your Mistake Notebook turns a weak topic into a guaranteed mark on exam day."
+    }
+  ],
+  "discoverSindhItems": [
+    {
+      "id": "ds-mohenjo",
+      "category": "HERITAGE",
+      "titleSd": "موهن جو دڙو",
+      "titleEn": "Moen jo Daro",
+      "summarySd": "لاڙڪاڻي ويجهو سنڌو تهذيب جو 4,500 سال پراڻو منصوبابندي وارو شهر، جيڪو 1980ع ۾ UNESCO عالمي ورثو قرار ڏنو ويو.",
+      "summaryEn": "A 4,500-year-old urban marvel near Larkana with covered drains, granaries, and the Great Bath — inscribed by UNESCO in 1980.",
+      "factSd": "پڪين سرن جو معياري تناسب 1:2:4 سڄي تهذيب ۾ هڪجهڙو هو.",
+      "factEn": "Standard baked bricks used a precise 1:2:4 ratio across the city."
+    },
+    {
+      "id": "ds-makli",
+      "category": "HISTORY",
+      "titleSd": "مڪلي قبرستان — ٺٽو",
+      "titleEn": "Makli Necropolis — Thatta",
+      "summarySd": "دنيا جي وڏن تاريخي قبرستانن مان هڪ، جتي سمن، ارغون، ترخان ۽ مغل دور جا خوبصورت پٿر تي تراشيل مقبرا آهن.",
+      "summaryEn": "One of the world's largest historic necropolises featuring carved stone monuments from the Samma, Arghun, Tarkhan, and Mughal eras.",
+      "factSd": "مڪلي 1981ع کان UNESCO عالمي ورثي ۾ شامل آهي.",
+      "factEn": "Listed as a UNESCO World Heritage Site since 1981."
+    },
+    {
+      "id": "ds-shah-latif",
+      "category": "LITERATURE",
+      "titleSd": "شاھ عبداللطيف ڀٽائي",
+      "titleEn": "Shah Abdul Latif Bhittai",
+      "summarySd": "سنڌ جو عظيم صوفي شاعر، جنهن جو شاهه جو رسالو انسانيت، محبت، صبر ۽ سنڌي ثقافت جو لازوال خزانو آهي.",
+      "summaryEn": "Sindh's revered Sufi poet whose Shah jo Risalo celebrates humanity, compassion, courage, and Sindhi heritage.",
+      "factSd": "سندن مزار ڀٽ شاهه، ضلعي مٽياري ۾ واقع آهي.",
+      "factEn": "His shrine is located in Bhit Shah, Matiari District."
+    },
+    {
+      "id": "ds-ranikot",
+      "category": "HERITAGE",
+      "titleSd": "رني ڪوٽ قلعو — ڄامشورو",
+      "titleEn": "Ranikot Fort — Jamshoro",
+      "summarySd": "سنڌ جي عظيم ديوار جي نالي سان مشهور هي قلعو دنيا جي وڏن قلعن مان هڪ آهي، جنهن جي چوديواري تقريباً 32 ڪلوميٽر آهي.",
+      "summaryEn": "Known as the Great Wall of Sindh, Ranikot Fort in Jamshoro spans roughly 32 km across rugged Kirthar hills.",
+      "factSd": "قلعي اندر ميري ڪوٽ ۽ شير ڳڙهه جا ننڍا قلعا موجود آهن.",
+      "factEn": "Inside its outer wall lie the inner forts of Meeri Kot and Sher Garh."
+    },
+    {
+      "id": "ds-ajrak",
+      "category": "CULTURE",
+      "titleSd": "اجرڪ ۽ سنڌي ٽوپي",
+      "titleEn": "Ajrak & Sindhi Topi",
+      "summarySd": "اجرڪ پنهنجي نيري، ڳاڙهي ۽ اڇي جومئٽرڪ بلاڪ پرنٽنگ سان سنڌي مهمان نوازي، عزت ۽ ثقافت جي سڃاڻپ آهي.",
+      "summaryEn": "Hand-block-printed Ajrak and embroidered Sindhi Topi symbolize hospitality, dignity, and living craftsmanship across Sindh.",
+      "factSd": "اصلي اجرڪ 14 کان 21 قدرتي رڱائي مرحلن مان گذرندي آهي.",
+      "factEn": "Authentic hand-crafted Ajrak goes through 14 to 21 traditional dyeing stages."
+    },
+    {
+      "id": "ds-lansdowne",
+      "category": "FACTS",
+      "titleSd": "لينسڊائون پل — سکر",
+      "titleEn": "Lansdowne Bridge — Sukkur",
+      "summarySd": "1889ع ۾ مڪمل ٿيندڙ هي تاريخي فولادي پل سکر ۽ روهڙي کي سنڌو درياھه مٿان ڳنڍي ٿي.",
+      "summaryEn": "Completed in 1889, the iconic cantilever steel Lansdowne Bridge links Sukkur and Rohri across the Indus River.",
+      "factSd": "سکر جي ويجھو ايوب آرچ پل 1962ع ۾ ٺاهي وئي.",
+      "factEn": "The neighboring Ayub Arch Bridge was opened in 1962."
+    }
+  ],
+  "careerHub": [
+    {
+      "id": "spsc-portal",
+      "type": "JOB",
+      "titleSd": "سنڌ پبلڪ سروس ڪميشن (SPSC) سرڪاري پورٽل",
+      "titleEn": "Sindh Public Service Commission (SPSC) Official Portal",
+      "sourceName": "spsc.gos.pk",
+      "sourceUrl": "https://spsc.gos.pk/",
+      "deadline": "Verify active ads on portal",
+      "summarySd": "گريڊ 16، 17 ۽ مٿيان صوبائي سرڪاري عهدن جا تصديق ٿيل اشتهار، نصاب ۽ امتحان شيڊول صرف SPSC جي اصل ويب سائيٽ تي چيڪ ڪريو.",
+      "summaryEn": "Check verified BPS-16/17+ Sindh government job advertisements, syllabi, and exam schedules directly on SPSC."
+    },
+    {
+      "id": "sts-iba-portal",
+      "type": "JOB",
+      "titleSd": "IBA سکر — STS اسڪريننگ ۽ تعليمي ٽيسٽ",
+      "titleEn": "IBA Sukkur — STS Testing Service Portal",
+      "sourceName": "apply.sts.net.pk",
+      "sourceUrl": "https://apply.sts.net.pk/",
+      "deadline": "Verify active ads on portal",
+      "summarySd": "PST، JEST، EST، گريجوئيٽ اسڪريننگ ۽ سرڪاري نوڪرين لاءِ اصل آن لائين اپلائي ۽ رول نمبر سلپس.",
+      "summaryEn": "Official application portal for PST, JEST, EST, screening tests, and downloadable admit cards."
+    },
+    {
+      "id": "sindh-police-portal",
+      "type": "JOB",
+      "titleSd": "سنڌ پوليس ڀرتي ۽ تازه معلومات",
+      "titleEn": "Sindh Police Official Careers Portal",
+      "sourceName": "sindhpolice.gov.pk",
+      "sourceUrl": "https://www.sindhpolice.gov.pk/",
+      "deadline": "Verify active ads on portal",
+      "summarySd": "ڪانسٽيبل، ليڊي ڪانسٽيبل، ASI ۽ ٻين ڀرتين بابت تصديق ٿيل سرڪاري نوٽيفڪيشنز.",
+      "summaryEn": "Official notifications regarding Constable, ASI, and Sindh Police recruitment drives."
+    },
+    {
+      "id": "hec-scholarships",
+      "type": "SCHOLARSHIP",
+      "titleSd": "HEC پاڪستان اسڪالرشپ پورٽل",
+      "titleEn": "HEC Pakistan National Scholarships",
+      "sourceName": "hec.gov.pk",
+      "sourceUrl": "https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx",
+      "deadline": "Seasonal calls — check portal",
+      "summarySd": "احساس، نيڊ بيسڊ، اوورسيز ۽ سنڌ جي شاگردن لاءِ سرڪاري اعليٰ تعليمي اسڪالرشپ موقعا.",
+      "summaryEn": "Official undergraduate, graduate, need-based, and merit scholarships for Pakistani students."
+    },
+    {
+      "id": "sef-scholarship",
+      "type": "SCHOLARSHIP",
+      "titleSd": "سنڌ ايجوڪيشن فائونڊيشن ۽ STBB وسيلا",
+      "titleEn": "Sindh Education Foundation & STBB Resources",
+      "sourceName": "sef.org.pk",
+      "sourceUrl": "https://www.sef.org.pk/",
+      "deadline": "Open resources / check calls",
+      "summarySd": "سنڌ جي شاگردن لاءِ اسڪول ايڊاپشن، ٽيچرز ٽريننگ ۽ تعليمي اسڪالرشپ پروگرامن جي معلومات.",
+      "summaryEn": "Official education initiatives, teacher development programs, and student scholarship updates in Sindh."
+    },
+    {
+      "id": "digiskills-internship",
+      "type": "INTERNSHIP",
+      "titleSd": "DigiSkills مفت ٽريننگ ۽ عملي مهارتون",
+      "titleEn": "DigiSkills Free Digital Training (Ministry of IT)",
+      "sourceName": "digiskills.pk",
+      "sourceUrl": "https://digiskills.pk/",
+      "deadline": "Quarterly batch enrollment",
+      "summarySd": "فري لانسنگ، گرافڪ ڊيزائن، ورڊ پريس ۽ ڊجيٽل مارڪيٽنگ جا مفت سرٽيفائيڊ ڪورسز انٽرنشپ لاءِ مددگار.",
+      "summaryEn": "Free government-backed courses in freelancing, design, and tech skills that strengthen internship profiles."
+    },
+    {
+      "id": "interview-tip-1",
+      "type": "INTERVIEW",
+      "titleSd": "انٽرويو ۾ اعتماد سان تعارف ڪرائڻ جو طريقو",
+      "titleEn": "How to Introduce Yourself Confidently in SPSC / Panel Interviews",
+      "sourceName": "Career Prep Guide",
+      "sourceUrl": "",
+      "deadline": "Always available",
+      "summarySd": "60 سيڪنڊن ۾ پنهنجو تعليمي پسمنظر، موضوع تي مهارت ۽ سنڌ جي خدمت لاءِ جذبو واضح انداز ۾ بيان ڪريو. پنهنجي ضلعي جي تاريخ ۽ موجوده حالتن تي نظر رکو.",
+      "summaryEn": "Deliver a focused 60-second summary covering education, core subject strengths, and public service motivation. Revise your home district's history and current affairs."
+    },
+    {
+      "id": "interview-tip-2",
+      "type": "INTERVIEW",
+      "titleSd": "ضروري دستاويزن جي چيڪ لسٽ",
+      "titleEn": "Interview Document Verification Checklist",
+      "sourceName": "Career Prep Guide",
+      "sourceUrl": "",
+      "deadline": "Always available",
+      "summarySd": "اصل CNIC، ڊوميسائيل، PRC فارم-سي، تعليمي اسناد، رول نمبر سلپ ۽ 4 تصديق ٿيل پاسپورٽ سائيز تصويرون اڳواٽ فائل ۾ تيار رکو.",
+      "summaryEn": "Keep original CNIC, Domicile, PRC Form-C, academic transcripts, roll number slip, and 4 attested photos organized a day before the interview."
+    }
+  ]
+}

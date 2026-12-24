@@ -27,11 +27,316 @@ data class AppReleaseInfo(
     val version: String = "1.0.0",
     val releaseDate: String = "2026-12-22",
     val headlineSd: String = "سنڌ ٽيسٽ تياري v1.0.0",
-    val headlineEn: String = "Sindh Test Tayari v1.0.0",
+    val headlineEn: String = "Sindh Test Preparation v1.0.0",
     val announcements: List<AppAnnouncementItem> = emptyList()
 )
 
+data class UpdateAnnouncement(
+    val id: String,
+    val badge: String,
+    val titleSd: String,
+    val titleEn: String,
+    val bodySd: String,
+    val bodyEn: String
+) {
+    fun title(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) titleSd.ifBlank { titleEn } else titleEn.ifBlank { titleSd }
+    fun body(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) bodySd.ifBlank { bodyEn } else bodyEn.ifBlank { bodySd }
+}
+
+data class TodaysExamFocus(
+    val subjectId: String = SubjectId.SCIENCE.name,
+    val subjectSd: String = "جنرل سائنس",
+    val subjectEn: String = "General Science",
+    val topicSd: String = "فوٽوسنٿيسس ۽ توانائي",
+    val topicEn: String = "Photosynthesis & Energy",
+    val tipSd: String = "اڄ گهٽ ۾ گهٽ 10 سائنس MCQs حل ڪريو.",
+    val tipEn: String = "Solve 10 Science MCQs today.",
+    val recommendedQuestions: Int = 10
+) {
+    fun subject(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) subjectSd.ifBlank { subjectEn } else subjectEn.ifBlank { subjectSd }
+    fun topic(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) topicSd.ifBlank { topicEn } else topicEn.ifBlank { topicSd }
+    fun tip(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) tipSd.ifBlank { tipEn } else tipEn.ifBlank { tipSd }
+}
+
+data class WordOfTheDay(
+    val wordSd: String = "ڏاهپ",
+    val wordEn: String = "Wisdom",
+    val transliteration: String = "Dahap",
+    val meaningSd: String = "علم ۽ سمجھه سان درست فيصلو ڪرڻ جي صلاحيت.",
+    val meaningEn: String = "The ability to make sound decisions with knowledge and judgment.",
+    val exampleSd: String = "استاد جي ڏاهپ شاگردن جي ڪاميابي جو رستو روشن ڪري ٿي.",
+    val exampleEn: String = "A teacher's wisdom lights the path to student success."
+)
+
+data class DiscoverSindhHighlight(
+    val titleSd: String = "موهن جو دڙو",
+    val titleEn: String = "Moen jo Daro",
+    val summarySd: String = "لاڙڪاڻي ويجهو 4,500 سال پراڻو سنڌو تهذيب جو شهر.",
+    val summaryEn: String = "4,500-year-old Indus Valley Civilization city near Larkana.",
+    val highlightFactSd: String = "UNESCO عالمي ورثي ۾ 1980ع ۾ شامل ڪيو ويو.",
+    val highlightFactEn: String = "Inscribed as a UNESCO World Heritage Site in 1980."
+)
+
+data class CalendarEventItem(
+    val id: String,
+    val dateLabel: String,
+    val month: Int = 0,
+    val day: Int = 0,
+    val type: String = "EXAM",
+    val titleSd: String = "",
+    val titleEn: String = "",
+    val noteSd: String = "",
+    val noteEn: String = ""
+) {
+    fun title(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) titleSd.ifBlank { titleEn } else titleEn.ifBlank { titleSd }
+    fun note(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) noteSd.ifBlank { noteEn } else noteEn.ifBlank { noteSd }
+}
+
+data class BrainChallengeItem(
+    val id: String,
+    val category: String = "LOGIC",
+    val questionSd: String = "",
+    val questionEn: String = "",
+    val hintSd: String = "",
+    val hintEn: String = "",
+    val answerSd: String = "",
+    val answerEn: String = ""
+) {
+    fun question(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) questionSd.ifBlank { questionEn } else questionEn.ifBlank { questionSd }
+    fun hint(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) hintSd.ifBlank { hintEn } else hintEn.ifBlank { hintSd }
+    fun answer(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) answerSd.ifBlank { answerEn } else answerEn.ifBlank { answerSd }
+}
+
+data class MotivationItem(
+    val id: String,
+    val quoteSd: String = "",
+    val quoteEn: String = "",
+    val authorSd: String = "",
+    val authorEn: String = "",
+    val storySd: String = "",
+    val storyEn: String = ""
+) {
+    fun quote(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) quoteSd.ifBlank { quoteEn } else quoteEn.ifBlank { quoteSd }
+    fun author(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) authorSd.ifBlank { authorEn } else authorEn.ifBlank { authorSd }
+    fun story(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) storySd.ifBlank { storyEn } else storyEn.ifBlank { storySd }
+}
+
+data class DiscoverSindhCardItem(
+    val id: String,
+    val category: String = "HERITAGE",
+    val titleSd: String = "",
+    val titleEn: String = "",
+    val summarySd: String = "",
+    val summaryEn: String = "",
+    val factSd: String = "",
+    val factEn: String = ""
+) {
+    fun title(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) titleSd.ifBlank { titleEn } else titleEn.ifBlank { titleSd }
+    fun summary(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) summarySd.ifBlank { summaryEn } else summaryEn.ifBlank { summarySd }
+    fun fact(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) factSd.ifBlank { factEn } else factEn.ifBlank { factSd }
+}
+
+data class CareerHubItem(
+    val id: String,
+    val type: String = "JOB",
+    val titleSd: String = "",
+    val titleEn: String = "",
+    val sourceName: String = "",
+    val sourceUrl: String = "",
+    val deadline: String = "",
+    val summarySd: String = "",
+    val summaryEn: String = ""
+) {
+    fun title(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) titleSd.ifBlank { titleEn } else titleEn.ifBlank { titleSd }
+    fun summary(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) summarySd.ifBlank { summaryEn } else summaryEn.ifBlank { summarySd }
+}
+
+data class AppUpdatesBundle(
+    val announcements: List<UpdateAnnouncement> = emptyList(),
+    val todaysFocus: TodaysExamFocus = TodaysExamFocus(),
+    val wordOfTheDay: WordOfTheDay = WordOfTheDay(),
+    val discoverSindh: DiscoverSindhHighlight = DiscoverSindhHighlight(),
+    val calendarEvents: List<CalendarEventItem> = emptyList(),
+    val brainChallenges: List<BrainChallengeItem> = emptyList(),
+    val dailyMotivation: List<MotivationItem> = emptyList(),
+    val discoverSindhItems: List<DiscoverSindhCardItem> = emptyList(),
+    val careerHub: List<CareerHubItem> = emptyList()
+)
+
 object AssetContentLoader {
+
+    fun loadUpdatesFromAssets(context: Context): AppUpdatesBundle {
+        return runCatching {
+            val raw = context.assets.open("updates.json").bufferedReader().use { it.readText() }
+            parseUpdatesJson(raw)
+        }.getOrDefault(AppUpdatesBundle())
+    }
+
+    fun parseUpdatesJson(raw: String): AppUpdatesBundle {
+        val obj = JSONObject(raw)
+        val arr = obj.optJSONArray("announcements") ?: JSONArray()
+        val anns = buildList {
+            for (i in 0 until arr.length()) {
+                val item = arr.optJSONObject(i) ?: continue
+                add(
+                    UpdateAnnouncement(
+                        id = item.optString("id", "ann_$i"),
+                        badge = item.optString("badge", "NEW"),
+                        titleSd = item.optString("titleSd"),
+                        titleEn = item.optString("titleEn"),
+                        bodySd = item.optString("bodySd"),
+                        bodyEn = item.optString("bodyEn")
+                    )
+                )
+            }
+        }
+        val focusObj = obj.optJSONObject("todaysFocus")
+        val focus = if (focusObj != null) {
+            TodaysExamFocus(
+                subjectId = focusObj.optString("subjectId", SubjectId.SCIENCE.name),
+                subjectSd = focusObj.optString("subjectSd", "جنرل سائنس"),
+                subjectEn = focusObj.optString("subjectEn", "General Science"),
+                topicSd = focusObj.optString("topicSd"),
+                topicEn = focusObj.optString("topicEn"),
+                tipSd = focusObj.optString("tipSd"),
+                tipEn = focusObj.optString("tipEn"),
+                recommendedQuestions = focusObj.optInt("recommendedQuestions", 10)
+            )
+        } else TodaysExamFocus()
+
+        val wordObj = obj.optJSONObject("wordOfTheDay")
+        val word = if (wordObj != null) {
+            WordOfTheDay(
+                wordSd = wordObj.optString("wordSd", "ڏاهپ"),
+                wordEn = wordObj.optString("wordEn", "Wisdom"),
+                transliteration = wordObj.optString("transliteration", "Dahap"),
+                meaningSd = wordObj.optString("meaningSd"),
+                meaningEn = wordObj.optString("meaningEn"),
+                exampleSd = wordObj.optString("exampleSd"),
+                exampleEn = wordObj.optString("exampleEn")
+            )
+        } else WordOfTheDay()
+
+        val discoverObj = obj.optJSONObject("discoverSindh")
+        val discover = if (discoverObj != null) {
+            DiscoverSindhHighlight(
+                titleSd = discoverObj.optString("titleSd"),
+                titleEn = discoverObj.optString("titleEn"),
+                summarySd = discoverObj.optString("summarySd"),
+                summaryEn = discoverObj.optString("summaryEn"),
+                highlightFactSd = discoverObj.optString("highlightFactSd"),
+                highlightFactEn = discoverObj.optString("highlightFactEn")
+            )
+        } else DiscoverSindhHighlight()
+
+        val eventsArr = obj.optJSONArray("calendarEvents") ?: JSONArray()
+        val events = buildList {
+            for (i in 0 until eventsArr.length()) {
+                val e = eventsArr.optJSONObject(i) ?: continue
+                add(
+                    CalendarEventItem(
+                        id = e.optString("id", "ev_$i"),
+                        dateLabel = e.optString("dateLabel"),
+                        month = e.optInt("month", 0),
+                        day = e.optInt("day", 0),
+                        type = e.optString("type", "EXAM"),
+                        titleSd = e.optString("titleSd"),
+                        titleEn = e.optString("titleEn"),
+                        noteSd = e.optString("noteSd"),
+                        noteEn = e.optString("noteEn")
+                    )
+                )
+            }
+        }
+
+        val challengesArr = obj.optJSONArray("brainChallenges") ?: JSONArray()
+        val challenges = buildList {
+            for (i in 0 until challengesArr.length()) {
+                val c = challengesArr.optJSONObject(i) ?: continue
+                add(
+                    BrainChallengeItem(
+                        id = c.optString("id", "bc_$i"),
+                        category = c.optString("category", "LOGIC"),
+                        questionSd = c.optString("questionSd"),
+                        questionEn = c.optString("questionEn"),
+                        hintSd = c.optString("hintSd"),
+                        hintEn = c.optString("hintEn"),
+                        answerSd = c.optString("answerSd"),
+                        answerEn = c.optString("answerEn")
+                    )
+                )
+            }
+        }
+
+        val motArr = obj.optJSONArray("dailyMotivation") ?: JSONArray()
+        val motivations = buildList {
+            for (i in 0 until motArr.length()) {
+                val m = motArr.optJSONObject(i) ?: continue
+                add(
+                    MotivationItem(
+                        id = m.optString("id", "mot_$i"),
+                        quoteSd = m.optString("quoteSd"),
+                        quoteEn = m.optString("quoteEn"),
+                        authorSd = m.optString("authorSd"),
+                        authorEn = m.optString("authorEn"),
+                        storySd = m.optString("storySd"),
+                        storyEn = m.optString("storyEn")
+                    )
+                )
+            }
+        }
+
+        val dsArr = obj.optJSONArray("discoverSindhItems") ?: JSONArray()
+        val discoverItems = buildList {
+            for (i in 0 until dsArr.length()) {
+                val d = dsArr.optJSONObject(i) ?: continue
+                add(
+                    DiscoverSindhCardItem(
+                        id = d.optString("id", "ds_$i"),
+                        category = d.optString("category", "HERITAGE"),
+                        titleSd = d.optString("titleSd"),
+                        titleEn = d.optString("titleEn"),
+                        summarySd = d.optString("summarySd"),
+                        summaryEn = d.optString("summaryEn"),
+                        factSd = d.optString("factSd"),
+                        factEn = d.optString("factEn")
+                    )
+                )
+            }
+        }
+
+        val careerArr = obj.optJSONArray("careerHub") ?: JSONArray()
+        val careerItems = buildList {
+            for (i in 0 until careerArr.length()) {
+                val ch = careerArr.optJSONObject(i) ?: continue
+                add(
+                    CareerHubItem(
+                        id = ch.optString("id", "car_$i"),
+                        type = ch.optString("type", "JOB"),
+                        titleSd = ch.optString("titleSd"),
+                        titleEn = ch.optString("titleEn"),
+                        sourceName = ch.optString("sourceName"),
+                        sourceUrl = ch.optString("sourceUrl"),
+                        deadline = ch.optString("deadline"),
+                        summarySd = ch.optString("summarySd"),
+                        summaryEn = ch.optString("summaryEn")
+                    )
+                )
+            }
+        }
+
+        return AppUpdatesBundle(
+            announcements = anns,
+            todaysFocus = focus,
+            wordOfTheDay = word,
+            discoverSindh = discover,
+            calendarEvents = events,
+            brainChallenges = challenges,
+            dailyMotivation = motivations,
+            discoverSindhItems = discoverItems,
+            careerHub = careerItems
+        )
+    }
 
     fun loadLecturesFromAssets(context: Context): List<LectureEntity> {
         return runCatching {

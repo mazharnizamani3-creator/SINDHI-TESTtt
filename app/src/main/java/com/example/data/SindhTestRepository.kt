@@ -39,6 +39,7 @@ class SindhTestRepository(
 
     val pastPapers: List<PastPaperMeta> by lazy { AssetContentLoader.loadPastPapersFromAssets(context) }
     val releaseInfo: AppReleaseInfo by lazy { AssetContentLoader.loadReleaseInfo(context) }
+    val updatesBundle: AppUpdatesBundle by lazy { AssetContentLoader.loadUpdatesFromAssets(context) }
 
     val studySummary: Flow<StudySummary> = allAttempts.map { attempts ->
         if (attempts.isEmpty()) {
@@ -324,6 +325,167 @@ class SindhTestRepository(
             notes.size
         }
     }
+
+    private fun cachedTestsFile(): File = File(context.filesDir, "cached_tests.json")
+
+    suspend fun loadCachedOrBundledTests(): TestsCatalogBundle = withContext(Dispatchers.IO) {
+        val cached = runCatching {
+            val file = cachedTestsFile()
+            if (file.exists() && file.length() > 2L) {
+                TestCatalogParser.parse(file.readText())
+            } else {
+                TestsCatalogBundle()
+            }
+        }.getOrDefault(TestsCatalogBundle())
+        if (cached.categories.isNotEmpty()) cached else TestCatalogParser.loadFromAssets(context)
+    }
+
+    /**
+     * Automatically fetches the latest tests.json from GitHub Raw URL whenever internet is available,
+     * caches it locally for offline use, and falls back gracefully to cached JSON or bundled assets/tests.json.
+     */
+    suspend fun autoUpdateTestsFromGitHub(url: String = DEFAULT_REMOTE_TESTS_URL): Result<TestsCatalogBundle> {
+        val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_TESTS_URL }
+        if (!isNetworkAvailable()) {
+            return Result.failure(IllegalStateException("Offline — using cached/bundled tests catalog"))
+        }
+        return remoteApi.fetchRemoteTestsRaw(targetUrl).map { (rawJson, bundle) ->
+            withContext(Dispatchers.IO) {
+                runCatching { cachedTestsFile().writeText(rawJson) }
+            }
+            bundle
+        }
+    }
+
+    private fun cachedQuizzesFile(): File = File(context.filesDir, "cached_quizzes.json")
+
+    suspend fun loadCachedOrBundledQuizzes(): QuizzesCatalogBundle = withContext(Dispatchers.IO) {
+        val cached = runCatching {
+            val file = cachedQuizzesFile()
+            if (file.exists() && file.length() > 2L) {
+                QuizCatalogParser.parse(file.readText())
+            } else {
+                QuizzesCatalogBundle()
+            }
+        }.getOrDefault(QuizzesCatalogBundle())
+        if (cached.quizzes.isNotEmpty()) cached else QuizCatalogParser.loadFromAssets(context)
+    }
+
+    suspend fun autoUpdateQuizzesFromGitHub(url: String = DEFAULT_REMOTE_QUIZZES_URL): Result<QuizzesCatalogBundle> {
+        val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_QUIZZES_URL }
+        if (!isNetworkAvailable()) {
+            return Result.failure(IllegalStateException("Offline — using cached/bundled quizzes"))
+        }
+        return remoteApi.fetchRemoteQuizzesRaw(targetUrl).map { (rawJson, bundle) ->
+            withContext(Dispatchers.IO) {
+                runCatching { cachedQuizzesFile().writeText(rawJson) }
+            }
+            bundle
+        }
+    }
+
+    private fun mistakeNotebookFile(): File = File(context.filesDir, "mistake_notebook.json")
+
+    suspend fun loadMistakeNotebook(): List<QuestionEntity> = withContext(Dispatchers.IO) {
+        val file = mistakeNotebookFile()
+        if (!file.exists() || file.length() < 3L) return@withContext emptyList()
+        MistakeNotebookCodec.decode(runCatching { file.readText() }.getOrDefault("[]"))
+    }
+
+    suspend fun addMistakesToNotebook(newMistakes: List<QuestionEntity>): List<QuestionEntity> =
+        withContext(Dispatchers.IO) {
+            if (newMistakes.isEmpty()) return@withContext loadMistakeNotebook()
+            val existing = loadMistakeNotebook().toMutableList()
+            val seenKeys = existing.map { it.questionEn.ifBlank { it.questionSd } }.toMutableSet()
+            newMistakes.forEach { q ->
+                val key = q.questionEn.ifBlank { q.questionSd }
+                if (seenKeys.add(key)) {
+                    existing.add(0, q)
+                }
+            }
+            val trimmed = existing.take(150)
+            runCatching { mistakeNotebookFile().writeText(MistakeNotebookCodec.encode(trimmed)) }
+            trimmed
+        }
+
+    suspend fun clearMistakeNotebook() = withContext(Dispatchers.IO) {
+        runCatching { mistakeNotebookFile().delete() }
+    }
+
+    private fun cachedUpdatesFile(): File = File(context.filesDir, "cached_updates.json")
+
+    suspend fun loadCachedOrBundledUpdates(): AppUpdatesBundle = withContext(Dispatchers.IO) {
+        val cached = runCatching {
+            val file = cachedUpdatesFile()
+            if (file.exists() && file.length() > 2L) {
+                AssetContentLoader.parseUpdatesJson(file.readText())
+            } else {
+                AppUpdatesBundle()
+            }
+        }.getOrDefault(AppUpdatesBundle())
+        if (cached.announcements.isNotEmpty() || cached.careerHub.isNotEmpty()) {
+            cached
+        } else {
+            AssetContentLoader.loadUpdatesFromAssets(context)
+        }
+    }
+
+    suspend fun autoUpdateUpdatesFromGitHub(url: String = DEFAULT_REMOTE_UPDATES_URL): Result<AppUpdatesBundle> {
+        val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_UPDATES_URL }
+        if (!isNetworkAvailable()) {
+            return Result.failure(IllegalStateException("Offline — using cached/bundled updates"))
+        }
+        return remoteApi.fetchRemoteUpdatesRaw(targetUrl).map { (rawJson, bundle) ->
+            withContext(Dispatchers.IO) {
+                runCatching { cachedUpdatesFile().writeText(rawJson) }
+            }
+            bundle
+        }
+    }
+
+    private fun cachedPricingFile(): File = File(context.filesDir, "cached_pricing.json")
+
+    suspend fun loadCachedOrBundledPricing(): PricingCatalogBundle = withContext(Dispatchers.IO) {
+        val cached = runCatching {
+            val file = cachedPricingFile()
+            if (file.exists() && file.length() > 2L) {
+                FeaturePricingParser.parse(file.readText())
+            } else {
+                PricingCatalogBundle()
+            }
+        }.getOrDefault(PricingCatalogBundle())
+        if (cached.features.isNotEmpty()) cached else FeaturePricingParser.loadFromAssets(context)
+    }
+
+    suspend fun autoUpdatePricingFromGitHub(url: String = DEFAULT_REMOTE_PRICING_URL): Result<PricingCatalogBundle> {
+        val targetUrl = url.trim().ifBlank { DEFAULT_REMOTE_PRICING_URL }
+        if (!isNetworkAvailable()) {
+            return Result.failure(IllegalStateException("Offline — using cached/bundled pricing"))
+        }
+        return remoteApi.fetchRemotePricingRaw(targetUrl).map { (rawJson, bundle) ->
+            withContext(Dispatchers.IO) {
+                runCatching { cachedPricingFile().writeText(rawJson) }
+            }
+            bundle
+        }
+    }
+
+    private fun pendingPaymentsFile(): File = File(context.filesDir, "pending_payments.json")
+
+    suspend fun loadPendingPayments(): List<PendingPaymentSubmission> = withContext(Dispatchers.IO) {
+        val file = pendingPaymentsFile()
+        if (!file.exists() || file.length() < 3L) return@withContext emptyList()
+        FeaturePricingParser.decodePayments(runCatching { file.readText() }.getOrDefault("[]"))
+    }
+
+    suspend fun recordPendingPayment(submission: PendingPaymentSubmission): List<PendingPaymentSubmission> =
+        withContext(Dispatchers.IO) {
+            val updated = (listOf(submission) + loadPendingPayments()
+                .filterNot { it.featureId == submission.featureId && it.transactionId == submission.transactionId })
+                .take(40)
+            runCatching { pendingPaymentsFile().writeText(FeaturePricingParser.encodePayments(updated)) }
+            updated
+        }
 
     suspend fun syncRemoteMcqs(url: String): Result<Int> {
         val result = remoteApi.fetchRemoteQuestions(url)

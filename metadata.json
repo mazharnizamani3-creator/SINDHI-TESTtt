@@ -1,5 +1,5 @@
 {
-  "name": "Sindh Test Tayari",
+  "name": "Sindh Test Preparation",
   "description": "Bilingual Sindhi and English exam preparation app for STS, SPSC, Sindh Police, Teaching, and IBA Sukkur tests with MCQs, mock tests, past papers, bookmarks, and offline progress tracking.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

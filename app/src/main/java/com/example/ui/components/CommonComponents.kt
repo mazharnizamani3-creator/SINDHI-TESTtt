@@ -22,15 +22,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.outlined.Assignment
 import androidx.compose.material.icons.outlined.BarChart
-import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -79,6 +81,14 @@ object NavRoutes {
     const val OTP_VERIFY = "otp_verify"
     const val ADMIN_DASHBOARD = "admin_dashboard"
     const val SUPPORT_CENTER = "support_center"
+    const val TESTS = "tests"
+    const val TEST_DETAIL = "test_detail"
+    const val LIBRARY = "library"
+    const val CALENDAR = "calendar"
+    const val DISCOVER_HUB = "discover_hub"
+    const val CAREER_HUB = "career_hub"
+    const val PRICING_PLANS = "pricing_plans"
+    const val VETERINARY_INFO = "veterinary_info"
 }
 
 @Composable
@@ -185,6 +195,20 @@ fun SindhBottomNavBar(
             testTag = "nav_home"
         ),
         BottomNavItem(
+            route = NavRoutes.TESTS,
+            label = AppText.navTests(language),
+            selectedIcon = Icons.Filled.Assignment,
+            unselectedIcon = Icons.Outlined.Assignment,
+            testTag = "nav_tests"
+        ),
+        BottomNavItem(
+            route = NavRoutes.LIBRARY,
+            label = AppText.navLibrary(language),
+            selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
+            unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook,
+            testTag = "nav_library"
+        ),
+        BottomNavItem(
             route = NavRoutes.TOPICS,
             label = AppText.navPractice(language),
             selectedIcon = Icons.Filled.BarChart,
@@ -193,17 +217,10 @@ fun SindhBottomNavBar(
         ),
         BottomNavItem(
             route = NavRoutes.PROFILE,
-            label = AppText.navResults(language),
-            selectedIcon = Icons.Filled.EmojiEvents,
-            unselectedIcon = Icons.Outlined.EmojiEvents,
-            testTag = "nav_results"
-        ),
-        BottomNavItem(
-            route = NavRoutes.SETTINGS,
-            label = AppText.navSettings(language),
-            selectedIcon = Icons.Filled.Settings,
-            unselectedIcon = Icons.Outlined.Settings,
-            testTag = "nav_settings"
+            label = AppText.navProfile(language),
+            selectedIcon = Icons.Filled.Person,
+            unselectedIcon = Icons.Outlined.Person,
+            testTag = "nav_profile"
         )
     )
 
@@ -219,7 +236,7 @@ fun SindhBottomNavBar(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(68.dp)
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -250,19 +267,19 @@ fun SindhBottomNavBar(
                                 .clip(CircleShape)
                                 .background(
                                     if (selected) {
-                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.90f)
                                     } else {
                                         Color.Transparent
                                     }
                                 )
-                                .padding(horizontal = 14.dp, vertical = 4.dp),
+                                .padding(horizontal = 12.dp, vertical = 4.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
                                 contentDescription = item.label,
                                 tint = contentColor,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(21.dp)
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
@@ -270,7 +287,7 @@ fun SindhBottomNavBar(
                             text = item.label,
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                fontSize = 11.5.sp
+                                fontSize = 10.5.sp
                             ),
                             color = contentColor,
                             maxLines = 1,

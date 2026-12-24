@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "categories": [
+    {
+      "id": "TEACHING",
+      "badge": "5 TESTS",
+      "titleSd": "تدريسي امتحان (Teaching Tests)",
+      "titleEn": "Teaching Tests",
+      "subtitleSd": "PST، JEST، EST، JST ۽ HST لاءِ مڪمل رهنمائي",
+      "subtitleEn": "Complete guides for PST, JEST, EST, JST & HST",
+      "defaultExpanded": true,
+      "tests": [
+        {
+          "id": "teaching_pst",
+          "code": "PST",
+          "categoryId": "TEACHING",
+          "badge": "BPS-14",
+          "titleSd": "پرائمري اسڪول ٽيچر (PST)",
+          "titleEn": "Primary School Teacher (PST)",
+          "subtitleSd": "سنڌ تعليم کاتو • STS/IBA اسڪريننگ",
+          "subtitleEn": "Sindh Education • STS/IBA Screening",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 55,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "پي ايس ٽي (PST) ٽيسٽ سنڌ جي پرائمري اسڪولن ۾ استادن جي ڀرتي لاءِ منعقد ڪيو ويندو آهي. سوال گهڻو ڪري سنڌ ٽيڪسٽ بڪ بورڊ (کلاس 4 کان 8) جي نصاب مان اچن ٿا.",
+          "overviewEn": "PST recruits primary school teachers across Sindh. Questions primarily come from Sindh Textbook Board (STBB) Class 4–8 syllabi covering Mother Tongue, English, Science, Math, and Social Studies.",
+          "syllabus": [
+            {
+              "subjectId": "SINDHI",
+              "nameSd": "مادري ٻولي (سنڌي / اردو)",
+              "nameEn": "Mother Tongue (Sindhi / Urdu)",
+              "weightagePercent": 20,
+              "topicsSd": "گرامر، محاورا، الفاظ معنيٰ، سنڌي ادب ۽ پيڙهاڪو",
+              "topicsEn": "Grammar, idioms, synonyms/antonyms, literature & comprehension"
+            },
+            {
+              "subjectId": "ENGLISH",
+              "nameSd": "انگريزي (English)",
+              "nameEn": "English",
+              "weightagePercent": 20,
+              "topicsSd": "پريسپيشنز، ٽينسز، پيريگراف، لفظي ذخيرو",
+              "topicsEn": "Prepositions, tenses, active/passive, vocabulary & reading"
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "nameSd": "رياضي (Mathematics)",
+              "nameEn": "Mathematics",
+              "weightagePercent": 20,
+              "topicsSd": "فيصد، نسبت، اوسط، ڪسر، بنيادي الجبرا ۽ جاميٽري",
+              "topicsEn": "Percentage, ratio, average, fractions, basic algebra & geometry"
+            },
+            {
+              "subjectId": "SCIENCE",
+              "nameSd": "جنرل سائنس",
+              "nameEn": "General Science",
+              "weightagePercent": 20,
+              "topicsSd": "انساني جسم، ٻوٽا، روشني، توانائي، مادو ۽ ماحول",
+              "topicsEn": "Human body, plants, light, energy, matter & environment (Class 4–8)"
+            },
+            {
+              "subjectId": "PAKISTAN_STUDIES",
+              "nameSd": "سماجي اڀياس ۽ اسلاميات",
+              "nameEn": "Social Studies & Islamiat",
+              "weightagePercent": 15,
+              "topicsSd": "سنڌ جي تاريخ، پاڪستان جا علائقا، اسلامي تعليمات",
+              "topicsEn": "Sindh heritage, Pakistan geography, Islamic beliefs & Seerah"
+            },
+            {
+              "subjectId": "COMPUTER",
+              "nameSd": "ڪمپيوٽر ۽ آءِ ٽي",
+              "nameEn": "Basic Computer & IT",
+              "weightagePercent": 5,
+              "topicsSd": "هارڊويئر، سافٽ ويئر، ايم ايس آفيس بنيادي معلومات",
+              "topicsEn": "Hardware, software, MS Office basics & digital literacy"
+            }
+          ],
+          "subjectNotes": [
+            {
+              "subjectId": "SCIENCE",
+              "titleSd": "سائنس نوٽس (ڪلاس 6–8)",
+              "titleEn": "STBB Science Notes (Class 6–8)",
+              "summarySd": "سيل، حواس خمسہ، فوٽوسنٿيسس، هوا ۽ محلول جا سادا باب.",
+              "summaryEn": "Cells, sense organs, photosynthesis, air, solutions & energy."
+            },
+            {
+              "subjectId": "SINDHI",
+              "titleSd": "سنڌي گرامر ۽ ادب خلاصو",
+              "titleEn": "Sindhi Grammar & Literature Summary",
+              "summarySd": "اسم، فعل، صفت، ضمير، واحد جمع، ضيد ۽ شاهه لطيف جا بيت.",
+              "summaryEn": "Parts of speech, singular/plural, antonyms & Shah Latif poetry."
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "titleSd": "پي ايس ٽي رياضي فارمولا شيٽ",
+              "titleEn": "PST Math Quick Formula Sheet",
+              "summarySd": "نفعو نقصان، اوسط، نسبت، تڪثيف ۽ سادي وياج جا تيز طريقا.",
+              "summaryEn": "Profit/loss, percentage, ratio, average & simple interest shortcuts."
+            }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "STS PST ماڊل پيپر 2024", "titleEn": "STS PST Model Paper 2024", "questionCount": 100 },
+            { "year": "2023", "titleSd": "IBA PST اسڪريننگ حل ٿيل پيپر", "titleEn": "IBA PST Screening Solved Paper", "questionCount": 100 },
+            { "year": "2021", "titleSd": "سنڌ تعليم PST گذريل پيپر", "titleEn": "Sindh Education PST Past Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "ٻوٽن ۾ خوراڪ تيار ڪرڻ جي عمل کي ڇا چئبو آهي؟",
+              "questionEn": "The process by which plants prepare their own food is called:",
+              "optionsSd": ["تنفس", "ضيايي تاليف (Photosynthesis)", "هضم", "بخارات"],
+              "optionsEn": ["Respiration", "Photosynthesis", "Digestion", "Evaporation"],
+              "correctIndex": 1,
+              "explanationSd": "سائي رنگ جا ٻوٽا سج جي روشني، پاڻي ۽ ڪاربن ڊاءِ آڪسائيڊ جي مدد سان خوراڪ ٺاهيندا آهن.",
+              "explanationEn": "Green plants use sunlight, water, and carbon dioxide inside chlorophyll to synthesize glucose."
+            },
+            {
+              "questionSd": "سنڌي ٻولي جي پهرين عظيم شاعر جو نالو ڇا آهي؟",
+              "questionEn": "Who is regarded as the foremost classical poet of Sindh?",
+              "optionsSd": ["مير تقي مير", "شاهه عبداللطيف ڀٽائي", "علامه اقبال", "حالي"],
+              "optionsEn": ["Mir Taqi Mir", "Shah Abdul Latif Bhittai", "Allama Iqbal", "Hali"],
+              "correctIndex": 1,
+              "explanationSd": "شاهه عبداللطيف ڀٽائي رحه جو 'شاهه جو رسالو' سنڌي ادب جو شاهڪار آهي.",
+              "explanationEn": "Shah Abdul Latif Bhittai's masterpiece 'Shah jo Risalo' defines classical Sindhi literature."
+            },
+            {
+              "questionSd": "جيڪڏهن 200 جو 15% ڪڍجي ته جواب ڇا ايندو؟",
+              "questionEn": "What is 15% of 200?",
+              "optionsSd": ["20", "25", "30", "35"],
+              "optionsEn": ["20", "25", "30", "35"],
+              "correctIndex": 2,
+              "explanationSd": "(15 ÷ 100) × 200 = 15 × 2 = 30.",
+              "explanationEn": "(15 / 100) × 200 = 15 × 2 = 30."
+            }
+          ],
+          "tipsSd": [
+            "سنڌ ٽيڪسٽ بڪ بورڊ (کلاس 4 کان 8) جا سائنس ۽ سماجي اڀياس جا سبق لازمي پڙهو.",
+            "روزانو 25–30 MCQs ٽائيمر سان حل ڪري وقت جي پابندي جي عادت وجهو.",
+            "سنڌي گرامر ۾ محاورا، ضد، هم معنيٰ لفظ ۽ درست املا تي خاص ڌيان ڏيو.",
+            "منفي مارڪنگ نه هئڻ سبب ڪوبه سوال خالي نه ڇڏيو."
+          ],
+          "tipsEn": [
+            "Read STBB textbooks from Class 4 to 8 line by line, especially Science and Social Studies.",
+            "Practice 25–30 timed MCQs daily to build speed and accuracy under pressure.",
+            "Master Sindhi/English prepositions, tenses, idioms, and basic comprehension passages.",
+            "Because there is no negative marking, attempt every single question carefully."
+          ]
+        },
+        {
+          "id": "teaching_jest",
+          "code": "JEST",
+          "categoryId": "TEACHING",
+          "badge": "BPS-14",
+          "titleSd": "جونيئر ايليمينٽري اسڪول ٽيچر (JEST)",
+          "titleEn": "Junior Elementary School Teacher (JEST)",
+          "subtitleSd": "ايليمينٽري استاد • STS/IBA اسڪريننگ",
+          "subtitleEn": "Elementary Schools • STS/IBA Screening",
+          "durationMinutes": 100,
+          "totalMarks": 100,
+          "passingMarks": 55,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "جي اي ايس ٽي (JEST) مڊل/ايليمينٽري اسڪولن (ڪلاس 6 کان 8) لاءِ استادن جي ڀرتي جو امتحان آهي. پيپر ۾ تجزياتي سوالن، پيداگوجي ۽ ڪلاس 6 کان 10 جي بنيادي سائنس/رياضي جو حصو اهم هوندو آهي.",
+          "overviewEn": "JEST recruits Junior Elementary School Teachers for grades 6–8 in Sindh. It tests stronger conceptual command across STBB Class 6–10 English, Math, Science, Mother Tongue, and Pedagogy.",
+          "syllabus": [
+            {
+              "subjectId": "ENGLISH",
+              "nameSd": "انگريزي (English)",
+              "nameEn": "English & Comprehension",
+              "weightagePercent": 20,
+              "topicsSd": "گرامر، سينونمز، اينٽونمز، پيريگراف، ايرر اسپاٽنگ",
+              "topicsEn": "Reading comprehension, grammar, error detection & vocabulary"
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "nameSd": "رياضي (Mathematics)",
+              "nameEn": "Mathematics",
+              "weightagePercent": 20,
+              "topicsSd": "الجبرا، لينيئر ايڪويشنز، جاميٽري، ايريا، واليوم، سيٽس",
+              "topicsEn": "Algebra, linear equations, geometry, sets, ratio & percentages"
+            },
+            {
+              "subjectId": "SCIENCE",
+              "nameSd": "جنرل سائنس",
+              "nameEn": "General Science",
+              "weightagePercent": 20,
+              "topicsSd": "فزڪس جا قانون، ڪيميائي تفاعل، سيل، جينيٽڪس ۽ ماحوليات",
+              "topicsEn": "STBB Class 6–10 Biology, Chemistry & Physics fundamentals"
+            },
+            {
+              "subjectId": "SINDHI",
+              "nameSd": "مادري ٻولي (سنڌي/اردو)",
+              "nameEn": "Mother Tongue (Sindhi/Urdu)",
+              "weightagePercent": 15,
+              "topicsSd": "ادب، گرامر، شاعري جا صنف، نثر ۽ تفهيم",
+              "topicsEn": "Literature, grammar, poetry forms, prose & comprehension"
+            },
+            {
+              "subjectId": "PAKISTAN_STUDIES",
+              "nameSd": "سماجي اڀياس ۽ پيداگوجي",
+              "nameEn": "Social Studies & Pedagogy",
+              "weightagePercent": 15,
+              "topicsSd": "تدريسي طريقا، ڪلاس روم مينيجمينٽ، پاڪستان جي تاريخ",
+              "topicsEn": "Teaching methods, classroom management & Pakistan history"
+            },
+            {
+              "subjectId": "COMPUTER",
+              "nameSd": "ڪمپيوٽر ۽ جنرل نالج",
+              "nameEn": "Computer & Current Affairs",
+              "weightagePercent": 10,
+              "topicsSd": "انٽرنيٽ، ايم ايس ايڪسل، پاڪستان ۽ دنيا جون تازيون خبرون",
+              "topicsEn": "MS Office, internet basics, national & global GK"
+            }
+          ],
+          "subjectNotes": [
+            {
+              "subjectId": "SCIENCE",
+              "titleSd": "بائيولاجي، ڪيميا ۽ فزڪس (6–10)",
+              "titleEn": "Biology, Chemistry & Physics (6–10)",
+              "summarySd": "JEST لاءِ اهم فارمولا، ايٽمي ساخت ۽ حياتياتي نظام.",
+              "summaryEn": "Key formulas, atomic structure, circuits & life systems."
+            },
+            {
+              "subjectId": "ENGLISH",
+              "titleSd": "انگريزي گرامر هينڊ بڪ",
+              "titleEn": "English Grammar Handbook",
+              "summarySd": "Direct/Indirect، Active/Passive ۽ اهم Prepositions.",
+              "summaryEn": "Active/Passive, narration, tenses & common preposition rules."
+            }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "STS JEST ماڊل پيپر 2024", "titleEn": "STS JEST Model Paper 2024", "questionCount": 100 },
+            { "year": "2023", "titleSd": "IBA JEST اسڪريننگ حل ٿيل پيپر", "titleEn": "IBA JEST Screening Past Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "فورس (Force) جو SI يونٽ ڇا آهي؟",
+              "questionEn": "What is the SI unit of Force?",
+              "optionsSd": ["جول", "نيوٽن (Newton)", "واٽ", "پاسڪل"],
+              "optionsEn": ["Joule", "Newton", "Watt", "Pascal"],
+              "correctIndex": 1,
+              "explanationSd": "نيوٽن (N) فورس جو عالمي SI يونٽ آهي، جتي 1 N = 1 kg·m/s².",
+              "explanationEn": "The Newton (N) is the SI unit of force, defined as 1 kg·m/s²."
+            },
+            {
+              "questionSd": "جيڪڏهن 3x + 5 = 20 هجي ته x جو قدر ڇا هوندو؟",
+              "questionEn": "If 3x + 5 = 20, what is the value of x?",
+              "optionsSd": ["3", "4", "5", "6"],
+              "optionsEn": ["3", "4", "5", "6"],
+              "correctIndex": 2,
+              "explanationSd": "3x = 20 - 5 = 15 → x = 15 ÷ 3 = 5.",
+              "explanationEn": "3x = 20 - 5 = 15, so x = 15 / 3 = 5."
+            }
+          ],
+          "tipsSd": [
+            "رياضي جا اڪثر سوال ڪلاس 6–8 ۽ 9 جي الجبرا ۽ جاميٽري مان اچن ٿا.",
+            "انگريزي پيريگراف جلدي پڙهي مين آئيڊيا ۽ لفظي معنيٰ سمجهڻ جي مشق ڪريو.",
+            "سائنس نوٽس سيڪشن مان هر باب جو خلاصو ۽ Self-Check ضرور حل ڪريو."
+          ],
+          "tipsEn": [
+            "Revise Grade 6–9 Algebra, Ratio, Geometry, and Sets thoroughly.",
+            "Practice timed English comprehension passages to avoid running out of time.",
+            "Use the Science Notes module to review chapter summaries and self-check prompts."
+          ]
+        },
+        {
+          "id": "teaching_est",
+          "code": "EST",
+          "categoryId": "TEACHING",
+          "badge": "BPS-14",
+          "titleSd": "ايليمينٽري اسڪول ٽيچر (EST)",
+          "titleEn": "Elementary School Teacher (EST)",
+          "subtitleSd": "گريڊ 14 • جنرل ۽ سبجيڪٽ پيٽرن",
+          "subtitleEn": "Grade 14 • General & Subject Pattern",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 50,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "اي ايس ٽي (EST) مڊل سطح تي تعليم لاءِ اهم عهدو آهي. امتحان ۾ بنيادي پيداگوجي، انگريزي، جنرل سائنس، رياضي ۽ جنرل نالج شامل هوندا آهن.",
+          "overviewEn": "EST covers elementary/middle school instruction, testing pedagogy, English proficiency, Math reasoning, Science concepts, and Pakistan/Sindh general knowledge.",
+          "syllabus": [
+            {
+              "subjectId": "ENGLISH",
+              "nameSd": "انگريزي",
+              "nameEn": "English",
+              "weightagePercent": 25,
+              "topicsSd": "گرامر، جملن جي تصحيح، لفظي ذخيرو",
+              "topicsEn": "Grammar, sentence correction & vocabulary"
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "nameSd": "رياضي",
+              "nameEn": "Mathematics",
+              "weightagePercent": 20,
+              "topicsSd": "حسابي عمل، اوسط، نسبت، الجبرا",
+              "topicsEn": "Arithmetic, averages, ratios & basic algebra"
+            },
+            {
+              "subjectId": "SCIENCE",
+              "nameSd": "جنرل سائنس",
+              "nameEn": "General Science",
+              "weightagePercent": 20,
+              "topicsSd": "زندگي جو نظام، مادو، توانائي، روشني",
+              "topicsEn": "Living systems, matter, energy & optics"
+            },
+            {
+              "subjectId": "GENERAL_KNOWLEDGE",
+              "nameSd": "پيداگوجي ۽ جنرل نالج",
+              "nameEn": "Pedagogy & General Knowledge",
+              "weightagePercent": 20,
+              "topicsSd": "تعليمي نفسيات، بلوم جي ٽيڪسونامي، عالمي معلومات",
+              "topicsEn": "Educational psychology, Bloom's taxonomy & world GK"
+            },
+            {
+              "subjectId": "ISLAMIAT",
+              "nameSd": "اسلاميات ۽ پاڪستان اسٽڊيز",
+              "nameEn": "Islamiat & Pakistan Studies",
+              "weightagePercent": 15,
+              "topicsSd": "آئين پاڪستان، تاريخ، اسلامي ارڪان",
+              "topicsEn": "Constitution of Pakistan, history & Islamic pillars"
+            }
+          ],
+          "subjectNotes": [
+            {
+              "subjectId": "GENERAL_KNOWLEDGE",
+              "titleSd": "پيداگوجي جا بنيادي اصول",
+              "titleEn": "Core Pedagogy Principles",
+              "summarySd": "سبق جي منصوبابندي، تشخيص، شاگرد مرڪوز تدريس.",
+              "summaryEn": "Lesson planning, formative assessment & student-centered learning."
+            }
+          ],
+          "pastPapers": [
+            { "year": "2023", "titleSd": "EST جنرل ماڊل پيپر", "titleEn": "EST General Model Paper", "questionCount": 100 },
+            { "year": "2022", "titleSd": "EST گذريل حل ٿيل پيپر", "titleEn": "EST Solved Past Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "بلوم جي ٽيڪسونامي (Bloom's Taxonomy) جو تعلق ڪهڙي شعبي سان آهي؟",
+              "questionEn": "Bloom's Taxonomy is mainly associated with:",
+              "optionsSd": ["طبي تشخيص", "تعليمي مقصد ۽ سکيا", "زراعت", "تاريخ"],
+              "optionsEn": ["Medical diagnosis", "Educational objectives & learning", "Agriculture", "History"],
+              "correctIndex": 1,
+              "explanationSd": "بلوم جي ٽيڪسونامي سکيا جي درجي بندي (Cognitive, Affective, Psychomotor) بيان ڪري ٿي.",
+              "explanationEn": "Bloom's Taxonomy classifies learning objectives from Remembering up to Creating."
+            }
+          ],
+          "tipsSd": [
+            "پيداگوجي جي سوالن لاءِ شاگردن جي تشخيص ۽ ڪلاس روم مينيجمينٽ پڙهو.",
+            "روزانو 20 نوان انگريزي لفظ ۽ محاورا ياد ڪريو."
+          ],
+          "tipsEn": [
+            "Focus on formative vs. summative assessment concepts in Pedagogy.",
+            "Memorize 15–20 high-frequency English synonyms and idioms every day."
+          ]
+        },
+        {
+          "id": "teaching_jst",
+          "code": "JST",
+          "categoryId": "TEACHING",
+          "badge": "BPS-14",
+          "titleSd": "جونيئر اسڪول ٽيچر (JST)",
+          "titleEn": "Junior School Teacher (JST)",
+          "subtitleSd": "ڪلاسيڪل سنڌ تعليم کاتو پيٽرن",
+          "subtitleEn": "Classic Sindh Education Pattern",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 50,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "جي ايس ٽي (JST) امتحان بنيادي سائنس، انگريزي، سنڌي، رياضي ۽ سماجي اڀياس تي ٻڌل هوندو آهي، جتي گذريل پيپرن جي مشق تمام مفيد ثابت ٿئي ٿي.",
+          "overviewEn": "JST tests core teaching readiness across English, Sindhi/Urdu, Math, Science, and Social Studies, with strong overlap with classic Sindh Education past papers.",
+          "syllabus": [
+            {
+              "subjectId": "ENGLISH",
+              "nameSd": "انگريزي",
+              "nameEn": "English",
+              "weightagePercent": 20,
+              "topicsSd": "اسپيلنگ، گرامر، ٽينسز، لفظي ذخيرو",
+              "topicsEn": "Spelling, grammar, tenses & vocabulary"
+            },
+            {
+              "subjectId": "SINDHI",
+              "nameSd": "سنڌي / اردو",
+              "nameEn": "Sindhi / Urdu",
+              "weightagePercent": 20,
+              "topicsSd": "گرامر، شعر و شاعري، ادبي تاريخ",
+              "topicsEn": "Grammar, poetry & literary history"
+            },
+            {
+              "subjectId": "SCIENCE",
+              "nameSd": "سائنس",
+              "nameEn": "General Science",
+              "weightagePercent": 20,
+              "topicsSd": "حياتيات، ڪيميا، فزڪس (بنيادي)",
+              "topicsEn": "Basic Biology, Chemistry & Physics"
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "nameSd": "رياضي",
+              "nameEn": "Mathematics",
+              "weightagePercent": 20,
+              "topicsSd": "فيصد، اوسط، ڪسر، سادي الجبرا",
+              "topicsEn": "Percentages, averages, fractions & algebra"
+            },
+            {
+              "subjectId": "PAKISTAN_STUDIES",
+              "nameSd": "پاڪستان اسٽڊيز ۽ اسلاميات",
+              "nameEn": "Pakistan Studies & Islamiat",
+              "weightagePercent": 20,
+              "topicsSd": "سنڌ جا تاريخي مقام، پاڪستان جي آزادي، اسلامي تاريخ",
+              "topicsEn": "Sindh heritage, independence movement & Islamic history"
+            }
+          ],
+          "subjectNotes": [
+            {
+              "subjectId": "PAKISTAN_STUDIES",
+              "titleSd": "سنڌ ۽ پاڪستان اسٽڊيز مختصر نوٽس",
+              "titleEn": "Sindh & Pakistan Studies Quick Notes",
+              "summarySd": "موهن جو دڙو، راڻي ڪوٽ، قرارداد پاڪستان ۽ 1973 جو آئين.",
+              "summaryEn": "Indus Valley, Ranikot, Pakistan Resolution & 1973 Constitution."
+            }
+          ],
+          "pastPapers": [
+            { "year": "2020", "titleSd": "JST گذريل حل ٿيل پيپر", "titleEn": "JST Solved Past Paper", "questionCount": 100 },
+            { "year": "2018", "titleSd": "NTS JST ماڊل پيپر", "titleEn": "NTS JST Model Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "موهن جو دڙو سنڌ جي ڪهڙي ضلعي ۾ واقع آهي؟",
+              "questionEn": "Moen jo Daro is located in which district of Sindh?",
+              "optionsSd": ["حيدرآباد", "لاڙڪاڻو", "سکر", "ٺٽو"],
+              "optionsEn": ["Hyderabad", "Larkana", "Sukkur", "Thatta"],
+              "correctIndex": 1,
+              "explanationSd": "موهن جو دڙو لاڙڪاڻي ضلعي ۾ سنڌو درياھه جي ساڄي ڪپ تي واقع آهي.",
+              "explanationEn": "Moen jo Daro lies on the right bank of the Indus River in Larkana district."
+            }
+          ],
+          "tipsSd": [
+            "گذريل JST پيپرن مان بار بار پڇيل سوال الگ نوٽ ڪري دہرايو.",
+            "آساني سان ياد رکڻ لاءِ اهم تاريخون ۽ سائنسي يونٽ هڪ چارٽ تي لکو."
+          ],
+          "tipsEn": [
+            "Highlight repeated MCQs from 2018–2020 JST papers for rapid recall.",
+            "Create a one-page cheat sheet of important dates and SI units."
+          ]
+        },
+        {
+          "id": "teaching_hst",
+          "code": "HST",
+          "categoryId": "TEACHING",
+          "badge": "BPS-16",
+          "titleSd": "هاءِ اسڪول ٽيچر (HST)",
+          "titleEn": "High School Teacher (HST)",
+          "subtitleSd": "ميٽرڪ سطح • سائنس ۽ جنرل گروپ",
+          "subtitleEn": "Secondary Level • Science & General",
+          "durationMinutes": 100,
+          "totalMarks": 100,
+          "passingMarks": 50,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي (SPSC مطابق چيڪ ڪريو)",
+          "negativeMarkingEn": "Check official SPSC notice for negative marking",
+          "overviewSd": "ايڇ ايس ٽي (HST) سيڪنڊري اسڪولن (ڪلاس 9–10) لاءِ گريڊ 16 جو باوقار عهدو آهي. ان لاءِ بائيولاجي، ڪيميا، فزڪس، رياضي يا جنرل مضمونن تي مضبوط پڪڙ گهربل هوندي آهي.",
+          "overviewEn": "HST (BPS-16) teaches Grades 9–10 across Sindh secondary schools. It demands deeper mastery of STBB Matric Science (Biology/Chemistry/Physics) or General/Humanities subjects.",
+          "syllabus": [
+            {
+              "subjectId": "SCIENCE",
+              "nameSd": "سائنس (فزڪس، ڪيميا، بائيولاجي)",
+              "nameEn": "Science (Physics, Chem, Bio)",
+              "weightagePercent": 35,
+              "topicsSd": "STBB ڪلاس 9–10 جا مکيه باب، فارمولا ۽ ايڪويشنز",
+              "topicsEn": "STBB Grade 9–10 chapters, equations & numerical concepts"
+            },
+            {
+              "subjectId": "ENGLISH",
+              "nameSd": "انگريزي",
+              "nameEn": "English",
+              "weightagePercent": 20,
+              "topicsSd": "گرامر، کمپريهنشن، ايڊيمز، ايرر ڪريڪشن",
+              "topicsEn": "Grammar, comprehension, idioms & sentence analysis"
+            },
+            {
+              "subjectId": "MATHEMATICS",
+              "nameSd": "رياضي",
+              "nameEn": "Mathematics",
+              "weightagePercent": 15,
+              "topicsSd": "ميٽرڪ الجبرا، ٽرگنميٽري، ميٽرڪس ۽ جاميٽري",
+              "topicsEn": "Quadratic equations, trigonometry, matrices & geometry"
+            },
+            {
+              "subjectId": "GENERAL_KNOWLEDGE",
+              "nameSd": "جنرل نالج ۽ پاڪستان اسٽڊيز",
+              "nameEn": "GK & Pakistan Studies",
+              "weightagePercent": 15,
+              "topicsSd": "عالمي ادارا، تازيون خبرون، آئين ۽ جاگرافي",
+              "topicsEn": "UN/world bodies, current affairs, constitution & geography"
+            },
+            {
+              "subjectId": "SINDHI",
+              "nameSd": "مادري ٻولي ۽ اسلاميات",
+              "nameEn": "Mother Tongue & Islamiat",
+              "weightagePercent": 15,
+              "topicsSd": "سنڌي/اردو ادب، اسلامي تاريخ",
+              "topicsEn": "Sindhi/Urdu literature & Islamic heritage"
+            }
+          ],
+          "subjectNotes": [
+            {
+              "subjectId": "SCIENCE",
+              "titleSd": "ميٽرڪ فزڪس، ڪيميا ۽ بائيولاجي (9–10)",
+              "titleEn": "Matric Physics, Chemistry & Biology (9–10)",
+              "summarySd": "نيوٽن جا قانون، پيريئڊڪ ٽيبل، ڊي اين اي ۽ حياتياتي عمل.",
+              "summaryEn": "Newton's laws, periodic table, chemical bonding & genetics."
+            }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "SPSC HST سائنس ماڊل پيپر", "titleEn": "SPSC HST Science Model Paper", "questionCount": 100 },
+            { "year": "2023", "titleSd": "SPSC HST جنرل حل ٿيل پيپر", "titleEn": "SPSC HST General Solved Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "پاني (Water) جو pH قدر ڇا هوندو آهي؟",
+              "questionEn": "What is the pH value of pure neutral water?",
+              "optionsSd": ["5", "6", "7", "8"],
+              "optionsEn": ["5", "6", "7", "8"],
+              "correctIndex": 2,
+              "explanationSd": "خالص پاڻي نيٽرل هوندو آهي، تنهنڪري ان جو pH 7 هوندو آهي.",
+              "explanationEn": "Pure water is neutral at 25°C, giving it a pH value of 7."
+            }
+          ],
+          "tipsSd": [
+            "سائنس گروپ وارا اميدوار ڪلاس 9–10 جي فزڪس ۽ ڪيميا جا نيميورڪلز لازمي ڏسن.",
+            "SPSC جي تازي اشتهار مطابق منفي مارڪنگ جي پاليسي ضرور چيڪ ڪريو."
+          ],
+          "tipsEn": [
+            "Science candidates should drill Grade 9–10 numericals and chemical equations.",
+            "Verify the latest SPSC advertisement regarding negative marking rules."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STS",
+      "badge": "SIBA",
+      "titleSd": "STS / SIBA ٽيسٽنگ سروسز",
+      "titleEn": "STS / SIBA Testing Services",
+      "subtitleSd": "BPS 5–15 گريجوئيٽ، انٽرميڊئيٽ ۽ ميٽرڪ اسڪريننگ",
+      "subtitleEn": "BPS 5–15 Graduate, Intermediate & Matric Screening",
+      "defaultExpanded": false,
+      "tests": [
+        {
+          "id": "sts_bps5_15",
+          "code": "BPS 5–15",
+          "categoryId": "STS",
+          "badge": "SCREENING",
+          "titleSd": "STS BPS 5–15 اسڪريننگ ٽيسٽ",
+          "titleEn": "STS BPS 5–15 Screening Test",
+          "subtitleSd": "گريجوئيٽ، انٽرميڊئيٽ ۽ ميٽرڪ ڪيٽيگريون",
+          "subtitleEn": "Graduate, Intermediate & Matric Categories",
+          "durationMinutes": 100,
+          "totalMarks": 100,
+          "passingMarks": 40,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "سکر آءِ بي اي ٽيسٽنگ سروس (STS) پاران سنڌ حڪومت جي گريڊ 5 کان 15 تائين خالي اسامين لاءِ گڏيل اسڪريننگ ٽيسٽ ورتو وڃي ٿو.",
+          "overviewEn": "SIBA Testing Services (STS) conducts Sindh's centralized BPS 5–15 recruitment screening across Graduate, Intermediate, and Matric tiers.",
+          "syllabus": [
+            { "subjectId": "ENGLISH", "nameSd": "انگريزي", "nameEn": "English", "weightagePercent": 40, "topicsSd": "پيريگراف، گرامر، لفظي ذخيرو، اسپيلنگ", "topicsEn": "Reading comprehension, grammar, synonyms & spelling" },
+            { "subjectId": "MATHEMATICS", "nameSd": "رياضي", "nameEn": "Mathematics", "weightagePercent": 20, "topicsSd": "بنيادي حساب، فيصد، اوسط، نسبت، الجبرا", "topicsEn": "Arithmetic, percentages, averages, ratio & algebra" },
+            { "subjectId": "GENERAL_KNOWLEDGE", "nameSd": "جنرل نالج ۽ تازيون خبرون", "nameEn": "GK & Current Affairs", "weightagePercent": 20, "topicsSd": "پاڪستان، سنڌ، دنيا جا ملڪ ۽ راڄڌانيون", "topicsEn": "Pakistan, Sindh, capitals, organizations & current affairs" },
+            { "subjectId": "SCIENCE", "nameSd": "ايوري ڊي سائنس", "nameEn": "Everyday Science", "weightagePercent": 10, "topicsSd": "وٽامنز، سيارا، جسماني نظام، ايجادون", "topicsEn": "Vitamins, solar system, human body & inventions" },
+            { "subjectId": "COMPUTER", "nameSd": "ڪمپيوٽر بنيادي معلومات", "nameEn": "Basic Computer", "weightagePercent": 10, "topicsSd": "شارٽ ڪٽ ڪيز، ايم ايس ورڊ، ايڪسل، انٽرنيٽ", "topicsEn": "Shortcuts, MS Word/Excel, OS & internet" }
+          ],
+          "subjectNotes": [
+            { "subjectId": "ENGLISH", "titleSd": "STS انگريزي ريڊنگ ۽ گرامر گائيڊ", "titleEn": "STS English Reading & Grammar Guide", "summarySd": "40 مارڪس وارو سڀ کان اهم سيڪشن — روزانو پيريگراف جي مشق.", "summaryEn": "Highest weightage (40%) — daily comprehension & vocabulary practice." }
+          ],
+          "pastPapers": [
+            { "year": "2023", "titleSd": "STS Graduate حل ٿيل پيپر (مارننگ/ايوننگ)", "titleEn": "STS Graduate Solved Papers (2023)", "questionCount": 100 },
+            { "year": "2023", "titleSd": "STS Intermediate ماڊل پيپر", "titleEn": "STS Intermediate Solved Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "ڪمپيوٽر ۾ 'Copy' لاءِ ڪهڙي شارٽ ڪٽ ڪي استعمال ٿيندي آهي؟",
+              "questionEn": "Which shortcut key is used to copy selected text?",
+              "optionsSd": ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+              "optionsEn": ["Ctrl + V", "Ctrl + X", "Ctrl + C", "Ctrl + Z"],
+              "correctIndex": 2,
+              "explanationSd": "Ctrl + C ڪاپي لاءِ، Ctrl + V پيسٽ لاءِ ۽ Ctrl + X ڪٽ لاءِ استعمال ٿئي ٿي.",
+              "explanationEn": "Ctrl + C copies, Ctrl + V pastes, Ctrl + X cuts, and Ctrl + Z undoes."
+            }
+          ],
+          "tipsSd": [
+            "STS ۾ انگريزي جو حصو 40٪ هوندو آهي، تنهنڪري پيريگراف پڙهڻ جي رفتار وڌايو.",
+            "ڪمپيوٽر شارٽ ڪٽ ڪيز ۽ وٽامنز جا نالا ضرور ياد ڪريو."
+          ],
+          "tipsEn": [
+            "English carries 40% weightage in STS BPS 5–15 — prioritize comprehension speed.",
+            "Memorize MS Office shortcuts, capitals, currencies, and vitamins."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SPSC",
+      "badge": "CCE/PCS",
+      "titleSd": "SPSC (سنڌ پبلڪ سروس ڪميشن)",
+      "titleEn": "SPSC (Sindh Public Service Commission)",
+      "subtitleSd": "اسسٽنٽ، سي سي اي (CCE)، ليڪچرار ۽ آفيسر ڀرتي",
+      "subtitleEn": "Assistant, CCE, Lecturer & Officer Exams",
+      "defaultExpanded": false,
+      "tests": [
+        {
+          "id": "spsc_general",
+          "code": "SPSC",
+          "categoryId": "SPSC",
+          "badge": "BPS 16–17",
+          "titleSd": "SPSC اسڪريننگ ۽ CCE امتحان",
+          "titleEn": "SPSC Screening & CCE Exams",
+          "subtitleSd": "مڪمل نصاب، منفي مارڪنگ الرٽ ۽ گذريل پيپر",
+          "subtitleEn": "Full Syllabus, Marking Rules & Past Papers",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 50,
+          "negativeMarkingSd": "عام طور تي 0.25 منفي مارڪنگ (هر غلط جواب تي)",
+          "negativeMarkingEn": "Usually -0.25 negative marking per wrong answer",
+          "overviewSd": "SPSC سنڌ حڪومت جي اعليٰ گريڊ (16 کان 17+) اسامين جھڙوڪ اسسٽنٽ، اسسٽنٽ ڪمشنر (CCE)، انسپيڪٽر ۽ ليڪچرار لاءِ معياري مقابلي جا امتحان وٺندو آهي.",
+          "overviewEn": "SPSC conducts Sindh's premier competitive exams for Assistant, CCE (BPS-17), Inspector, Town Officer, and Lecturer roles with strict accuracy requirements.",
+          "syllabus": [
+            { "subjectId": "GENERAL_KNOWLEDGE", "nameSd": "جنرل نالج ۽ تازيون خبرون", "nameEn": "GK & Current Affairs", "weightagePercent": 30, "topicsSd": "عالمي ادارا، سرحدون، پاڪستان جا علائقائي معاملا", "topicsEn": "UN, OIC, regional diplomacy, geography & current affairs" },
+            { "subjectId": "ENGLISH", "nameSd": "انگريزي", "nameEn": "English", "weightagePercent": 20, "topicsSd": "اينٽونمز، سينونمز، پريپوزيشنز، اينالوجيز", "topicsEn": "Synonyms, antonyms, prepositions & analogies" },
+            { "subjectId": "PAKISTAN_STUDIES", "nameSd": "پاڪستان اسٽڊيز", "nameEn": "Pakistan Studies", "weightagePercent": 20, "topicsSd": "1857 کان 1973 تائين تاريخ، آئيني ترميمون", "topicsEn": "History (1857–1973), constitutions & foreign policy" },
+            { "subjectId": "ISLAMIAT", "nameSd": "اسلاميات", "nameEn": "Islamiat", "weightagePercent": 15, "topicsSd": "غزوات، قرآن جون سورتون، خلفاءِ راشدين", "topicsEn": "Ghazwat, Quranic facts, rightly-guided Caliphs" },
+            { "subjectId": "SCIENCE", "nameSd": "ايوري ڊي سائنس", "nameEn": "Everyday Science", "weightagePercent": 15, "topicsSd": "سائنسي دريافتون، بيماريون، ماحول ۽ خلا", "topicsEn": "Discoveries, diseases, space & environmental science" }
+          ],
+          "subjectNotes": [
+            { "subjectId": "PAKISTAN_STUDIES", "titleSd": "پاڪستان اسٽڊيز ٽائيم لائين (1857–2024)", "titleEn": "Pakistan Studies Timeline (1857–2024)", "summarySd": "SPSC ۾ بار بار ايندڙ اهم تاريخون ۽ آئيني سنگ ميل.", "summaryEn": "High-yield dates, acts, resolutions & constitutional amendments." }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "SPSC CCE اسڪريننگ حل ٿيل پيپر", "titleEn": "SPSC CCE Screening Solved Paper", "questionCount": 100 },
+            { "year": "2023", "titleSd": "SPSC اسسٽنٽ / ٽائون آفيسر پيپر", "titleEn": "SPSC Assistant / Town Officer Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "پاڪستان جو موجوده آئين ڪڏهن لاڳو ٿيو؟",
+              "questionEn": "When was the present Constitution of Pakistan enforced?",
+              "optionsSd": ["23 مارچ 1956", "8 جون 1962", "14 آگسٽ 1973", "11 سيپٽمبر 1948"],
+              "optionsEn": ["23 March 1956", "8 June 1962", "14 August 1973", "11 September 1948"],
+              "correctIndex": 2,
+              "explanationSd": "1973ع جو آئين 14 آگسٽ 1973 تي نافذ ٿيو.",
+              "explanationEn": "The Constitution of 1973 came into effect on 14 August 1973."
+            }
+          ],
+          "tipsSd": [
+            "SPSC ۾ منفي مارڪنگ هوندي آهي — اڻڄاتل سوالن تي اندازا نه لڳايو.",
+            "روزاني اخبار ۽ عالمي تنظيمن جا هيڊ ڪوارٽر ضرور پڙهو."
+          ],
+          "tipsEn": [
+            "Respect negative marking (-0.25) — skip blind guesses.",
+            "Revise UN agencies, headquarters, treaties, and constitutional amendments."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SINDH_POLICE",
+      "badge": "POLICE",
+      "titleSd": "سنڌ پوليس (Sindh Police)",
+      "titleEn": "Sindh Police",
+      "subtitleSd": "ڪانسٽيبل، ليڊي ڪانسٽيبل، هيڊ ڪانسٽيبل ۽ ASI",
+      "subtitleEn": "Constable, Lady Constable, Head Constable & ASI",
+      "defaultExpanded": false,
+      "tests": [
+        {
+          "id": "police_constable_asi",
+          "code": "SP-EXAM",
+          "categoryId": "SINDH_POLICE",
+          "badge": "BPS 7–11",
+          "titleSd": "سنڌ پوليس ڪانسٽيبل ۽ ASI ٽيسٽ",
+          "titleEn": "Sindh Police Constable & ASI Test",
+          "subtitleSd": "تحريري امتحان، IQ ۽ سنڌ جي تاريخ جو نصاب",
+          "subtitleEn": "Written Test, IQ & Sindh History Guide",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 40,
+          "negativeMarkingSd": "ڪا به منفي مارڪنگ ناهي",
+          "negativeMarkingEn": "No negative marking",
+          "overviewSd": "سنڌ پوليس ڀرتي لاءِ جسماني ٽيسٽ کان پوءِ تحريري امتحان ورتو ويندو آهي جنهن ۾ جنرل نالج، انگريزي، رياضي، پاڪستان اسٽڊيز ۽ IQ سوال شامل هوندا آهن.",
+          "overviewEn": "After physical screening, Sindh Police candidates take a written MCQ exam testing General Knowledge, English, Math, Islamiat, Pakistan Studies, and basic IQ.",
+          "syllabus": [
+            { "subjectId": "GENERAL_KNOWLEDGE", "nameSd": "جنرل نالج ۽ سنڌ", "nameEn": "GK & Sindh Studies", "weightagePercent": 25, "topicsSd": "سنڌ جا ضلعا، رينجز، پوليس جو ڍانچو، درياهه", "topicsEn": "Sindh districts, rivers, police ranks & national GK" },
+            { "subjectId": "ENGLISH", "nameSd": "انگريزي", "nameEn": "English", "weightagePercent": 20, "topicsSd": "گرامر، جملن جو ترجمو، لفظي معنيٰ", "topicsEn": "Basic grammar, translation & vocabulary" },
+            { "subjectId": "MATHEMATICS", "nameSd": "رياضي ۽ IQ", "nameEn": "Math & Basic IQ", "weightagePercent": 20, "topicsSd": "نمبر سيريز، فيصد، اوسط، سادي منطق", "topicsEn": "Number series, percentages, averages & logic" },
+            { "subjectId": "ISLAMIAT", "nameSd": "اسلاميات", "nameEn": "Islamiat", "weightagePercent": 20, "topicsSd": "نماز، روزو، حج، غزوات، نبي ڪريم ﷺ جي سيرت", "topicsEn": "Pillars of Islam, Seerah & basic Quranic facts" },
+            { "subjectId": "PAKISTAN_STUDIES", "nameSd": "پاڪستان اسٽڊيز", "nameEn": "Pakistan Studies", "weightagePercent": 15, "topicsSd": "قومي علامتون، سرحدون، پاڪستان جي تاريخ", "topicsEn": "National symbols, borders & independence history" }
+          ],
+          "subjectNotes": [
+            { "subjectId": "GENERAL_KNOWLEDGE", "titleSd": "سنڌ پوليس رينڪس ۽ ضلعي معلومات", "titleEn": "Sindh Police Ranks & District Facts", "summarySd": "IG کان ڪانسٽيبل تائين عهدن جي ترتيب ۽ اهم معلومات.", "summaryEn": "Rank hierarchy from Constable to Inspector General & key districts." }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "STS سنڌ پوليس ڪانسٽيبل حل ٿيل پيپر", "titleEn": "STS Sindh Police Constable Solved Paper", "questionCount": 100 },
+            { "year": "2022", "titleSd": "سنڌ پوليس ASI ماڊل پيپر", "titleEn": "Sindh Police ASI Model Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "پاڪستان جو قومي جانور ڪهڙو آهي؟",
+              "questionEn": "What is the national animal of Pakistan?",
+              "optionsSd": ["شينهن", "مارخور", "هرڻ", "چيتو"],
+              "optionsEn": ["Lion", "Markhor", "Deer", "Leopard"],
+              "correctIndex": 1,
+              "explanationSd": "مارخور پاڪستان جو قومي جانور آهي.",
+              "explanationEn": "The Markhor (screw-horned goat) is Pakistan's national animal."
+            }
+          ],
+          "tipsSd": [
+            "سيريز ۽ منطقي (IQ) سوالن لاءِ روزانو 15 منٽ مشق ڪريو.",
+            "قومي علامتون، سنڌ جا مشهور ماڳ ۽ اسلاميات جا بنيادي سوال پڪا ڪريو."
+          ],
+          "tipsEn": [
+            "Practice basic number series and verbal IQ for 15 minutes daily.",
+            "Solidify Pakistan's national symbols, Sindh geography, and Islamic history."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IBA_SUKKUR",
+      "badge": "ENTRY",
+      "titleSd": "IBA سکر (IBA Sukkur)",
+      "titleEn": "IBA Sukkur",
+      "subtitleSd": "داخلا ٽيسٽ، ٽيلنٽ هنٽ ۽ اسڪالرشپ پروگرام",
+      "subtitleEn": "Admission Entry, Talent Hunt & Scholarship Tests",
+      "defaultExpanded": false,
+      "tests": [
+        {
+          "id": "iba_sukkur_entry",
+          "code": "IBA-STH",
+          "categoryId": "IBA_SUKKUR",
+          "badge": "ADMISSION",
+          "titleSd": "IBA سکر داخلا ۽ ٽيلنٽ هنٽ ٽيسٽ",
+          "titleEn": "IBA Sukkur Entry & Talent Hunt Test",
+          "subtitleSd": "رياضي، انگريزي ۽ تجزياتي استدلال",
+          "subtitleEn": "Quantitative Math, English & Analytical Reasoning",
+          "durationMinutes": 120,
+          "totalMarks": 100,
+          "passingMarks": 50,
+          "negativeMarkingSd": "پروگرام مطابق منفي مارڪنگ ٿي سگهي ٿي",
+          "negativeMarkingEn": "Check admit card for program-specific negative marking",
+          "overviewSd": "سکر آءِ بي اي يونيورسٽي داخلا ۽ NTHP اسڪالرشپ ٽيسٽ رياضياتي تجزئي، انگريزي کمپريهنشن ۽ منطقي سوچ تي مرڪوز هوندو آهي.",
+          "overviewEn": "Sukkur IBA University entry and Talent Hunt exams emphasize fast quantitative problem solving, strong English comprehension, and analytical reasoning.",
+          "syllabus": [
+            { "subjectId": "MATHEMATICS", "nameSd": "ڪوانٽيٽيٽيو رياضي", "nameEn": "Quantitative Mathematics", "weightagePercent": 45, "topicsSd": "الجبرا، ورڊ پرابلمز، فيصد، پروبيبيلٽي، جاميٽري", "topicsEn": "Algebra, word problems, ratios, probability & geometry" },
+            { "subjectId": "ENGLISH", "nameSd": "انگريزي کمپريهنشن", "nameEn": "English & Vocabulary", "weightagePercent": 40, "topicsSd": "ريڊنگ پيسيجز، سينٽينس ڪمپليشن، گرامر", "topicsEn": "Reading passages, sentence completion & grammar" },
+            { "subjectId": "COMPUTER", "nameSd": "ايناليٽيڪل / لاجڪ", "nameEn": "Analytical & IQ", "weightagePercent": 15, "topicsSd": "پزل، پيٽرن، ڊيٽا انٽرپريٽيشن", "topicsEn": "Puzzles, patterns & data interpretation" }
+          ],
+          "subjectNotes": [
+            { "subjectId": "MATHEMATICS", "titleSd": "IBA رياضي ورڊ پرابلم شارٽ ڪٽس", "titleEn": "IBA Math Word Problem Shortcuts", "summarySd": "تيز حساب لاءِ اوسط، اسپيڊ ۽ ٽائيم جا آسان طريقا.", "summaryEn": "Fast tricks for distance-time, mixtures, work rate & ratios." }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "Sukkur IBA داخلا ماڊل پيپر", "titleEn": "Sukkur IBA Admission Model Paper", "questionCount": 100 },
+            { "year": "2023", "titleSd": "IBA NTHP اسڪالرشپ حل ٿيل پيپر", "titleEn": "IBA NTHP Sample Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "هڪ گاڏي 60 ڪلوميٽر/ڪلاڪ جي رفتار سان 2.5 ڪلاڪن ۾ ڪيترو فاصلو طئي ڪندي؟",
+              "questionEn": "A car traveling at 60 km/h covers how much distance in 2.5 hours?",
+              "optionsSd": ["120 km", "140 km", "150 km", "160 km"],
+              "optionsEn": ["120 km", "140 km", "150 km", "160 km"],
+              "correctIndex": 2,
+              "explanationSd": "فاصلو = رفتار × وقت = 60 × 2.5 = 150 ڪلوميٽر.",
+              "explanationEn": "Distance = Speed × Time = 60 × 2.5 = 150 km."
+            }
+          ],
+          "tipsSd": [
+            "ڪيلڪوليٽر کانسواءِ جلدي ضرب، ونڊ ۽ فيصد حل ڪرڻ جي مشق ڪريو.",
+            "هر ڏينهن گهٽ ۾ گهٽ ٻه انگريزي ريڊنگ پيريگراف حل ڪريو."
+          ],
+          "tipsEn": [
+            "Train mental math without a calculator for fractions, ratios, and percentages.",
+            "Time yourself on two English reading comprehension passages daily."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OTHER_GOVT",
+      "badge": "GOVT",
+      "titleSd": "ٻيا سرڪاري امتحان (Other Govt Jobs)",
+      "titleEn": "Other Government Jobs",
+      "subtitleSd": "FPSC، روينيو، ايڪسائيز، صحت ۽ وفاقي کاتا",
+      "subtitleEn": "FPSC, Revenue, Excise, Health & Federal Jobs",
+      "defaultExpanded": false,
+      "tests": [
+        {
+          "id": "other_govt_screening",
+          "code": "GOVT-ALL",
+          "categoryId": "OTHER_GOVT",
+          "badge": "FEDERAL & SINDH",
+          "titleSd": "ٻيا سرڪاري کاتن جا امتحان (FPSC/NTS)",
+          "titleEn": "Other Govt Exams (FPSC / NTS / OTS)",
+          "subtitleSd": "ڪلارڪ، پٽواري، انسپيڪٽر، ڊيٽا انٽري آپريٽر",
+          "subtitleEn": "Clerk, Patwari, Inspector & Data Entry Roles",
+          "durationMinutes": 90,
+          "totalMarks": 100,
+          "passingMarks": 40,
+          "negativeMarkingSd": "کاتي جي اشتهار مطابق لاڳو",
+          "negativeMarkingEn": "Varies by recruiting body advertisement",
+          "overviewSd": "وفاقي ۽ صوبائي سرڪاري کاتن جھڙوڪ FPSC، ايڪسائيز اينڊ ٽيڪسيشن، روينيو (مختيارڪار/پٽواري) ۽ ڊيٽا انٽري آپريٽر جي گڏيل اسڪريننگ تياري.",
+          "overviewEn": "Unified preparation guide for Federal and Provincial exams including FPSC, Excise & Taxation, Revenue (Patwari/Tapedar), and Data Entry Operator posts.",
+          "syllabus": [
+            { "subjectId": "GENERAL_KNOWLEDGE", "nameSd": "جنرل نالج", "nameEn": "General Knowledge", "weightagePercent": 25, "topicsSd": "عالمي ادارا، جاگرافي، کرنسيون، راڄڌانيون", "topicsEn": "World organizations, geography, currencies & capitals" },
+            { "subjectId": "ENGLISH", "nameSd": "انگريزي", "nameEn": "English", "weightagePercent": 20, "topicsSd": "گرامر، لفظي ذخيرو، ترجمو", "topicsEn": "Grammar, vocabulary & sentence usage" },
+            { "subjectId": "COMPUTER", "nameSd": "ڪمپيوٽر ۽ آفيس", "nameEn": "Computer & MS Office", "weightagePercent": 20, "topicsSd": "ورڊ، ايڪسل، پاورپوائنٽ، ٽائيپنگ، نيٽ ورڪنگ", "topicsEn": "MS Word, Excel, PowerPoint & networking basics" },
+            { "subjectId": "PAKISTAN_STUDIES", "nameSd": "پاڪستان اسٽڊيز", "nameEn": "Pakistan Studies", "weightagePercent": 20, "topicsSd": "آئين، درياهه، ڊيم، صنعتون، تاريخ", "topicsEn": "Constitution, rivers, dams, economy & history" },
+            { "subjectId": "ISLAMIAT", "nameSd": "اسلاميات", "nameEn": "Islamiat", "weightagePercent": 15, "topicsSd": "اسلامي تاريخ ۽ بنيادي معلومات", "topicsEn": "Islamic history & core principles" }
+          ],
+          "subjectNotes": [
+            { "subjectId": "COMPUTER", "titleSd": "ايم ايس آفيس ۽ ٽائيپنگ هينڊ بڪ", "titleEn": "MS Office & Typing Handbook", "summarySd": "شارٽ ڪٽ ڪيز، ايڪسل فارمولا ۽ بنيادي هارڊويئر.", "summaryEn": "Excel formulas, shortcut keys & core computer concepts." }
+          ],
+          "pastPapers": [
+            { "year": "2024", "titleSd": "FPSC اسسٽنٽ / LDC ماڊل پيپر", "titleEn": "FPSC Assistant / LDC Model Paper", "questionCount": 100 },
+            { "year": "2023", "titleSd": "ايڪسائيز ۽ روينيو حل ٿيل پيپر", "titleEn": "Excise & Revenue Solved Paper", "questionCount": 100 }
+          ],
+          "solvedMcqs": [
+            {
+              "questionSd": "ايڪسل (MS Excel) ۾ هر فارمولا ڪهڙي علامت سان شروع ٿيندو آهي؟",
+              "questionEn": "Every formula in MS Excel begins with which symbol?",
+              "optionsSd": ["#", "=", "@", "$"],
+              "optionsEn": ["#", "=", "@", "$"],
+              "correctIndex": 1,
+              "explanationSd": "MS Excel ۾ حساب ڪتاب وارو هر فارمولا '=' سان شروع ٿيندو آهي.",
+              "explanationEn": "In MS Excel, all formulas must begin with the equals sign '='."
+            }
+          ],
+          "tipsSd": [
+            "ڪلارڪ ۽ DEO پوسٽن لاءِ MS Excel فارمولا ۽ انگريزي ٽائيپنگ جي مشق ڪريو.",
+            "هر هفتي هڪ مڪمل Mock Test ڏئي پنهنجي اوسط چيڪ ڪريو."
+          ],
+          "tipsEn": [
+            "For Clerk and DEO roles, sharpen MS Excel formulas and typing speed.",
+            "Take one full timed Mock Test weekly to track your readiness percentage."
+          ]
+        }
+      ]
+    }
+  ]
+}

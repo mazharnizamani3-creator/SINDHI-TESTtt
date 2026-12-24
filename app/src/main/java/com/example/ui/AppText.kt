@@ -4,7 +4,7 @@ import com.example.data.AppLanguage
 
 object AppText {
     fun appName(lang: AppLanguage) =
-        if (lang == AppLanguage.SINDHI) "سنڌ ٽيسٽ تياري" else "Sindh Test Tayari"
+        if (lang == AppLanguage.SINDHI) "سنڌ ٽيسٽ تياري" else "Sindh Test Preparation"
 
     fun tagline(lang: AppLanguage) = "Learn • Practice • Succeed"
 
@@ -45,9 +45,12 @@ object AppText {
     fun examCategories(lang: AppLanguage) =
         if (lang == AppLanguage.SINDHI) "امتحان جون ڪيٽيگوريون" else "Exam Categories"
 
-    // Bottom Navigation
+    // Bottom Navigation (5 tabs: Home, Tests, Library, Practice, Profile)
     fun navHome(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "هوم" else "Home"
+    fun navTests(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "ٽيسٽس" else "Tests"
+    fun navLibrary(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "لائبريري" else "Library"
     fun navPractice(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "مشق" else "Practice"
+    fun navProfile(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "پروفائيل" else "Profile"
     fun navResults(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "نتيجا" else "Results"
     fun navSettings(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "سيٽنگز" else "Settings"
 
@@ -205,4 +208,28 @@ object AppText {
         if (lang == AppLanguage.SINDHI) "ھي فيچر جلد اچي رھيو آهي! (Coming Soon)" else "This feature is coming soon!"
     fun notifyMe(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "اطلاع ڏيو" else "Notify Me"
     fun notifyMeActive(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) "اطلاع محفوظ ✓" else "Notified ✓"
+
+    // Phase 1 Home Upgrades
+    fun searchPlaceholder(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "مضمون، باب، ليڪچر يا سوال ڳوليو..." else "Search subjects, notes, lectures..."
+    fun todaysFocusTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "اڄ جو امتحاني فوڪس" else "Today's Exam Focus"
+    fun continueLearningTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "پڙهائي جاري رکو" else "Continue Learning"
+    fun mcqsAttemptedLabel(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "حل ڪيل سوال" else "MCQs Done"
+    fun accuracyLabel(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "صحيح شرح" else "Accuracy"
+    fun streakLabel(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "مسلسل ڏينهن" else "Streak"
+    fun dailyQuizTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "روزانو ڪوئز" else "Daily Quiz"
+    fun dailyQuizSubtitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "10 تيز سوال" else "10 Quick MCQs"
+    fun wordOfDayTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "اڄ جو لفظ" else "Word of the Day"
+    fun discoverSindhTitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "سنڌ سڃاڻو" else "Discover Sindh"
+    fun discoverSindhSubtitle(lang: AppLanguage) =
+        if (lang == AppLanguage.SINDHI) "تاريخ ۽ ثقافت" else "Heritage & Culture"
 }

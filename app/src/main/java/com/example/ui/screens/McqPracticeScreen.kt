@@ -36,6 +36,22 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -98,6 +114,7 @@ fun McqPracticeScreen(
     onExitConfirmed: () -> Unit
 ) {
     var showExitDialog by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
 
     BackHandler {
         showExitDialog = true
@@ -134,6 +151,16 @@ fun McqPracticeScreen(
             val answered = selectedIndex != null
             val letters = listOf("A", "B", "C", "D")
 
+            val shakeX = remember(question.id) { Animatable(0f) }
+            LaunchedEffect(selectedIndex) {
+                if (selectedIndex != null && selectedIndex != question.correctIndex) {
+                    val offsets = listOf(-18f, 18f, -14f, 14f, -8f, 8f, 0f)
+                    offsets.forEach { target ->
+                        shakeX.animateTo(target, animationSpec = tween(42))
+                    }
+                }
+            }
+
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -144,7 +171,7 @@ fun McqPracticeScreen(
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Progress & Timer Row (matching screenshot: Q. 1 / 50  [bar]  00:19:42)
+                // Progress & Overall Timer Row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -185,6 +212,83 @@ fun McqPracticeScreen(
                                     MaterialTheme.colorScheme.onBackground
                                 }
                             )
+                        )
+                    }
+                }
+
+                // Strict 15-second Per-Question Countdown Bar (turns red + pulses at <= 5s)
+                if (quizState.perQuestionTimerEnabled) {
+                    val secsLeft = quizState.perQuestionSecondsLeft.coerceIn(0, 15)
+                    val isUrgent = secsLeft <= 5 && !answered
+                    val pulseTransition = rememberInfiniteTransition(label = "timer_pulse")
+                    val pulseAlpha by pulseTransition.animateFloat(
+                        initialValue = 1f,
+                        targetValue = if (isUrgent) 0.45f else 1f,
+                        animationSpec = infiniteRepeatable(
+                            animation = tween(360, easing = FastOutSlowInEasing),
+                            repeatMode = RepeatMode.Reverse
+                        ),
+                        label = "pulse_alpha"
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .graphicsLayer { alpha = pulseAlpha }
+                            .testTag("per_question_timer_bar"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isUrgent) WrongRed else EmeraldPrimary
+                        ) {
+                            Text(
+                                text = "${secsLeft}s",
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = Color.White,
+                                    fontWeight = FontWeight.ExtraBold
+                                ),
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { secsLeft / 15f },
+                            color = if (isUrgent) WrongRed else GoldAccent,
+                            trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                            strokeCap = StrokeCap.Round,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                        )
+                        if (quizState.negativeMarkingEnabled) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = WrongRed.copy(alpha = 0.14f)
+                            ) {
+                                Text(
+                                    text = "-0.25",
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = WrongRed,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                    }
+                } else if (quizState.negativeMarkingEnabled) {
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = WrongRed.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "منفي مارڪنگ فعال (-0.25)" else "Negative Marking ON (-0.25 per wrong)",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = WrongRed,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                         )
                     }
                 }
@@ -231,11 +335,17 @@ fun McqPracticeScreen(
                     }
                 }
 
-                // Options A, B, C, D
+                // Options A, B, C, D with haptics, pop glow (correct) & horizontal shake (wrong)
                 val options = question.options(language)
                 options.forEachIndexed { idx, optionText ->
                     val isCorrectOption = idx == question.correctIndex
                     val isSelected = selectedIndex == idx
+                    val popScale by animateFloatAsState(
+                        targetValue = if (answered && isCorrectOption) 1.025f else 1f,
+                        animationSpec = spring(dampingRatio = 0.5f, stiffness = 420f),
+                        label = "option_pop_$idx"
+                    )
+                    val offsetX = if (answered && isSelected && !isCorrectOption) shakeX.value else 0f
 
                     val borderColor = when {
                         !answered -> MaterialTheme.colorScheme.outline.copy(alpha = 0.85f)
@@ -259,16 +369,33 @@ fun McqPracticeScreen(
                     }
 
                     Surface(
-                        onClick = { onSelectOption(idx) },
+                        onClick = {
+                            if (!answered) {
+                                haptics.performHapticFeedback(
+                                    if (idx == question.correctIndex) {
+                                        HapticFeedbackType.TextHandleMove
+                                    } else {
+                                        HapticFeedbackType.LongPress
+                                    }
+                                )
+                                onSelectOption(idx)
+                            }
+                        },
                         shape = RoundedCornerShape(26.dp),
                         color = bgColor,
+                        shadowElevation = if (answered && isCorrectOption) 6.dp else 0.dp,
                         border = BorderStroke(
-                            width = if (answered && (isCorrectOption || isSelected)) 2.dp else 1.2.dp,
+                            width = if (answered && (isCorrectOption || isSelected)) 2.2.dp else 1.2.dp,
                             color = borderColor
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(58.dp)
+                            .offset { IntOffset(offsetX.roundToInt(), 0) }
+                            .graphicsLayer {
+                                scaleX = popScale
+                                scaleY = popScale
+                            }
                             .testTag("option_$idx")
                     ) {
                         Row(

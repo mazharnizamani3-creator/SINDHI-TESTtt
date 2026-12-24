@@ -1,0 +1,1296 @@
+package com.example.ui.screens
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.Assignment
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.LocalPolice
+import androidx.compose.material.icons.filled.Mosque
+import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.data.AppLanguage
+import com.example.data.ExamCategoryId
+import com.example.data.ExamCategoryItem
+import com.example.data.ExamTestItem
+import com.example.data.TestsCatalogUiState
+import com.example.ui.AppText
+import com.example.ui.components.AjrakAccentStrip
+import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.theme.AccentEnglish
+import com.example.ui.theme.AccentNavy
+import com.example.ui.theme.AccentOrange
+import com.example.ui.theme.EmeraldBright
+import com.example.ui.theme.EmeraldDark
+import com.example.ui.theme.EmeraldMid
+import com.example.ui.theme.EmeraldPrimary
+import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.GoldBright
+import com.example.ui.theme.GoldDeep
+
+@Composable
+fun TestsHubScreen(
+    language: AppLanguage,
+    pastPapersCount: Int,
+    catalogState: TestsCatalogUiState,
+    onRefreshCatalog: () -> Unit,
+    onOpenTestDetail: (ExamTestItem) -> Unit,
+    onStartDailyQuiz: () -> Unit,
+    onOpenMockTest: () -> Unit,
+    onOpenPastPapers: () -> Unit,
+    onOpenAiGenerator: () -> Unit,
+    onOpenCategory: (ExamCategoryId) -> Unit
+) {
+    var searchQuery by remember { mutableStateOf("") }
+    val expandedMap = remember(catalogState.bundle.categories) {
+        mutableStateMapOf<String, Boolean>().apply {
+            catalogState.bundle.categories.forEach { cat ->
+                put(cat.id, cat.defaultExpanded)
+            }
+        }
+    }
+
+    val filteredCategories = remember(catalogState.bundle.categories, searchQuery) {
+        val q = searchQuery.trim().lowercase()
+        if (q.isEmpty()) {
+            catalogState.bundle.categories
+        } else {
+            catalogState.bundle.categories.mapNotNull { cat ->
+                val catMatches = cat.titleEn.lowercase().contains(q) ||
+                    cat.titleSd.contains(q) ||
+                    cat.subtitleEn.lowercase().contains(q) ||
+                    cat.subtitleSd.contains(q)
+                val matchingTests = cat.tests.filter { t ->
+                    t.code.lowercase().contains(q) ||
+                        t.titleEn.lowercase().contains(q) ||
+                        t.titleSd.contains(q) ||
+                        t.subtitleEn.lowercase().contains(q)
+                }
+                when {
+                    catMatches -> cat
+                    matchingTests.isNotEmpty() -> cat.copy(tests = matchingTests)
+                    else -> null
+                }
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .testTag("tests_hub_screen")
+    ) {
+        EmeraldHeaderBar(
+            title = if (language == AppLanguage.SINDHI) "امتحانن ۽ ٽيسٽن جو مرڪز" else "Exams & Tests Hub",
+            trailingContent = {
+                IconButton(
+                    onClick = onRefreshCatalog,
+                    enabled = !catalogState.isSyncing,
+                    modifier = Modifier.testTag("tests_sync_refresh_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Refresh,
+                        contentDescription = if (language == AppLanguage.SINDHI) "اپڊيٽ ڪريو" else "Sync Tests",
+                        tint = GoldBright
+                    )
+                }
+            }
+        )
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 680.dp)
+                .align(Alignment.CenterHorizontally),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Sync status chip + search bar
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SyncStatusStrip(
+                        language = language,
+                        isSyncing = catalogState.isSyncing,
+                        isSyncedRemote = catalogState.isSyncedRemote,
+                        updatedAt = catalogState.bundle.updatedAt
+                    )
+
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("tests_search_input"),
+                        placeholder = {
+                            Text(
+                                text = if (language == AppLanguage.SINDHI) {
+                                    "PST، JEST، SPSC يا پوليس ڳوليو..."
+                                } else {
+                                    "Search PST, JEST, EST, SPSC, Sindh Police..."
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = null,
+                                tint = EmeraldPrimary
+                            )
+                        },
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(onClick = { searchQuery = "" }) {
+                                    Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = EmeraldPrimary,
+                            unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                        )
+                    )
+                }
+            }
+
+            // Quick Actions (Phase 1 preserved)
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    HubActionTile(
+                        title = AppText.dailyQuizTitle(language),
+                        subtitle = AppText.dailyQuizSubtitle(language),
+                        icon = Icons.Filled.Timer,
+                        accent = EmeraldPrimary,
+                        onClick = onStartDailyQuiz,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("tests_daily_quiz_card")
+                    )
+                    HubActionTile(
+                        title = AppText.mockTestsTitle(language),
+                        subtitle = AppText.mockTestsSubtitle(language),
+                        icon = Icons.Filled.Assignment,
+                        accent = EmeraldBright,
+                        onClick = onOpenMockTest,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("tests_mock_card")
+                    )
+                }
+            }
+
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    CompactQuickBanner(
+                        title = AppText.pastPapersTitle(language),
+                        subtitle = "$pastPapersCount+ ${if (language == AppLanguage.SINDHI) "پيپرز" else "Papers"}",
+                        icon = Icons.Filled.Description,
+                        accent = GoldDeep,
+                        onClick = onOpenPastPapers,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("tests_past_papers_card")
+                    )
+                    CompactQuickBanner(
+                        title = AppText.aiGeneratorTitle(language),
+                        subtitle = if (language == AppLanguage.SINDHI) "AI نوان MCQs" else "AI MCQs",
+                        icon = Icons.Filled.AutoAwesome,
+                        accent = EmeraldPrimary,
+                        isHighlight = true,
+                        onClick = onOpenAiGenerator,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("tests_ai_generator_card")
+                    )
+                }
+            }
+
+            // Section Title
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) {
+                            "مکيه امتحانن جون ڪيٽيگريون (6)"
+                        } else {
+                            "Main Examination Categories (6)"
+                        },
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = GoldAccent.copy(alpha = 0.18f),
+                        border = BorderStroke(0.8.dp, GoldAccent.copy(alpha = 0.65f))
+                    ) {
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "تفصيل لاءِ ٽيپ ڪريو" else "Tap for syllabus",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 10.sp
+                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+
+            // Shimmer skeleton while actively syncing remote JSON
+            if (catalogState.isSyncing && catalogState.bundle.categories.isEmpty()) {
+                items(3) {
+                    ShimmerCategorySkeletonCard()
+                }
+            } else if (catalogState.isSyncing) {
+                item {
+                    ShimmerSyncBar()
+                }
+            }
+
+            // 6 Main Expandable Categories
+            items(
+                items = filteredCategories,
+                key = { it.id }
+            ) { category ->
+                val isExpanded = if (searchQuery.isNotBlank()) true else (expandedMap[category.id] ?: category.defaultExpanded)
+                ExpandableExamCategoryCard(
+                    category = category,
+                    language = language,
+                    isExpanded = isExpanded,
+                    onToggleExpand = {
+                        expandedMap[category.id] = !(expandedMap[category.id] ?: category.defaultExpanded)
+                    },
+                    onOpenTestDetail = onOpenTestDetail,
+                    onQuickPractice = {
+                        onOpenCategory(category.resolveCategoryId())
+                    }
+                )
+            }
+
+            if (!catalogState.isSyncing && filteredCategories.isEmpty()) {
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(36.dp)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = if (language == AppLanguage.SINDHI) {
+                                    "ڪو به امتحان يا ٽيسٽ نه مليو"
+                                } else {
+                                    "No matching exams or tests found"
+                                },
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+                    }
+                }
+            }
+
+            item { Spacer(modifier = Modifier.height(24.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun SyncStatusStrip(
+    language: AppLanguage,
+    isSyncing: Boolean,
+    isSyncedRemote: Boolean,
+    updatedAt: String
+) {
+    val bgColor = when {
+        isSyncing -> GoldAccent.copy(alpha = 0.16f)
+        isSyncedRemote -> EmeraldBright.copy(alpha = 0.14f)
+        else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
+    }
+    val fgColor = when {
+        isSyncing -> GoldDeep
+        isSyncedRemote -> EmeraldPrimary
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val icon = when {
+        isSyncing -> Icons.Filled.Refresh
+        isSyncedRemote -> Icons.Filled.CloudDone
+        else -> Icons.Filled.CloudOff
+    }
+    val label = when {
+        isSyncing -> if (language == AppLanguage.SINDHI) "GitHub تان اپڊيٽ چيڪ ٿي رهيو آهي..." else "Syncing latest tests from GitHub..."
+        isSyncedRemote -> if (language == AppLanguage.SINDHI) "آن لائين سنڪ ٿيل • $updatedAt" else "Live synced • Updated $updatedAt"
+        else -> if (language == AppLanguage.SINDHI) "آف لائين ريڊي (لوڪل tests.json)" else "Offline ready • Local tests.json"
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = bgColor,
+        border = BorderStroke(0.8.dp, fgColor.copy(alpha = 0.35f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = fgColor,
+                modifier = Modifier.size(16.dp)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = fgColor,
+                    fontWeight = FontWeight.SemiBold
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExpandableExamCategoryCard(
+    category: ExamCategoryItem,
+    language: AppLanguage,
+    isExpanded: Boolean,
+    onToggleExpand: () -> Unit,
+    onOpenTestDetail: (ExamTestItem) -> Unit,
+    onQuickPractice: () -> Unit
+) {
+    val categoryEnum = category.resolveCategoryId()
+    val (icon, tint) = hubCategoryVisual(categoryEnum)
+    val arrowRotation by animateFloatAsState(
+        targetValue = if (isExpanded) 180f else 0f,
+        animationSpec = tween(durationMillis = 220, easing = FastOutSlowInEasing),
+        label = "expand_arrow"
+    )
+    val isTeachingCategory = category.id.equals("TEACHING", ignoreCase = true)
+
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(
+            width = if (isExpanded) 1.3.dp else 1.dp,
+            color = if (isExpanded) GoldAccent.copy(alpha = 0.85f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isExpanded) 3.dp else 1.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("exam_category_card_${category.id.lowercase()}")
+    ) {
+        Column {
+            if (isExpanded) {
+                AjrakAccentStrip(height = 3.5.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
+            }
+            // Category Header Row
+            val headerInteraction = remember { MutableInteractionSource() }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = headerInteraction,
+                        indication = ripple(bounded = true),
+                        onClick = onToggleExpand
+                    )
+                    .padding(horizontal = 16.dp, vertical = 14.dp)
+                    .testTag("exam_category_toggle_${category.id.lowercase()}"),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            if (isTeachingCategory) {
+                                Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary))
+                            } else {
+                                Brush.linearGradient(listOf(tint.copy(alpha = 0.16f), tint.copy(alpha = 0.08f)))
+                            }
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = category.title(language),
+                        tint = if (isTeachingCategory) GoldBright else tint,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = category.title(language),
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        if (category.badge.isNotBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = if (isTeachingCategory) GoldAccent.copy(alpha = 0.22f) else EmeraldPrimary.copy(alpha = 0.10f)
+                            ) {
+                                Text(
+                                    text = category.badge,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = if (isTeachingCategory) EmeraldDark else EmeraldPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 9.5.sp
+                                    ),
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = category.subtitle(language),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Filled.ExpandMore,
+                    contentDescription = if (isExpanded) "Collapse" else "Expand",
+                    tint = EmeraldPrimary,
+                    modifier = Modifier
+                        .size(26.dp)
+                        .rotate(arrowRotation)
+                )
+            }
+
+            // Expandable Body
+            AnimatedVisibility(
+                visible = isExpanded,
+                enter = expandVertically(tween(240)) + fadeIn(tween(200)),
+                exit = shrinkVertically(tween(200)) + fadeOut(tween(150))
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 14.dp, end = 14.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    if (isTeachingCategory && category.tests.size > 1) {
+                        // Clean 2-column grid of the 5 Teaching Test cards (PST, JEST, EST, JST, HST)
+                        val rows = category.tests.chunked(2)
+                        rows.forEach { rowItems ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                rowItems.forEach { test ->
+                                    TeachingTestGridCard(
+                                        test = test,
+                                        language = language,
+                                        onClick = { onOpenTestDetail(test) },
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                if (rowItems.size == 1) {
+                                    // Balanced partner card on the 5th test (HST) -> Quick Teaching Quiz
+                                    QuickPracticeGridCard(
+                                        language = language,
+                                        onClick = onQuickPractice,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        // Sub-test rows for STS, SPSC, Sindh Police, IBA Sukkur, Other Govt Jobs
+                        category.tests.forEach { test ->
+                            ExamSubTestCard(
+                                test = test,
+                                language = language,
+                                onOpenDetail = { onOpenTestDetail(test) },
+                                onQuickPractice = onQuickPractice
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TeachingTestGridCard(
+    test: ExamTestItem,
+    language: AppLanguage,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = 500f),
+        label = "press_scale"
+    )
+
+    Surface(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(16.dp),
+        color = EmeraldPrimary.copy(alpha = 0.06f),
+        border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.30f)),
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .testTag("teaching_test_card_${test.code.lowercase()}")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = EmeraldPrimary
+                ) {
+                    Text(
+                        text = test.code,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = GoldBright,
+                            fontWeight = FontWeight.ExtraBold
+                        ),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                if (test.badge.isNotBlank()) {
+                    Text(
+                        text = test.badge,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = GoldDeep,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp
+                        )
+                    )
+                }
+            }
+            Text(
+                text = test.title(language),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                minLines = 2
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "${test.totalMarks} ${if (language == AppLanguage.SINDHI) "مارڪس" else "Marks"} • ${test.durationMinutes}m",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 10.5.sp
+                    )
+                )
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = EmeraldPrimary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuickPracticeGridCard(
+    language: AppLanguage,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = 500f),
+        label = "press_scale_quick"
+    )
+
+    Surface(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(16.dp),
+        color = Color.Transparent,
+        border = BorderStroke(1.1.dp, GoldAccent),
+        modifier = modifier
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .testTag("teaching_quick_practice_card")
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(CircleShape)
+                    .background(GoldAccent.copy(alpha = 0.25f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Timer,
+                    contentDescription = null,
+                    tint = GoldBright,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Text(
+                text = if (language == AppLanguage.SINDHI) "فوري تدريسي ڪوئز" else "Teaching Practice Quiz",
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = GoldBright,
+                    fontWeight = FontWeight.Bold
+                ),
+                maxLines = 2,
+                minLines = 2
+            )
+            Text(
+                text = if (language == AppLanguage.SINDHI) "مکس MCQs شروع ڪريو" else "Start mixed MCQs →",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = Color.White.copy(alpha = 0.90f),
+                    fontSize = 10.5.sp
+                )
+            )
+        }
+    }
+}
+
+@Composable
+private fun ExamSubTestCard(
+    test: ExamTestItem,
+    language: AppLanguage,
+    onOpenDetail: () -> Unit,
+    onQuickPractice: () -> Unit
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.97f else 1f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = 500f),
+        label = "press_scale_sub"
+    )
+
+    Surface(
+        onClick = onOpenDetail,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.22f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .testTag("exam_test_item_${test.id}")
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = EmeraldPrimary
+                ) {
+                    Text(
+                        text = test.code,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = GoldBright,
+                            fontWeight = FontWeight.ExtraBold
+                        ),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = test.title(language),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = "${test.totalMarks} Marks • ${test.durationMinutes} min • Pass ${test.passingMarks}%",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = EmeraldPrimary
+                )
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Surface(
+                    onClick = onOpenDetail,
+                    shape = RoundedCornerShape(10.dp),
+                    color = EmeraldPrimary,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) "نصاب ۽ تفصيل" else "Syllabus & Guide",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Surface(
+                    onClick = onQuickPractice,
+                    shape = RoundedCornerShape(10.dp),
+                    color = GoldAccent.copy(alpha = 0.22f),
+                    border = BorderStroke(1.dp, GoldAccent),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) "مشق شروع ڪريو" else "Practice MCQs",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = EmeraldDark,
+                            fontWeight = FontWeight.Bold
+                        ),
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ShimmerSyncBar() {
+    val brush = rememberShimmerBrush()
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(6.dp)
+            .clip(RoundedCornerShape(99.dp))
+            .background(brush)
+    )
+}
+
+@Composable
+private fun ShimmerCategorySkeletonCard() {
+    val brush = rememberShimmerBrush()
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(brush)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.62f)
+                            .height(14.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(brush)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.85f)
+                            .height(11.dp)
+                            .clip(RoundedCornerShape(6.dp))
+                            .background(brush)
+                    )
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(78.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(brush)
+                )
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(78.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(brush)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun rememberShimmerBrush(): Brush {
+    val transition = rememberInfiniteTransition(label = "shimmer")
+    val translate by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 900f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1050, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "shimmer_x"
+    )
+    val base = MaterialTheme.colorScheme.surfaceVariant
+    val highlight = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
+    return Brush.linearGradient(
+        colors = listOf(base.copy(alpha = 0.55f), highlight, base.copy(alpha = 0.55f)),
+        start = Offset(translate - 240f, 0f),
+        end = Offset(translate, 120f)
+    )
+}
+
+@Composable
+fun LibraryHubScreen(
+    language: AppLanguage,
+    scienceNotesCount: Int,
+    lecturesCount: Int,
+    bookmarkedCount: Int,
+    onOpenScienceNotes: () -> Unit,
+    onOpenLectures: () -> Unit,
+    onOpenBookmarks: () -> Unit,
+    onOpenIslamicWeather: () -> Unit,
+    onOpenAiTutor: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .testTag("library_hub_screen")
+    ) {
+        EmeraldHeaderBar(title = AppText.navLibrary(language))
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 640.dp)
+                .align(Alignment.CenterHorizontally),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                HubListBanner(
+                    title = AppText.scienceNotesTitle(language),
+                    subtitle = "$scienceNotesCount Chapters • STBB Class 6–10",
+                    icon = Icons.Filled.Science,
+                    accent = EmeraldPrimary,
+                    onClick = onOpenScienceNotes,
+                    testTag = "library_science_notes_card"
+                )
+            }
+            item {
+                HubListBanner(
+                    title = AppText.lecturesTitle(language),
+                    subtitle = "${AppText.lecturesSubtitle(language)} • $lecturesCount",
+                    icon = Icons.Filled.PlayCircleOutline,
+                    accent = EmeraldBright,
+                    onClick = onOpenLectures,
+                    testTag = "library_lectures_card"
+                )
+            }
+            item {
+                HubListBanner(
+                    title = AppText.favoriteQuestionsMenu(language),
+                    subtitle = "$bookmarkedCount ${if (language == AppLanguage.SINDHI) "محفوظ سوال" else "Saved MCQs"}",
+                    icon = Icons.Filled.Bookmark,
+                    accent = GoldDeep,
+                    onClick = onOpenBookmarks,
+                    testTag = "library_bookmarks_card"
+                )
+            }
+            item {
+                HubListBanner(
+                    title = AppText.islamicWeatherTitle(language),
+                    subtitle = AppText.islamicWeatherSubtitle(language),
+                    icon = Icons.Filled.Mosque,
+                    accent = GoldAccent,
+                    onClick = onOpenIslamicWeather,
+                    testTag = "library_islamic_weather_card"
+                )
+            }
+            item {
+                HubListBanner(
+                    title = AppText.aiTutorTitle(language),
+                    subtitle = AppText.aiTutorSubtitle(language),
+                    icon = Icons.Filled.AutoAwesome,
+                    accent = EmeraldPrimary,
+                    onClick = onOpenAiTutor,
+                    testTag = "library_ai_tutor_card"
+                )
+            }
+            item { Spacer(modifier = Modifier.height(24.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun CompactQuickBanner(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    accent: Color,
+    isHighlight: Boolean = false,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = if (isHighlight) EmeraldDark else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            width = if (isHighlight) 1.2.dp else 1.dp,
+            color = if (isHighlight) GoldAccent else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+        ),
+        modifier = modifier
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (isHighlight) GoldAccent.copy(alpha = 0.24f) else accent.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = if (isHighlight) GoldBright else accent,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        color = if (isHighlight) GoldBright else MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Bold
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = if (isHighlight) Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HubActionTile(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    accent: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (isPressed) 0.96f else 1f,
+        animationSpec = spring(dampingRatio = 0.65f, stiffness = 500f),
+        label = "tile_press"
+    )
+    Card(
+        onClick = onClick,
+        interactionSource = interactionSource,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+        modifier = modifier
+            .height(106.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+    ) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            AjrakAccentStrip(height = 3.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(11.dp))
+                        .background(accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(icon, contentDescription = title, tint = accent, modifier = Modifier.size(22.dp))
+                }
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HubListBanner(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    accent: Color,
+    onClick: () -> Unit,
+    testTag: String
+) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag(testTag)
+    ) {
+        Column {
+            AjrakAccentStrip(height = 3.5.dp)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(accent.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = title,
+                        tint = if (accent == GoldAccent) GoldDeep else accent,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+    }
+}
+
+private fun hubCategoryVisual(category: ExamCategoryId): Pair<ImageVector, Color> = when (category) {
+    ExamCategoryId.TEACHING -> Icons.Filled.School to EmeraldPrimary
+    ExamCategoryId.STS -> Icons.Filled.Star to GoldDeep
+    ExamCategoryId.SPSC -> Icons.Filled.Security to AccentEnglish
+    ExamCategoryId.SINDH_POLICE -> Icons.Filled.LocalPolice to AccentNavy
+    ExamCategoryId.IBA_SUKKUR -> Icons.Filled.AccountBalance to AccentEnglish
+    ExamCategoryId.OTHER_GOVT -> Icons.Filled.Groups to AccentOrange
+}

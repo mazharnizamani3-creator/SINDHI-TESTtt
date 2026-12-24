@@ -64,7 +64,11 @@ import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldDeep
 import com.example.ui.theme.WrongRed
 
-private const val DEFAULT_ADMIN_PIN = "1234"
+/**
+ * Single configurable Admin Secret PIN constant.
+ * Change this value to update the hidden Admin Panel unlock PIN.
+ */
+const val ADMIN_SECRET_PIN = "1234"
 
 @Composable
 fun AdminPinDialog(
@@ -73,7 +77,6 @@ fun AdminPinDialog(
     onDismiss: () -> Unit,
     onUnlocked: () -> Unit
 ) {
-    var email by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
 
@@ -87,33 +90,20 @@ fun AdminPinDialog(
                     tint = MaterialTheme.colorScheme.primary
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(AppText.adminPinTitle(language))
+                Text(if (language == AppLanguage.SINDHI) "منتظم لاگ ان" else "Admin Access")
             }
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = if (language == AppLanguage.SINDHI) {
-                        "اجازت مليل اي ميل ($authorizedAdminEmail) ۽ PIN (1234) داخل ڪريو."
+                        "منتظم پينل کولڻ لاءِ خفيه PIN داخل ڪريو."
                     } else {
-                        "Enter authorized email ($authorizedAdminEmail) & PIN (1234)."
+                        "Enter the secret Admin PIN to continue."
                     },
                     style = MaterialTheme.typography.bodySmall.copy(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                )
-                OutlinedTextField(
-                    value = email,
-                    onValueChange = {
-                        email = it
-                        error = null
-                    },
-                    placeholder = { Text("Admin Email") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("admin_email_input")
                 )
                 OutlinedTextField(
                     value = pin,
@@ -121,7 +111,7 @@ fun AdminPinDialog(
                         pin = it
                         error = null
                     },
-                    placeholder = { Text("PIN") },
+                    placeholder = { Text(if (language == AppLanguage.SINDHI) "خفيه PIN" else "Secret PIN") },
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     singleLine = true,
@@ -137,11 +127,10 @@ fun AdminPinDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    val emailMatches = email.trim().equals(authorizedAdminEmail.trim(), ignoreCase = true)
-                    if (emailMatches && pin.trim() == DEFAULT_ADMIN_PIN) {
+                    if (pin.trim() == ADMIN_SECRET_PIN) {
                         onUnlocked()
                     } else {
-                        error = if (language == AppLanguage.SINDHI) "غلط اي ميل يا PIN" else "Unauthorized email or incorrect PIN"
+                        error = if (language == AppLanguage.SINDHI) "غلط PIN داخل ڪيو ويو آهي" else "Incorrect PIN"
                     }
                 },
                 modifier = Modifier.testTag("admin_pin_confirm")

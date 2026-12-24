@@ -7,19 +7,27 @@ import com.example.data.AiChatMessage
 import com.example.data.AnnouncementEntity
 import com.example.data.AppDatabase
 import com.example.data.AppLanguage
+import com.example.data.AppUpdatesBundle
 import com.example.data.EcosystemService
 import com.example.data.ExamCategoryId
+import com.example.data.ExamTestItem
 import com.example.data.GeminiApiClient
 import com.example.data.IslamicWeatherApiClient
 import com.example.data.LectureEntity
 import com.example.data.LocalUserEntity
+import com.example.data.MockQuizItem
 import com.example.data.PastPaperMeta
+import com.example.data.PendingPaymentSubmission
 import com.example.data.PrayerTimingsData
 import com.example.data.PreferencesRepository
+import com.example.data.PricingCatalogUiState
+import com.example.data.PricingFeatureItem
 import com.example.data.QuestionEntity
 import com.example.data.QuizDifficulty
 import com.example.data.QuizMode
+import com.example.data.QuizReviewItem
 import com.example.data.QuizSessionConfig
+import com.example.data.QuizzesCatalogUiState
 import com.example.data.ScienceNoteCategory
 import com.example.data.ScienceNoteEntity
 import com.example.data.SindhCity
@@ -29,6 +37,7 @@ import com.example.data.SubjectId
 import com.example.data.SupabaseAuthClient
 import com.example.data.SupportReportItem
 import com.example.data.TestAttemptEntity
+import com.example.data.TestsCatalogUiState
 import com.example.data.TextbookLinkEntity
 import com.example.data.UserPreferences
 import com.example.data.WeatherData
@@ -57,9 +66,17 @@ data class ActiveQuizState(
     val selectedAnswers: Map<Int, Int> = emptyMap(), // questionId -> optionIndex
     val remainingSeconds: Int = 1200,
     val totalDurationSeconds: Int = 1200,
+    val perQuestionTimerEnabled: Boolean = true,
+    val perQuestionSecondsLeft: Int = 15,
+    val negativeMarkingEnabled: Boolean = false,
+    val timedOutQuestionIds: Set<Int> = emptySet(),
     val isLoading: Boolean = false,
     val isFinished: Boolean = false,
     val resultAttempt: TestAttemptEntity? = null,
+    val finalScore: Double = 0.0,
+    val timedOutCount: Int = 0,
+    val mistakesSavedCount: Int = 0,
+    val reviewItems: List<QuizReviewItem> = emptyList(),
     val resultSaved: Boolean = false
 ) {
     val currentQuestion: QuestionEntity?
@@ -126,6 +143,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     val pastPapers: List<PastPaperMeta> = repository.pastPapers
     val releaseInfo = repository.releaseInfo
+    val updatesBundle = repository.updatesBundle
 
     val preferences: StateFlow<UserPreferences> = repository.userPreferences.stateIn(
         scope = viewModelScope,
@@ -226,6 +244,27 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _selectedNote = MutableStateFlow<ScienceNoteEntity?>(null)
     val selectedNote: StateFlow<ScienceNoteEntity?> = _selectedNote.asStateFlow()
 
+    private val _testsCatalogState = MutableStateFlow(TestsCatalogUiState(isSyncing = true))
+    val testsCatalogState: StateFlow<TestsCatalogUiState> = _testsCatalogState.asStateFlow()
+
+    private val _selectedExamTest = MutableStateFlow<ExamTestItem?>(null)
+    val selectedExamTest: StateFlow<ExamTestItem?> = _selectedExamTest.asStateFlow()
+
+    private val _quizzesCatalogState = MutableStateFlow(QuizzesCatalogUiState(isSyncing = true))
+    val quizzesCatalogState: StateFlow<QuizzesCatalogUiState> = _quizzesCatalogState.asStateFlow()
+
+    private val _mistakeNotebook = MutableStateFlow<List<QuestionEntity>>(emptyList())
+    val mistakeNotebook: StateFlow<List<QuestionEntity>> = _mistakeNotebook.asStateFlow()
+
+    private val _updatesBundleState = MutableStateFlow(repository.updatesBundle)
+    val updatesBundleState: StateFlow<AppUpdatesBundle> = _updatesBundleState.asStateFlow()
+
+    private val _pricingCatalogState = MutableStateFlow(PricingCatalogUiState(isSyncing = true))
+    val pricingCatalogState: StateFlow<PricingCatalogUiState> = _pricingCatalogState.asStateFlow()
+
+    private val _pendingPayments = MutableStateFlow<List<PendingPaymentSubmission>>(emptyList())
+    val pendingPayments: StateFlow<List<PendingPaymentSubmission>> = _pendingPayments.asStateFlow()
+
     private val _islamicWeatherState = MutableStateFlow(IslamicWeatherUiState())
     val islamicWeatherState: StateFlow<IslamicWeatherUiState> = _islamicWeatherState.asStateFlow()
 
@@ -243,6 +282,227 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             repository.ensureSeeded()
             // Automatically fetch latest notes.json from GitHub when online; falls back to cache/assets offline
             repository.autoUpdateNotesFromGitHub()
+        }
+        viewModelScope.launch {
+            val localBundle = repository.loadCachedOrBundledTests()
+            _testsCatalogState.value = TestsCatalogUiState(
+                bundle = localBundle,
+                isSyncing = true,
+                isOfflineFallback = true
+            )
+            refreshTestsCatalog(showToastOnDone = false)
+        }
+        viewModelScope.launch {
+            _mistakeNotebook.value = repository.loadMistakeNotebook()
+            val localQuizzes = repository.loadCachedOrBundledQuizzes()
+            _quizzesCatalogState.value = QuizzesCatalogUiState(
+                bundle = localQuizzes,
+                isSyncing = true,
+                isOfflineFallback = true
+            )
+            refreshQuizzesCatalog(showToastOnDone = false)
+        }
+        viewModelScope.launch {
+            _pendingPayments.value = repository.loadPendingPayments()
+            _updatesBundleState.value = repository.loadCachedOrBundledUpdates()
+            val localPricing = repository.loadCachedOrBundledPricing()
+            _pricingCatalogState.value = PricingCatalogUiState(
+                bundle = localPricing,
+                isSyncing = true,
+                isOfflineFallback = true
+            )
+            refreshUpdatesAndPricing(showToastOnDone = false)
+        }
+    }
+
+    fun refreshUpdatesAndPricing(showToastOnDone: Boolean = true) {
+        viewModelScope.launch {
+            _pricingCatalogState.update { it.copy(isSyncing = true) }
+            val updResult = repository.autoUpdateUpdatesFromGitHub()
+            updResult.onSuccess { remote ->
+                _updatesBundleState.value = remote
+            }
+            val priceResult = repository.autoUpdatePricingFromGitHub()
+            priceResult.fold(
+                onSuccess = { remote ->
+                    _pricingCatalogState.value = PricingCatalogUiState(
+                        bundle = remote,
+                        isSyncing = false,
+                        isSyncedRemote = true,
+                        isOfflineFallback = false
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "اپڊيٽس ۽ قيمتون GitHub مان اپڊيٽ ٿي ويون!"
+                        } else {
+                            "Updates & pricing synced from GitHub!"
+                        }
+                    }
+                },
+                onFailure = {
+                    val fallback = _pricingCatalogState.value.bundle.takeIf { it.features.isNotEmpty() }
+                        ?: repository.loadCachedOrBundledPricing()
+                    _pricingCatalogState.value = PricingCatalogUiState(
+                        bundle = fallback,
+                        isSyncing = false,
+                        isSyncedRemote = false,
+                        isOfflineFallback = true
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "آف لائين / محفوظ ٿيل قيمتون ڏيکاريل آهن"
+                        } else {
+                            "Showing cached/offline pricing & updates"
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    fun submitManualPayment(
+        feature: PricingFeatureItem,
+        method: String,
+        transactionId: String,
+        onRecorded: (Boolean) -> Unit
+    ) {
+        val cleanTxn = transactionId.trim()
+        if (cleanTxn.length < 4) {
+            _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                "مهرباني ڪري صحيح ٽرانزيڪشن ID داخل ڪريو"
+            } else {
+                "Please enter a valid Transaction ID"
+            }
+            onRecorded(false)
+            return
+        }
+        viewModelScope.launch {
+            val submission = PendingPaymentSubmission(
+                featureId = feature.id,
+                featureTitle = feature.titleEn,
+                amountPkr = feature.pricePkr,
+                method = method,
+                transactionId = cleanTxn,
+                submittedAt = System.currentTimeMillis(),
+                status = "PENDING_VERIFICATION"
+            )
+            _pendingPayments.value = repository.recordPendingPayment(submission)
+            _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                "درخواست محفوظ ٿي وئي — تصديق لاءِ اسڪرين شاٽ واٽس ايپ تي موڪليو"
+            } else {
+                "Request saved — send screenshot on WhatsApp for verification"
+            }
+            onRecorded(true)
+        }
+    }
+
+    fun refreshQuizzesCatalog(showToastOnDone: Boolean = true) {
+        viewModelScope.launch {
+            val currentBundle = _quizzesCatalogState.value.bundle
+            _quizzesCatalogState.update { it.copy(isSyncing = true) }
+            if (showToastOnDone) delay(450)
+            repository.autoUpdateQuizzesFromGitHub().fold(
+                onSuccess = { remote ->
+                    _quizzesCatalogState.value = QuizzesCatalogUiState(
+                        bundle = remote,
+                        isSyncing = false,
+                        isSyncedRemote = true,
+                        isOfflineFallback = false
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "آن لائين ماڪ ٽيسٽ اپڊيٽ ٿي ويا!"
+                        } else {
+                            "Mock tests synced from GitHub!"
+                        }
+                    }
+                },
+                onFailure = {
+                    val fallback = if (currentBundle.quizzes.isNotEmpty()) {
+                        currentBundle
+                    } else {
+                        repository.loadCachedOrBundledQuizzes()
+                    }
+                    _quizzesCatalogState.value = QuizzesCatalogUiState(
+                        bundle = fallback,
+                        isSyncing = false,
+                        isSyncedRemote = false,
+                        isOfflineFallback = true
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "آف لائين / محفوظ ٿيل ماڪ ٽيسٽ ڏيکاريا پيا وڃن"
+                        } else {
+                            "Showing offline mock tests"
+                        }
+                    }
+                }
+            )
+        }
+    }
+
+    fun clearMistakeNotebook() {
+        viewModelScope.launch {
+            repository.clearMistakeNotebook()
+            _mistakeNotebook.value = emptyList()
+            _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                "غلطين جي نوٽ بڪ صاف ڪئي وئي"
+            } else {
+                "Mistake Notebook cleared"
+            }
+        }
+    }
+
+    fun selectExamTest(test: ExamTestItem) {
+        _selectedExamTest.value = test
+    }
+
+    fun refreshTestsCatalog(showToastOnDone: Boolean = true) {
+        viewModelScope.launch {
+            val currentBundle = _testsCatalogState.value.bundle
+            _testsCatalogState.update { it.copy(isSyncing = true, errorMessage = null) }
+            if (showToastOnDone) {
+                delay(450)
+            }
+            val res = repository.autoUpdateTestsFromGitHub()
+            res.fold(
+                onSuccess = { remoteBundle ->
+                    _testsCatalogState.value = TestsCatalogUiState(
+                        bundle = remoteBundle,
+                        isSyncing = false,
+                        isSyncedRemote = true,
+                        isOfflineFallback = false
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "امتحانن جو ڊيٽا آن لائين اپڊيٽ ٿي ويو!"
+                        } else {
+                            "Exam catalog synced from GitHub!"
+                        }
+                    }
+                },
+                onFailure = {
+                    val fallback = if (currentBundle.categories.isNotEmpty()) {
+                        currentBundle
+                    } else {
+                        repository.loadCachedOrBundledTests()
+                    }
+                    _testsCatalogState.value = TestsCatalogUiState(
+                        bundle = fallback,
+                        isSyncing = false,
+                        isSyncedRemote = false,
+                        isOfflineFallback = true,
+                        errorMessage = null
+                    )
+                    if (showToastOnDone) {
+                        _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                            "آف لائين / محفوظ ٿيل امتحانن جو ڊيٽا ڏيکاريو پيو وڃي"
+                        } else {
+                            "Showing offline / cached exam catalog"
+                        }
+                    }
+                }
+            )
         }
     }
 
@@ -988,28 +1248,126 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun startSubjectQuiz(subject: SubjectId, onReady: () -> Unit) {
+    fun startSubjectQuiz(
+        subject: SubjectId,
+        perQuestionTimerEnabled: Boolean = false,
+        negativeMarkingEnabled: Boolean = false,
+        difficultyFilter: QuizDifficulty? = null,
+        onReady: () -> Unit
+    ) {
         startQuiz(
-            QuizSessionConfig(
+            config = QuizSessionConfig(
                 titleSd = subject.titleSd,
                 titleEn = subject.titleEn,
                 mode = QuizMode.MCQS_PRACTICE,
                 subjectId = subject,
                 durationSeconds = 600
             ),
+            perQuestionTimerEnabled = perQuestionTimerEnabled,
+            negativeMarkingEnabled = negativeMarkingEnabled,
+            shuffleQuestions = false,
             onReady = onReady
         )
     }
 
+    fun startRandomPractice(
+        perQuestionTimerEnabled: Boolean = true,
+        negativeMarkingEnabled: Boolean = false,
+        onReady: () -> Unit
+    ) {
+        startQuiz(
+            config = QuizSessionConfig(
+                titleSd = "مکس مشق (Random)",
+                titleEn = "Random Practice",
+                mode = QuizMode.MCQS_PRACTICE,
+                durationSeconds = 900
+            ),
+            perQuestionTimerEnabled = perQuestionTimerEnabled,
+            negativeMarkingEnabled = negativeMarkingEnabled,
+            shuffleQuestions = true,
+            limitCount = 15,
+            onReady = onReady
+        )
+    }
+
+    fun startMistakePractice(onReady: () -> Unit) {
+        val mistakes = _mistakeNotebook.value
+        if (mistakes.isEmpty()) {
+            _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                "غلطين جي نوٽ بڪ خالي آهي!"
+            } else {
+                "Your Mistake Notebook is empty!"
+            }
+            return
+        }
+        timerJob?.cancel()
+        val cfg = QuizSessionConfig(
+            titleSd = "غلطين جي دہرائي",
+            titleEn = "Mistake Notebook Review",
+            mode = QuizMode.BOOKMARKS,
+            durationSeconds = (mistakes.size * 20).coerceAtLeast(180)
+        )
+        _quizState.value = ActiveQuizState(
+            config = cfg,
+            questions = mistakes,
+            currentIndex = 0,
+            remainingSeconds = cfg.durationSeconds,
+            totalDurationSeconds = cfg.durationSeconds,
+            perQuestionTimerEnabled = false,
+            perQuestionSecondsLeft = 15,
+            negativeMarkingEnabled = false,
+            isLoading = false
+        )
+        startTimer()
+        onReady()
+    }
+
+    fun startOnlineMockQuiz(
+        mockQuiz: MockQuizItem,
+        overrideNegativeMarking: Boolean? = null,
+        onReady: () -> Unit
+    ) {
+        timerJob?.cancel()
+        val neg = overrideNegativeMarking ?: mockQuiz.negativeMarking
+        val questions = mockQuiz.questions
+        if (questions.isEmpty()) {
+            startModeQuiz(QuizMode.MOCK_TEST, onReady)
+            return
+        }
+        val totalSec = questions.size * 15
+        val cfg = QuizSessionConfig(
+            titleSd = mockQuiz.titleSd,
+            titleEn = mockQuiz.titleEn,
+            mode = QuizMode.MOCK_TEST,
+            durationSeconds = totalSec
+        )
+        _quizState.value = ActiveQuizState(
+            config = cfg,
+            questions = questions,
+            currentIndex = 0,
+            selectedAnswers = emptyMap(),
+            remainingSeconds = totalSec,
+            totalDurationSeconds = totalSec,
+            perQuestionTimerEnabled = true, // Strictly ON by default in Mock Test Mode
+            perQuestionSecondsLeft = 15,
+            negativeMarkingEnabled = neg,
+            isLoading = false
+        )
+        startTimer()
+        onReady()
+    }
+
     fun startCategoryQuiz(category: ExamCategoryId, onReady: () -> Unit) {
         startQuiz(
-            QuizSessionConfig(
+            config = QuizSessionConfig(
                 titleSd = category.titleSd,
                 titleEn = category.titleEn,
                 mode = QuizMode.MOCK_TEST,
                 categoryId = category,
                 durationSeconds = 900
             ),
+            perQuestionTimerEnabled = true,
+            negativeMarkingEnabled = (category == ExamCategoryId.SPSC),
             onReady = onReady
         )
     }
@@ -1047,15 +1405,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 durationSeconds = 900
             )
         }
-        startQuiz(config, onReady = onReady)
+        startQuiz(
+            config = config,
+            perQuestionTimerEnabled = (mode == QuizMode.MOCK_TEST),
+            negativeMarkingEnabled = false,
+            onReady = onReady
+        )
     }
 
     fun retryLastQuiz(onReady: () -> Unit) {
         val current = _quizState.value
         val cfg = current.config ?: return
-        if (cfg.mode == QuizMode.AI_GENERATED && current.questions.isNotEmpty()) {
+        if (current.questions.isNotEmpty()) {
             timerJob?.cancel()
-            val duration = (current.questions.size * 50).coerceIn(300, 1800)
+            val duration = if (current.perQuestionTimerEnabled) {
+                current.questions.size * 15
+            } else {
+                (current.questions.size * 45).coerceIn(180, 1800)
+            }
             _quizState.value = ActiveQuizState(
                 config = cfg,
                 questions = current.questions,
@@ -1063,6 +1430,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 selectedAnswers = emptyMap(),
                 remainingSeconds = duration,
                 totalDurationSeconds = duration,
+                perQuestionTimerEnabled = current.perQuestionTimerEnabled,
+                perQuestionSecondsLeft = 15,
+                negativeMarkingEnabled = current.negativeMarkingEnabled,
                 isLoading = false,
                 isFinished = false,
                 resultAttempt = null,
@@ -1075,11 +1445,20 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun startQuiz(config: QuizSessionConfig, onReady: () -> Unit) {
+    private fun startQuiz(
+        config: QuizSessionConfig,
+        perQuestionTimerEnabled: Boolean = false,
+        negativeMarkingEnabled: Boolean = false,
+        shuffleQuestions: Boolean = false,
+        limitCount: Int? = null,
+        onReady: () -> Unit
+    ) {
         timerJob?.cancel()
         viewModelScope.launch {
             _quizState.value = ActiveQuizState(config = config, isLoading = true)
-            val loaded = repository.loadQuestions(config)
+            var loaded = repository.loadQuestions(config)
+            if (shuffleQuestions) loaded = loaded.shuffled()
+            if (limitCount != null && loaded.size > limitCount) loaded = loaded.take(limitCount)
             if (loaded.isEmpty()) {
                 _quizState.value = ActiveQuizState(isLoading = false)
                 _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
@@ -1089,7 +1468,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 return@launch
             }
-            val duration = (loaded.size * 45).coerceIn(300, 1800)
+            val duration = if (perQuestionTimerEnabled) {
+                loaded.size * 15
+            } else {
+                (loaded.size * 45).coerceIn(300, 1800)
+            }
             _quizState.value = ActiveQuizState(
                 config = config,
                 questions = loaded,
@@ -1097,6 +1480,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 selectedAnswers = emptyMap(),
                 remainingSeconds = duration,
                 totalDurationSeconds = duration,
+                perQuestionTimerEnabled = perQuestionTimerEnabled,
+                perQuestionSecondsLeft = 15,
+                negativeMarkingEnabled = negativeMarkingEnabled,
                 isLoading = false
             )
             startTimer()
@@ -1111,11 +1497,42 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 delay(1000)
                 val current = _quizState.value
                 if (current.isFinished || current.questions.isEmpty()) break
-                if (current.remainingSeconds <= 1) {
-                    finishQuiz()
-                    break
+                val q = current.currentQuestion
+                val answeredCurrent = q != null && current.selectedAnswers.containsKey(q.id)
+
+                if (current.perQuestionTimerEnabled && !answeredCurrent && q != null) {
+                    if (current.perQuestionSecondsLeft <= 1) {
+                        val nextTimedOut = current.timedOutQuestionIds + q.id
+                        if (current.currentIndex < current.questions.lastIndex) {
+                            _quizState.update {
+                                it.copy(
+                                    timedOutQuestionIds = nextTimedOut,
+                                    currentIndex = it.currentIndex + 1,
+                                    perQuestionSecondsLeft = 15,
+                                    remainingSeconds = (it.remainingSeconds - 1).coerceAtLeast(1)
+                                )
+                            }
+                        } else {
+                            _quizState.update { it.copy(timedOutQuestionIds = nextTimedOut) }
+                            finishQuiz()
+                            break
+                        }
+                        continue
+                    } else {
+                        _quizState.update {
+                            it.copy(
+                                perQuestionSecondsLeft = it.perQuestionSecondsLeft - 1,
+                                remainingSeconds = (it.remainingSeconds - 1).coerceAtLeast(0)
+                            )
+                        }
+                    }
                 } else {
-                    _quizState.update { it.copy(remainingSeconds = it.remainingSeconds - 1) }
+                    if (current.remainingSeconds <= 1) {
+                        finishQuiz()
+                        break
+                    } else {
+                        _quizState.update { it.copy(remainingSeconds = it.remainingSeconds - 1) }
+                    }
                 }
             }
         }
@@ -1133,7 +1550,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun nextQuestion(onFinished: () -> Unit) {
         val current = _quizState.value
         if (current.currentIndex < current.questions.lastIndex) {
-            _quizState.update { it.copy(currentIndex = it.currentIndex + 1) }
+            _quizState.update {
+                it.copy(
+                    currentIndex = it.currentIndex + 1,
+                    perQuestionSecondsLeft = 15
+                )
+            }
         } else {
             finishQuiz()
             onFinished()
@@ -1142,7 +1564,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun previousQuestion() {
         _quizState.update {
-            if (it.currentIndex > 0) it.copy(currentIndex = it.currentIndex - 1) else it
+            if (it.currentIndex > 0) {
+                it.copy(currentIndex = it.currentIndex - 1, perQuestionSecondsLeft = 15)
+            } else it
         }
     }
 
@@ -1174,10 +1598,41 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         if (state.questions.isEmpty() || state.isFinished) return
         val cfg = state.config ?: return
         val total = state.questions.size
-        val correct = state.questions.count { q -> state.selectedAnswers[q.id] == q.correctIndex }
-        val wrong = total - correct
-        val percentage = if (total > 0) (correct * 100) / total else 0
-        val elapsed = (state.totalDurationSeconds - state.remainingSeconds).coerceAtLeast(10)
+        var correct = 0
+        var wrong = 0
+        var timedOut = 0
+        val mistakesToSave = mutableListOf<QuestionEntity>()
+        val review = state.questions.map { q ->
+            val selected = state.selectedAnswers[q.id]
+            val wasTimedOut = selected == null && state.timedOutQuestionIds.contains(q.id)
+            val isCorrect = selected == q.correctIndex
+            when {
+                isCorrect -> correct++
+                wasTimedOut -> {
+                    timedOut++
+                    mistakesToSave.add(q)
+                }
+                selected != null -> {
+                    wrong++
+                    mistakesToSave.add(q)
+                }
+                else -> timedOut++
+            }
+            QuizReviewItem(
+                question = q,
+                selectedOptionIndex = selected,
+                isTimedOut = wasTimedOut,
+                isCorrect = isCorrect
+            )
+        }
+
+        val rawScore = if (state.negativeMarkingEnabled) {
+            (correct - (wrong * 0.25)).coerceAtLeast(0.0)
+        } else {
+            correct.toDouble()
+        }
+        val percentage = if (total > 0) ((rawScore * 100.0) / total).toInt().coerceIn(0, 100) else 0
+        val elapsed = (state.totalDurationSeconds - state.remainingSeconds).coerceAtLeast(5)
 
         val attempt = TestAttemptEntity(
             titleSd = cfg.titleSd,
@@ -1196,17 +1651,54 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             it.copy(
                 isFinished = true,
                 resultAttempt = attempt,
+                finalScore = rawScore,
+                timedOutCount = timedOut,
+                mistakesSavedCount = mistakesToSave.size,
+                reviewItems = review,
                 resultSaved = true
             )
         }
 
         viewModelScope.launch {
             repository.saveAttempt(attempt)
+            if (mistakesToSave.isNotEmpty()) {
+                val updated = repository.addMistakesToNotebook(mistakesToSave)
+                _mistakeNotebook.value = updated
+            }
         }
     }
 
     fun stopQuizTimer() {
         timerJob?.cancel()
+    }
+
+    fun startDailyQuiz(onReady: () -> Unit) {
+        timerJob?.cancel()
+        viewModelScope.launch {
+            val cfg = QuizSessionConfig(
+                titleSd = "روزانو ڪوئز (10 سوال)",
+                titleEn = "Daily Quiz (10 MCQs)",
+                mode = QuizMode.MOCK_TEST,
+                durationSeconds = 450
+            )
+            _quizState.value = ActiveQuizState(config = cfg, isLoading = true)
+            val loaded = repository.loadQuestions(cfg).shuffled().take(10)
+            if (loaded.isEmpty()) {
+                _quizState.value = ActiveQuizState(isLoading = false)
+                return@launch
+            }
+            _quizState.value = ActiveQuizState(
+                config = cfg,
+                questions = loaded,
+                currentIndex = 0,
+                selectedAnswers = emptyMap(),
+                remainingSeconds = 450,
+                totalDurationSeconds = 450,
+                isLoading = false
+            )
+            startTimer()
+            onReady()
+        }
     }
 
     fun toggleEcosystemNotify(service: EcosystemService) {

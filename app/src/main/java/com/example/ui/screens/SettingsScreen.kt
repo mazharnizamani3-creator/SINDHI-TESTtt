@@ -53,9 +53,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -106,6 +109,8 @@ fun SettingsScreen(
     var showUpdatesDialog by remember { mutableStateOf(false) }
     var apiKeyDraft by remember(preferences.geminiApiKey) { mutableStateOf(preferences.geminiApiKey) }
     var showApiKey by remember { mutableStateOf(false) }
+    var versionTapCount by remember { mutableIntStateOf(0) }
+    var lastVersionTapAt by remember { mutableLongStateOf(0L) }
 
     Column(
         modifier = Modifier
@@ -400,19 +405,6 @@ fun SettingsScreen(
                             Text(AppText.checkUpdatesButton(lang))
                         }
                     }
-
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
-
-                    SettingsActionRow(
-                        icon = Icons.Filled.AdminPanelSettings,
-                        iconTint = GoldDeep,
-                        label = AppText.adminMenuTitle(lang),
-                        onClick = onOpenAdmin,
-                        testTag = "settings_admin_row"
-                    )
                 }
             }
 
@@ -457,7 +449,20 @@ fun SettingsScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) {
+                        val now = System.currentTimeMillis()
+                        versionTapCount = if (now - lastVersionTapAt <= 2500L) versionTapCount + 1 else 1
+                        lastVersionTapAt = now
+                        if (versionTapCount >= 5) {
+                            versionTapCount = 0
+                            onOpenAdmin()
+                        }
+                    }
+                    .padding(vertical = 12.dp)
+                    .testTag("settings_version_footer")
             )
         }
     }

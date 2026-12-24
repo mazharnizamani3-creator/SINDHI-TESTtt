@@ -86,6 +86,12 @@ enum class SindhCity(
 const val DEFAULT_REMOTE_NOTES_URL =
     "https://raw.githubusercontent.com/mazharnizamani3-creator/SINDHI-TESTII/main/app/src/main/assets/notes.json"
 
+const val DEFAULT_REMOTE_TESTS_URL =
+    "https://raw.githubusercontent.com/mazharnizamani3-creator/SINDHI-TESTII/main/app/src/main/assets/tests.json"
+
+const val DEFAULT_REMOTE_QUIZZES_URL =
+    "https://raw.githubusercontent.com/mazharnizamani3-creator/SINDHI-TESTII/main/app/src/main/assets/quizzes.json"
+
 data class UserPreferences(
     val language: AppLanguage = AppLanguage.SINDHI,
     val darkMode: Boolean = false,
