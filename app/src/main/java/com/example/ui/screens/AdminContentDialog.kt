@@ -68,7 +68,8 @@ import com.example.ui.theme.WrongRed
  * Single configurable Admin Secret PIN constant.
  * Change this value to update the hidden Admin Panel unlock PIN.
  */
-const val ADMIN_SECRET_PIN = "1234"
+const val ADMIN_PIN = "1234"
+const val ADMIN_SECRET_PIN = ADMIN_PIN
 
 @Composable
 fun AdminPinDialog(

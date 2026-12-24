@@ -482,16 +482,16 @@ class GeminiApiClient {
 
     private fun missingKeyMessage(lang: AppLanguage): String =
         if (lang == AppLanguage.SINDHI) {
-            "پهريان سيٽنگز (Settings) ۾ پنهنجي Gemini API Key داخل ڪريو."
+            "AI سهولت هن وقت دستياب ناهي. مهرباني ڪري ايڊمن سان رابطو ڪريو."
         } else {
-            "Please add your Gemini API Key inside Settings first."
+            "AI service is currently unavailable. Please contact the administrator."
         }
 
     private fun invalidKeyMessage(lang: AppLanguage, detail: String): String {
         val base = if (lang == AppLanguage.SINDHI) {
-            "API Key غلط آهي يا رسائي رد ٿي وئي. مهرباني ڪري سيٽنگز ۾ چيڪ ڪريو."
+            "AI سروس جي تصديق رد ٿي وئي. مهرباني ڪري بعد ۾ ٻيهر ڪوشش ڪريو."
         } else {
-            "Invalid API key or request rejected. Please verify your key in Settings."
+            "AI service verification failed. Please try again later."
         }
         return if (detail.isNotBlank()) "$base\n($detail)" else base
     }

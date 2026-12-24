@@ -48,9 +48,12 @@ import androidx.compose.material.icons.filled.Air
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.NightsStay
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Thunderstorm
 import androidx.compose.material.icons.filled.Umbrella
 import androidx.compose.material.icons.filled.WaterDrop
@@ -58,13 +61,20 @@ import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -72,6 +82,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,9 +105,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.data.AppLanguage
+import com.example.data.DailyHadithItem
+import com.example.data.LocationPlace
 import com.example.data.PrayerTimingsData
 import com.example.data.SindhCity
+import com.example.data.SindhQuickLocations
 import com.example.data.SindhiDateHelper
+import com.example.notifications.PrayerNotificationPrefs
+import com.example.notifications.PrayerScheduler
 import com.example.ui.AppText
 import com.example.ui.IslamicWeatherUiState
 import com.example.ui.components.EmeraldHeaderBar
@@ -120,6 +136,7 @@ import kotlin.math.tan
 private const val MAKKAH_LAT = 21.4225
 private const val MAKKAH_LON = 39.8262
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IslamicWeatherScreen(
     language: AppLanguage,
@@ -127,12 +144,32 @@ fun IslamicWeatherScreen(
     state: IslamicWeatherUiState,
     onSelectCity: (SindhCity) -> Unit,
     onRefresh: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    selectedLocation: LocationPlace = SindhQuickLocations.fromCity(selectedCity),
+    searchResults: List<LocationPlace> = emptyList(),
+    isSearchingLocations: Boolean = false,
+    onSearchLocations: (String) -> Unit = {},
+    onSelectLocation: (LocationPlace) -> Unit = {},
+    onClearSearch: () -> Unit = {},
+    dailyHadiths: List<DailyHadithItem> = emptyList()
 ) {
     val context = LocalContext.current
-    var currentLat by remember(selectedCity) { mutableDoubleStateOf(selectedCity.lat) }
-    var currentLon by remember(selectedCity) { mutableDoubleStateOf(selectedCity.lon) }
+    var selectedHubTab by remember { mutableIntStateOf(0) } // 0=Prayer & Weather, 1=Holy Quran, 2=Daily Hadith
+    var currentLat by remember(selectedLocation) { mutableDoubleStateOf(selectedLocation.lat) }
+    var currentLon by remember(selectedLocation) { mutableDoubleStateOf(selectedLocation.lon) }
     var usingGps by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var notifPrefs by remember { mutableStateOf(PrayerScheduler.loadPrefs(context)) }
+
+    val notifPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            val updated = notifPrefs.copy(masterEnabled = true)
+            notifPrefs = updated
+            PrayerScheduler.saveAndSchedule(context, updated, state.prayers)
+        }
+    }
 
     val locationLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -144,11 +181,21 @@ fun IslamicWeatherScreen(
                 currentLat = lat
                 currentLon = lon
                 usingGps = true
+                onSelectLocation(
+                    LocationPlace(
+                        id = "gps_current",
+                        nameEn = "Current GPS Location",
+                        nameSd = "موجوده GPS لوڪيشن",
+                        region = "%.3f, %.3f".format(lat, lon),
+                        lat = lat,
+                        lon = lon
+                    )
+                )
             }
         }
     }
 
-    LaunchedEffect(selectedCity) {
+    LaunchedEffect(selectedLocation.id) {
         if (state.weather == null || state.prayers == null) {
             onRefresh()
         }
@@ -175,6 +222,12 @@ fun IslamicWeatherScreen(
         computeNextPrayerCountdown(nowMillis, state.prayers)
     }
 
+    val hubTabs = listOf(
+        if (language == AppLanguage.SINDHI) "نماز ۽ موسم" else "Prayer & Weather",
+        if (language == AppLanguage.SINDHI) "قرآن شريف" else "Holy Quran",
+        if (language == AppLanguage.SINDHI) "روزاني حديث" else "Daily Hadith"
+    )
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -183,14 +236,57 @@ fun IslamicWeatherScreen(
             .testTag("islamic_weather_screen")
     ) {
         EmeraldHeaderBar(
-            title = AppText.islamicWeatherTitle(language),
+            title = if (language == AppLanguage.SINDHI) "اسلامي هب (Islamic Hub)" else "Islamic Hub",
             onBackClick = onBack,
             trailingContent = {
-                IconButton(onClick = onRefresh, modifier = Modifier.testTag("islamic_refresh_button")) {
-                    Icon(Icons.Filled.Refresh, contentDescription = "Refresh", tint = Color.White)
+                if (selectedHubTab == 0) {
+                    IconButton(onClick = onRefresh, modifier = Modifier.testTag("islamic_refresh_button")) {
+                        Icon(Icons.Filled.Refresh, contentDescription = "Refresh", tint = Color.White)
+                    }
                 }
             }
         )
+
+        PrimaryTabRow(
+            selectedTabIndex = selectedHubTab,
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = EmeraldPrimary,
+            indicator = {
+                TabRowDefaults.PrimaryIndicator(
+                    modifier = Modifier.tabIndicatorOffset(selectedHubTab),
+                    color = GoldAccent,
+                    height = 3.dp
+                )
+            }
+        ) {
+            hubTabs.forEachIndexed { idx, label ->
+                Tab(
+                    selected = selectedHubTab == idx,
+                    onClick = { selectedHubTab = idx },
+                    text = {
+                        Text(
+                            text = label,
+                            fontWeight = if (selectedHubTab == idx) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1
+                        )
+                    },
+                    modifier = Modifier.testTag("islamic_hub_tab_$idx")
+                )
+            }
+        }
+
+        if (selectedHubTab == 1) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                HolyQuranTab(language = language)
+            }
+            return@Column
+        }
+        if (selectedHubTab == 2) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                DailyHadithTab(language = language, hadiths = dailyHadiths)
+            }
+            return@Column
+        }
 
         Column(
             modifier = Modifier
@@ -203,25 +299,86 @@ fun IslamicWeatherScreen(
         ) {
             Spacer(modifier = Modifier.height(4.dp))
 
-            // Sindh City Selector
+            // Universal Search Bar ("Search any City, Town or Village")
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = {
+                    searchQuery = it
+                    if (it.trim().length >= 2) {
+                        onSearchLocations(it)
+                    } else {
+                        onClearSearch()
+                    }
+                },
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = EmeraldPrimary) },
+                trailingIcon = {
+                    if (isSearchingLocations) {
+                        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp, color = EmeraldPrimary)
+                    }
+                },
+                placeholder = {
+                    Text(
+                        if (language == AppLanguage.SINDHI) "ڪو به شهر، قصبو يا ڳوٺ ڳوليو"
+                        else "Search any City, Town or Village"
+                    )
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .testTag("location_search_input")
+            )
+
+            if (searchResults.isNotEmpty()) {
+                Card(
+                    shape = RoundedCornerShape(14.dp),
+                    border = BorderStroke(1.dp, GoldAccent),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                ) {
+                    Column {
+                        searchResults.take(6).forEachIndexed { idx, place ->
+                            Surface(
+                                onClick = {
+                                    usingGps = false
+                                    searchQuery = ""
+                                    onClearSearch()
+                                    onSelectLocation(place)
+                                },
+                                color = Color.Transparent
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(Icons.Filled.LocationOn, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(18.dp))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(place.displayName(language), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold))
+                                        if (place.region.isNotBlank()) {
+                                            Text(place.region, style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
+                                        }
+                                    }
+                                }
+                            }
+                            if (idx < searchResults.take(6).lastIndex) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Priority Quick-Pick List (20 Sindh places incl. Village Sohrab Khan Nizamani & Kario Ghanwer)
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(SindhCity.entries) { city ->
-                    FilterChip(
-                        selected = city == selectedCity && !usingGps,
-                        onClick = {
-                            usingGps = false
-                            onSelectCity(city)
-                        },
-                        label = { Text(city.displayName(language)) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    )
-                }
                 item {
                     FilterChip(
                         selected = usingGps,
@@ -233,6 +390,16 @@ fun IslamicWeatherScreen(
                                     currentLat = lat
                                     currentLon = lon
                                     usingGps = true
+                                    onSelectLocation(
+                                        LocationPlace(
+                                            id = "gps_current",
+                                            nameEn = "Current GPS Location",
+                                            nameSd = "موجوده GPS لوڪيشن",
+                                            region = "%.3f, %.3f".format(lat, lon),
+                                            lat = lat,
+                                            lon = lon
+                                        )
+                                    )
                                 }
                             } else {
                                 locationLauncher.launch(
@@ -247,6 +414,20 @@ fun IslamicWeatherScreen(
                             Icon(Icons.Filled.MyLocation, contentDescription = null, modifier = Modifier.size(16.dp))
                         },
                         label = { Text("GPS") }
+                    )
+                }
+                items(SindhQuickLocations.all, key = { it.id }) { place ->
+                    FilterChip(
+                        selected = place.id == selectedLocation.id && !usingGps,
+                        onClick = {
+                            usingGps = false
+                            onSelectLocation(place)
+                        },
+                        label = { Text(place.displayName(language)) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     )
                 }
             }
@@ -314,7 +495,7 @@ fun IslamicWeatherScreen(
                                 )
                             }
                             Text(
-                                text = selectedCity.displayName(language),
+                                text = selectedLocation.displayName(language),
                                 style = MaterialTheme.typography.labelLarge.copy(color = Color.White.copy(alpha = 0.9f))
                             )
                         }
@@ -362,13 +543,15 @@ fun IslamicWeatherScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(16.dp)
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Filled.WaterDrop, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = "${w?.humidityPercent ?: 0}% Humidity",
-                                        style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.9f))
-                                    )
+                                if (w?.tempMaxC != null && w.tempMinC != null) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Filled.WbSunny, contentDescription = null, tint = GoldBright, modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                        Text(
+                                            text = "H: ${w.tempMaxC.toInt()}° / L: ${w.tempMinC.toInt()}°",
+                                            style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.92f))
+                                        )
+                                    }
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Filled.Air, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
@@ -508,6 +691,75 @@ fun IslamicWeatherScreen(
                         }
                         if (idx < rows.lastIndex) {
                             HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        }
+                    }
+                    HorizontalDivider(color = GoldAccent.copy(alpha = 0.45f), modifier = Modifier.padding(vertical = 4.dp))
+
+                    // Master Prayer Notification Toggle + 5 Per-Prayer Switches
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Filled.NotificationsActive, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(20.dp))
+                            Text(
+                                text = if (language == AppLanguage.SINDHI) "نماز جا اطلاع (Notifications)" else "Prayer Notifications",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+                        Switch(
+                            checked = notifPrefs.masterEnabled,
+                            onCheckedChange = { enable ->
+                                if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                                ) {
+                                    notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    val updated = notifPrefs.copy(masterEnabled = enable)
+                                    notifPrefs = updated
+                                    PrayerScheduler.saveAndSchedule(context, updated, state.prayers)
+                                }
+                            },
+                            colors = SwitchDefaults.colors(checkedTrackColor = EmeraldPrimary),
+                            modifier = Modifier.testTag("prayer_notif_master_switch")
+                        )
+                    }
+
+                    if (notifPrefs.masterEnabled) {
+                        val prayerToggles = listOf(
+                            "Fajr" to notifPrefs.fajr,
+                            "Dhuhr" to notifPrefs.dhuhr,
+                            "Asr" to notifPrefs.asr,
+                            "Maghrib" to notifPrefs.maghrib,
+                            "Isha" to notifPrefs.isha
+                        )
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            items(prayerToggles) { (name, enabled) ->
+                                FilterChip(
+                                    selected = enabled,
+                                    onClick = {
+                                        val updated = when (name) {
+                                            "Fajr" -> notifPrefs.copy(fajr = !enabled)
+                                            "Dhuhr" -> notifPrefs.copy(dhuhr = !enabled)
+                                            "Asr" -> notifPrefs.copy(asr = !enabled)
+                                            "Maghrib" -> notifPrefs.copy(maghrib = !enabled)
+                                            else -> notifPrefs.copy(isha = !enabled)
+                                        }
+                                        notifPrefs = updated
+                                        PrayerScheduler.saveAndSchedule(context, updated, state.prayers)
+                                    },
+                                    label = { Text(name) },
+                                    colors = FilterChipDefaults.filterChipColors(
+                                        selectedContainerColor = EmeraldPrimary,
+                                        selectedLabelColor = Color.White
+                                    )
+                                )
+                            }
                         }
                     }
                 }

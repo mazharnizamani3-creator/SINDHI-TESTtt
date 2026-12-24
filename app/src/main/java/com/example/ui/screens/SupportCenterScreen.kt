@@ -111,10 +111,10 @@ private val supportFaqs = listOf(
         aEn = "Open Settings → App Version & Updates to check release notes. You can also sync updated Science Notes and MCQs directly from the configured remote JSON URL without reinstalling the APK."
     ),
     FaqEntry(
-        qSd = "AI استاد ۽ AI نوان سوال ڪيئن چالو ڪجن؟",
-        qEn = "How do I enable AI Tutor and the AI MCQ Generator?",
-        aSd = "سيٽنگز ۾ 'AI API Key' سيڪشن اندر پنهنجي مفت Google AI Studio Gemini API Key محفوظ ڪريو. اها key رڳو توهان جي فون تي محفوظ رهي ٿي.",
-        aEn = "Paste your free Google AI Studio Gemini API key in Settings → AI API Key. It stays securely stored locally on your device only."
+        qSd = "AI استاد ۽ AI نوان سوال ڪيئن ڪم ڪن ٿا؟",
+        qEn = "How do AI Tutor and AI study explanations work?",
+        aSd = "AI فيچرز صرف آن لائن حالت ۾ دستياب هوندا آهن جڏهن سروس منتظم طرفان فعال هجي. سمورا آف لائين نوٽس، MCQs ۽ گذريل پيپرز هميشه مفت ۽ دستياب آهن.",
+        aEn = "AI features work online when enabled by the administrator. All offline notes, MCQs, and past papers remain available anytime."
     ),
     FaqEntry(
         qSd = "غلط سوال يا ٽيڪنيڪل مسئلو ڪٿي رپورٽ ڪجي؟",

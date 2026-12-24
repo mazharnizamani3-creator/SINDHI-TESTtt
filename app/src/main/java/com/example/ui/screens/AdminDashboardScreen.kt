@@ -68,6 +68,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.data.AnnouncementEntity
 import com.example.data.AppLanguage
+import com.example.data.FeatureAccessLevel
+import com.example.data.PricingFeatureItem
 import com.example.data.ScienceNoteCategory
 import com.example.data.SubjectId
 import com.example.data.TextbookLinkEntity
@@ -120,12 +122,16 @@ fun AdminDashboardScreen(
         maintenanceMessage: String,
         updateDownloadUrl: String
     ) -> Unit,
-    onShowToast: (String) -> Unit
+    onShowToast: (String) -> Unit,
+    pricingFeatures: List<PricingFeatureItem> = emptyList(),
+    onUpdateFeaturePricing: (String, FeatureAccessLevel, String) -> Unit = { _, _, _ -> },
+    onExportPricingJson: () -> String = { "{}" },
+    onSaveApiKey: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
     val activeAnnouncementsCount = announcements.count { it.isActive }
     var selectedTab by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Overview", "Add Content", "Banners", "Updates", "Auth Keys")
+    val tabs = listOf("Overview", "Add Content", "Banners", "Updates", "Pricing", "Auth Keys")
 
     // Remote config drafts
     var notesUrl by remember(preferences.remoteNotesUrl) { mutableStateOf(preferences.remoteNotesUrl) }
@@ -589,7 +595,152 @@ fun AdminDashboardScreen(
                         ) { Text("Save Update Config", color = Color.White, fontWeight = FontWeight.Bold) }
                     }
 
+                    4 -> {
+                        Text(
+                            "Manage Features & Pricing",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Text(
+                            "Toggle any feature between FREE, UPGRADE, or LOCKED and customize price text. Changes save locally immediately. Use 'Copy Updated JSON' to update GitHub pricing.json.",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        )
+                        var copiedPricingJson by remember { mutableStateOf("") }
+                        pricingFeatures.forEach { feature ->
+                            var selectedAccess by remember(feature.id, feature.access) {
+                                mutableStateOf(feature.access)
+                            }
+                            var priceDraft by remember(feature.id, feature.priceText) {
+                                mutableStateOf(feature.resolvedPriceText())
+                            }
+                            Card(
+                                shape = RoundedCornerShape(14.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                border = BorderStroke(
+                                    1.dp,
+                                    when (selectedAccess) {
+                                        FeatureAccessLevel.UPGRADE -> GoldAccent
+                                        FeatureAccessLevel.LOCKED -> WrongRed.copy(alpha = 0.55f)
+                                        FeatureAccessLevel.FREE -> EmeraldPrimary.copy(alpha = 0.55f)
+                                    }
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "${feature.titleEn} (${feature.id})",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                    )
+                                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        FeatureAccessLevel.entries.forEach { level ->
+                                            FilterChip(
+                                                selected = selectedAccess == level,
+                                                onClick = {
+                                                    selectedAccess = level
+                                                    if (level == FeatureAccessLevel.FREE && priceDraft == "Coming Soon") {
+                                                        priceDraft = "Free"
+                                                    } else if (level == FeatureAccessLevel.LOCKED && priceDraft == "Free") {
+                                                        priceDraft = "Coming Soon"
+                                                    }
+                                                },
+                                                label = { Text(level.name, maxLines = 1) },
+                                                modifier = Modifier.weight(1f)
+                                            )
+                                        }
+                                    }
+                                    OutlinedTextField(
+                                        value = priceDraft,
+                                        onValueChange = { priceDraft = it },
+                                        label = { Text("Price / Badge Text (e.g. \$5 / month, Rs. 500 / mo, Free)") },
+                                        singleLine = true,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    Button(
+                                        onClick = { onUpdateFeaturePricing(feature.id, selectedAccess, priceDraft) },
+                                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(44.dp)
+                                    ) {
+                                        Text("Save ${feature.titleEn}", color = Color.White, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+
+                        Button(
+                            onClick = {
+                                val json = onExportPricingJson()
+                                copiedPricingJson = json
+                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                cm.setPrimaryClip(ClipData.newPlainText("pricing.json", json))
+                                onShowToast("Updated pricing JSON copied to clipboard!")
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = GoldDeep),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("admin_copy_pricing_json")
+                        ) {
+                            Icon(Icons.Filled.ContentCopy, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Copy Updated JSON", color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                        if (copiedPricingJson.isNotBlank()) {
+                            OutlinedTextField(
+                                value = copiedPricingJson,
+                                onValueChange = {},
+                                readOnly = true,
+                                maxLines = 6,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+
                     else -> {
+                        var adminGeminiKey by remember(preferences.geminiApiKey) {
+                            mutableStateOf(preferences.geminiApiKey)
+                        }
+                        Text("Gemini AI API Key (Admin Only)", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
+                        Text(
+                            "Stored privately on this device. Hidden completely from guests and regular users.",
+                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        )
+                        OutlinedTextField(
+                            value = adminGeminiKey,
+                            onValueChange = { adminGeminiKey = it },
+                            label = { Text("Gemini API Key") },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("admin_gemini_key_input")
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = {
+                                    adminGeminiKey = ""
+                                    onSaveApiKey("")
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                            ) { Text("Clear Key") }
+                            Button(
+                                onClick = { onSaveApiKey(adminGeminiKey) },
+                                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .testTag("admin_save_gemini_key_btn")
+                            ) { Text("Save AI Key", color = Color.White, fontWeight = FontWeight.Bold) }
+                        }
+
+                        Spacer(Modifier.height(10.dp))
                         Text("Admin Role & Supabase Email OTP Config", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
                         Text(
                             "Leave Supabase fields blank to use transparent offline OTP demo mode. Plug in your Supabase Project URL and public Anon Key to enable real Email OTP verification & password reset emails.",

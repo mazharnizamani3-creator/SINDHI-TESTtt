@@ -202,9 +202,9 @@ fun VeterinaryInfoScreen(
                                 )
                                 Text(
                                     text = if (language == AppLanguage.SINDHI) {
-                                        "مڪمل گائيڊ PKR ${feature?.pricePkr ?: 300} ۾ ان لاڪ ڪريو."
+                                        "مڪمل گائيڊ ${feature?.resolvedPriceText() ?: "Rs. 300 / mo"} ۾ ان لاڪ ڪريو."
                                     } else {
-                                        "Unlock full guide for PKR ${feature?.pricePkr ?: 300}."
+                                        "Unlock full guide — ${feature?.resolvedPriceText() ?: "Rs. 300 / mo"}."
                                     },
                                     style = MaterialTheme.typography.bodySmall.copy(color = Color.White)
                                 )

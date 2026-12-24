@@ -11,10 +11,13 @@ import com.example.data.AppUpdatesBundle
 import com.example.data.EcosystemService
 import com.example.data.ExamCategoryId
 import com.example.data.ExamTestItem
+import com.example.data.FeatureAccessLevel
+import com.example.data.FeaturePricingParser
 import com.example.data.GeminiApiClient
 import com.example.data.IslamicWeatherApiClient
 import com.example.data.LectureEntity
 import com.example.data.LocalUserEntity
+import com.example.data.LocationPlace
 import com.example.data.MockQuizItem
 import com.example.data.PastPaperMeta
 import com.example.data.PendingPaymentSubmission
@@ -31,6 +34,7 @@ import com.example.data.QuizzesCatalogUiState
 import com.example.data.ScienceNoteCategory
 import com.example.data.ScienceNoteEntity
 import com.example.data.SindhCity
+import com.example.data.SindhQuickLocations
 import com.example.data.SindhTestRepository
 import com.example.data.StudySummary
 import com.example.data.SubjectId
@@ -41,6 +45,7 @@ import com.example.data.TestsCatalogUiState
 import com.example.data.TextbookLinkEntity
 import com.example.data.UserPreferences
 import com.example.data.WeatherData
+import com.example.notifications.PrayerScheduler
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -268,6 +273,15 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _islamicWeatherState = MutableStateFlow(IslamicWeatherUiState())
     val islamicWeatherState: StateFlow<IslamicWeatherUiState> = _islamicWeatherState.asStateFlow()
 
+    private val _selectedLocation = MutableStateFlow(SindhQuickLocations.defaultLocation)
+    val selectedLocation: StateFlow<LocationPlace> = _selectedLocation.asStateFlow()
+
+    private val _locationSearchResults = MutableStateFlow<List<LocationPlace>>(emptyList())
+    val locationSearchResults: StateFlow<List<LocationPlace>> = _locationSearchResults.asStateFlow()
+
+    private val _isSearchingLocations = MutableStateFlow(false)
+    val isSearchingLocations: StateFlow<Boolean> = _isSearchingLocations.asStateFlow()
+
     private val _otpSession = MutableStateFlow(PendingOtpSession())
     val otpSession: StateFlow<PendingOtpSession> = _otpSession.asStateFlow()
 
@@ -312,6 +326,19 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 isOfflineFallback = true
             )
             refreshUpdatesAndPricing(showToastOnDone = false)
+        }
+        viewModelScope.launch {
+            val savedLoc = repository.loadSelectedLocation()
+            _selectedLocation.value = savedLoc
+            val cachedW = repository.loadCachedWeather()
+            val cachedP = repository.loadCachedPrayers()
+            if (cachedW != null || cachedP != null) {
+                _islamicWeatherState.value = IslamicWeatherUiState(
+                    isLoading = false,
+                    weather = cachedW,
+                    prayers = cachedP
+                )
+            }
         }
     }
 
@@ -395,6 +422,47 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             onRecorded(true)
         }
     }
+
+    fun updateAndSaveFeaturePricing(
+        featureId: String,
+        access: FeatureAccessLevel,
+        priceText: String
+    ) {
+        viewModelScope.launch {
+            val currentBundle = _pricingCatalogState.value.bundle
+            val updatedFeatures = currentBundle.features.map { item ->
+                if (item.id == featureId) {
+                    val cleanPrice = priceText.trim().ifBlank {
+                        when (access) {
+                            FeatureAccessLevel.FREE -> "Free"
+                            FeatureAccessLevel.LOCKED -> "Coming Soon"
+                            FeatureAccessLevel.UPGRADE -> "$5 / month"
+                        }
+                    }
+                    item.copy(
+                        access = access,
+                        priceText = cleanPrice,
+                        badge = access.name
+                    )
+                } else {
+                    item
+                }
+            }
+            val updatedBundle = currentBundle.copy(features = updatedFeatures)
+            repository.savePricingBundle(updatedBundle)
+            _pricingCatalogState.update {
+                it.copy(
+                    bundle = updatedBundle,
+                    isSyncedRemote = false,
+                    isOfflineFallback = false
+                )
+            }
+            _toastMessage.value = "Saved ${featureId.replace('_', ' ')} (${access.name})"
+        }
+    }
+
+    fun exportUpdatedPricingJson(): String =
+        FeaturePricingParser.exportPricingJson(_pricingCatalogState.value.bundle)
 
     fun refreshQuizzesCatalog(showToastOnDone: Boolean = true) {
         viewModelScope.launch {
@@ -865,26 +933,85 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun selectSindhCity(city: SindhCity) {
         viewModelScope.launch {
             repository.setSelectedCity(city)
-            refreshIslamicWeather(city)
+            selectLocation(SindhQuickLocations.fromCity(city))
         }
     }
 
+    fun selectLocation(place: LocationPlace) {
+        viewModelScope.launch {
+            _selectedLocation.value = place
+            _locationSearchResults.value = emptyList()
+            repository.saveSelectedLocation(place)
+            refreshIslamicWeatherForCoords(place.lat, place.lon, place.nameEn)
+        }
+    }
+
+    fun searchLocations(query: String) {
+        val clean = query.trim()
+        if (clean.length < 2) {
+            _locationSearchResults.value = emptyList()
+            _isSearchingLocations.value = false
+            return
+        }
+        viewModelScope.launch {
+            _isSearchingLocations.value = true
+            islamicApi.searchLocations(clean).fold(
+                onSuccess = { results ->
+                    _locationSearchResults.value = results
+                },
+                onFailure = {
+                    val localMatches = SindhQuickLocations.all.filter {
+                        it.nameEn.contains(clean, ignoreCase = true) ||
+                            it.nameSd.contains(clean, ignoreCase = true) ||
+                            it.region.contains(clean, ignoreCase = true)
+                    }
+                    _locationSearchResults.value = localMatches
+                }
+            )
+            _isSearchingLocations.value = false
+        }
+    }
+
+    fun clearLocationSearchResults() {
+        _locationSearchResults.value = emptyList()
+    }
+
     fun refreshIslamicWeather(city: SindhCity = preferences.value.selectedCity) {
+        val loc = _selectedLocation.value
+        refreshIslamicWeatherForCoords(loc.lat, loc.lon, loc.nameEn)
+    }
+
+    fun refreshIslamicWeatherForCoords(lat: Double, lon: Double, label: String) {
         viewModelScope.launch {
             _islamicWeatherState.update { it.copy(isLoading = true, errorMessage = null) }
-            val weatherResult = islamicApi.fetchWeather(city)
-            val prayerResult = islamicApi.fetchPrayerTimings(city)
+            val weatherResult = islamicApi.fetchWeatherByCoords(lat, lon, label)
+            val prayerResult = islamicApi.fetchPrayerTimingsByCoords(lat, lon)
 
-            val weather = weatherResult.getOrNull() ?: WeatherData(
-                cityName = city.nameEn,
+            val cachedW = repository.loadCachedWeather()
+            val cachedP = repository.loadCachedPrayers()
+
+            val weather = weatherResult.getOrNull()?.also {
+                repository.saveCachedWeather(it)
+            } ?: cachedW?.copy(cityName = label, isOfflineFallback = true) ?: WeatherData(
+                cityName = label,
                 temperatureC = 29.0,
                 humidityPercent = 45,
                 windSpeedKmh = 12.0,
                 weatherCode = 0,
                 isDayTime = true,
+                tempMaxC = 33.0,
+                tempMinC = 21.0,
                 isOfflineFallback = true
             )
-            val prayers = prayerResult.getOrNull() ?: PrayerTimingsData(
+
+            val prayers = prayerResult.getOrNull()?.also {
+                repository.saveCachedPrayers(it)
+                PrayerScheduler.saveAndSchedule(
+                    getApplication(),
+                    PrayerScheduler.loadPrefs(getApplication()),
+                    it
+                )
+            } ?: cachedP ?: PrayerTimingsData(
                 fajr = "05:35",
                 sunrise = "06:58",
                 dhuhr = "12:25",
@@ -895,11 +1022,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 gregorianDate = com.example.data.SindhiDateHelper.formatGregorian(),
                 isOfflineFallback = true
             )
+
             val err = if (weatherResult.isFailure && prayerResult.isFailure) {
                 if (preferences.value.language == AppLanguage.SINDHI) {
-                    "انٽرنيٽ نه آهي — آف لائين ڊفالٽ ڊيٽا ڏيکاري پئي وڃي."
+                    "انٽرنيٽ نه آهي — محفوظ / آف لائين ڊيٽا ڏيکاري پئي وڃي."
                 } else {
-                    "Offline — showing approximate cached fallback timings."
+                    "Offline — showing saved / approximate timings."
                 }
             } else {
                 null

@@ -83,6 +83,49 @@ enum class SindhCity(
     fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.SINDHI) nameSd else nameEn
 }
 
+data class LocationPlace(
+    val id: String,
+    val nameEn: String,
+    val nameSd: String,
+    val region: String,
+    val lat: Double,
+    val lon: Double
+) {
+    fun displayName(lang: AppLanguage): String =
+        if (lang == AppLanguage.SINDHI) nameSd.ifBlank { nameEn } else nameEn.ifBlank { nameSd }
+}
+
+object SindhQuickLocations {
+    val all: List<LocationPlace> = listOf(
+        LocationPlace("sohrab_khan_nizamani", "Village Sohrab Khan Nizamani", "ڳوٺ سهراب خان نظاماڻي", "Tando Muhammad Khan, Sindh", 25.0950, 68.7200),
+        LocationPlace("kario_ghanwer", "Kario Ghanwer", "ڪاريو گهنور", "Badin, Sindh", 24.8126, 68.6152),
+        LocationPlace("tando_ghulam_hyder", "Tando Ghulam Hyder", "ٽنڊو غلام حيدر", "Tando Muhammad Khan, Sindh", 25.1256, 68.7042),
+        LocationPlace("badin", "Badin", "بدين", "Sindh, Pakistan", 24.6559, 68.8384),
+        LocationPlace("tando_muhammad_khan", "Tando Muhammad Khan", "ٽنڊو محمد خان", "Sindh, Pakistan", 25.1239, 68.5389),
+        LocationPlace("tando_allahyar", "Tando Allahyar", "ٽنڊو الهيار", "Sindh, Pakistan", 25.4605, 68.7195),
+        LocationPlace("hyderabad", "Hyderabad", "حيدرآباد", "Sindh, Pakistan", 25.3960, 68.3578),
+        LocationPlace("jamshoro", "Jamshoro", "ڄامشورو", "Sindh, Pakistan", 25.4304, 68.2809),
+        LocationPlace("karachi", "Karachi", "ڪراچي", "Sindh, Pakistan", 24.8607, 67.0011),
+        LocationPlace("sukkur", "Sukkur", "سکر", "Sindh, Pakistan", 27.7052, 68.8574),
+        LocationPlace("larkana", "Larkana", "لاڙڪاڻو", "Sindh, Pakistan", 27.5570, 68.2028),
+        LocationPlace("mirpurkhas", "Mirpurkhas", "ميرپورخاص", "Sindh, Pakistan", 25.5276, 69.0159),
+        LocationPlace("nawabshah", "Nawabshah", "نوابشاهه (شهيد بينظير آباد)", "Sindh, Pakistan", 26.2442, 68.4100),
+        LocationPlace("thatta", "Thatta", "ٺٽو", "Sindh, Pakistan", 24.7475, 67.9235),
+        LocationPlace("khairpur", "Khairpur", "خيرپور", "Sindh, Pakistan", 27.5295, 68.7592),
+        LocationPlace("dadu", "Dadu", "دادو", "Sindh, Pakistan", 26.7319, 67.7750),
+        LocationPlace("shikarpur", "Shikarpur", "شڪارپور", "Sindh, Pakistan", 27.9556, 68.6382),
+        LocationPlace("jacobabad", "Jacobabad", "جيڪب آباد", "Sindh, Pakistan", 28.2819, 68.4376),
+        LocationPlace("umerkot", "Umerkot", "عمرڪوٽ", "Sindh, Pakistan", 25.3616, 69.7362),
+        LocationPlace("tharparkar", "Tharparkar", "ٿرپارڪر (مٺي)", "Sindh, Pakistan", 24.7370, 69.7971)
+    )
+
+    val defaultLocation: LocationPlace = all.first()
+
+    fun fromCity(city: SindhCity): LocationPlace =
+        all.firstOrNull { it.nameEn.equals(city.nameEn, ignoreCase = true) }
+            ?: LocationPlace(city.name.lowercase(), city.nameEn, city.nameSd, "Sindh, Pakistan", city.lat, city.lon)
+}
+
 const val DEFAULT_REMOTE_NOTES_URL =
     "https://raw.githubusercontent.com/mazharnizamani3-creator/SINDHI-TESTII/main/app/src/main/assets/notes.json"
 

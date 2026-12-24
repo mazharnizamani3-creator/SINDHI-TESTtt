@@ -334,5 +334,97 @@
       "summarySd": "اصل CNIC، ڊوميسائيل، PRC فارم-سي، تعليمي اسناد، رول نمبر سلپ ۽ 4 تصديق ٿيل پاسپورٽ سائيز تصويرون اڳواٽ فائل ۾ تيار رکو.",
       "summaryEn": "Keep original CNIC, Domicile, PRC Form-C, academic transcripts, roll number slip, and 4 attested photos organized a day before the interview."
     }
+  ],
+  "dailyHadiths": [
+    {
+      "id": "hadith-1",
+      "arabic": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+      "translationSd": "علم حاصل ڪرڻ هر مسلمان تي فرض آهي.",
+      "translationEn": "Seeking knowledge is an obligation upon every Muslim.",
+      "reference": "Sunan Ibn Majah 224"
+    },
+    {
+      "id": "hadith-2",
+      "arabic": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+      "translationSd": "توهان مان سڀ کان بهترين اهو آهي جيڪو قرآن سکي ۽ ٻين کي سيکاري.",
+      "translationEn": "The best among you are those who learn the Quran and teach it.",
+      "reference": "Sahih al-Bukhari 5027"
+    },
+    {
+      "id": "hadith-3",
+      "arabic": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+      "translationSd": "عملن جو دارومدار نيتن تي آهي.",
+      "translationEn": "Actions are judged by intentions.",
+      "reference": "Sahih al-Bukhari 1"
+    },
+    {
+      "id": "hadith-4",
+      "arabic": "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ",
+      "translationSd": "جيڪو علم جي ڳولا ۾ رستو اختيار ڪري ٿو، الله ان لاءِ جنت جو رستو آسان ڪري ڇڏي ٿو.",
+      "translationEn": "Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise.",
+      "reference": "Sahih Muslim 2699"
+    }
+  ],
+  "premiumFeatures": [
+    {
+      "id": "agriculture_hub",
+      "titleSd": "زراعت ۽ فصلن جي معلومات",
+      "titleEn": "Agriculture Hub",
+      "summarySd": "سنڌ جي فصلن، آبپاشي، ڀاڻ، جيتن کان بچاءُ ۽ زرعي MCQs لاءِ مڪمل رهنمائي.",
+      "summaryEn": "Complete Sindh farming guide: crops, irrigation, fertilizers, pest control & farming MCQs.",
+      "status": "UPGRADE",
+      "priceText": "$5 / month",
+      "pricePkr": 1400,
+      "billingCycle": "monthly",
+      "badge": "UPGRADE"
+    },
+    {
+      "id": "novel_reader",
+      "titleSd": "سنڌي ۽ اردو ناول",
+      "titleEn": "Novel Reader",
+      "summarySd": "ڪلاسيڪل ۽ جديد سنڌي ۽ اردو ناول آف لائين پڙهڻ لاءِ — ايڊمن طرفان جلد شامل ڪيو ويندو.",
+      "summaryEn": "Curated Sindhi & Urdu classic and modern novels — coming soon.",
+      "status": "LOCKED",
+      "priceText": "Coming Soon",
+      "pricePkr": 0,
+      "billingCycle": "locked",
+      "badge": "LOCKED"
+    },
+    {
+      "id": "veterinary_info",
+      "titleSd": "جانورن جي علاج ۽ وٽنري معلومات",
+      "titleEn": "Veterinary Information",
+      "summarySd": "ڍورن ۽ مال مويشين جي عام بيمارين، ويڪسينيشن شيڊول ۽ سار سنڀال بابت رهنمائي.",
+      "summaryEn": "Livestock health care, vaccination schedules & common animal disease guidance.",
+      "status": "UPGRADE",
+      "priceText": "Rs. 300 / mo",
+      "pricePkr": 300,
+      "billingCycle": "monthly",
+      "badge": "UPGRADE"
+    },
+    {
+      "id": "online_mock_pass",
+      "titleSd": "روزانا آن لائين ماڪ ٽيسٽ",
+      "titleEn": "Daily Online Mock Tests",
+      "summarySd": "15 سيڪنڊ ٽائيمر سان سڀ موضوعي ماڪ ٽيسٽ ۽ نتيجا.",
+      "summaryEn": "All subject-wise timed mock tests, mistake notebook & score sharing.",
+      "status": "FREE",
+      "priceText": "Free",
+      "pricePkr": 0,
+      "billingCycle": "free",
+      "badge": "FREE"
+    },
+    {
+      "id": "ai_study_pack",
+      "titleSd": "AI اسٽڊي پيڪ ۽ ايڊوانس نوٽس",
+      "titleEn": "AI Study Pack & Extra Notes",
+      "summarySd": "AI وضاحتون، خاص ماڊل پيپرز ۽ واڌو تياري مواد.",
+      "summaryEn": "Extended solved past papers, study planners & exam revision packs.",
+      "status": "UPGRADE",
+      "priceText": "Rs. 500 / mo",
+      "pricePkr": 500,
+      "billingCycle": "monthly",
+      "badge": "UPGRADE"
+    }
   ]
 }

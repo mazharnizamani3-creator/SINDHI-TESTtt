@@ -31,13 +31,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.Agriculture
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MedicalServices
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.School
@@ -117,12 +120,14 @@ fun DiscoverCareerScreen(
     onBack: () -> Unit,
     onRefreshRemote: () -> Unit,
     onOpenVeterinary: () -> Unit,
+    onOpenAgriculture: () -> Unit = {},
     onRequireSignIn: (String) -> Unit,
     onSubmitPayment: (PricingFeatureItem, String, String, (Boolean) -> Unit) -> Unit,
     onShowToast: (String) -> Unit
 ) {
     var selectedTab by remember(initialTab) { mutableIntStateOf(initialTab.coerceIn(0, 2)) }
     var paymentFeature by remember { mutableStateOf<PricingFeatureItem?>(null) }
+    var lockedNoticeFeature by remember { mutableStateOf<PricingFeatureItem?>(null) }
 
     val tabTitles = listOf(
         if (language == AppLanguage.SINDHI) "ڳوليو" else "Discover",
@@ -198,6 +203,8 @@ fun DiscoverCareerScreen(
                 pricingState = pricingState,
                 pendingPayments = pendingPayments,
                 onOpenVeterinary = onOpenVeterinary,
+                onOpenAgriculture = onOpenAgriculture,
+                onLockedFeatureClick = { lockedNoticeFeature = it },
                 onUnlockClick = { feature ->
                     if (isGuest) {
                         onRequireSignIn(
@@ -213,6 +220,34 @@ fun DiscoverCareerScreen(
                 }
             )
         }
+    }
+
+    lockedNoticeFeature?.let { feature ->
+        AlertDialog(
+            onDismissRequest = { lockedNoticeFeature = null },
+            icon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = GoldDeep) },
+            title = {
+                Text(
+                    text = "${feature.title(language)} • LOCKED",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
+            },
+            text = {
+                Text(
+                    text = if (language == AppLanguage.SINDHI) {
+                        "هي سروس هن وقت ايڊمن طرفان بند (LOCKED / Coming Soon) رکي وئي آهي. جڏهن منتظم طرفان فعال ڪئي ويندي ته هتي خودڪار کلي ويندي."
+                    } else {
+                        "This feature is currently locked by the administrator (Coming Soon). It will become available once enabled in an upcoming update."
+                    },
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { lockedNoticeFeature = null }) {
+                    Text(if (language == AppLanguage.SINDHI) "ٺيڪ آهي" else "OK")
+                }
+            }
+        )
     }
 
     paymentFeature?.let { feature ->
@@ -730,6 +765,8 @@ private fun PricingPlansTab(
     pricingState: PricingCatalogUiState,
     pendingPayments: List<PendingPaymentSubmission>,
     onOpenVeterinary: () -> Unit,
+    onOpenAgriculture: () -> Unit,
+    onLockedFeatureClick: (PricingFeatureItem) -> Unit,
     onUnlockClick: (PricingFeatureItem) -> Unit
 ) {
     LazyColumn(
@@ -774,24 +811,46 @@ private fun PricingPlansTab(
         items(pricingState.bundle.features, key = { it.id }) { feature ->
             val pending = pendingPayments.firstOrNull { it.featureId == feature.id }
             val isVet = feature.id == "veterinary_info"
+            val isAgri = feature.id == "agriculture_hub"
+            val isNovel = feature.id == "novel_reader"
+            val isLocked = feature.access == FeatureAccessLevel.LOCKED
+            val isUpgrade = feature.access == FeatureAccessLevel.UPGRADE
             val badgeBg = when (feature.access) {
                 FeatureAccessLevel.FREE -> EmeraldBright.copy(alpha = 0.16f)
-                FeatureAccessLevel.PAID -> GoldAccent.copy(alpha = 0.24f)
+                FeatureAccessLevel.UPGRADE -> GoldAccent.copy(alpha = 0.28f)
                 FeatureAccessLevel.LOCKED -> MaterialTheme.colorScheme.surfaceVariant
             }
             val badgeFg = when (feature.access) {
                 FeatureAccessLevel.FREE -> EmeraldPrimary
-                FeatureAccessLevel.PAID -> GoldDeep
+                FeatureAccessLevel.UPGRADE -> GoldDeep
                 FeatureAccessLevel.LOCKED -> MaterialTheme.colorScheme.onSurfaceVariant
             }
 
             Card(
+                onClick = {
+                    when {
+                        isLocked -> onLockedFeatureClick(feature)
+                        isAgri -> onOpenAgriculture()
+                        isVet -> onOpenVeterinary()
+                        isUpgrade -> onUnlockClick(feature)
+                    }
+                },
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(
-                    if (isVet) 1.5.dp else 1.dp,
-                    if (isVet) GoldAccent else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+                    if (isAgri || isVet) 1.5.dp else 1.dp,
+                    when {
+                        isLocked -> MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
+                        isAgri || isVet -> GoldAccent
+                        else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+                    }
                 ),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isLocked) {
+                        MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    }
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("pricing_card_${feature.id}")
@@ -811,29 +870,46 @@ private fun PricingPlansTab(
                                 modifier = Modifier
                                     .size(40.dp)
                                     .clip(CircleShape)
-                                    .background(if (isVet) GoldAccent.copy(alpha = 0.22f) else EmeraldPrimary.copy(alpha = 0.12f)),
+                                    .background(
+                                        when {
+                                            isLocked -> MaterialTheme.colorScheme.surfaceVariant
+                                            isAgri || isVet -> GoldAccent.copy(alpha = 0.22f)
+                                            else -> EmeraldPrimary.copy(alpha = 0.12f)
+                                        }
+                                    ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = when {
+                                        isLocked -> Icons.Filled.Lock
+                                        isAgri -> Icons.Filled.Agriculture
                                         isVet -> Icons.Filled.MedicalServices
+                                        isNovel -> Icons.Filled.MenuBook
                                         feature.access == FeatureAccessLevel.FREE -> Icons.Filled.CheckCircle
-                                        else -> Icons.Filled.Lock
+                                        else -> Icons.Filled.AccountBalanceWallet
                                     },
                                     contentDescription = null,
-                                    tint = if (isVet) GoldDeep else EmeraldPrimary,
+                                    tint = when {
+                                        isLocked -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        isAgri || isVet -> GoldDeep
+                                        else -> EmeraldPrimary
+                                    },
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
                             Column {
                                 Text(
                                     text = feature.title(language),
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                    style = MaterialTheme.typography.titleSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (isLocked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+                                    )
                                 )
                                 Text(
-                                    text = feature.durationLabel,
+                                    text = feature.resolvedPriceText(),
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = if (isUpgrade) GoldDeep else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontWeight = if (isUpgrade) FontWeight.SemiBold else FontWeight.Normal
                                     )
                                 )
                             }
@@ -843,14 +919,14 @@ private fun PricingPlansTab(
                             Text(
                                 text = when (feature.access) {
                                     FeatureAccessLevel.FREE -> if (language == AppLanguage.SINDHI) "مفت" else "FREE"
-                                    FeatureAccessLevel.PAID -> "PKR ${feature.pricePkr}"
-                                    FeatureAccessLevel.LOCKED -> if (language == AppLanguage.SINDHI) "بند" else "SOON"
+                                    FeatureAccessLevel.UPGRADE -> "UPGRADE • ${feature.resolvedPriceText()}"
+                                    FeatureAccessLevel.LOCKED -> "LOCKED / Coming Soon"
                                 },
-                                style = MaterialTheme.typography.labelMedium.copy(
+                                style = MaterialTheme.typography.labelSmall.copy(
                                     color = badgeFg,
                                     fontWeight = FontWeight.ExtraBold
                                 ),
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
                             )
                         }
                     }
@@ -868,7 +944,7 @@ private fun PricingPlansTab(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = EmeraldBright, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = if (isLocked) MaterialTheme.colorScheme.outline else EmeraldBright, modifier = Modifier.size(15.dp))
                             Text(h, style = MaterialTheme.typography.bodySmall)
                         }
                     }
@@ -895,9 +971,9 @@ private fun PricingPlansTab(
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (isVet) {
+                        if (isAgri || isVet) {
                             OutlinedButton(
-                                onClick = onOpenVeterinary,
+                                onClick = { if (isAgri) onOpenAgriculture() else onOpenVeterinary() },
                                 border = BorderStroke(1.dp, EmeraldPrimary),
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -912,7 +988,7 @@ private fun PricingPlansTab(
                                 )
                             }
                         }
-                        if (feature.access == FeatureAccessLevel.PAID) {
+                        if (isUpgrade) {
                             Button(
                                 onClick = { onUnlockClick(feature) },
                                 colors = ButtonDefaults.buttonColors(
@@ -926,10 +1002,21 @@ private fun PricingPlansTab(
                                 Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    if (language == AppLanguage.SINDHI) "ان لاڪ طريقيڪار" else "Pay & Unlock",
+                                    if (language == AppLanguage.SINDHI) "اپ گريڊ / ادائگي" else "Upgrade Details",
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1
                                 )
+                            }
+                        }
+                        if (isLocked) {
+                            OutlinedButton(
+                                onClick = { onLockedFeatureClick(feature) },
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(Icons.Filled.Lock, contentDescription = null, modifier = Modifier.size(15.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(if (language == AppLanguage.SINDHI) "بند • جلد اچي رهيو آهي" else "Admin Locked", maxLines = 1)
                             }
                         }
                     }
@@ -962,18 +1049,17 @@ fun ManualPaymentDialog(
     }
 
     val sendWhatsApp: () -> Unit = {
-        val cleanPhone = config.whatsappNumber.replace(Regex("[^0-9]"), "")
         val message = buildString {
-            append("Assalam-o-Alaikum, I want to verify payment for Sindh Test Tayari.\n")
+            append("Assalam-o-Alaikum, I want to verify my upgrade for Sindh Test Preparation.\n")
             append("Name: $userName\n")
             append("Feature: ${feature.titleEn}\n")
-            append("Amount: PKR ${feature.pricePkr}\n")
+            append("Plan: ${feature.resolvedPriceText()}\n")
             append("Method: $selectedMethod\n")
             append("Transaction ID: ${transactionId.ifBlank { "(Attached in screenshot)" }}\n")
             append("Please find my payment screenshot attached.")
         }
         val encoded = URLEncoder.encode(message, "UTF-8")
-        val waUri = Uri.parse("https://wa.me/$cleanPhone?text=$encoded")
+        val waUri = Uri.parse("https://wa.me/923182640708?text=$encoded")
         runCatching {
             context.startActivity(Intent(Intent.ACTION_VIEW, waUri))
         }.onFailure {
@@ -985,13 +1071,27 @@ fun ManualPaymentDialog(
         }
     }
 
+    val sendEmail: () -> Unit = {
+        val subject = URLEncoder.encode("Upgrade Request: ${feature.titleEn} (${feature.resolvedPriceText()})", "UTF-8")
+        val body = URLEncoder.encode(
+            "Assalam-o-Alaikum,\n\nI would like to upgrade: ${feature.titleEn}\nPrice: ${feature.resolvedPriceText()}\nMethod: $selectedMethod\nTransaction ID: ${transactionId.ifBlank { "(Attach screenshot)" }}\n\nStudent Name: $userName",
+            "UTF-8"
+        )
+        val emailUri = Uri.parse("mailto:mazharnizamani903@gmail.com?subject=$subject&body=$body")
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_SENDTO, emailUri))
+        }.onFailure {
+            onShowToast("Email: mazharnizamani903@gmail.com")
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, tint = EmeraldPrimary)
+                Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, tint = GoldDeep)
                 Text(
-                    text = if (language == AppLanguage.SINDHI) "JazzCash / EasyPaisa ادائگي" else "Manual Payment Instructions",
+                    text = if (language == AppLanguage.SINDHI) "اپ گريڊ ۽ ادائگي جا تفصيل" else "Upgrade & Payment Details",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
             }
@@ -1004,11 +1104,11 @@ fun ManualPaymentDialog(
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = GoldAccent.copy(alpha = 0.16f),
-                    border = BorderStroke(0.8.dp, GoldAccent)
+                    border = BorderStroke(0.9.dp, GoldAccent)
                 ) {
-                    Column(modifier = Modifier.padding(10.dp)) {
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text(
-                            text = "${feature.title(language)} • PKR ${feature.pricePkr}",
+                            text = "${feature.title(language)} • ${feature.resolvedPriceText()}",
                             style = MaterialTheme.typography.titleSmall.copy(
                                 color = EmeraldDark,
                                 fontWeight = FontWeight.Bold
@@ -1021,51 +1121,38 @@ fun ManualPaymentDialog(
                     }
                 }
 
-                // Payment Method Selection
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("JazzCash", "EasyPaisa").forEach { method ->
-                        FilterChip(
-                            selected = selectedMethod == method,
-                            onClick = { selectedMethod = method },
-                            label = { Text(method, fontWeight = FontWeight.Bold) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = EmeraldPrimary,
-                                selectedLabelColor = Color.White
-                            ),
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-
-                // Account Info Box
-                val accountTitle = if (selectedMethod == "JazzCash") config.jazzCashTitle else config.easyPaisaTitle
-                val accountNum = if (selectedMethod == "JazzCash") config.jazzCashNumber else config.easyPaisaNumber
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                // Exact JazzCash & EasyPaisa Copy Cards
+                listOf("JazzCash" to "03252576654", "EasyPaisa" to "03252576654").forEach { (method, number) ->
+                    val isSelected = selectedMethod == method
+                    Surface(
+                        onClick = { selectedMethod = method },
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (isSelected) EmeraldPrimary.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        border = BorderStroke(1.dp, if (isSelected) EmeraldPrimary else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = accountTitle,
-                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            )
-                            Text(
-                                text = accountNum,
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    color = EmeraldPrimary,
-                                    fontWeight = FontWeight.ExtraBold
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "$method:",
+                                    style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 )
-                            )
-                        }
-                        IconButton(onClick = { copyText(selectedMethod, accountNum) }) {
-                            Icon(Icons.Filled.ContentCopy, contentDescription = "Copy account number", tint = EmeraldPrimary)
+                                Text(
+                                    text = number,
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                )
+                            }
+                            IconButton(onClick = { copyText(method, number) }) {
+                                Icon(Icons.Filled.ContentCopy, contentDescription = "Copy $method number", tint = EmeraldPrimary)
+                            }
                         }
                     }
                 }
@@ -1092,6 +1179,7 @@ fun ManualPaymentDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .height(46.dp)
                         .testTag("payment_whatsapp_button")
                 ) {
                     Icon(Icons.Filled.Send, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -1102,6 +1190,28 @@ fun ManualPaymentDialog(
                         } else {
                             "Send Screenshot on WhatsApp"
                         },
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = sendEmail,
+                    border = BorderStroke(1.dp, EmeraldPrimary),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(46.dp)
+                        .testTag("payment_email_button")
+                ) {
+                    Icon(Icons.Filled.Email, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) {
+                            "اي ميل ذريعي درخواست موڪليو"
+                        } else {
+                            "Request via Email"
+                        },
+                        color = EmeraldPrimary,
                         fontWeight = FontWeight.Bold
                     )
                 }

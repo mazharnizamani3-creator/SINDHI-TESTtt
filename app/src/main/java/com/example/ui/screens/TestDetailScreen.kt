@@ -25,6 +25,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Assignment
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Description
@@ -39,6 +40,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
@@ -48,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -65,6 +68,8 @@ import com.example.data.ExamCategoryId
 import com.example.data.ExamNoteRef
 import com.example.data.ExamSolvedMcq
 import com.example.data.ExamTestItem
+import com.example.data.MockQuizItem
+import com.example.data.QuestionEntity
 import com.example.data.SubjectId
 import com.example.data.SyllabusSubjectItem
 import com.example.ui.components.AjrakAccentStrip
@@ -85,9 +90,13 @@ fun TestDetailScreen(
     onStartCategoryQuiz: (ExamCategoryId) -> Unit,
     onOpenSubjectQuiz: (SubjectId) -> Unit,
     onOpenScienceNotes: () -> Unit,
-    onOpenPastPapersQuiz: () -> Unit
+    onOpenPastPapersQuiz: () -> Unit,
+    allQuestions: List<QuestionEntity> = emptyList(),
+    mockQuizzes: List<MockQuizItem> = emptyList(),
+    onToggleBookmark: (Int, Boolean) -> Unit = { _, _ -> }
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
+    var showSolvedSyllabusMode by remember(test.id) { mutableStateOf(false) }
     val tabs = listOf(
         if (language == AppLanguage.SINDHI) "نصاب ۽ جائزو" else "Overview & Syllabus",
         if (language == AppLanguage.SINDHI) "مضمون نوٽس" else "Subject Notes",
@@ -178,32 +187,75 @@ fun TestDetailScreen(
                     )
                 }
 
-                Button(
-                    onClick = { onStartCategoryQuiz(test.resolveCategoryId()) },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = GoldAccent,
-                        contentColor = EmeraldDark
-                    ),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("test_detail_start_quiz_button")
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = if (language == AppLanguage.SINDHI) {
-                            "${test.code} پريڪٽس ڪوئز شروع ڪريو"
-                        } else {
-                            "Start ${test.code} Practice Quiz"
-                        },
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.ExtraBold)
-                    )
+                    OutlinedButton(
+                        onClick = { showSolvedSyllabusMode = true },
+                        border = BorderStroke(1.2.dp, GoldBright),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = if (showSolvedSyllabusMode) GoldAccent.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.1f),
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp)
+                            .testTag("test_detail_solved_mcqs_button")
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(18.dp), tint = GoldBright)
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "حل ٿيل MCQs" else "Solved MCQs",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+
+                    Button(
+                        onClick = { onStartCategoryQuiz(test.resolveCategoryId()) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = GoldAccent,
+                            contentColor = EmeraldDark
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(50.dp)
+                            .testTag("test_detail_start_quiz_button")
+                    ) {
+                        Icon(Icons.Filled.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "ماڪ ٽيسٽ (15s)" else "Mock Test (15s)",
+                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.ExtraBold),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
         AjrakAccentStrip(height = 4.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
+
+        if (showSolvedSyllabusMode) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                SolvedMcqsSyllabusBrowser(
+                    language = language,
+                    test = test,
+                    allQuestions = allQuestions,
+                    mockQuizzes = mockQuizzes,
+                    onToggleBookmark = onToggleBookmark,
+                    onExitToOverview = { showSolvedSyllabusMode = false }
+                )
+            }
+            return@Column
+        }
 
         // Tabs
         PrimaryScrollableTabRow(

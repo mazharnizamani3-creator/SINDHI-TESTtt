@@ -1,8 +1,10 @@
 package com.example.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,12 +47,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -76,9 +81,13 @@ fun ProfileScreen(
     onOpenHistory: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenSupport: () -> Unit = {}
+    onOpenSupport: () -> Unit = {},
+    onOpenAdmin: () -> Unit = {}
 ) {
+    val context = LocalContext.current
     var showContactDialog by remember { mutableStateOf(false) }
+    var versionTapCount by remember { mutableIntStateOf(0) }
+    var lastTapTimeMs by remember { mutableLongStateOf(0L) }
 
     Column(
         modifier = Modifier
@@ -303,7 +312,41 @@ fun ProfileScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(22.dp))
+
+            Text(
+                text = "Sindh Test Preparation • Version 1.0.0",
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
+                    fontWeight = FontWeight.Medium
+                ),
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) {
+                        val now = System.currentTimeMillis()
+                        if (now - lastTapTimeMs <= 3000L) {
+                            versionTapCount += 1
+                        } else {
+                            versionTapCount = 1
+                        }
+                        lastTapTimeMs = now
+                        when (versionTapCount) {
+                            4 -> Toast.makeText(context, "1 more tap for Admin", Toast.LENGTH_SHORT).show()
+                            5 -> {
+                                versionTapCount = 0
+                                onOpenAdmin()
+                            }
+                        }
+                    }
+                    .padding(vertical = 14.dp)
+                    .testTag("profile_version_footer")
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 

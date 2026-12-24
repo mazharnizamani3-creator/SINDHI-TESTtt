@@ -160,7 +160,8 @@ data class AppUpdatesBundle(
     val brainChallenges: List<BrainChallengeItem> = emptyList(),
     val dailyMotivation: List<MotivationItem> = emptyList(),
     val discoverSindhItems: List<DiscoverSindhCardItem> = emptyList(),
-    val careerHub: List<CareerHubItem> = emptyList()
+    val careerHub: List<CareerHubItem> = emptyList(),
+    val dailyHadiths: List<DailyHadithItem> = emptyList()
 )
 
 object AssetContentLoader {
@@ -325,6 +326,22 @@ object AssetContentLoader {
             }
         }
 
+        val hadithArr = obj.optJSONArray("dailyHadiths") ?: JSONArray()
+        val hadiths = buildList {
+            for (i in 0 until hadithArr.length()) {
+                val h = hadithArr.optJSONObject(i) ?: continue
+                add(
+                    DailyHadithItem(
+                        id = h.optString("id", "hadith_$i"),
+                        arabic = h.optString("arabic"),
+                        translationSd = h.optString("translationSd"),
+                        translationEn = h.optString("translationEn"),
+                        reference = h.optString("reference")
+                    )
+                )
+            }
+        }
+
         return AppUpdatesBundle(
             announcements = anns,
             todaysFocus = focus,
@@ -334,7 +351,8 @@ object AssetContentLoader {
             brainChallenges = challenges,
             dailyMotivation = motivations,
             discoverSindhItems = discoverItems,
-            careerHub = careerItems
+            careerHub = careerItems,
+            dailyHadiths = hadiths
         )
     }
 

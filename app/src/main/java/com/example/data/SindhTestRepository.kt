@@ -470,6 +470,113 @@ class SindhTestRepository(
         }
     }
 
+    suspend fun savePricingBundle(bundle: PricingCatalogBundle): String = withContext(Dispatchers.IO) {
+        val json = FeaturePricingParser.exportPricingJson(bundle)
+        runCatching { cachedPricingFile().writeText(json) }
+        json
+    }
+
+    private fun selectedLocationFile(): File = File(context.filesDir, "selected_location.json")
+    private fun cachedWeatherFile(): File = File(context.filesDir, "cached_weather.json")
+    private fun cachedPrayersFile(): File = File(context.filesDir, "cached_prayers.json")
+
+    suspend fun loadSelectedLocation(): LocationPlace = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = selectedLocationFile()
+            if (!file.exists() || file.length() < 5L) return@runCatching null
+            val o = org.json.JSONObject(file.readText())
+            LocationPlace(
+                id = o.optString("id", "sohrab_khan_nizamani"),
+                nameEn = o.optString("nameEn", SindhQuickLocations.defaultLocation.nameEn),
+                nameSd = o.optString("nameSd", SindhQuickLocations.defaultLocation.nameSd),
+                region = o.optString("region", SindhQuickLocations.defaultLocation.region),
+                lat = o.optDouble("lat", SindhQuickLocations.defaultLocation.lat),
+                lon = o.optDouble("lon", SindhQuickLocations.defaultLocation.lon)
+            )
+        }.getOrNull() ?: SindhQuickLocations.defaultLocation
+    }
+
+    suspend fun saveSelectedLocation(place: LocationPlace) = withContext(Dispatchers.IO) {
+        runCatching {
+            val obj = org.json.JSONObject()
+                .put("id", place.id)
+                .put("nameEn", place.nameEn)
+                .put("nameSd", place.nameSd)
+                .put("region", place.region)
+                .put("lat", place.lat)
+                .put("lon", place.lon)
+            selectedLocationFile().writeText(obj.toString())
+        }
+    }
+
+    suspend fun loadCachedWeather(): WeatherData? = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = cachedWeatherFile()
+            if (!file.exists() || file.length() < 5L) return@runCatching null
+            val o = org.json.JSONObject(file.readText())
+            WeatherData(
+                cityName = o.optString("cityName"),
+                temperatureC = o.optDouble("temperatureC", 28.0),
+                humidityPercent = o.optInt("humidityPercent", 0),
+                windSpeedKmh = o.optDouble("windSpeedKmh", 10.0),
+                weatherCode = o.optInt("weatherCode", 0),
+                isDayTime = o.optBoolean("isDayTime", true),
+                tempMaxC = if (o.has("tempMaxC") && !o.isNull("tempMaxC")) o.optDouble("tempMaxC") else null,
+                tempMinC = if (o.has("tempMinC") && !o.isNull("tempMinC")) o.optDouble("tempMinC") else null,
+                isOfflineFallback = true
+            )
+        }.getOrNull()
+    }
+
+    suspend fun saveCachedWeather(w: WeatherData) = withContext(Dispatchers.IO) {
+        runCatching {
+            val obj = org.json.JSONObject()
+                .put("cityName", w.cityName)
+                .put("temperatureC", w.temperatureC)
+                .put("humidityPercent", w.humidityPercent)
+                .put("windSpeedKmh", w.windSpeedKmh)
+                .put("weatherCode", w.weatherCode)
+                .put("isDayTime", w.isDayTime)
+                .put("tempMaxC", w.tempMaxC ?: org.json.JSONObject.NULL)
+                .put("tempMinC", w.tempMinC ?: org.json.JSONObject.NULL)
+            cachedWeatherFile().writeText(obj.toString())
+        }
+    }
+
+    suspend fun loadCachedPrayers(): PrayerTimingsData? = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = cachedPrayersFile()
+            if (!file.exists() || file.length() < 5L) return@runCatching null
+            val o = org.json.JSONObject(file.readText())
+            PrayerTimingsData(
+                fajr = o.optString("fajr", "05:35"),
+                sunrise = o.optString("sunrise", "06:58"),
+                dhuhr = o.optString("dhuhr", "12:25"),
+                asr = o.optString("asr", "15:40"),
+                maghrib = o.optString("maghrib", "17:52"),
+                isha = o.optString("isha", "19:15"),
+                hijriDate = o.optString("hijriDate"),
+                gregorianDate = o.optString("gregorianDate"),
+                isOfflineFallback = true
+            )
+        }.getOrNull()
+    }
+
+    suspend fun saveCachedPrayers(p: PrayerTimingsData) = withContext(Dispatchers.IO) {
+        runCatching {
+            val obj = org.json.JSONObject()
+                .put("fajr", p.fajr)
+                .put("sunrise", p.sunrise)
+                .put("dhuhr", p.dhuhr)
+                .put("asr", p.asr)
+                .put("maghrib", p.maghrib)
+                .put("isha", p.isha)
+                .put("hijriDate", p.hijriDate)
+                .put("gregorianDate", p.gregorianDate)
+            cachedPrayersFile().writeText(obj.toString())
+        }
+    }
+
     private fun pendingPaymentsFile(): File = File(context.filesDir, "pending_payments.json")
 
     suspend fun loadPendingPayments(): List<PendingPaymentSubmission> = withContext(Dispatchers.IO) {

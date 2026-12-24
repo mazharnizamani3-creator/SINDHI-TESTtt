@@ -12,10 +12,12 @@ import java.util.concurrent.TimeUnit
 data class WeatherData(
     val cityName: String,
     val temperatureC: Double,
-    val humidityPercent: Int,
+    val humidityPercent: Int = 0,
     val windSpeedKmh: Double,
     val weatherCode: Int,
     val isDayTime: Boolean,
+    val tempMaxC: Double? = null,
+    val tempMinC: Double? = null,
     val isOfflineFallback: Boolean = false
 ) {
     fun conditionLabel(lang: AppLanguage): String = when (weatherCode) {
@@ -60,34 +62,54 @@ class IslamicWeatherApiClient {
         .readTimeout(15, TimeUnit.SECONDS)
         .build()
 
-    suspend fun fetchWeather(city: SindhCity): Result<WeatherData> = withContext(Dispatchers.IO) {
+    suspend fun fetchWeather(city: SindhCity): Result<WeatherData> =
+        fetchWeatherByCoords(city.lat, city.lon, city.nameEn)
+
+    suspend fun fetchWeatherByCoords(
+        lat: Double,
+        lon: Double,
+        placeLabel: String
+    ): Result<WeatherData> = withContext(Dispatchers.IO) {
         runCatching {
             val url = "https://api.open-meteo.com/v1/forecast" +
-                "?latitude=${city.lat}&longitude=${city.lon}" +
-                "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
-                "&timezone=Asia%2FKarachi"
+                "?latitude=$lat&longitude=$lon" +
+                "&current_weather=true" +
+                "&daily=temperature_2m_max,temperature_2m_min" +
+                "&timezone=auto"
             val request = Request.Builder().url(url).get().build()
             client.newCall(request).execute().use { resp ->
                 if (!resp.isSuccessful) error("Weather HTTP ${resp.code}")
-                val body = resp.body?.string().orEmpty()
-                val current = JSONObject(body).getJSONObject("current")
+                val root = JSONObject(resp.body?.string().orEmpty())
+                val current = root.getJSONObject("current_weather")
+                val daily = root.optJSONObject("daily")
+                val maxArr = daily?.optJSONArray("temperature_2m_max")
+                val minArr = daily?.optJSONArray("temperature_2m_min")
+                val maxT = if (maxArr != null && maxArr.length() > 0 && !maxArr.isNull(0)) maxArr.optDouble(0) else null
+                val minT = if (minArr != null && minArr.length() > 0 && !minArr.isNull(0)) minArr.optDouble(0) else null
                 WeatherData(
-                    cityName = city.nameEn,
-                    temperatureC = current.optDouble("temperature_2m", 0.0),
-                    humidityPercent = current.optInt("relative_humidity_2m", 0),
-                    windSpeedKmh = current.optDouble("wind_speed_10m", 0.0),
-                    weatherCode = current.optInt("weather_code", 0),
+                    cityName = placeLabel,
+                    temperatureC = current.optDouble("temperature", 0.0),
+                    humidityPercent = 0,
+                    windSpeedKmh = current.optDouble("windspeed", 0.0),
+                    weatherCode = current.optInt("weathercode", 0),
                     isDayTime = current.optInt("is_day", 1) == 1,
+                    tempMaxC = maxT,
+                    tempMinC = minT,
                     isOfflineFallback = false
                 )
             }
         }
     }
 
-    suspend fun fetchPrayerTimings(city: SindhCity): Result<PrayerTimingsData> = withContext(Dispatchers.IO) {
+    suspend fun fetchPrayerTimings(city: SindhCity): Result<PrayerTimingsData> =
+        fetchPrayerTimingsByCoords(city.lat, city.lon)
+
+    suspend fun fetchPrayerTimingsByCoords(
+        lat: Double,
+        lon: Double
+    ): Result<PrayerTimingsData> = withContext(Dispatchers.IO) {
         runCatching {
-            val encodedCity = URLEncoder.encode(city.nameEn, "UTF-8")
-            val url = "https://api.aladhan.com/v1/timingsByCity?city=$encodedCity&country=Pakistan&method=1"
+            val url = "https://api.aladhan.com/v1/timings?latitude=$lat&longitude=$lon&method=1"
             val request = Request.Builder().url(url).get().build()
             client.newCall(request).execute().use { resp ->
                 if (!resp.isSuccessful) error("Prayer HTTP ${resp.code}")
@@ -110,6 +132,41 @@ class IslamicWeatherApiClient {
                     gregorianDate = gregStr,
                     isOfflineFallback = false
                 )
+            }
+        }
+    }
+
+    suspend fun searchLocations(query: String): Result<List<LocationPlace>> = withContext(Dispatchers.IO) {
+        runCatching {
+            val trimmed = query.trim()
+            if (trimmed.length < 2) return@runCatching emptyList()
+            val encoded = URLEncoder.encode(trimmed, "UTF-8")
+            val url = "https://geocoding-api.open-meteo.com/v1/search?name=$encoded&count=10&language=en&format=json"
+            val request = Request.Builder().url(url).get().build()
+            client.newCall(request).execute().use { resp ->
+                if (!resp.isSuccessful) error("Geocoding HTTP ${resp.code}")
+                val body = resp.body?.string().orEmpty()
+                val results = JSONObject(body).optJSONArray("results") ?: JSONArray()
+                buildList {
+                    for (i in 0 until results.length()) {
+                        val item = results.optJSONObject(i) ?: continue
+                        val name = item.optString("name").trim()
+                        if (name.isBlank()) continue
+                        val admin1 = item.optString("admin1").trim()
+                        val country = item.optString("country").trim()
+                        val region = listOf(admin1, country).filter { it.isNotBlank() }.joinToString(", ")
+                        add(
+                            LocationPlace(
+                                id = item.optLong("id", i.toLong()).toString(),
+                                nameEn = name,
+                                nameSd = name,
+                                region = region,
+                                lat = item.optDouble("latitude", 0.0),
+                                lon = item.optDouble("longitude", 0.0)
+                            )
+                        )
+                    }
+                }
             }
         }
     }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Agriculture
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material.icons.filled.Category
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.filled.CheckCircleOutline
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Mosque
 import androidx.compose.material.icons.filled.NightsStay
@@ -82,7 +84,9 @@ import com.example.data.AppLanguage
 import com.example.data.AppUpdatesBundle
 import com.example.data.EcosystemService
 import com.example.data.ExamCategoryId
+import com.example.data.FeatureAccessLevel
 import com.example.data.LectureEntity
+import com.example.data.PricingFeatureItem
 import com.example.data.ScienceNoteEntity
 import com.example.data.SindhiDateHelper
 import com.example.data.StudySummary
@@ -148,12 +152,16 @@ fun HomeScreen(
     onOpenDiscoverHub: () -> Unit = {},
     onOpenCareerHub: () -> Unit = {},
     onOpenVeterinary: () -> Unit = {},
-    onOpenPricingPlans: () -> Unit = {}
+    onOpenPricingPlans: () -> Unit = {},
+    onOpenAgriculture: () -> Unit = onOpenPricingPlans,
+    agricultureFeature: PricingFeatureItem? = null,
+    novelFeature: PricingFeatureItem? = null
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var showAlertsDialog by remember { mutableStateOf(false) }
     var showWordDialog by remember { mutableStateOf(false) }
     var showDiscoverSindhDialog by remember { mutableStateOf(false) }
+    var showNovelLockedDialog by remember { mutableStateOf(false) }
     var selectedComingSoon by remember { mutableStateOf<EcosystemService?>(null) }
 
     val tripleDate = remember(language, hijriDate) {
@@ -684,7 +692,7 @@ fun HomeScreen(
                         )
                         QuickAccessCard(
                             title = AppText.islamicWeatherTitle(language),
-                            subtitle = if (language == AppLanguage.SINDHI) "نماز، قبلو، موسم" else "Prayer & Weather",
+                            subtitle = if (language == AppLanguage.SINDHI) "نماز، قرآن، حديث، موسم" else "Prayer, Quran & Weather",
                             icon = Icons.Filled.Mosque,
                             accent = GoldDeep,
                             onClick = onOpenIslamicWeather,
@@ -692,6 +700,93 @@ fun HomeScreen(
                                 .weight(1f)
                                 .testTag("card_islamic_weather")
                         )
+                    }
+                }
+
+                // 8b. Featured Modules: Agriculture Hub (UPGRADE) & Novel Reader (LOCKED)
+                item {
+                    val agriAccess = agricultureFeature?.access ?: FeatureAccessLevel.UPGRADE
+                    val agriBadge = when (agriAccess) {
+                        FeatureAccessLevel.FREE -> if (language == AppLanguage.SINDHI) "مفت" else "FREE"
+                        FeatureAccessLevel.LOCKED -> if (language == AppLanguage.SINDHI) "بند" else "LOCKED"
+                        FeatureAccessLevel.UPGRADE -> "UPGRADE • ${agricultureFeature?.resolvedPriceText() ?: "$5 / month"}"
+                    }
+                    val novelAccess = novelFeature?.access ?: FeatureAccessLevel.LOCKED
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        QuickAccessCard(
+                            title = if (language == AppLanguage.SINDHI) "زراعت هب" else "Agriculture Hub",
+                            subtitle = agriBadge,
+                            icon = Icons.Filled.Agriculture,
+                            accent = GoldDeep,
+                            onClick = {
+                                if (agriAccess == FeatureAccessLevel.LOCKED) {
+                                    showNovelLockedDialog = true
+                                } else {
+                                    onOpenAgriculture()
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("card_agriculture_hub")
+                        )
+                        Surface(
+                            onClick = {
+                                if (novelAccess == FeatureAccessLevel.LOCKED) {
+                                    showNovelLockedDialog = true
+                                } else {
+                                    onOpenPricingPlans()
+                                }
+                            },
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("card_novel_reader")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.14f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Lock,
+                                        contentDescription = "Locked",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = if (language == AppLanguage.SINDHI) "ناول ريڊر" else "Novel Reader",
+                                        style = MaterialTheme.typography.labelLarge.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = if (language == AppLanguage.SINDHI) "جلد اچي رهيو آهي • بند" else "Coming Soon • Locked",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -872,6 +967,38 @@ fun HomeScreen(
             confirmButton = {
                 TextButton(onClick = { showAlertsDialog = false }) {
                     Text(if (language == AppLanguage.SINDHI) "بند ڪريو" else "Close")
+                }
+            }
+        )
+    }
+
+    if (showNovelLockedDialog) {
+        AlertDialog(
+            onDismissRequest = { showNovelLockedDialog = false },
+            icon = {
+                Icon(
+                    imageVector = Icons.Filled.Lock,
+                    contentDescription = null,
+                    tint = GoldDeep
+                )
+            },
+            title = {
+                Text(
+                    if (language == AppLanguage.SINDHI) "ايڊمن طرفان بند (Coming Soon)" else "Locked by Admin"
+                )
+            },
+            text = {
+                Text(
+                    if (language == AppLanguage.SINDHI) {
+                        "هي سيڪشن هن وقت ايڊمن طرفان بند ڪيو ويو آهي ۽ جلد لانچ ڪيو ويندو."
+                    } else {
+                        "This module is currently locked by the administrator and marked Coming Soon. It will unlock once officially launched."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showNovelLockedDialog = false }) {
+                    Text(if (language == AppLanguage.SINDHI) "ٺيڪ آهي" else "OK")
                 }
             }
         )

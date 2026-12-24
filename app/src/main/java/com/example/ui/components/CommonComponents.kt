@@ -89,6 +89,7 @@ object NavRoutes {
     const val CAREER_HUB = "career_hub"
     const val PRICING_PLANS = "pricing_plans"
     const val VETERINARY_INFO = "veterinary_info"
+    const val AGRICULTURE_HUB = "agriculture_hub"
 }
 
 @Composable

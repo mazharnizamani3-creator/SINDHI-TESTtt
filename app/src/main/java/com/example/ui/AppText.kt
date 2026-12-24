@@ -133,18 +133,18 @@ object AppText {
     fun aiApiKeyTitle(lang: AppLanguage) =
         if (lang == AppLanguage.SINDHI) "AI API Key" else "AI API Key"
     fun aiApiKeyHint(lang: AppLanguage) =
-        if (lang == AppLanguage.SINDHI) "پنهنجي Gemini API Key داخل ڪريو" else "Paste your Gemini API key"
+        if (lang == AppLanguage.SINDHI) "Gemini API Key داخل ڪريو" else "Paste Gemini API key"
     fun aiApiKeyHelper(lang: AppLanguage) =
         if (lang == AppLanguage.SINDHI) {
-            "مفت Gemini API Key گوگل AI Studio مان حاصل ڪريو (aistudio.google.com). هي key صرف توهان جي ڊوائس تي محفوظ رهي ٿي."
+            "هي key صرف منتظم پينل ذريعي ڊوائس تي محفوظ رهي ٿي."
         } else {
-            "Get a free Gemini API key from Google AI Studio (aistudio.google.com). Saved locally on your device only."
+            "Configured securely inside the Admin Panel only."
         }
     fun aiKeyMissingBanner(lang: AppLanguage) =
         if (lang == AppLanguage.SINDHI) {
-            "AI فيچرز هلائڻ لاءِ سيٽنگز ۾ Gemini API Key داخل ڪريو."
+            "AI فيچر هن وقت دستياب نه آهي — مهرباني ڪري بعد ۾ ڪوشش ڪريو."
         } else {
-            "Add your Gemini API key in Settings to unlock AI features."
+            "AI helper is currently unavailable. Please try again later."
         }
     fun openSettingsAction(lang: AppLanguage) =
         if (lang == AppLanguage.SINDHI) "سيٽنگز کوليو" else "Open Settings"

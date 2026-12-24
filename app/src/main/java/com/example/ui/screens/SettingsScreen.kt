@@ -95,7 +95,7 @@ fun SettingsScreen(
     onNotificationsToggle: (Boolean) -> Unit,
     onDarkModeToggle: (Boolean) -> Unit,
     onOfflineModeToggle: (Boolean) -> Unit,
-    onSaveApiKey: (String) -> Unit,
+    onSaveApiKey: (String) -> Unit = {},
     onOpenAdmin: () -> Unit,
     onChangePassword: (current: String, newPass: String, callback: (Boolean, String) -> Unit) -> Unit,
     onLogout: () -> Unit,
@@ -107,8 +107,6 @@ fun SettingsScreen(
     var showHelpDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
     var showUpdatesDialog by remember { mutableStateOf(false) }
-    var apiKeyDraft by remember(preferences.geminiApiKey) { mutableStateOf(preferences.geminiApiKey) }
-    var showApiKey by remember { mutableStateOf(false) }
     var versionTapCount by remember { mutableIntStateOf(0) }
     var lastVersionTapAt by remember { mutableLongStateOf(0L) }
 
@@ -224,123 +222,6 @@ fun SettingsScreen(
                         onClick = { showAboutDialog = true },
                         testTag = "settings_about_row"
                     )
-                }
-            }
-
-            // Local Gemini AI API Key Settings Card (user-provided key stored on device only)
-            Card(
-                shape = RoundedCornerShape(18.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.3.dp, GoldAccent.copy(alpha = 0.75f)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("settings_ai_api_key_card")
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(GoldAccent.copy(alpha = 0.18f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.Key,
-                                contentDescription = "AI API Key",
-                                tint = GoldDeep,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = AppText.aiApiKeyTitle(lang),
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            ),
-                            modifier = Modifier.weight(1f)
-                        )
-                        if (preferences.geminiApiKey.isNotBlank()) {
-                            Icon(
-                                imageVector = Icons.Filled.CheckCircle,
-                                contentDescription = "Saved",
-                                tint = EmeraldBright,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-
-                    OutlinedTextField(
-                        value = apiKeyDraft,
-                        onValueChange = { apiKeyDraft = it },
-                        placeholder = { Text(AppText.aiApiKeyHint(lang)) },
-                        singleLine = true,
-                        visualTransformation = if (showApiKey) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            IconButton(onClick = { showApiKey = !showApiKey }) {
-                                Icon(
-                                    imageVector = if (showApiKey) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                    contentDescription = "Toggle API key visibility"
-                                )
-                            }
-                        },
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("settings_api_key_input")
-                    )
-
-                    Text(
-                        text = AppText.aiApiKeyHelper(lang),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = {
-                                apiKeyDraft = ""
-                                onSaveApiKey("")
-                            },
-                            shape = RoundedCornerShape(20.dp),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp)
-                                .testTag("settings_clear_api_key_button")
-                        ) {
-                            Text(AppText.clearKey(lang))
-                        }
-                        Button(
-                            onClick = { onSaveApiKey(apiKeyDraft) },
-                            shape = RoundedCornerShape(20.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = EmeraldPrimary,
-                                contentColor = Color.White
-                            ),
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp)
-                                .testTag("settings_save_api_key_button")
-                        ) {
-                            Text(
-                                text = AppText.saveKey(lang),
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
-                            )
-                        }
-                    }
                 }
             }
 

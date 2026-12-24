@@ -38,8 +38,10 @@ import com.example.data.QuizMode
 import com.example.ui.AppViewModel
 import com.example.ui.components.NavRoutes
 import com.example.ui.components.SindhBottomNavBar
+import com.example.data.PricingFeatureItem
 import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AdminPinDialog
+import com.example.ui.screens.AgricultureHubScreen
 import com.example.ui.screens.AiMcqGeneratorDialog
 import com.example.ui.screens.AiTutorScreen
 import com.example.ui.screens.AuthScreen
@@ -104,6 +106,9 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val pendingPayments by viewModel.pendingPayments.collectAsStateWithLifecycle()
     val noteAiState by viewModel.noteAiState.collectAsStateWithLifecycle()
     val islamicWeatherState by viewModel.islamicWeatherState.collectAsStateWithLifecycle()
+    val selectedLocation by viewModel.selectedLocation.collectAsStateWithLifecycle()
+    val locationSearchResults by viewModel.locationSearchResults.collectAsStateWithLifecycle()
+    val isSearchingLocations by viewModel.isSearchingLocations.collectAsStateWithLifecycle()
     val otpSession by viewModel.otpSession.collectAsStateWithLifecycle()
     val quizState by viewModel.quizState.collectAsStateWithLifecycle()
     val authFeedback by viewModel.authFeedback.collectAsStateWithLifecycle()
@@ -116,7 +121,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var isAdminUnlocked by remember { mutableStateOf(false) }
     var dismissUpdateDialog by remember { mutableStateOf(false) }
     var guestPromptMessage by remember { mutableStateOf<String?>(null) }
-    var vetPaymentDialogOpen by remember { mutableStateOf(false) }
+    var activePaymentFeature by remember { mutableStateOf<PricingFeatureItem?>(null) }
     val isGuestUser = currentUser?.isGuest == true
 
     val requireSignedIn: (String, () -> Unit) -> Unit = { message, action ->
@@ -342,7 +347,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenDiscoverHub = { navController.navigate(NavRoutes.DISCOVER_HUB) },
                             onOpenCareerHub = { navController.navigate(NavRoutes.CAREER_HUB) },
                             onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
-                            onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) }
+                            onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
+                            agricultureFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" },
+                            novelFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "novel_reader" }
                         )
                     }
 
@@ -406,6 +414,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     viewModel.startModeQuiz(QuizMode.PAST_PAPERS) {
                                         navController.navigate(NavRoutes.PRACTICE)
                                     }
+                                },
+                                allQuestions = allQuestions,
+                                mockQuizzes = quizzesCatalogState.bundle.quizzes,
+                                onToggleBookmark = { id, isBookmarked ->
+                                    viewModel.toggleBookmarkById(id, isBookmarked)
                                 }
                             )
                         }
@@ -483,7 +496,14 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             state = islamicWeatherState,
                             onSelectCity = { viewModel.selectSindhCity(it) },
                             onRefresh = { viewModel.refreshIslamicWeather(preferences.selectedCity) },
-                            onBack = { navController.popBackStack() }
+                            onBack = { navController.popBackStack() },
+                            selectedLocation = selectedLocation,
+                            searchResults = locationSearchResults,
+                            isSearchingLocations = isSearchingLocations,
+                            onSearchLocations = { viewModel.searchLocations(it) },
+                            onSelectLocation = { viewModel.selectLocation(it) },
+                            onClearSearch = { viewModel.clearLocationSearchResults() },
+                            dailyHadiths = updatesBundleState.dailyHadiths
                         )
                     }
 
@@ -508,6 +528,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onBack = { navController.popBackStack() },
                             onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
                             onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
                             onRequireSignIn = { msg -> guestPromptMessage = msg },
                             onSubmitPayment = { feature, method, txnId, done ->
                                 viewModel.submitManualPayment(feature, method, txnId, done)
@@ -528,6 +549,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onBack = { navController.popBackStack() },
                             onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
                             onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
                             onRequireSignIn = { msg -> guestPromptMessage = msg },
                             onSubmitPayment = { feature, method, txnId, done ->
                                 viewModel.submitManualPayment(feature, method, txnId, done)
@@ -548,6 +570,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onBack = { navController.popBackStack() },
                             onRefreshRemote = { viewModel.refreshUpdatesAndPricing(showToastOnDone = true) },
                             onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
                             onRequireSignIn = { msg -> guestPromptMessage = msg },
                             onSubmitPayment = { feature, method, txnId, done ->
                                 viewModel.submitManualPayment(feature, method, txnId, done)
@@ -570,7 +593,27 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                         "Please sign in or create a free account before requesting payment verification."
                                     }
                                 } else {
-                                    vetPaymentDialogOpen = true
+                                    activePaymentFeature = vetFeature
+                                }
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.AGRICULTURE_HUB) {
+                        val agriFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" }
+                        AgricultureHubScreen(
+                            language = preferences.language,
+                            feature = agriFeature,
+                            onBack = { navController.popBackStack() },
+                            onUpgradeClick = {
+                                if (isGuestUser) {
+                                    guestPromptMessage = if (preferences.language == AppLanguage.SINDHI) {
+                                        "زراعت هب اپ گريڊ ڪرڻ لاءِ پهرين مفت اڪائونٽ لاگ ان ڪريو."
+                                    } else {
+                                        "Please sign in or create a free account before submitting upgrade payment."
+                                    }
+                                } else {
+                                    activePaymentFeature = agriFeature
                                 }
                             }
                         )
@@ -622,7 +665,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                         nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl
                                     ) {}
                                 },
-                                onShowToast = { viewModel.showToast(it) }
+                                onShowToast = { viewModel.showToast(it) },
+                                pricingFeatures = pricingCatalogState.bundle.features,
+                                onUpdateFeaturePricing = { id, access, priceText ->
+                                    viewModel.updateAndSaveFeaturePricing(id, access, priceText)
+                                },
+                                onExportPricingJson = { viewModel.exportUpdatedPricingJson() },
+                                onSaveApiKey = { viewModel.saveGeminiApiKey(it) }
                             )
                         }
                     }
@@ -810,7 +859,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 ) { navController.navigate(NavRoutes.BOOKMARKS) }
                             },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
-                            onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) }
+                            onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
+                            onOpenAdmin = { showAdminPinDialog = true }
                         )
                     }
 
@@ -849,7 +899,6 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onNotificationsToggle = { viewModel.setNotificationsEnabled(it) },
                             onDarkModeToggle = { viewModel.setDarkMode(it) },
                             onOfflineModeToggle = { viewModel.setOfflineModeEnabled(it) },
-                            onSaveApiKey = { viewModel.saveGeminiApiKey(it) },
                             onOpenAdmin = { showAdminPinDialog = true },
                             onChangePassword = { curr, newP, cb ->
                                 viewModel.changePassword(curr, newP) { ok, msg ->
@@ -932,24 +981,21 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                 )
             }
 
-            if (vetPaymentDialogOpen) {
-                val vetFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "veterinary_info" }
-                if (vetFeature != null) {
-                    ManualPaymentDialog(
-                        language = preferences.language,
-                        feature = vetFeature,
-                        config = pricingCatalogState.bundle.paymentConfig,
-                        userName = currentUser?.name ?: "Student",
-                        onDismiss = { vetPaymentDialogOpen = false },
-                        onSubmit = { method, txnId, done ->
-                            viewModel.submitManualPayment(vetFeature, method, txnId) { ok ->
-                                done(ok)
-                                if (ok) vetPaymentDialogOpen = false
-                            }
-                        },
-                        onShowToast = { viewModel.showToast(it) }
-                    )
-                }
+            activePaymentFeature?.let { featureToPay ->
+                ManualPaymentDialog(
+                    language = preferences.language,
+                    feature = featureToPay,
+                    config = pricingCatalogState.bundle.paymentConfig,
+                    userName = currentUser?.name ?: "Student",
+                    onDismiss = { activePaymentFeature = null },
+                    onSubmit = { method, txnId, done ->
+                        viewModel.submitManualPayment(featureToPay, method, txnId) { ok ->
+                            done(ok)
+                            if (ok) activePaymentFeature = null
+                        }
+                    },
+                    onShowToast = { viewModel.showToast(it) }
+                )
             }
 
             if (preferences.maintenanceMode && currentRoute != NavRoutes.ADMIN_DASHBOARD) {
