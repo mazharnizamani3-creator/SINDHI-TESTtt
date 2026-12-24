@@ -120,8 +120,8 @@
       {"question": "Choose the correct sentence.", "options": ["He is one of the best player.", "He are one of the best players.", "He is one of best player.", "He is one of the best players."], "correctIndex": 3, "explanation": "One of the is followed by a plural noun."},
       {"question": "Choose the correct form: The students ___ in the classroom.", "options": ["are", "is", "was", "am"], "correctIndex": 0, "explanation": "Students is plural, so the correct verb is are."}
     ]
-  }
-,  {
+  },
+  {
     "id": "pst_science_01",
     "title": "PST General Science — Solved MCQs (Q401–450)",
     "category": "PST",
