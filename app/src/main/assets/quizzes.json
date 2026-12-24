@@ -1,455 +1,63 @@
-{
-  "version": 1,
-  "updatedAt": "2026-12-24",
-  "quizzes": [
-    {
-      "id": "mock_pst_live_01",
-      "titleSd": "PST لائيو ماڪ ٽيسٽ — سيٽ 1",
-      "titleEn": "PST Live Mock Test — Set 1",
-      "categoryBadge": "PST",
-      "subjectId": null,
-      "difficulty": "MEDIUM",
-      "isLive": true,
-      "isNew": false,
-      "negativeMarking": false,
-      "totalQuestions": 8,
-      "questions": [
-        {
-          "questionSd": "ٻوٽن ۾ خوراڪ تيار ڪرڻ جي عمل کي ڇا چئبو آهي؟",
-          "questionEn": "The process by which green plants make their own food is:",
-          "optionsSd": ["تنفس", "ضيايي تاليف (Photosynthesis)", "هضم", "تبخير"],
-          "optionsEn": ["Respiration", "Photosynthesis", "Digestion", "Evaporation"],
-          "correctIndex": 1,
-          "explanationSd": "سائي رنگ جا ٻوٽا سج جي روشني، پاڻي ۽ CO2 سان گلوڪوز ٺاهيندا آهن.",
-          "explanationEn": "Plants use sunlight, water, and CO2 inside chlorophyll to make glucose."
-        },
-        {
-          "questionSd": "سنڌي ادب جو شاهڪار 'شاهه جو رسالو' ڪنهن لکيو؟",
-          "questionEn": "Who wrote the classic Sindhi masterpiece 'Shah jo Risalo'?",
-          "optionsSd": ["سچل سرمست", "شاهه عبداللطيف ڀٽائي", "سامي", "شيخ اياز"],
-          "optionsEn": ["Sachal Sarmast", "Shah Abdul Latif Bhittai", "Sami", "Shaikh Ayaz"],
-          "correctIndex": 1,
-          "explanationSd": "شاهه جو رسالو حضرت شاهه عبداللطيف ڀٽائي رحه جو لازوال ڪلام آهي.",
-          "explanationEn": "Shah jo Risalo is the poetic masterpiece of Shah Abdul Latif Bhittai."
-        },
-        {
-          "questionSd": "250 جو 20% ڪيترو هوندو؟",
-          "questionEn": "What is 20% of 250?",
-          "optionsSd": ["40", "45", "50", "60"],
-          "optionsEn": ["40", "45", "50", "60"],
-          "correctIndex": 2,
-          "explanationSd": "(20 ÷ 100) × 250 = 50.",
-          "explanationEn": "(20 / 100) × 250 = 50."
-        },
-        {
-          "questionSd": "Choose the correct preposition: 'He is fond ___ reading books.'",
-          "questionEn": "Choose the correct preposition: 'He is fond ___ reading books.'",
-          "optionsSd": ["in", "of", "at", "with"],
-          "optionsEn": ["in", "of", "at", "with"],
-          "correctIndex": 1,
-          "explanationSd": "'fond' سان هميشه 'of' پريپوزيشن استعمال ٿيندو آهي.",
-          "explanationEn": "The adjective 'fond' is always followed by the preposition 'of'."
-        },
-        {
-          "questionSd": "انساني جسم جو سڀ کان وڏو عضوو ڪهڙو آهي؟",
-          "questionEn": "Which is the largest organ of the human body?",
-          "optionsSd": ["جگر", "چمڙي (Skin)", "دماغ", "دل"],
-          "optionsEn": ["Liver", "Skin", "Brain", "Heart"],
-          "correctIndex": 1,
-          "explanationSd": "چمڙي (Skin) انساني جسم جو سڀ کان وڏو ٻاهريون عضوو آهي.",
-          "explanationEn": "Skin is the largest organ of the human body."
-        },
-        {
-          "questionSd": "پاڪستان جو قومي گل ڪهڙو آهي؟",
-          "questionEn": "What is the national flower of Pakistan?",
-          "optionsSd": ["گلاب", "چمبيلي (Jasmine)", "ڪنول", "سج مکي"],
-          "optionsEn": ["Rose", "Jasmine", "Lotus", "Sunflower"],
-          "correctIndex": 1,
-          "explanationSd": "چمبيلي (Jasmine) پاڪستان جو قومي گل آهي.",
-          "explanationEn": "Jasmine (Chambeli) is the national flower of Pakistan."
-        },
-        {
-          "questionSd": "هڪ ٽڪنڊي جي ٽنهي زاوين جو مجموعو ڪيترو هوندو آهي؟",
-          "questionEn": "The sum of the three interior angles of a triangle is:",
-          "optionsSd": ["90°", "120°", "180°", "360°"],
-          "optionsEn": ["90°", "120°", "180°", "360°"],
-          "correctIndex": 2,
-          "explanationSd": "هر ٽڪنڊي جي اندروني زاوين جو مجموعو هميشه 180° هوندو آهي.",
-          "explanationEn": "Every triangle's interior angles add up to 180 degrees."
-        },
-        {
-          "questionSd": "ڪمپيوٽر جو 'دماغ' ڪنهن کي چيو ويندو آهي؟",
-          "questionEn": "Which component is called the brain of the computer?",
-          "optionsSd": ["RAM", "Hard Disk", "CPU", "Monitor"],
-          "optionsEn": ["RAM", "Hard Disk", "CPU", "Monitor"],
-          "correctIndex": 2,
-          "explanationSd": "CPU (Central Processing Unit) سڀئي حسابي ۽ منطقي عمل ڪري ٿو.",
-          "explanationEn": "CPU executes instructions and processes data like a computer's brain."
-        }
-      ]
-    },
-    {
-      "id": "mock_jest_new_01",
-      "titleSd": "JEST جنرل سائنس ۽ انگريزي ٽيسٽ",
-      "titleEn": "JEST Science & English Challenge",
-      "categoryBadge": "JEST",
-      "subjectId": "SCIENCE",
-      "difficulty": "HARD",
-      "isLive": false,
-      "isNew": true,
-      "negativeMarking": false,
-      "totalQuestions": 6,
-      "questions": [
-        {
-          "questionSd": "فورس (Force) جو SI يونٽ ڇا آهي؟",
-          "questionEn": "What is the SI unit of Force?",
-          "optionsSd": ["جول", "نيوٽن", "واٽ", "پاسڪل"],
-          "optionsEn": ["Joule", "Newton", "Watt", "Pascal"],
-          "correctIndex": 1,
-          "explanationSd": "فورس جو SI يونٽ نيوٽن (N) آهي.",
-          "explanationEn": "Force is measured in Newtons (N)."
-        },
-        {
-          "questionSd": "جيڪڏهن 4x - 8 = 16 هجي ته x = ؟",
-          "questionEn": "If 4x - 8 = 16, what is the value of x?",
-          "optionsSd": ["4", "5", "6", "7"],
-          "optionsEn": ["4", "5", "6", "7"],
-          "correctIndex": 2,
-          "explanationSd": "4x = 24 → x = 24 ÷ 4 = 6.",
-          "explanationEn": "4x = 16 + 8 = 24, so x = 6."
-        },
-        {
-          "questionSd": "خالص پاڻي جو pH قدر ڪيترو هوندو آهي؟",
-          "questionEn": "The pH value of pure neutral water is:",
-          "optionsSd": ["5", "6", "7", "8"],
-          "optionsEn": ["5", "6", "7", "8"],
-          "correctIndex": 2,
-          "explanationSd": "خالص پاڻي نيٽرل هوندو آهي جنهن جو pH = 7 هوندو آهي.",
-          "explanationEn": "Pure water is neutral with pH 7."
-        },
-        {
-          "questionSd": "Synonym of 'ABUNDANT' is:",
-          "questionEn": "Choose the synonym of 'ABUNDANT':",
-          "optionsSd": ["Scarce", "Plentiful", "Tiny", "Weak"],
-          "optionsEn": ["Scarce", "Plentiful", "Tiny", "Weak"],
-          "correctIndex": 1,
-          "explanationSd": "Abundant جو مطلب وافر مقدار ۾ (Plentiful) آهي.",
-          "explanationEn": "Abundant means existing in large quantities (plentiful)."
-        },
-        {
-          "questionSd": "سيل جو پاور هائوس (Powerhouse) ڪنهن کي چيو ويندو آهي؟",
-          "questionEn": "Which organelle is known as the powerhouse of the cell?",
-          "optionsSd": ["نيوڪليس", "مائيٽوڪونڊريا", "ريبوزوم", "لائسوزوم"],
-          "optionsEn": ["Nucleus", "Mitochondria", "Ribosome", "Lysosome"],
-          "correctIndex": 1,
-          "explanationSd": "مائيٽوڪونڊريا ATP جي شڪل ۾ توانائي پيدا ڪري ٿو.",
-          "explanationEn": "Mitochondria generates ATP energy for cellular activities."
-        },
-        {
-          "questionSd": "آواز جي رفتار سڀ کان وڌيڪ ڪهڙي شي ۾ هوندي آهي؟",
-          "questionEn": "Sound travels fastest through:",
-          "optionsSd": ["خال (Vacuum)", "هوا", "پاڻي", "ٺوس (Solid)"],
-          "optionsEn": ["Vacuum", "Air", "Water", "Solid"],
-          "correctIndex": 3,
-          "explanationSd": "ٺوس شين ۾ ذرڙا ويجهو هجڻ ڪري آواز تيز هلندو آهي.",
-          "explanationEn": "Particles are packed tightly in solids, allowing rapid vibration transfer."
-        }
-      ]
-    },
-    {
-      "id": "mock_est_01",
-      "titleSd": "EST پيداگوجي ۽ جنرل ماڪ ٽيسٽ",
-      "titleEn": "EST Pedagogy & General Mock",
-      "categoryBadge": "EST",
-      "subjectId": "GENERAL_KNOWLEDGE",
-      "difficulty": "MEDIUM",
-      "isLive": false,
-      "isNew": true,
-      "negativeMarking": false,
-      "totalQuestions": 5,
-      "questions": [
-        {
-          "questionSd": "بلوم جي ٽيڪسونامي جو تعلق ڪهڙي شعبي سان آهي؟",
-          "questionEn": "Bloom's Taxonomy classifies:",
-          "optionsSd": ["تعليمي مقصد", "صنعتون", "موسم", "راندين جا قانون"],
-          "optionsEn": ["Educational Objectives", "Industries", "Weather", "Sports Rules"],
-          "correctIndex": 0,
-          "explanationSd": "هي تعليمي مقصدن ۽ سکيا جي سطحن کي درجي بندي ڪري ٿي.",
-          "explanationEn": "It organizes learning objectives across cognitive, affective, and psychomotor domains."
-        },
-        {
-          "questionSd": "ڪلاس روم ۾ فوري تشخيص کي ڇا چئبو آهي؟",
-          "questionEn": "Ongoing classroom assessment during teaching is called:",
-          "optionsSd": ["Formative", "Summative", "Final", "Annual"],
-          "optionsEn": ["Formative", "Summative", "Final", "Annual"],
-          "correctIndex": 0,
-          "explanationSd": "Formative assessment دوران سبق شاگردن جي سمجھه چيڪ ڪئي ويندي آهي.",
-          "explanationEn": "Formative assessment monitors student learning in real time."
-        },
-        {
-          "questionSd": "اقوام متحده (UN) جو هيڊ ڪوارٽر ڪٿي آهي؟",
-          "questionEn": "Where is the headquarters of the United Nations?",
-          "optionsSd": ["جنيوا", "نيو يارڪ", "پيرس", "لنڊن"],
-          "optionsEn": ["Geneva", "New York", "Paris", "London"],
-          "correctIndex": 1,
-          "explanationSd": "UN جو مکيه هيڊ ڪوارٽر نيو يارڪ، آمريڪا ۾ آهي.",
-          "explanationEn": "The UN headquarters is located in New York City, USA."
-        },
-        {
-          "questionSd": "پاڪستان جو آئين 1973 ڪڏهن لاڳو ٿيو؟",
-          "questionEn": "When was the 1973 Constitution enforced?",
-          "optionsSd": ["23 مارچ 1973", "14 آگسٽ 1973", "12 آڪٽوبر 1973", "1 جنوري 1974"],
-          "optionsEn": ["23 March 1973", "14 August 1973", "12 October 1973", "1 January 1974"],
-          "correctIndex": 1,
-          "explanationSd": "1973 جو آئين 14 آگسٽ 1973 تي لاڳو ٿيو.",
-          "explanationEn": "It came into effect on 14 August 1973."
-        },
-        {
-          "questionSd": "موهن جو دڙو ڪهڙي درياهه جي ڪپ تي آهي؟",
-          "questionEn": "Moen jo Daro sits near the bank of which river?",
-          "optionsSd": ["جهلم", "راوي", "سنڌو درياهه", "چناب"],
-          "optionsEn": ["Jhelum", "Ravi", "Indus River", "Chenab"],
-          "correctIndex": 2,
-          "explanationSd": "موهن جو دڙو لاڙڪاڻي ۾ سنڌو درياهه جي ساڄي ڪپ تي آهي.",
-          "explanationEn": "It lies along the right bank of the Indus River in Larkana."
-        }
-      ]
-    },
-    {
-      "id": "mock_jst_01",
-      "titleSd": "JST ڪلاسيڪل سنڌي ۽ سائنس ماڪ",
-      "titleEn": "JST Classic Sindhi & Science Mock",
-      "categoryBadge": "JST",
-      "subjectId": "SINDHI",
-      "difficulty": "EASY",
-      "isLive": false,
-      "isNew": false,
-      "negativeMarking": false,
-      "totalQuestions": 5,
-      "questions": [
-        {
-          "questionSd": "سنڌي ٻولي جو رسم الخط ڪهڙو آهي؟",
-          "questionEn": "Modern Sindhi script is adapted from:",
-          "optionsSd": ["رومن", "عربي-فارسي", "ديوناگري", "يوناني"],
-          "optionsEn": ["Roman", "Arabic-Persian", "Devanagari", "Greek"],
-          "correctIndex": 1,
-          "explanationSd": "سنڌي ٻولي 52 اکرن سان عربي-فارسي رسم الخط ۾ لکي وڃي ٿي.",
-          "explanationEn": "Sindhi uses a 52-letter modified Perso-Arabic script."
-        },
-        {
-          "questionSd": "لفظ 'روشني' جو ضد ڇا آهي؟",
-          "questionEn": "What is the antonym of 'روشني' (Light)?",
-          "optionsSd": ["اونداهه", "سج", "تارو", "چنڊ"],
-          "optionsEn": ["اونداهه (Darkness)", "سج (Sun)", "تارو (Star)", "چنڊ (Moon)"],
-          "correctIndex": 0,
-          "explanationSd": "روشني جو ضد اونداهه آهي.",
-          "explanationEn": "Darkness (اونداهه) is the opposite of Light (روشني)."
-        },
-        {
-          "questionSd": "سج نظام جو سڀ کان وڏو سيارو ڪهڙو آهي؟",
-          "questionEn": "Which is the largest planet in our solar system?",
-          "optionsSd": ["زمين", "مريخ", "مشتري (Jupiter)", "زهره"],
-          "optionsEn": ["Earth", "Mars", "Jupiter", "Venus"],
-          "correctIndex": 2,
-          "explanationSd": "مشتري (Jupiter) سج نظام جو سڀ کان وڏو سيارو آهي.",
-          "explanationEn": "Jupiter is the largest planet in the solar system."
-        },
-        {
-          "questionSd": "وٽامن C جي کوٽ سبب ڪهڙي بيماري ٿئي ٿي؟",
-          "questionEn": "Deficiency of Vitamin C causes:",
-          "optionsSd": ["اسڪروي (Scurvy)", "ريڪٽس", "اينيميا", "گوئٽر"],
-          "optionsEn": ["Scurvy", "Rickets", "Anemia", "Goiter"],
-          "correctIndex": 0,
-          "explanationSd": "وٽامن C جي کوٽ سان مسوڙهن مان رت اچڻ يعني اسڪروي بيماري ٿئي ٿي.",
-          "explanationEn": "Vitamin C deficiency leads to scurvy."
-        },
-        {
-          "questionSd": "پاڪستان جو سڀ کان وڏو شهر ڪهڙو آهي؟",
-          "questionEn": "Which is the largest city of Pakistan by population?",
-          "optionsSd": ["لاهور", "ڪراچي", "اسلام آباد", "فيصل آباد"],
-          "optionsEn": ["Lahore", "Karachi", "Islamabad", "Faisalabad"],
-          "correctIndex": 1,
-          "explanationSd": "ڪراچي آبادي جي لحاظ کان پاڪستان جو سڀ کان وڏو شهر آهي.",
-          "explanationEn": "Karachi is Pakistan's most populous city and economic hub."
-        }
-      ]
-    },
-    {
-      "id": "mock_hst_01",
-      "titleSd": "HST سيڪنڊري سائنس ۽ مئٿ اسپرينٽ",
-      "titleEn": "HST Secondary Science & Math Sprint",
-      "categoryBadge": "HST",
-      "subjectId": "SCIENCE",
-      "difficulty": "HARD",
-      "isLive": true,
-      "isNew": false,
-      "negativeMarking": true,
-      "totalQuestions": 5,
-      "questions": [
-        {
-          "questionSd": "نيوٽن جو ٻيو قانون ڪهڙو فارمولا ڏئي ٿو؟",
-          "questionEn": "Newton's Second Law of Motion is expressed as:",
-          "optionsSd": ["F = mv", "F = ma", "E = mc²", "V = IR"],
-          "optionsEn": ["F = mv", "F = ma", "E = mc²", "V = IR"],
-          "correctIndex": 1,
-          "explanationSd": "فورس = ماس × تيزي (Force = mass × acceleration).",
-          "explanationEn": "Force equals mass times acceleration (F = ma)."
-        },
-        {
-          "questionSd": "ڪيميائي نشان 'Na' ڪهڙي عنصر جو آهي؟",
-          "questionEn": "'Na' is the chemical symbol for:",
-          "optionsSd": ["نائٽروجن", "سوڊيم", "نيڪل", "نيون"],
-          "optionsEn": ["Nitrogen", "Sodium", "Nickel", "Neon"],
-          "correctIndex": 1,
-          "explanationSd": "سوڊيم جو لاطيني نالو Natrium آهي، جتان 'Na' نشان آيو آهي.",
-          "explanationEn": "Sodium's symbol Na derives from its Latin name Natrium."
-        },
-        {
-          "questionSd": "sin(90°) جو قدر ڇا هوندو آهي؟",
-          "questionEn": "What is the exact value of sin(90°)?",
-          "optionsSd": ["0", "0.5", "1", "∞"],
-          "optionsEn": ["0", "0.5", "1", "Undefined"],
-          "correctIndex": 2,
-          "explanationSd": "ٽرگنميٽري موجب sin(90°) = 1 هوندو آهي.",
-          "explanationEn": "On the unit circle, sin(90°) equals 1."
-        },
-        {
-          "questionSd": "اوهم جو قانون (Ohm's Law) ڇا آهي؟",
-          "questionEn": "According to Ohm's Law, voltage V equals:",
-          "optionsSd": ["I / R", "I × R", "R / I", "I + R"],
-          "optionsEn": ["I / R", "I × R", "R / I", "I + R"],
-          "correctIndex": 1,
-          "explanationSd": "V = I × R (وولٽيج = ڪرنٽ × ريزسٽنس).",
-          "explanationEn": "Voltage equals current multiplied by resistance (V = IR)."
-        },
-        {
-          "questionSd": "انساني DNA جي شڪل ڪهڙي هوندي آهي؟",
-          "questionEn": "What is the structure of DNA?",
-          "optionsSd": ["سنگل هيلڪس", "ڊبل هيلڪس", "چورس", "مثلث"],
-          "optionsEn": ["Single helix", "Double helix", "Cube", "Triangle"],
-          "correctIndex": 1,
-          "explanationSd": "DNA هڪ ٻٽي چڪر واري ڊبل هيلڪس (Double Helix) ساخت رکي ٿو.",
-          "explanationEn": "DNA forms a twisted double helix discovered by Watson & Crick."
-        }
-      ]
-    },
-    {
-      "id": "mock_sts_spsc_01",
-      "titleSd": "STS / SPSC اسڪريننگ لائيو ٽيسٽ",
-      "titleEn": "STS / SPSC Screening Live Mock",
-      "categoryBadge": "STS/SPSC",
-      "subjectId": null,
-      "difficulty": "HARD",
-      "isLive": true,
-      "isNew": true,
-      "negativeMarking": true,
-      "totalQuestions": 5,
-      "questions": [
-        {
-          "questionSd": "قرارداد پاڪستان ڪڏهن منظور ٿي؟",
-          "questionEn": "When was the Pakistan Resolution passed in Lahore?",
-          "optionsSd": ["23 مارچ 1940", "14 آگسٽ 1947", "11 سيپٽمبر 1948", "23 مارچ 1956"],
-          "optionsEn": ["23 March 1940", "14 August 1947", "11 September 1948", "23 March 1956"],
-          "correctIndex": 0,
-          "explanationSd": "لاهور ۾ آل انڊيا مسلم ليگ پاران 23 مارچ 1940 تي منظور ٿي.",
-          "explanationEn": "Passed on 23 March 1940 at Minto Park, Lahore."
-        },
-        {
-          "questionSd": "MS Excel ۾ هر فارمولا ڪهڙي نشان سان شروع ٿئي ٿو؟",
-          "questionEn": "Every formula in MS Excel starts with:",
-          "optionsSd": ["#", "=", "@", "$"],
-          "optionsEn": ["#", "=", "@", "$"],
-          "correctIndex": 1,
-          "explanationSd": "Excel ۾ هر فارمولا '=' جي نشاني سان شروع ٿيندو آهي.",
-          "explanationEn": "Formulas always begin with the equals sign '='."
-        },
-        {
-          "questionSd": "Antonym of 'OPTIMISTIC' is:",
-          "questionEn": "Choose the antonym of 'OPTIMISTIC':",
-          "optionsSd": ["Hopeful", "Pessimistic", "Cheerful", "Positive"],
-          "optionsEn": ["Hopeful", "Pessimistic", "Cheerful", "Positive"],
-          "correctIndex": 1,
-          "explanationSd": "Optimistic جو مطلب پراميد ۽ ان جو ضد Pessimistic (نااميد) آهي.",
-          "explanationEn": "Pessimistic means expecting the worst, opposite of optimistic."
-        },
-        {
-          "questionSd": "اسلام جو پهريون غزوو ڪهڙو هو؟",
-          "questionEn": "Which was the first major battle of Islam?",
-          "optionsSd": ["غزوه احد", "غزوه بدر", "غزوه خندق", "غزوه حنين"],
-          "optionsEn": ["Battle of Uhud", "Battle of Badr", "Battle of Trench", "Battle of Hunayn"],
-          "correctIndex": 1,
-          "explanationSd": "غزوه بدر 2 هجري ۾ 17 رمضان تي پيش آيو.",
-          "explanationEn": "The Battle of Badr took place in 2 AH."
-        },
-        {
-          "questionSd": "دنيا جو سڀ کان وڏو سمنڊ ڪهڙو آهي؟",
-          "questionEn": "Which is the largest ocean in the world?",
-          "optionsSd": ["اٽلانٽڪ", "بحر هند", "پيسفڪ (Pacific)", "آرڪٽڪ"],
-          "optionsEn": ["Atlantic", "Indian", "Pacific", "Arctic"],
-          "correctIndex": 2,
-          "explanationSd": "پيسفڪ (Pacific Ocean) رقبو ۽ گهرائي ۾ سڀ کان وڏو آهي.",
-          "explanationEn": "The Pacific Ocean covers about one-third of Earth's surface."
-        }
-      ]
-    },
-    {
-      "id": "mock_police_01",
-      "titleSd": "سنڌ پوليس ڪانسٽيبل ۽ ASI ٽيسٽ",
-      "titleEn": "Sindh Police Constable & ASI Mock",
-      "categoryBadge": "Sindh Police",
-      "subjectId": "GENERAL_KNOWLEDGE",
-      "difficulty": "EASY",
-      "isLive": false,
-      "isNew": true,
-      "negativeMarking": false,
-      "totalQuestions": 5,
-      "questions": [
-        {
-          "questionSd": "پاڪستان جو قومي جانور ڪهڙو آهي؟",
-          "questionEn": "Pakistan's national animal is:",
-          "optionsSd": ["شينهن", "مارخور", "هرڻ", "چيتو"],
-          "optionsEn": ["Lion", "Markhor", "Deer", "Leopard"],
-          "correctIndex": 1,
-          "explanationSd": "مارخور پاڪستان جو قومي جانور آهي.",
-          "explanationEn": "The Markhor is the national animal of Pakistan."
-        },
-        {
-          "questionSd": "سلسلو مڪمل ڪريو: 2, 6, 12, 20, ?",
-          "questionEn": "Complete the number series: 2, 6, 12, 20, ?",
-          "optionsSd": ["26", "28", "30", "32"],
-          "optionsEn": ["26", "28", "30", "32"],
-          "correctIndex": 2,
-          "explanationSd": "فرق +4, +6, +8, +10 آهي، تنهنڪري 20 + 10 = 30.",
-          "explanationEn": "Differences increase by 2 each step (+4, +6, +8, +10 → 30)."
-        },
-        {
-          "questionSd": "سنڌ صوبائي اسيمبلي ڪٿي واقع آهي؟",
-          "questionEn": "Where is the Provincial Assembly of Sindh located?",
-          "optionsSd": ["حيدرآباد", "ڪراچي", "سکر", "لاڙڪاڻو"],
-          "optionsEn": ["Hyderabad", "Karachi", "Sukkur", "Larkana"],
-          "correctIndex": 1,
-          "explanationSd": "سنڌ اسيمبلي ڪراچي ۾ واقع آهي.",
-          "explanationEn": "The Provincial Assembly of Sindh sits in Karachi."
-        },
-        {
-          "questionSd": "قرآن پاڪ جون ڪل ڪيتريون سورتون آهن؟",
-          "questionEn": "How many Surahs are there in the Holy Quran?",
-          "optionsSd": ["112", "113", "114", "115"],
-          "optionsEn": ["112", "113", "114", "115"],
-          "correctIndex": 2,
-          "explanationSd": "قرآن مجيد ۾ ڪل 114 سورتون آهن.",
-          "explanationEn": "The Holy Quran comprises 114 Surahs."
-        },
-        {
-          "questionSd": "راڻي ڪوٽ جو قلعو ڪهڙي ضلعي ۾ آهي؟",
-          "questionEn": "Ranikot Fort is located in which district of Sindh?",
-          "optionsSd": ["ڄامشورو", "سکر", "بدين", "عمرڪوٽ"],
-          "optionsEn": ["Jamshoro", "Sukkur", "Badin", "Umerkot"],
-          "correctIndex": 0,
-          "explanationSd": "راڻي ڪوٽ ڄامشوري ضلعي ۾ دنيا جو وڏي ۾ وڏو قلعو آهي.",
-          "explanationEn": "Ranikot Fort (Great Wall of Sindh) is in Jamshoro district."
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": "pst_english_01",
+    "title": "PST English Language — Solved MCQs (Q201–250)",
+    "category": "PST",
+    "subject": "English",
+    "difficulty": "Easy-Medium",
+    "badge": "LIVE",
+    "timePerQuestionSeconds": 15,
+    "questions": [
+      {"question": "Choose the synonym of 'rapid'.", "options": ["fast", "slow", "weak", "late"], "correctIndex": 0, "explanation": "Rapid means fast."},
+      {"question": "Choose the antonym of 'ancient'.", "options": ["modern", "old", "past", "early"], "correctIndex": 0, "explanation": "Modern is the opposite of ancient."},
+      {"question": "Choose the correct article: ___ honest person.", "options": ["a", "an", "the", "no article"], "correctIndex": 1, "explanation": "Honest begins with a vowel sound."},
+      {"question": "Choose the correct article: ___ university.", "options": ["an", "the", "a", "no article"], "correctIndex": 2, "explanation": "University begins with a /yoo/ consonant sound."},
+      {"question": "What is the past tense of 'go'?", "options": ["goed", "gone", "went", "going"], "correctIndex": 2, "explanation": "Went is the simple past of go."},
+      {"question": "What is the past participle of 'write'?", "options": ["wrote", "writing", "written", "writes"], "correctIndex": 2, "explanation": "Written is the past participle."},
+      {"question": "Choose the plural of 'child'.", "options": ["childs", "children", "childrens", "childes"], "correctIndex": 1, "explanation": "Children is an irregular plural."},
+      {"question": "Choose the plural of 'mouse'.", "options": ["mouses", "mices", "mice", "mouse"], "correctIndex": 2, "explanation": "Mice is the irregular plural."},
+      {"question": "Identify the noun: 'The teacher reads a book.'", "options": ["reads", "the", "a", "teacher"], "correctIndex": 3, "explanation": "Teacher names a person."},
+      {"question": "Identify the adjective: 'She has a beautiful dress.'", "options": ["beautiful", "she", "has", "dress"], "correctIndex": 0, "explanation": "Beautiful describes dress."},
+      {"question": "Identify the adverb: 'He runs quickly.'", "options": ["he", "runs", "the", "quickly"], "correctIndex": 3, "explanation": "Quickly modifies the verb runs."},
+      {"question": "Identify the pronoun: 'They are playing.'", "options": ["are", "playing", "They", "is"], "correctIndex": 2, "explanation": "They replaces a noun."},
+      {"question": "Choose the correct spelling.", "options": ["accommodation", "accomodation", "acommodation", "acomodation"], "correctIndex": 0, "explanation": "Accommodation has double c and double m."},
+      {"question": "Choose the correct spelling.", "options": ["necesary", "neccesary", "neccessary", "necessary"], "correctIndex": 3, "explanation": "Necessary has one c and two s letters."},
+      {"question": "Choose the correct spelling.", "options": ["seperate", "seperete", "separate", "seprate"], "correctIndex": 2, "explanation": "Separate is the correct spelling."},
+      {"question": "Choose the correct spelling.", "options": ["enviroment", "environment", "envirnment", "envirenment"], "correctIndex": 1, "explanation": "Environment is the correct spelling."},
+      {"question": "Choose the correct spelling.", "options": ["goverment", "government", "govornment", "governmant"], "correctIndex": 1, "explanation": "Government is the correct spelling."},
+      {"question": "Choose the correct preposition: He is good ___ mathematics.", "options": ["in", "on", "of", "at"], "correctIndex": 3, "explanation": "The standard phrase is good at."},
+      {"question": "Choose the correct preposition: She is interested ___ science.", "options": ["at", "in", "on", "with"], "correctIndex": 1, "explanation": "The phrase is interested in."},
+      {"question": "Choose the correct preposition: The book is ___ the table.", "options": ["in", "at", "on", "by"], "correctIndex": 2, "explanation": "On indicates contact with a surface."},
+      {"question": "Choose the correct conjunction: I was tired, ___ I continued.", "options": ["so", "and", "or", "but"], "correctIndex": 3, "explanation": "But shows contrast."},
+      {"question": "Choose the correct verb: She ___ to school daily.", "options": ["go", "going", "gone", "goes"], "correctIndex": 3, "explanation": "Third-person singular takes -s in present simple."},
+      {"question": "Choose the correct verb: They ___ football every day.", "options": ["play", "plays", "playing", "played"], "correctIndex": 0, "explanation": "Plural subject takes the base verb."},
+      {"question": "Choose the correct verb: He ___ sleeping now.", "options": ["am", "are", "were", "is"], "correctIndex": 3, "explanation": "Present continuous uses is + -ing for he."},
+      {"question": "Choose the correct verb: We ___ finished our work.", "options": ["has", "is", "was", "have"], "correctIndex": 3, "explanation": "Present perfect uses have with we."},
+      {"question": "Choose the correct tense: 'I have lived here for five years.'", "options": ["Present perfect", "Simple past", "Past perfect", "Future simple"], "correctIndex": 0, "explanation": "Have lived is present perfect."},
+      {"question": "Choose the passive voice of 'Ali wrote a letter.'", "options": ["A letter was written by Ali.", "A letter is written by Ali.", "A letter had written by Ali.", "A letter wrote Ali."], "correctIndex": 0, "explanation": "Simple past passive uses was/were + past participle."},
+      {"question": "Choose the correct indirect speech: He said, 'I am ill.'", "options": ["He said that he is ill.", "He said that he was ill.", "He said he will be ill.", "He says that he was ill."], "correctIndex": 1, "explanation": "Present changes to past in standard backshift."},
+      {"question": "Choose the comparative of 'good'.", "options": ["gooder", "more good", "best", "better"], "correctIndex": 3, "explanation": "Better is the comparative form."},
+      {"question": "Choose the superlative of 'bad'.", "options": ["badder", "worst", "worse", "most bad"], "correctIndex": 1, "explanation": "Worst is the superlative form."},
+      {"question": "Choose the comparative of 'beautiful'.", "options": ["beautifuler", "most beautiful", "very beautiful", "more beautiful"], "correctIndex": 3, "explanation": "Long adjectives commonly use more."},
+      {"question": "Choose the antonym of 'generous'.", "options": ["selfish", "kind", "helpful", "honest"], "correctIndex": 0, "explanation": "Selfish contrasts with generous."},
+      {"question": "Choose the synonym of 'begin'.", "options": ["end", "stop", "close", "start"], "correctIndex": 3, "explanation": "Start means begin."},
+      {"question": "Choose the synonym of 'assist'.", "options": ["hurt", "leave", "stop", "help"], "correctIndex": 3, "explanation": "Assist means help."},
+      {"question": "Choose the antonym of 'expand'.", "options": ["contract", "grow", "increase", "spread"], "correctIndex": 0, "explanation": "Contract means become smaller."},
+      {"question": "Choose the antonym of 'victory'.", "options": ["win", "success", "defeat", "triumph"], "correctIndex": 2, "explanation": "Defeat is the opposite of victory."},
+      {"question": "Choose the synonym of 'silent'.", "options": ["quiet", "loud", "noisy", "bright"], "correctIndex": 0, "explanation": "Quiet means silent."},
+      {"question": "Choose the synonym of 'purchase'.", "options": ["sell", "give", "buy", "take"], "correctIndex": 2, "explanation": "Purchase means buy."},
+      {"question": "Choose the antonym of 'accept'.", "options": ["take", "agree", "reject", "welcome"], "correctIndex": 2, "explanation": "Reject is the opposite of accept."},
+      {"question": "Choose the correct question tag: You are ready, ___?", "options": ["aren't you", "are you", "isn't you", "don't you"], "correctIndex": 0, "explanation": "Positive be-clause takes a negative tag."},
+      {"question": "Choose the correct question tag: She doesn't sing, ___?", "options": ["does she", "doesn't she", "is she", "did she"], "correctIndex": 0, "explanation": "Negative statement takes positive tag."},
+      {"question": "Choose the correct sentence.", "options": ["He don't like tea.", "He doesn't like tea.", "He doesn't likes tea.", "He not like tea."], "correctIndex": 1, "explanation": "Doesn't is used with he/she/it."},
+      {"question": "Choose the correct sentence.", "options": ["I has two brothers.", "I have two brothers.", "I am have two brothers.", "I having two brothers."], "correctIndex": 1, "explanation": "Have expresses possession."},
+      {"question": "Choose the correct sentence.", "options": ["Neither answer are correct.", "Neither answer is correct.", "Neither answers is correct.", "Neither answer were correct."], "correctIndex": 1, "explanation": "Neither is treated as singular in standard usage."},
+      {"question": "Choose the correct sentence.", "options": ["Each student has a book.", "Each student have a book.", "Each students has a book.", "Each student are having a book."], "correctIndex": 0, "explanation": "Each takes a singular verb."},
+      {"question": "Choose the correct sentence.", "options": ["The news is important.", "The news are important.", "The news were important.", "The news have important."], "correctIndex": 0, "explanation": "News is grammatically singular."},
+      {"question": "Choose the correct sentence.", "options": ["Mathematics are my favourite subject.", "Mathematics is my favourite subject.", "Mathematics were my favourite subject.", "Mathematics have my favourite subject."], "correctIndex": 1, "explanation": "Mathematics is treated as singular."},
+      {"question": "Choose the correct form: If I ___ rich, I would travel.", "options": ["am", "was", "were", "be"], "correctIndex": 2, "explanation": "The second conditional uses were for hypothetical situations."},
+      {"question": "Choose the correct form: If it rains, we ___ at home.", "options": ["stay", "will stay", "stayed", "would stay"], "correctIndex": 1, "explanation": "First conditional: if + present, will + base verb."},
+      {"question": "Choose the correct form: If he had studied, he ___ passed.", "options": ["will have", "would", "would have", "had"], "correctIndex": 2, "explanation": "Third conditional uses would have + past participle."}
+    ]
+  }
+]
