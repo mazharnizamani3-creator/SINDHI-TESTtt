@@ -20,9 +20,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -71,7 +73,29 @@ import com.example.ui.screens.TestDetailScreen
 import com.example.ui.screens.TestsHubScreen
 import com.example.ui.screens.TopicsScreen
 import com.example.ui.screens.VeterinaryInfoScreen
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.credentials.CredentialManager
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.data.DailyWordCatalog
+import com.example.data.GrammarNotesRepository
+import com.example.data.MockScheduleDoc
+import com.example.data.OpportunityCatalog
+import com.example.data.SindhCropCatalog
+import com.example.data.SmartSindhFirestoreRepository
+import com.example.data.attemptAutoGoogleSignIn
+import com.example.data.performGoogleSignOut
+import com.example.ui.SmartSindhCloudViewModel
+import com.example.ui.screens.JobsScholarshipsScreen
+import com.example.ui.screens.SindhHeritageScreen
+import com.example.ui.screens.SmartSindhAdminScreen
 import com.example.ui.theme.SindhTestTayariTheme
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.auth
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,13 +148,102 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var isAdminUnlocked by remember { mutableStateOf(false) }
     var dismissUpdateDialog by remember { mutableStateOf(false) }
     var guestPromptMessage by remember { mutableStateOf<String?>(null) }
-    var activePaymentFeature by remember { mutableStateOf<PricingFeatureItem?>(null) }
+    var jobsInitialTab by remember { mutableIntStateOf(0) }
     val bloodDonorRepository = remember(context) { BloodDonorRepository(context) }
     val bloodDonors by bloodDonorRepository.donors.collectAsStateWithLifecycle()
     val isGuestUser = currentUser?.isGuest == true
+    val coroutineScope = rememberCoroutineScope()
+
+    // Reactive Firebase Auth state — strictly gates Firestore listeners (zero listeners when signed out / Guest)
+    var firebaseUser by remember { mutableStateOf<FirebaseUser?>(null) }
+    DisposableEffect(Unit) {
+        val auth = Firebase.auth
+        firebaseUser = auth.currentUser
+        val listener = FirebaseAuth.AuthStateListener { a ->
+            firebaseUser = a.currentUser
+        }
+        auth.addAuthStateListener(listener)
+        onDispose { auth.removeAuthStateListener(listener) }
+    }
+
+    val signedInUid = firebaseUser?.uid
+    val cloudViewModel: SmartSindhCloudViewModel? = if (signedInUid != null) {
+        val app = context.applicationContext
+        viewModel(
+            key = "smart_sindh_cloud_$signedInUid",
+            factory = viewModelFactory {
+                initializer {
+                    SmartSindhCloudViewModel(
+                        repository = SmartSindhFirestoreRepository(app),
+                        currentUserId = signedInUid
+                    )
+                }
+            }
+        )
+    } else {
+        null
+    }
+
+    val liveMcqs by cloudViewModel?.liveMcqDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val liveMcqQuestions by cloudViewModel?.liveMcqQuestions?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val liveChapters by cloudViewModel?.liveGrammarChapterDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val liveTopics by cloudViewModel?.liveGrammarTopicDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val mergedGrammarChapters by cloudViewModel?.mergedGrammarChapters?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(GrammarNotesRepository.grammarChapters) }
+    val liveCrops by cloudViewModel?.liveCropDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val liveDiseases by cloudViewModel?.liveDiseaseDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val mergedCrops by cloudViewModel?.mergedCrops?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(SindhCropCatalog.defaultCrops) }
+    val mockSchedule by cloudViewModel?.mockSchedule?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(MockScheduleDoc()) }
+    val liveDailyWordDoc by cloudViewModel?.liveDailyWordDoc?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
+    val activeDailyWord by cloudViewModel?.activeDailyWord?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(DailyWordCatalog.getActiveWord(null)) }
+    val liveNotices by cloudViewModel?.liveNotices?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val liveOpportunities by cloudViewModel?.liveOpportunityDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val mergedOpportunities by cloudViewModel?.mergedOpportunities?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(OpportunityCatalog.defaultOpportunities) }
+    val liveHeritageItems by cloudViewModel?.liveHeritageDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val mergedHeritageItems by cloudViewModel?.mergedHeritageItems?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(com.example.data.HeritageCatalog.defaultItems) }
+    val liveBloodDonors by cloudViewModel?.liveBloodDonors?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudStatusMessage by cloudViewModel?.statusMessage?.collectAsStateWithLifecycle() ?: remember { mutableStateOf<String?>(null) }
+    val isCloudAdmin = cloudViewModel?.isAdmin == true
+
+    LaunchedEffect(signedInUid, preferences.language) {
+        val user = firebaseUser
+        if (signedInUid != null && user != null && cloudViewModel != null) {
+            cloudViewModel.syncProfile(
+                displayName = user.displayName ?: currentUser?.name ?: "Smart Sindh User",
+                photoUrl = user.photoUrl?.toString(),
+                langCode = if (preferences.language == AppLanguage.SINDHI) "sd" else "en"
+            )
+        }
+    }
+
+    LaunchedEffect(cloudStatusMessage) {
+        cloudStatusMessage?.let { msg ->
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            cloudViewModel?.clearStatus()
+        }
+    }
+
+    // Attempt silent Google sign-in once on launch if user previously signed in
+    LaunchedEffect(Unit) {
+        if (Firebase.auth.currentUser == null) {
+            val cm = CredentialManager.create(context)
+            attemptAutoGoogleSignIn(
+                context = context,
+                credentialManager = cm,
+                scope = coroutineScope,
+                onAuthSuccess = { user -> firebaseUser = user },
+                onUnauthenticated = {}
+            )
+        }
+    }
 
     val requireSignedIn: (String, () -> Unit) -> Unit = { message, action ->
-        if (isGuestUser) {
+        if (isGuestUser && firebaseUser == null) {
             guestPromptMessage = message
         } else {
             action()
@@ -144,11 +257,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes) {
+    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes, liveMcqQuestions) {
         val fromQuizzes = quizzesCatalogState.bundle.quizzes.flatMap { it.questions }
         val extraRoom = allQuestions.filter { it.id !in 1..48 }
         val seen = mutableSetOf<String>()
-        (fromQuizzes + extraRoom)
+        (liveMcqQuestions + fromQuizzes + extraRoom)
             .filter { q ->
                 val key = q.questionEn.ifBlank { q.questionSd }.trim().lowercase()
                 key.isNotBlank() && seen.add(key)
@@ -184,22 +297,9 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
 
         Scaffold(
-            modifier = Modifier.fillMaxSize(),
-            bottomBar = {
-                if (showBottomBar) {
-                    SindhBottomNavBar(
-                        currentRoute = currentRoute,
-                        language = preferences.language,
-                        onNavigate = navigateTopLevel
-                    )
-                }
-            }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = if (showBottomBar) innerPadding.calculateBottomPadding() else 0.dp)
-            ) {
+            modifier = Modifier.fillMaxSize()
+        ) { _ ->
+            Box(modifier = Modifier.fillMaxSize()) {
                 NavHost(
                     navController = navController,
                     startDestination = NavRoutes.SPLASH,
@@ -224,6 +324,12 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         AuthScreen(
                             language = preferences.language,
                             feedback = authFeedback,
+                            onGoogleAuthSuccess = { user ->
+                                firebaseUser = user
+                                navController.navigate(NavRoutes.HOME) {
+                                    popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                }
+                            },
                             onLogin = { id, pass ->
                                 viewModel.login(id, pass) {
                                     navController.navigate(NavRoutes.HOME) {
@@ -282,9 +388,31 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             lecturesCount = allLectures.size,
                             scienceNotesCount = allScienceNotes.size,
                             activeAnnouncements = activeAnnouncements,
+                            liveNotices = liveNotices,
+                            opportunities = mergedOpportunities,
+                            dailyWord = activeDailyWord,
+                            mockSchedule = mockSchedule,
+                            islamicWeatherState = islamicWeatherState,
+                            selectedLocation = selectedLocation,
+                            isAdminUser = isCloudAdmin,
+                            userName = firebaseUser?.displayName ?: currentUser?.name,
+                            isGuest = firebaseUser == null && isGuestUser,
+                            grammarChaptersCount = mergedGrammarChapters.size,
+                            totalMcqsCount = allQuestions.size + liveMcqQuestions.size,
                             onOpenMcqs = { navigateTopLevel(NavRoutes.TOPICS) },
+                            onOpenQuickQuiz = {
+                                viewModel.startQuickQuiz25(extraCloudQuestions = liveMcqQuestions) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
                             onOpenMockTest = {
-                                viewModel.startModeQuiz(QuizMode.MOCK_TEST) {
+                                viewModel.startScheduledMockTest100(
+                                    extraCloudQuestions = liveMcqQuestions,
+                                    totalTarget = mockSchedule.totalQuestions.toInt(),
+                                    perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
+                                    titleSd = mockSchedule.titleSd,
+                                    titleEn = mockSchedule.titleEn
+                                ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
@@ -293,15 +421,17 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
-                            onOpenProgress = { navigateTopLevel(NavRoutes.PROFILE) },
-                            onOpenLectures = { navController.navigate(NavRoutes.LECTURES) },
-                            onOpenScienceNotes = { navController.navigate(NavRoutes.SCIENCE_NOTES) },
-                            onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
-                            onOpenCategory = { category ->
-                                viewModel.startCategoryQuiz(category) {
-                                    navController.navigate(NavRoutes.PRACTICE)
-                                }
+                            onOpenTestsHub = { navigateTopLevel(NavRoutes.TESTS) },
+                            onOpenJobsScholarships = { tab ->
+                                jobsInitialTab = tab
+                                navController.navigate(NavRoutes.JOBS_SCHOLARSHIPS)
                             },
+                            onOpenHeritage = { navController.navigate(NavRoutes.HERITAGE_EXPLORER) },
+                            onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
+                            onOpenCropScanner = { navController.navigate(NavRoutes.CROP_SCANNER) },
+                            onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
+                            onOpenCalendar = { navController.navigate(NavRoutes.CALENDAR) },
                             onOpenAiTutor = {
                                 requireSignedIn(
                                     if (preferences.language == AppLanguage.SINDHI) {
@@ -311,19 +441,9 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     }
                                 ) { navController.navigate(NavRoutes.AI_TUTOR) }
                             },
-                            onOpenAiGenerator = {
-                                requireSignedIn(
-                                    if (preferences.language == AppLanguage.SINDHI) {
-                                        "AI نوان سوال ٺاهڻ لاءِ مهرباني ڪري اڪائونٽ لاگ ان ڪريو."
-                                    } else {
-                                        "Please sign in or create a free account to generate custom AI MCQs."
-                                    }
-                                ) {
-                                    viewModel.clearAiGeneratorError()
-                                    showAiGeneratorDialog = true
-                                }
-                            },
+                            onOpenBloodDonation = { navController.navigate(NavRoutes.BLOOD_DONATION) },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
+                            onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
                             onToggleLanguage = {
                                 val next = if (preferences.language == AppLanguage.SINDHI) {
                                     AppLanguage.ENGLISH
@@ -331,47 +451,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     AppLanguage.SINDHI
                                 }
                                 viewModel.setLanguage(next)
-                            },
-                            hijriDate = islamicWeatherState.prayers?.hijriDate,
-                            sunrise = islamicWeatherState.prayers?.sunrise,
-                            maghrib = islamicWeatherState.prayers?.maghrib,
-                            weatherIsDay = islamicWeatherState.weather?.isDayTime,
-                            onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
-                            notifiedEcosystemIds = preferences.notifiedEcosystemIds,
-                            onToggleEcosystemNotify = { viewModel.toggleEcosystemNotify(it) },
-                            userName = currentUser?.name,
-                            updatesBundle = updatesBundleState,
-                            allAttempts = allAttempts,
-                            allScienceNotes = allScienceNotes,
-                            allLectures = allLectures,
-                            onStartDailyQuiz = {
-                                viewModel.startDailyQuiz {
-                                    navController.navigate(NavRoutes.PRACTICE)
-                                }
-                            },
-                            onOpenTestsHub = { navigateTopLevel(NavRoutes.TESTS) },
-                            onOpenSubject = { subject ->
-                                viewModel.startSubjectQuiz(subject) {
-                                    navController.navigate(NavRoutes.PRACTICE)
-                                }
-                            },
-                            onOpenScienceNote = { note ->
-                                viewModel.selectScienceNote(note)
-                                navController.navigate(NavRoutes.SCIENCE_NOTE_DETAIL)
-                            },
-                            onOpenCalendar = { navController.navigate(NavRoutes.CALENDAR) },
-                            onOpenDiscoverHub = { navController.navigate(NavRoutes.DISCOVER_HUB) },
-                            onOpenCareerHub = { navController.navigate(NavRoutes.CAREER_HUB) },
-                            onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
-                            onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) },
-                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
-                            onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
-                            onOpenBloodDonation = { navController.navigate(NavRoutes.BLOOD_DONATION) },
-                            agricultureFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" },
-                            novelFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "novel_reader" },
-                            isSyncingData = quizzesCatalogState.isSyncing,
-                            onSyncData = { viewModel.syncAllDataFromGitHub() },
-                            onOpenAdmin = { showAdminPinDialog = true }
+                            }
                         )
                     }
 
@@ -386,12 +466,18 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 navController.navigate(NavRoutes.TEST_DETAIL)
                             },
                             onStartDailyQuiz = {
-                                viewModel.startDailyQuiz {
+                                viewModel.startQuickQuiz25(extraCloudQuestions = liveMcqQuestions) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
                             onOpenMockTest = {
-                                viewModel.startModeQuiz(QuizMode.MOCK_TEST) {
+                                viewModel.startScheduledMockTest100(
+                                    extraCloudQuestions = liveMcqQuestions,
+                                    totalTarget = mockSchedule.totalQuestions.toInt(),
+                                    perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
+                                    titleSd = mockSchedule.titleSd,
+                                    titleEn = mockSchedule.titleEn
+                                ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
@@ -611,15 +697,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             feature = vetFeature,
                             onBack = { navController.popBackStack() },
                             onUnlockClick = {
-                                if (isGuestUser) {
-                                    guestPromptMessage = if (preferences.language == AppLanguage.SINDHI) {
-                                        "وٽرنري معلومات ان لاڪ ڪرڻ لاءِ پهرين مفت اڪائونٽ لاگ ان ڪريو."
+                                requireSignedIn(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "سڀ مفت اوزار کولڻ لاءِ صرف مفت اڪائونٽ لاگ ان ڪريو."
                                     } else {
-                                        "Please sign in or create a free account before requesting payment verification."
+                                        "Sign up or log in for free to unlock all Smart Sindh tools."
                                     }
-                                } else {
-                                    activePaymentFeature = vetFeature
-                                }
+                                ) {}
                             }
                         )
                     }
@@ -629,7 +713,25 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         AgricultureHubScreen(
                             language = preferences.language,
                             feature = agriFeature,
+                            crops = mergedCrops,
+                            geminiApiKey = preferences.geminiApiKey,
+                            autoLaunchScanner = false,
                             onBack = { navController.popBackStack() },
+                            onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
+                            onUpgradeClick = {}
+                        )
+                    }
+
+                    composable(NavRoutes.CROP_SCANNER) {
+                        val agriFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" }
+                        AgricultureHubScreen(
+                            language = preferences.language,
+                            feature = agriFeature,
+                            crops = mergedCrops,
+                            geminiApiKey = preferences.geminiApiKey,
+                            autoLaunchScanner = true,
+                            onBack = { navController.popBackStack() },
+                            onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onUpgradeClick = {}
                         )
                     }
@@ -637,93 +739,104 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     composable(NavRoutes.GRAMMAR_NOTES) {
                         GrammarNotesScreen(
                             language = preferences.language,
+                            chapters = mergedGrammarChapters,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.JOBS_SCHOLARSHIPS) {
+                        JobsScholarshipsScreen(
+                            language = preferences.language,
+                            opportunities = mergedOpportunities,
+                            initialTab = jobsInitialTab,
+                            isLiveSynced = liveOpportunities.isNotEmpty(),
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.HERITAGE_EXPLORER) {
+                        SindhHeritageScreen(
+                            language = preferences.language,
+                            items = mergedHeritageItems,
                             onBack = { navController.popBackStack() }
                         )
                     }
 
                     composable(NavRoutes.BLOOD_DONATION) {
+                        val combinedDonors = remember(liveBloodDonors, bloodDonors) {
+                            val remoteIds = liveBloodDonors.map { it.id }.toSet()
+                            liveBloodDonors + bloodDonors.filter { it.id !in remoteIds }
+                        }
                         BloodDonationScreen(
                             language = preferences.language,
-                            donors = bloodDonors,
+                            donors = combinedDonors,
+                            isCloudSynced = cloudViewModel != null,
                             onRegisterDonor = { donor ->
                                 bloodDonorRepository.addDonor(donor)
-                                viewModel.showToast(
-                                    if (preferences.language == AppLanguage.SINDHI) {
-                                        "بلڊ ڊونر پروفائيل محفوظ ٿي ويو!"
-                                    } else {
-                                        "Blood donor profile saved!"
-                                    }
-                                )
+                                if (cloudViewModel != null) {
+                                    cloudViewModel.saveBloodDonor(donor)
+                                } else {
+                                    viewModel.showToast(
+                                        if (preferences.language == AppLanguage.SINDHI) {
+                                            "بلڊ ڊونر پروفائيل محفوظ ٿي ويو! آن لائين سنڪ لاءِ لاگ ان ڪريو."
+                                        } else {
+                                            "Saved locally! Sign in to publish live to Firestore."
+                                        }
+                                    )
+                                }
                             },
                             onDeleteDonor = { id ->
                                 bloodDonorRepository.deleteDonor(id)
-                                viewModel.showToast(
-                                    if (preferences.language == AppLanguage.SINDHI) {
-                                        "ڊونر پروفائيل هٽايو ويو."
-                                    } else {
-                                        "Donor profile removed."
-                                    }
-                                )
+                                cloudViewModel?.deleteBloodDonor(id)
                             },
                             onBack = { navController.popBackStack() }
                         )
                     }
 
                     composable(NavRoutes.ADMIN_DASHBOARD) {
-                        if (!isAdminUnlocked) {
-                            LaunchedEffect(Unit) {
-                                navController.navigate(NavRoutes.HOME) {
-                                    popUpTo(NavRoutes.ADMIN_DASHBOARD) { inclusive = true }
-                                    launchSingleTop = true
-                                }
-                            }
-                        } else {
-                            AdminDashboardScreen(
-                                language = preferences.language,
-                                preferences = preferences,
-                                totalUsers = totalUsersCount,
-                                totalMcqs = allQuestions.size,
-                                totalNotes = allScienceNotes.size,
-                                announcements = allAnnouncements,
-                                textbooks = allTextbooks,
-                                onBack = {
-                                    isAdminUnlocked = false
-                                    navController.popBackStack()
-                                },
-                                onAddNote = { cat, ch, t, s, c, mt, ml, a, sc, cb ->
-                                    viewModel.addAdminScienceNote(cat, ch, t, s, c, mt, ml, a, sc, cb)
-                                },
-                                onAddMcq = { subj, q, a, b, c, d, idx, exp, cb ->
-                                    viewModel.addAdminMcq(subj, q, a, b, c, d, idx, exp, cb)
-                                },
-                                onAddLecture = { subj, t, teacher, dur, url, desc, cb ->
-                                    viewModel.addAdminLecture(subj, t, teacher, dur, url, desc, cb)
-                                },
-                                onAddTextbook = { g, t, u, cb -> viewModel.addTextbookLink(g, t, u, cb) },
-                                onDeleteTextbook = { viewModel.deleteTextbookLink(it) },
-                                onAddAnnouncement = { t, b, badge, cb -> viewModel.addAnnouncement(t, b, badge, cb) },
-                                onToggleAnnouncement = { id, active -> viewModel.toggleAnnouncement(id, active) },
-                                onDeleteAnnouncement = { viewModel.deleteAnnouncement(it) },
-                                onSyncNotes = { url, cb -> viewModel.syncRemoteNotes(url, cb) },
-                                onSyncMcqs = { url, cb -> viewModel.syncRemoteMcqs(url, cb) },
-                                onSyncConfig = { url, cb -> viewModel.syncRemoteConfig(url, cb) },
-                                onExportNotesJson = { cb -> viewModel.exportScienceNotesJson(cb) },
-                                onExportQuestionsJson = { cb -> viewModel.exportQuestionsJson(cb) },
-                                onExportLecturesJson = { cb -> viewModel.exportLecturesJson(cb) },
-                                onSaveConfig = { nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl ->
-                                    viewModel.saveRemoteConfig(
-                                        nUrl, mUrl, cUrl, sUrl, sKey, aEmail, vCode, vName, fUpd, maint, mMsg, dlUrl
-                                    ) {}
-                                },
-                                onShowToast = { viewModel.showToast(it) },
-                                pricingFeatures = pricingCatalogState.bundle.features,
-                                onUpdateFeaturePricing = { id, access, priceText ->
-                                    viewModel.updateAndSaveFeaturePricing(id, access, priceText)
-                                },
-                                onExportPricingJson = { viewModel.exportUpdatedPricingJson() },
-                                onSaveApiKey = { viewModel.saveGeminiApiKey(it) }
-                            )
-                        }
+                        SmartSindhAdminScreen(
+                            language = preferences.language,
+                            isAdminSignedIn = isCloudAdmin,
+                            signedInEmail = firebaseUser?.email,
+                            statusMessage = cloudStatusMessage,
+                            geminiApiKey = preferences.geminiApiKey,
+                            mcqs = liveMcqs,
+                            chapters = liveChapters,
+                            topics = liveTopics,
+                            crops = liveCrops,
+                            diseases = liveDiseases,
+                            mockSchedule = mockSchedule,
+                            dailyWord = liveDailyWordDoc,
+                            notices = liveNotices,
+                            opportunities = liveOpportunities,
+                            heritageItems = liveHeritageItems,
+                            onBack = {
+                                isAdminUnlocked = false
+                                navController.popBackStack()
+                            },
+                            onGoToGoogleSignIn = {
+                                navController.navigate(NavRoutes.AUTH)
+                            },
+                            onSaveMcq = { id, doc -> cloudViewModel?.saveMcq(id, doc) },
+                            onDeleteMcq = { id -> cloudViewModel?.deleteMcq(id) },
+                            onSaveChapter = { id, doc -> cloudViewModel?.saveGrammarChapter(id, doc) },
+                            onDeleteChapter = { id -> cloudViewModel?.deleteGrammarChapter(id) },
+                            onSaveTopic = { id, doc -> cloudViewModel?.saveGrammarTopic(id, doc) },
+                            onDeleteTopic = { id -> cloudViewModel?.deleteGrammarTopic(id) },
+                            onSaveCrop = { id, doc -> cloudViewModel?.saveCropGuide(id, doc) },
+                            onDeleteCrop = { id -> cloudViewModel?.deleteCropGuide(id) },
+                            onSaveDisease = { id, doc -> cloudViewModel?.saveCropDisease(id, doc) },
+                            onDeleteDisease = { id -> cloudViewModel?.deleteCropDisease(id) },
+                            onSaveMockSchedule = { schedule -> cloudViewModel?.saveMockSchedule(schedule) },
+                            onSaveDailyWord = { word -> cloudViewModel?.saveDailyWord(word) },
+                            onSaveNotice = { id, notice -> cloudViewModel?.saveNotice(id, notice) },
+                            onDeleteNotice = { id -> cloudViewModel?.deleteNotice(id) },
+                            onSaveOpportunity = { id, opp -> cloudViewModel?.saveOpportunity(id, opp) },
+                            onDeleteOpportunity = { id -> cloudViewModel?.deleteOpportunity(id) },
+                            onSaveHeritageItem = { id, item -> cloudViewModel?.saveHeritageItem(id, item) },
+                            onDeleteHeritageItem = { id -> cloudViewModel?.deleteHeritageItem(id) },
+                            onSaveGeminiApiKey = { key -> viewModel.saveGeminiApiKey(key) }
+                        )
                     }
 
                     composable(NavRoutes.LECTURES) {
@@ -840,6 +953,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             quizState = quizState,
                             aiExplanationState = aiExplanationState,
                             onSelectOption = { idx -> viewModel.selectOption(idx) },
+                            onPreviousQuestion = { viewModel.previousQuestion() },
+                            onSkipQuestion = { viewModel.nextQuestion {} },
                             onNextQuestion = { viewModel.nextQuestion {} },
                             onToggleBookmark = { viewModel.toggleBookmarkCurrent() },
                             onExplainWithAi = { question, selectedIdx ->
@@ -910,7 +1025,12 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
-                            onOpenAdmin = { showAdminPinDialog = true }
+                            onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
+                            onStartDailyChallenge = {
+                                viewModel.startModeQuiz(QuizMode.MCQS_PRACTICE) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            }
                         )
                     }
 
@@ -949,7 +1069,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onNotificationsToggle = { viewModel.setNotificationsEnabled(it) },
                             onDarkModeToggle = { viewModel.setDarkMode(it) },
                             onOfflineModeToggle = { viewModel.setOfflineModeEnabled(it) },
-                            onOpenAdmin = { showAdminPinDialog = true },
+                            onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
                             onChangePassword = { curr, newP, cb ->
                                 viewModel.changePassword(curr, newP) { ok, msg ->
                                     cb(ok, msg)
@@ -958,13 +1078,30 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             },
                             onLogout = {
                                 isAdminUnlocked = false
-                                viewModel.logout {
-                                    navController.navigate(NavRoutes.AUTH) {
-                                        popUpTo(0) { inclusive = true }
+                                performGoogleSignOut(
+                                    credentialManager = CredentialManager.create(context),
+                                    scope = coroutineScope,
+                                    onComplete = {
+                                        firebaseUser = null
+                                        viewModel.logout {
+                                            navController.navigate(NavRoutes.AUTH) {
+                                                popUpTo(0) { inclusive = true }
+                                            }
+                                        }
                                     }
-                                }
+                                )
                             },
                             onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) }
+                        )
+                    }
+                }
+
+                if (showBottomBar) {
+                    Box(modifier = Modifier.align(Alignment.BottomCenter)) {
+                        SindhBottomNavBar(
+                            currentRoute = currentRoute,
+                            language = preferences.language,
+                            onNavigate = navigateTopLevel
                         )
                     }
                 }
@@ -1031,22 +1168,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                 )
             }
 
-            activePaymentFeature?.let { featureToPay ->
-                ManualPaymentDialog(
-                    language = preferences.language,
-                    feature = featureToPay,
-                    config = pricingCatalogState.bundle.paymentConfig,
-                    userName = currentUser?.name ?: "Student",
-                    onDismiss = { activePaymentFeature = null },
-                    onSubmit = { method, txnId, done ->
-                        viewModel.submitManualPayment(featureToPay, method, txnId) { ok ->
-                            done(ok)
-                            if (ok) activePaymentFeature = null
-                        }
-                    },
-                    onShowToast = { viewModel.showToast(it) }
-                )
-            }
+            // All Smart Sindh tools are 100% free — no payment dialog needed.
 
             if (preferences.maintenanceMode && currentRoute != NavRoutes.ADMIN_DASHBOARD) {
                 AlertDialog(
@@ -1060,8 +1182,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         )
                     },
                     confirmButton = {
-                        TextButton(onClick = { showAdminPinDialog = true }) {
-                            Text("Admin Unlock")
+                        TextButton(onClick = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) }) {
+                            Text("Admin Panel")
                         }
                     }
                 )
@@ -1070,7 +1192,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     onDismissRequest = { if (!preferences.forceUpdate) dismissUpdateDialog = true },
                     title = { Text("Update Available: v${preferences.latestVersionName}") },
                     text = {
-                        Text("A newer version of Sindh Test Tayari is available. Please update for the latest notes, MCQs, and fixes.")
+                        Text("A newer version of Smart Sindh is available. Please update for the latest notes, MCQs, and fixes.")
                     },
                     confirmButton = {
                         TextButton(

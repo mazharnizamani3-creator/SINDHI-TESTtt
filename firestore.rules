@@ -1,0 +1,539 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =====================================================
+    // PRIMITIVE HELPERS
+    // =====================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Verified bootstrapped admin emails OR explicit admins/{uid} lookup
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && (
+          request.auth.token.email == 'mazharnizamani903@gmail.com' ||
+          request.auth.token.email == 'mazharnizamani3@gmail.com'
+        )) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidBoundedStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || val[0] is string);
+    }
+
+    // =====================================================
+    // VALIDATION BLUEPRINTS
+    // =====================================================
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() <= 128 &&
+             isValidBoundedStr(data.displayName, 1, 100) &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             data.role in ['student', 'farmer'] &&
+             (!('preferredLanguage' in data) || data.preferredLanguage in ['sd', 'en']) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMcq(data) {
+      return isValidBoundedStr(data.subjectId, 1, 64) &&
+             isValidBoundedStr(data.categoryId, 1, 64) &&
+             isValidBoundedStr(data.questionSd, 0, 2000) &&
+             isValidBoundedStr(data.questionEn, 0, 2000) &&
+             (data.questionSd.size() > 0 || data.questionEn.size() > 0) &&
+             isValidBoundedStr(data.optionASd, 0, 500) &&
+             isValidBoundedStr(data.optionBSd, 0, 500) &&
+             isValidBoundedStr(data.optionCSd, 0, 500) &&
+             isValidBoundedStr(data.optionDSd, 0, 500) &&
+             isValidBoundedStr(data.optionAEn, 0, 500) &&
+             isValidBoundedStr(data.optionBEn, 0, 500) &&
+             isValidBoundedStr(data.optionCEn, 0, 500) &&
+             isValidBoundedStr(data.optionDEn, 0, 500) &&
+             data.correctIndex is int && data.correctIndex >= 0 && data.correctIndex <= 3 &&
+             isValidBoundedStr(data.explanationSd, 0, 2000) &&
+             isValidBoundedStr(data.explanationEn, 0, 2000) &&
+             data.pastPaper is bool &&
+             (!('pastPaperYear' in data) || data.pastPaperYear == null || (data.pastPaperYear is int && data.pastPaperYear >= 1990 && data.pastPaperYear <= 2100)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGrammarChapter(data) {
+      return data.number is int && data.number >= 1 && data.number <= 200 &&
+             isValidBoundedStr(data.titleEn, 1, 160) &&
+             isValidBoundedStr(data.titleSd, 1, 160) &&
+             isValidBoundedStr(data.subtitleEn, 0, 400) &&
+             isValidBoundedStr(data.subtitleSd, 0, 400) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGrammarTopic(data) {
+      return data.chapterNumber is int && data.chapterNumber >= 1 && data.chapterNumber <= 200 &&
+             data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 500 &&
+             isValidBoundedStr(data.titleEn, 1, 200) &&
+             isValidBoundedStr(data.titleSd, 1, 200) &&
+             isValidBoundedStr(data.definitionEn, 0, 3000) &&
+             isValidBoundedStr(data.definitionSd, 0, 3000) &&
+             isValidStringList(data.examples, 30) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCropGuide(data) {
+      return isValidBoundedStr(data.nameSd, 1, 120) &&
+             isValidBoundedStr(data.nameEn, 1, 120) &&
+             isValidBoundedStr(data.seasonSd, 0, 200) &&
+             isValidBoundedStr(data.seasonEn, 0, 200) &&
+             isValidBoundedStr(data.imageUrl, 0, 800) &&
+             isValidBoundedStr(data.soilSd, 0, 500) &&
+             isValidBoundedStr(data.soilEn, 0, 500) &&
+             isValidBoundedStr(data.waterSd, 0, 500) &&
+             isValidBoundedStr(data.waterEn, 0, 500) &&
+             isValidBoundedStr(data.summarySd, 0, 2000) &&
+             isValidBoundedStr(data.summaryEn, 0, 2000) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCropDisease(data) {
+      return isValidBoundedStr(data.cropId, 1, 128) &&
+             isValidBoundedStr(data.nameSd, 1, 160) &&
+             isValidBoundedStr(data.nameEn, 1, 160) &&
+             isValidBoundedStr(data.symptomsSd, 0, 2000) &&
+             isValidBoundedStr(data.symptomsEn, 0, 2000) &&
+             isValidBoundedStr(data.impactSd, 0, 1500) &&
+             isValidBoundedStr(data.impactEn, 0, 1500) &&
+             isValidBoundedStr(data.causeSd, 0, 1500) &&
+             isValidBoundedStr(data.causeEn, 0, 1500) &&
+             isValidBoundedStr(data.treatmentSd, 0, 2000) &&
+             isValidBoundedStr(data.treatmentEn, 0, 2000) &&
+             isValidBoundedStr(data.organicPreventionSd, 0, 2000) &&
+             isValidBoundedStr(data.organicPreventionEn, 0, 2000) &&
+             isValidStringList(data.similarNames, 15) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMockSchedule(data) {
+      return isValidBoundedStr(data.titleSd, 1, 200) &&
+             isValidBoundedStr(data.titleEn, 1, 200) &&
+             data.scheduledStartEpochMs is int && data.scheduledStartEpochMs >= 0 &&
+             data.durationPerQuestionSec is int && data.durationPerQuestionSec >= 10 && data.durationPerQuestionSec <= 300 &&
+             data.totalQuestions is int && data.totalQuestions >= 5 && data.totalQuestions <= 200 &&
+             data.enabled is bool &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDailyWord(data) {
+      return isValidBoundedStr(data.word, 1, 100) &&
+             isValidBoundedStr(data.pronunciation, 0, 120) &&
+             isValidBoundedStr(data.meaningEn, 1, 500) &&
+             isValidBoundedStr(data.meaningSd, 1, 500) &&
+             isValidBoundedStr(data.exampleEn, 0, 600) &&
+             isValidBoundedStr(data.exampleSd, 0, 600) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotice(data) {
+      return isValidBoundedStr(data.titleSd, 1, 200) &&
+             isValidBoundedStr(data.titleEn, 1, 200) &&
+             isValidBoundedStr(data.bodySd, 0, 2000) &&
+             isValidBoundedStr(data.bodyEn, 0, 2000) &&
+             isValidBoundedStr(data.badgeText, 1, 40) &&
+             data.active is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOpportunity(data) {
+      return data.type in ['JOB', 'SCHOLARSHIP', 'INTERNSHIP'] &&
+             isValidBoundedStr(data.category, 1, 60) &&
+             isValidBoundedStr(data.titleEn, 1, 200) &&
+             isValidBoundedStr(data.titleSd, 1, 200) &&
+             isValidBoundedStr(data.organizationEn, 1, 160) &&
+             isValidBoundedStr(data.organizationSd, 1, 160) &&
+             isValidBoundedStr(data.locationEn, 1, 120) &&
+             isValidBoundedStr(data.locationSd, 1, 120) &&
+             isValidBoundedStr(data.lastDate, 1, 80) &&
+             isValidBoundedStr(data.applyUrl, 0, 500) &&
+             isValidBoundedStr(data.detailsEn, 0, 2000) &&
+             isValidBoundedStr(data.detailsSd, 0, 2000) &&
+             data.featured is bool &&
+             data.active is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHeritageItem(data) {
+      return data.section in ['RISALO', 'ARTISAN', 'TRADITION'] &&
+             isValidBoundedStr(data.titleEn, 1, 140) &&
+             isValidBoundedStr(data.titleSd, 1, 140) &&
+             isValidBoundedStr(data.subtitleEn, 0, 160) &&
+             isValidBoundedStr(data.subtitleSd, 0, 160) &&
+             isValidBoundedStr(data.poetrySd, 0, 600) &&
+             isValidBoundedStr(data.meaningEn, 0, 1000) &&
+             isValidBoundedStr(data.meaningSd, 0, 1000) &&
+             isValidBoundedStr(data.imageUrl, 0, 600) &&
+             data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+             data.active is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBloodDonor(data) {
+      return isValidBoundedStr(data.ownerUid, 1, 128) &&
+             isValidBoundedStr(data.fullName, 1, 120) &&
+             data.bloodGroup in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] &&
+             isValidBoundedStr(data.phone, 5, 32) &&
+             isValidBoundedStr(data.email, 0, 160) &&
+             isValidBoundedStr(data.area, 1, 140) &&
+             isValidBoundedStr(data.nearestHospital, 1, 160) &&
+             data.available is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // =====================================================
+    // COLLECTION RULES
+    // =====================================================
+
+    // Admin role directory (server/console-managed only)
+    match /admins/{adminUid} {
+      allow get: if isOwner(adminUid);
+      allow list, write: if false;
+    }
+
+    // Private User Profiles (strictly owner-isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'photoUrl', 'role', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       isOwner(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'role', 'preferredLanguage', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    // Shared Curriculum: MCQs (Signed-in read, Admin-only write)
+    match /mcqs/{mcqId} {
+      allow get: if isValidId(mcqId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(mcqId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll([
+                         'subjectId', 'categoryId', 'questionSd', 'questionEn',
+                         'optionASd', 'optionBSd', 'optionCSd', 'optionDSd',
+                         'optionAEn', 'optionBEn', 'optionCEn', 'optionDEn',
+                         'correctIndex', 'explanationSd', 'explanationEn',
+                         'pastPaper', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'subjectId', 'categoryId', 'questionSd', 'questionEn',
+                         'optionASd', 'optionBSd', 'optionCSd', 'optionDSd',
+                         'optionAEn', 'optionBEn', 'optionCEn', 'optionDEn',
+                         'correctIndex', 'explanationSd', 'explanationEn',
+                         'pastPaper', 'pastPaperYear', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMcq(incoming());
+
+      allow update: if isValidId(mcqId) &&
+                       isValidMcq(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'subjectId', 'categoryId', 'questionSd', 'questionEn',
+                         'optionASd', 'optionBSd', 'optionCSd', 'optionDSd',
+                         'optionAEn', 'optionBEn', 'optionCEn', 'optionDEn',
+                         'correctIndex', 'explanationSd', 'explanationEn',
+                         'pastPaper', 'pastPaperYear', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(mcqId) && isAdmin();
+    }
+
+    // Shared Curriculum: Grammar Chapters
+    match /grammar_chapters/{chapterId} {
+      allow get: if isValidId(chapterId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(chapterId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['number', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['number', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd', 'createdAt', 'updatedAt']) &&
+                       isValidGrammarChapter(incoming());
+
+      allow update: if isValidId(chapterId) &&
+                       isValidGrammarChapter(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['number', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd', 'updatedAt']);
+
+      allow delete: if isValidId(chapterId) && isAdmin();
+    }
+
+    // Shared Curriculum: Grammar Topics
+    match /grammar_topics/{topicId} {
+      allow get: if isValidId(topicId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(topicId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['chapterNumber', 'orderIndex', 'titleEn', 'titleSd', 'definitionEn', 'definitionSd', 'examples', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['chapterNumber', 'orderIndex', 'titleEn', 'titleSd', 'definitionEn', 'definitionSd', 'examples', 'createdAt', 'updatedAt']) &&
+                       isValidGrammarTopic(incoming());
+
+      allow update: if isValidId(topicId) &&
+                       isValidGrammarTopic(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['chapterNumber', 'orderIndex', 'titleEn', 'titleSd', 'definitionEn', 'definitionSd', 'examples', 'updatedAt']);
+
+      allow delete: if isValidId(topicId) && isAdmin();
+    }
+
+    // Shared Farmer Hub: Crop Guides
+    match /crop_guides/{cropId} {
+      allow get: if isValidId(cropId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(cropId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['nameSd', 'nameEn', 'seasonSd', 'seasonEn', 'imageUrl', 'soilSd', 'soilEn', 'waterSd', 'waterEn', 'summarySd', 'summaryEn', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['nameSd', 'nameEn', 'seasonSd', 'seasonEn', 'imageUrl', 'soilSd', 'soilEn', 'waterSd', 'waterEn', 'summarySd', 'summaryEn', 'createdAt', 'updatedAt']) &&
+                       isValidCropGuide(incoming());
+
+      allow update: if isValidId(cropId) &&
+                       isValidCropGuide(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['nameSd', 'nameEn', 'seasonSd', 'seasonEn', 'imageUrl', 'soilSd', 'soilEn', 'waterSd', 'waterEn', 'summarySd', 'summaryEn', 'updatedAt']);
+
+      allow delete: if isValidId(cropId) && isAdmin();
+    }
+
+    // Shared Farmer Hub: Disease Guides
+    match /crop_diseases/{diseaseId} {
+      allow get: if isValidId(diseaseId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(diseaseId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll([
+                         'cropId', 'nameSd', 'nameEn', 'symptomsSd', 'symptomsEn',
+                         'impactSd', 'impactEn', 'causeSd', 'causeEn',
+                         'treatmentSd', 'treatmentEn', 'organicPreventionSd', 'organicPreventionEn',
+                         'similarNames', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'cropId', 'nameSd', 'nameEn', 'symptomsSd', 'symptomsEn',
+                         'impactSd', 'impactEn', 'causeSd', 'causeEn',
+                         'treatmentSd', 'treatmentEn', 'organicPreventionSd', 'organicPreventionEn',
+                         'similarNames', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCropDisease(incoming());
+
+      allow update: if isValidId(diseaseId) &&
+                       isValidCropDisease(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'cropId', 'nameSd', 'nameEn', 'symptomsSd', 'symptomsEn',
+                         'impactSd', 'impactEn', 'causeSd', 'causeEn',
+                         'treatmentSd', 'treatmentEn', 'organicPreventionSd', 'organicPreventionEn',
+                         'similarNames', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(diseaseId) && isAdmin();
+    }
+
+    // Global Config Docs (mock_schedule, daily_word)
+    match /app_config/mock_schedule {
+      allow get: if isSignedIn();
+      allow create: if isAdmin() &&
+                       incoming().keys().hasAll(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']) &&
+                       isValidMockSchedule(incoming());
+      allow update: if isValidMockSchedule(incoming()) &&
+                       isAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /app_config/daily_word {
+      allow get: if isSignedIn();
+      allow create: if isAdmin() &&
+                       incoming().keys().hasAll(['word', 'pronunciation', 'meaningEn', 'meaningSd', 'exampleEn', 'exampleSd', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['word', 'pronunciation', 'meaningEn', 'meaningSd', 'exampleEn', 'exampleSd', 'updatedAt']) &&
+                       isValidDailyWord(incoming());
+      allow update: if isValidDailyWord(incoming()) &&
+                       isAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['word', 'pronunciation', 'meaningEn', 'meaningSd', 'exampleEn', 'exampleSd', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // Notices / Announcements
+    match /notices/{noticeId} {
+      allow get: if isValidId(noticeId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(noticeId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['titleSd', 'titleEn', 'bodySd', 'bodyEn', 'badgeText', 'active', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['titleSd', 'titleEn', 'bodySd', 'bodyEn', 'badgeText', 'active', 'createdAt', 'updatedAt']) &&
+                       isValidNotice(incoming());
+
+      allow update: if isValidId(noticeId) &&
+                       isValidNotice(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['titleSd', 'titleEn', 'bodySd', 'bodyEn', 'badgeText', 'active', 'updatedAt']);
+
+      allow delete: if isValidId(noticeId) && isAdmin();
+    }
+
+    // Opportunities: Jobs, Scholarships & Internships (Signed-in read, Admin-only write)
+    match /opportunities/{opportunityId} {
+      allow get: if isValidId(opportunityId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(opportunityId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll([
+                         'type', 'category', 'titleEn', 'titleSd',
+                         'organizationEn', 'organizationSd',
+                         'locationEn', 'locationSd', 'lastDate',
+                         'applyUrl', 'detailsEn', 'detailsSd',
+                         'featured', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'type', 'category', 'titleEn', 'titleSd',
+                         'organizationEn', 'organizationSd',
+                         'locationEn', 'locationSd', 'lastDate',
+                         'applyUrl', 'detailsEn', 'detailsSd',
+                         'featured', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidOpportunity(incoming());
+
+      allow update: if isValidId(opportunityId) &&
+                       isValidOpportunity(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'type', 'category', 'titleEn', 'titleSd',
+                         'organizationEn', 'organizationSd',
+                         'locationEn', 'locationSd', 'lastDate',
+                         'applyUrl', 'detailsEn', 'detailsSd',
+                         'featured', 'active', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(opportunityId) && isAdmin();
+    }
+
+    // Sindh Heritage Explorer (Signed-in read, Admin-only write)
+    match /heritage/{itemId} {
+      allow get: if isValidId(itemId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(itemId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll([
+                         'section', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd',
+                         'poetrySd', 'meaningEn', 'meaningSd', 'imageUrl',
+                         'orderIndex', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'section', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd',
+                         'poetrySd', 'meaningEn', 'meaningSd', 'imageUrl',
+                         'orderIndex', 'active', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidHeritageItem(incoming());
+
+      allow update: if isValidId(itemId) &&
+                       isValidHeritageItem(incoming()) &&
+                       isAdmin() &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'section', 'titleEn', 'titleSd', 'subtitleEn', 'subtitleSd',
+                         'poetrySd', 'meaningEn', 'meaningSd', 'imageUrl',
+                         'orderIndex', 'active', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Blood Donors Community Directory (Signed-in read, owner create/update/delete, admin moderate)
+    match /blood_donors/{donorId} {
+      allow get: if isValidId(donorId) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(donorId) &&
+                       isSignedIn() &&
+                       incoming().ownerUid == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'ownerUid', 'fullName', 'bloodGroup', 'phone', 'email',
+                         'area', 'nearestHospital', 'available', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'ownerUid', 'fullName', 'bloodGroup', 'phone', 'email',
+                         'area', 'nearestHospital', 'available', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidBloodDonor(incoming());
+
+      allow update: if isValidId(donorId) &&
+                       isValidBloodDonor(incoming()) &&
+                       (isOwner(existing().ownerUid) || isAdmin()) &&
+                       incoming().ownerUid == existing().ownerUid &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'bloodGroup', 'phone', 'email',
+                         'area', 'nearestHospital', 'available', 'updatedAt'
+                       ]);
+
+      allow delete: if isValidId(donorId) && (isOwner(existing().ownerUid) || isAdmin());
+    }
+  }
+}

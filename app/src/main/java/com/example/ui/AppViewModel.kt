@@ -73,7 +73,8 @@ data class ActiveQuizState(
     val remainingSeconds: Int = 1200,
     val totalDurationSeconds: Int = 1200,
     val perQuestionTimerEnabled: Boolean = true,
-    val perQuestionSecondsLeft: Int = 15,
+    val perQuestionDurationSeconds: Int = 30,
+    val perQuestionSecondsLeft: Int = 30,
     val negativeMarkingEnabled: Boolean = false,
     val timedOutQuestionIds: Set<Int> = emptySet(),
     val isLoading: Boolean = false,
@@ -1614,22 +1615,24 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun retryLastQuiz(onReady: () -> Unit) {
         val current = _quizState.value
         val cfg = current.config ?: return
+        val perQ = current.perQuestionDurationSeconds.coerceAtLeast(10)
         if (current.questions.isNotEmpty()) {
             timerJob?.cancel()
             val duration = if (current.perQuestionTimerEnabled) {
-                current.questions.size * 15
+                current.questions.size * perQ
             } else {
-                (current.questions.size * 45).coerceIn(180, 1800)
+                (current.questions.size * 45).coerceIn(180, 3600)
             }
             _quizState.value = ActiveQuizState(
                 config = cfg,
-                questions = current.questions,
+                questions = current.questions.shuffled(),
                 currentIndex = 0,
                 selectedAnswers = emptyMap(),
                 remainingSeconds = duration,
                 totalDurationSeconds = duration,
                 perQuestionTimerEnabled = current.perQuestionTimerEnabled,
-                perQuestionSecondsLeft = 15,
+                perQuestionDurationSeconds = perQ,
+                perQuestionSecondsLeft = perQ,
                 negativeMarkingEnabled = current.negativeMarkingEnabled,
                 isLoading = false,
                 isFinished = false,
@@ -1643,9 +1646,148 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Collects a deduplicated pool from Room DB, online/bundled mock quizzes catalog,
+     * and live Firestore MCQs, then draws [targetCount] MCQs distributed as equally
+     * as possible across all subjects, shuffled freshly on every invocation.
+     */
+    private suspend fun buildBalancedShuffledPool(
+        targetCount: Int,
+        extraCloudQuestions: List<QuestionEntity>
+    ): List<QuestionEntity> {
+        val baseCfg = QuizSessionConfig(
+            titleSd = "مڪمل امتحان",
+            titleEn = "Balanced Exam Pool",
+            mode = QuizMode.MOCK_TEST,
+            durationSeconds = targetCount * 30
+        )
+        val localRoom = runCatching { repository.loadQuestions(baseCfg) }.getOrDefault(emptyList())
+        val catalogMcqs = _quizzesCatalogState.value.bundle.quizzes.flatMap { it.questions }
+        val seen = mutableSetOf<String>()
+        val combined = (extraCloudQuestions + catalogMcqs + localRoom).filter { q ->
+            val key = (q.questionEn.ifBlank { q.questionSd }).trim().lowercase()
+            key.isNotBlank() && seen.add(key)
+        }
+        if (combined.isEmpty()) return emptyList()
+
+        val bySubject = combined.groupBy { it.subjectId }
+            .mapValues { (_, list) -> list.shuffled().toMutableList() }
+            .toMutableMap()
+        val subjectsOrder = SubjectId.entries.shuffled()
+        val picked = mutableListOf<QuestionEntity>()
+
+        // Round-robin pick from every subject so distribution stays balanced
+        while (picked.size < targetCount) {
+            var addedInRound = false
+            for (subj in subjectsOrder) {
+                val bucket = bySubject[subj.name]
+                if (!bucket.isNullOrEmpty()) {
+                    picked.add(bucket.removeAt(0))
+                    addedInRound = true
+                    if (picked.size >= targetCount) break
+                }
+            }
+            if (!addedInRound) break
+        }
+        return picked.shuffled()
+    }
+
+    fun startQuickQuiz25(
+        extraCloudQuestions: List<QuestionEntity> = emptyList(),
+        onReady: () -> Unit
+    ) {
+        timerJob?.cancel()
+        viewModelScope.launch {
+            val target = 25
+            val perQ = 30
+            val cfg = QuizSessionConfig(
+                titleSd = "تيز ڪوئز (25 سوال • 30 سيڪنڊ)",
+                titleEn = "Quick Quiz (25 MCQs • 30s/Q)",
+                mode = QuizMode.MOCK_TEST,
+                durationSeconds = target * perQ
+            )
+            _quizState.value = ActiveQuizState(config = cfg, isLoading = true)
+            val loaded = buildBalancedShuffledPool(targetCount = target, extraCloudQuestions = extraCloudQuestions)
+            if (loaded.isEmpty()) {
+                _quizState.value = ActiveQuizState(isLoading = false)
+                _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                    "هن وقت ڪوئز سوال موجود نه آهن"
+                } else {
+                    "No quiz questions available right now"
+                }
+                return@launch
+            }
+            val duration = loaded.size * perQ
+            _quizState.value = ActiveQuizState(
+                config = cfg,
+                questions = loaded,
+                currentIndex = 0,
+                selectedAnswers = emptyMap(),
+                remainingSeconds = duration,
+                totalDurationSeconds = duration,
+                perQuestionTimerEnabled = true,
+                perQuestionDurationSeconds = perQ,
+                perQuestionSecondsLeft = perQ,
+                negativeMarkingEnabled = false,
+                isLoading = false
+            )
+            startTimer()
+            onReady()
+        }
+    }
+
+    fun startScheduledMockTest100(
+        extraCloudQuestions: List<QuestionEntity> = emptyList(),
+        totalTarget: Int = 100,
+        perQuestionSec: Int = 30,
+        titleSd: String = "شيڊول ٿيل ماڪ ٽيسٽ (100 سوال)",
+        titleEn: String = "Scheduled Mock Test (100 MCQs)",
+        onReady: () -> Unit
+    ) {
+        timerJob?.cancel()
+        viewModelScope.launch {
+            val target = totalTarget.coerceIn(10, 150)
+            val perQ = perQuestionSec.coerceIn(10, 90)
+            val cfg = QuizSessionConfig(
+                titleSd = titleSd,
+                titleEn = titleEn,
+                mode = QuizMode.MOCK_TEST,
+                durationSeconds = target * perQ
+            )
+            _quizState.value = ActiveQuizState(config = cfg, isLoading = true)
+            val loaded = buildBalancedShuffledPool(targetCount = target, extraCloudQuestions = extraCloudQuestions)
+            if (loaded.isEmpty()) {
+                _quizState.value = ActiveQuizState(isLoading = false)
+                _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
+                    "ماڪ ٽيسٽ لاءِ سوال موجود نه آهن"
+                } else {
+                    "No mock test questions available"
+                }
+                return@launch
+            }
+            val duration = loaded.size * perQ
+            _quizState.value = ActiveQuizState(
+                config = cfg,
+                questions = loaded,
+                currentIndex = 0,
+                selectedAnswers = emptyMap(),
+                remainingSeconds = duration,
+                totalDurationSeconds = duration,
+                perQuestionTimerEnabled = true,
+                perQuestionDurationSeconds = perQ,
+                perQuestionSecondsLeft = perQ,
+                negativeMarkingEnabled = false,
+                isLoading = false
+            )
+            startTimer()
+            onReady()
+        }
+    }
+
     private fun startQuiz(
         config: QuizSessionConfig,
         perQuestionTimerEnabled: Boolean = false,
+        perQuestionDurationSeconds: Int = 30,
         negativeMarkingEnabled: Boolean = false,
         shuffleQuestions: Boolean = false,
         limitCount: Int? = null,
@@ -1666,8 +1808,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 return@launch
             }
+            val perQ = perQuestionDurationSeconds.coerceAtLeast(10)
             val duration = if (perQuestionTimerEnabled) {
-                loaded.size * 15
+                loaded.size * perQ
             } else {
                 (loaded.size * 45).coerceIn(300, 1800)
             }
@@ -1679,7 +1822,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 remainingSeconds = duration,
                 totalDurationSeconds = duration,
                 perQuestionTimerEnabled = perQuestionTimerEnabled,
-                perQuestionSecondsLeft = 15,
+                perQuestionDurationSeconds = perQ,
+                perQuestionSecondsLeft = perQ,
                 negativeMarkingEnabled = negativeMarkingEnabled,
                 isLoading = false
             )
@@ -1697,6 +1841,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 if (current.isFinished || current.questions.isEmpty()) break
                 val q = current.currentQuestion
                 val answeredCurrent = q != null && current.selectedAnswers.containsKey(q.id)
+                val perQ = current.perQuestionDurationSeconds.coerceAtLeast(10)
 
                 if (current.perQuestionTimerEnabled && !answeredCurrent && q != null) {
                     if (current.perQuestionSecondsLeft <= 1) {
@@ -1706,7 +1851,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                                 it.copy(
                                     timedOutQuestionIds = nextTimedOut,
                                     currentIndex = it.currentIndex + 1,
-                                    perQuestionSecondsLeft = 15,
+                                    perQuestionSecondsLeft = perQ,
                                     remainingSeconds = (it.remainingSeconds - 1).coerceAtLeast(1)
                                 )
                             }
@@ -1747,11 +1892,12 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun nextQuestion(onFinished: () -> Unit) {
         val current = _quizState.value
+        val perQ = current.perQuestionDurationSeconds.coerceAtLeast(10)
         if (current.currentIndex < current.questions.lastIndex) {
             _quizState.update {
                 it.copy(
                     currentIndex = it.currentIndex + 1,
-                    perQuestionSecondsLeft = 15
+                    perQuestionSecondsLeft = perQ
                 )
             }
         } else {
@@ -1762,8 +1908,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun previousQuestion() {
         _quizState.update {
+            val perQ = it.perQuestionDurationSeconds.coerceAtLeast(10)
             if (it.currentIndex > 0) {
-                it.copy(currentIndex = it.currentIndex - 1, perQuestionSecondsLeft = 15)
+                it.copy(currentIndex = it.currentIndex - 1, perQuestionSecondsLeft = perQ)
             } else it
         }
     }

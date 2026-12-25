@@ -2,40 +2,6 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Timer
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -45,20 +11,52 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.unit.IntOffset
-import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -66,6 +64,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,11 +72,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.AppLanguage
@@ -85,7 +90,11 @@ import com.example.data.QuestionEntity
 import com.example.ui.ActiveQuizState
 import com.example.ui.AiExplanationUiState
 import com.example.ui.AppText
-import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
+import com.example.ui.theme.AjrakRed
+import com.example.ui.theme.AjrakRedDark
+import com.example.ui.theme.CreamOutline
 import com.example.ui.theme.DarkExplanationBorder
 import com.example.ui.theme.DarkExplanationSurface
 import com.example.ui.theme.EmeraldBright
@@ -96,9 +105,11 @@ import com.example.ui.theme.ExplanationBorder
 import com.example.ui.theme.ExplanationTextDark
 import com.example.ui.theme.ExplanationYellow
 import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
+import com.example.ui.theme.RoyalEmerald
 import com.example.ui.theme.WrongRed
-import com.example.ui.theme.WrongRedContainer
+import kotlin.math.roundToInt
 
 @Composable
 fun McqPracticeScreen(
@@ -107,6 +118,8 @@ fun McqPracticeScreen(
     quizState: ActiveQuizState,
     aiExplanationState: AiExplanationUiState,
     onSelectOption: (Int) -> Unit,
+    onPreviousQuestion: () -> Unit = {},
+    onSkipQuestion: () -> Unit = {},
     onNextQuestion: () -> Unit,
     onToggleBookmark: () -> Unit,
     onExplainWithAi: (QuestionEntity, Int?) -> Unit,
@@ -115,14 +128,36 @@ fun McqPracticeScreen(
 ) {
     var showExitDialog by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
+    val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    BackHandler {
-        showExitDialog = true
-    }
+    BackHandler { showExitDialog = true }
 
-    val headerTitle = quizState.config?.let {
-        if (language == AppLanguage.SINDHI) it.titleSd else it.titleEn
-    } ?: AppText.mcqsPracticeTitle(language)
+    val question = quizState.currentQuestion
+    val total = quizState.questions.size.coerceAtLeast(1)
+    val qNumber = (quizState.currentIndex + 1).coerceIn(1, total)
+    val progress = qNumber.toFloat() / total.toFloat()
+    val selectedIndex = question?.let { quizState.selectedAnswers[it.id] }
+    val answered = selectedIndex != null
+
+    val maxPerQ = if (quizState.perQuestionTimerEnabled) {
+        quizState.perQuestionDurationSeconds.coerceAtLeast(10)
+    } else 30
+    val secsLeft = if (quizState.perQuestionTimerEnabled) {
+        quizState.perQuestionSecondsLeft.coerceIn(0, maxPerQ)
+    } else quizState.remainingSeconds.coerceAtLeast(0)
+    val isUrgent = quizState.perQuestionTimerEnabled && secsLeft <= 5 && !answered
+
+    val pulseTransition = rememberInfiniteTransition(label = "mcq_timer_pulse")
+    val pulseAlpha by pulseTransition.animateFloat(
+        initialValue = 1f,
+        targetValue = if (isUrgent) 0.55f else 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(360, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "mcq_pulse_alpha"
+    )
 
     Column(
         modifier = Modifier
@@ -130,267 +165,307 @@ fun McqPracticeScreen(
             .background(MaterialTheme.colorScheme.background)
             .testTag("mcq_practice_screen")
     ) {
-        EmeraldHeaderBar(
-            title = headerTitle,
-            onBackClick = { showExitDialog = true }
-        )
-
-        if (quizState.isLoading || quizState.currentQuestion == null) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-            }
-        } else {
-            val question = quizState.currentQuestion!!
-            val total = quizState.questions.size
-            val qNumber = quizState.currentIndex + 1
-            val progress = qNumber.toFloat() / total.toFloat()
-            val selectedIndex = quizState.selectedAnswers[question.id]
-            val answered = selectedIndex != null
-            val letters = listOf("A", "B", "C", "D")
-
-            val shakeX = remember(question.id) { Animatable(0f) }
-            LaunchedEffect(selectedIndex) {
-                if (selectedIndex != null && selectedIndex != question.correctIndex) {
-                    val offsets = listOf(-18f, 18f, -14f, 14f, -8f, 8f, 0f)
-                    offsets.forEach { target ->
-                        shakeX.animateTo(target, animationSpec = tween(42))
-                    }
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 640.dp)
-                    .align(Alignment.CenterHorizontally)
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Progress & Overall Timer Row
+        // Modern Flagship Emerald Gradient Top Bar
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)),
+                    shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+                )
+                .padding(top = topInset + 8.dp, bottom = 14.dp, start = 8.dp, end = 12.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = "Q. $qNumber / $total",
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                    )
-                    LinearProgressIndicator(
-                        progress = { progress },
-                        color = EmeraldBright,
-                        trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.55f),
-                        strokeCap = StrokeCap.Round,
+                    IconButton(
+                        onClick = { showExitDialog = true },
                         modifier = Modifier
-                            .weight(1f)
-                            .height(10.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                    )
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                            .size(48.dp)
+                            .testTag("mcq_exit_button")
+                    ) {
                         Icon(
-                            imageVector = Icons.Filled.Timer,
-                            contentDescription = "Timer",
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp)
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Exit Quiz",
+                            tint = Color.White
                         )
-                        Spacer(modifier = Modifier.width(3.dp))
-                        Text(
-                            text = formatTimer(quizState.remainingSeconds),
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = if (quizState.remainingSeconds < 60) {
-                                    WrongRed
-                                } else {
-                                    MaterialTheme.colorScheme.onBackground
-                                }
+                    }
+
+                    // Question Counter
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = Color.White.copy(alpha = 0.16f),
+                        border = BorderStroke(0.8.dp, GoldBright.copy(alpha = 0.55f))
+                    ) {
+                        EnglishText(
+                            text = "Q $qNumber/$total",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    // Animated Countdown Timer Pill (turns Ajrak Red in last 5s)
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = if (isUrgent) AjrakRed else Color.Black.copy(alpha = 0.28f),
+                        border = BorderStroke(
+                            1.dp,
+                            if (isUrgent) GoldBright else GoldBright.copy(alpha = 0.5f)
+                        ),
+                        modifier = Modifier
+                            .graphicsLayer { alpha = pulseAlpha }
+                            .testTag("per_question_timer_bar")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Timer,
+                                contentDescription = "Countdown Timer",
+                                tint = if (isUrgent) Color.White else GoldBright,
+                                modifier = Modifier.size(16.dp)
                             )
-                        )
+                            EnglishText(
+                                text = if (quizState.perQuestionTimerEnabled) "${secsLeft}s" else formatTimer(secsLeft),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isUrgent) Color.White else GoldBright,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+                    }
+
+                    // Bookmark Icon Button
+                    IconButton(
+                        onClick = onToggleBookmark,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .testTag("bookmark_button")
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (question?.isBookmarked == true) GoldBright.copy(alpha = 0.24f)
+                                    else Color.White.copy(alpha = 0.14f)
+                                ),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (question?.isBookmarked == true) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                contentDescription = "Bookmark Question",
+                                tint = if (question?.isBookmarked == true) GoldBright else Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
                     }
                 }
 
-                // Strict 15-second Per-Question Countdown Bar (turns red + pulses at <= 5s)
-                if (quizState.perQuestionTimerEnabled) {
-                    val secsLeft = quizState.perQuestionSecondsLeft.coerceIn(0, 15)
-                    val isUrgent = secsLeft <= 5 && !answered
-                    val pulseTransition = rememberInfiniteTransition(label = "timer_pulse")
-                    val pulseAlpha by pulseTransition.animateFloat(
-                        initialValue = 1f,
-                        targetValue = if (isUrgent) 0.45f else 1f,
-                        animationSpec = infiniteRepeatable(
-                            animation = tween(360, easing = FastOutSlowInEasing),
-                            repeatMode = RepeatMode.Reverse
-                        ),
-                        label = "pulse_alpha"
-                    )
-                    Row(
+                // Horizontal Progress Bar inside header
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        color = GoldBright,
+                        trackColor = Color.White.copy(alpha = 0.22f),
+                        strokeCap = StrokeCap.Round,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .graphicsLayer { alpha = pulseAlpha }
-                            .testTag("per_question_timer_bar"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            .height(7.dp)
+                            .clip(RoundedCornerShape(50))
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (isUrgent) WrongRed else EmeraldPrimary
-                        ) {
-                            Text(
-                                text = "${secsLeft}s",
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    color = Color.White,
-                                    fontWeight = FontWeight.ExtraBold
-                                ),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
-                        LinearProgressIndicator(
-                            progress = { secsLeft / 15f },
-                            color = if (isUrgent) WrongRed else GoldAccent,
-                            trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
-                            strokeCap = StrokeCap.Round,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(8.dp)
-                                .clip(RoundedCornerShape(99.dp))
+                        EnglishText(
+                            text = quizState.config?.titleEn?.ifBlank { "Smart Sindh Mock Exam" } ?: "Smart Sindh Quiz",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.85f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
                         )
                         if (quizState.negativeMarkingEnabled) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
-                                color = WrongRed.copy(alpha = 0.14f)
+                                shape = RoundedCornerShape(50),
+                                color = AjrakRed
                             ) {
-                                Text(
-                                    text = "-0.25",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = WrongRed,
-                                        fontWeight = FontWeight.Bold
-                                    ),
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                EnglishText(
+                                    text = "-0.25 Neg",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
                                 )
                             }
                         }
                     }
-                } else if (quizState.negativeMarkingEnabled) {
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = WrongRed.copy(alpha = 0.14f)
-                    ) {
-                        Text(
-                            text = if (language == AppLanguage.SINDHI) "منفي مارڪنگ فعال (-0.25)" else "Negative Marking ON (-0.25 per wrong)",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                color = WrongRed,
-                                fontWeight = FontWeight.Bold
-                            ),
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                        )
+                }
+            }
+        }
+
+        if (quizState.isLoading || question == null) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(color = EmeraldPrimary)
+            }
+        } else {
+            val letters = listOf("A", "B", "C", "D")
+            val shakeX = remember(question.id) { Animatable(0f) }
+            LaunchedEffect(selectedIndex) {
+                if (selectedIndex != null && selectedIndex != question.correctIndex) {
+                    listOf(-18f, 18f, -14f, 14f, -8f, 8f, 0f).forEach { target ->
+                        shakeX.animateTo(target, animationSpec = tween(40))
                     }
                 }
+            }
 
-                // Question Card
+            // Scrollable Question + Options + Explanation Area
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .widthIn(max = 640.dp)
+                    .align(Alignment.CenterHorizontally)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Elevated Cream / White Question Card (Strict RTL/LTR Separation)
                 Card(
-                    shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp),
+                    shape = RoundedCornerShape(22.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (darkTheme) MaterialTheme.colorScheme.surface else Color(0xFFFFFDF8)
+                    ),
+                    border = BorderStroke(1.2.dp, if (darkTheme) GoldAccent.copy(alpha = 0.45f) else CreamOutline),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 22.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .padding(horizontal = 18.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         if (question.isPastPaper && question.pastPaperYear != null) {
                             Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                modifier = Modifier.padding(bottom = 10.dp)
+                                shape = RoundedCornerShape(50),
+                                color = EmeraldPrimary.copy(alpha = 0.12f),
+                                border = BorderStroke(0.8.dp, EmeraldPrimary.copy(alpha = 0.35f))
                             ) {
-                                Text(
+                                EnglishText(
                                     text = "Past Paper ${question.pastPaperYear}",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = EmeraldPrimary,
+                                    fontWeight = FontWeight.ExtraBold,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                             }
                         }
-                        Text(
-                            text = question.questionText(language),
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontWeight = FontWeight.Bold,
+
+                        if (question.questionSd.isNotBlank()) {
+                            SindhiText(
+                                text = question.questionSd,
+                                style = MaterialTheme.typography.titleLarge.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    lineHeight = 32.sp,
+                                    fontSize = 20.sp
+                                ),
                                 color = MaterialTheme.colorScheme.onSurface,
-                                lineHeight = 32.sp
-                            ),
-                            textAlign = TextAlign.Center
-                        )
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        if (question.questionSd.isNotBlank() && question.questionEn.isNotBlank()) {
+                            HorizontalDivider(color = CreamOutline.copy(alpha = 0.55f))
+                        }
+                        if (question.questionEn.isNotBlank()) {
+                            EnglishText(
+                                text = question.questionEn,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    lineHeight = 25.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
                     }
                 }
 
-                // Options A, B, C, D with haptics, pop glow (correct) & horizontal shake (wrong)
-                val options = question.options(language)
-                options.forEachIndexed { idx, optionText ->
+                // 4 Large Rounded Option Cards (A, B, C, D)
+                val sdOptions = listOf(question.optionASd, question.optionBSd, question.optionCSd, question.optionDSd)
+                val enOptions = listOf(question.optionAEn, question.optionBEn, question.optionCEn, question.optionDEn)
+                for (idx in 0 until 4) {
+                    val optSd = sdOptions.getOrElse(idx) { "" }.trim()
+                    val optEn = enOptions.getOrElse(idx) { "" }.trim()
                     val isCorrectOption = idx == question.correctIndex
                     val isSelected = selectedIndex == idx
+
                     val popScale by animateFloatAsState(
-                        targetValue = if (answered && isCorrectOption) 1.025f else 1f,
-                        animationSpec = spring(dampingRatio = 0.5f, stiffness = 420f),
+                        targetValue = if (answered && isCorrectOption) 1.02f else 1f,
+                        animationSpec = spring(dampingRatio = 0.52f, stiffness = 420f),
                         label = "option_pop_$idx"
                     )
                     val offsetX = if (answered && isSelected && !isCorrectOption) shakeX.value else 0f
 
                     val borderColor = when {
-                        !answered -> MaterialTheme.colorScheme.outline.copy(alpha = 0.85f)
-                        isCorrectOption -> EmeraldBright
-                        isSelected && !isCorrectOption -> WrongRed
-                        else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+                        !answered -> if (darkTheme) MaterialTheme.colorScheme.outline.copy(alpha = 0.55f) else CreamOutline
+                        isCorrectOption -> EmeraldPrimary
+                        isSelected && !isCorrectOption -> AjrakRed
+                        else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                     }
 
                     val bgColor = when {
                         !answered -> MaterialTheme.colorScheme.surface
-                        isCorrectOption -> if (darkTheme) EmeraldPrimary.copy(alpha = 0.35f) else EmeraldLightContainer.copy(alpha = 0.55f)
-                        isSelected && !isCorrectOption -> if (darkTheme) WrongRed.copy(alpha = 0.25f) else WrongRedContainer
-                        else -> MaterialTheme.colorScheme.surface
+                        isCorrectOption -> if (darkTheme) EmeraldPrimary.copy(alpha = 0.30f) else EmeraldLightContainer.copy(alpha = 0.65f)
+                        isSelected && !isCorrectOption -> if (darkTheme) AjrakRedDark.copy(alpha = 0.45f) else AjrakRed.copy(alpha = 0.12f)
+                        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
                     }
 
                     val badgeBg = when {
-                        answered && isCorrectOption -> EmeraldBright
-                        answered && isSelected && !isCorrectOption -> WrongRed
-                        isSelected -> EmeraldPrimary
-                        else -> Color(0xFF1F2B24)
+                        answered && isCorrectOption -> EmeraldPrimary
+                        answered && isSelected && !isCorrectOption -> AjrakRed
+                        else -> if (darkTheme) Color(0xFF2B3A35) else Color(0xFF1F2B27)
                     }
 
                     Surface(
                         onClick = {
                             if (!answered) {
                                 haptics.performHapticFeedback(
-                                    if (idx == question.correctIndex) {
-                                        HapticFeedbackType.TextHandleMove
-                                    } else {
-                                        HapticFeedbackType.LongPress
-                                    }
+                                    if (idx == question.correctIndex) HapticFeedbackType.TextHandleMove
+                                    else HapticFeedbackType.LongPress
                                 )
                                 onSelectOption(idx)
                             }
                         },
-                        shape = RoundedCornerShape(26.dp),
+                        shape = RoundedCornerShape(18.dp),
                         color = bgColor,
-                        shadowElevation = if (answered && isCorrectOption) 6.dp else 0.dp,
+                        shadowElevation = if (answered && isCorrectOption) 4.dp else 1.dp,
                         border = BorderStroke(
-                            width = if (answered && (isCorrectOption || isSelected)) 2.2.dp else 1.2.dp,
+                            width = if (answered && (isCorrectOption || isSelected)) 2.dp else 1.dp,
                             color = borderColor
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(58.dp)
                             .offset { IntOffset(offsetX.roundToInt(), 0) }
                             .graphicsLayer {
                                 scaleX = popScale
@@ -400,13 +475,14 @@ fun McqPracticeScreen(
                     ) {
                         Row(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(36.dp)
                                     .clip(CircleShape)
                                     .background(badgeBg),
                                 contentAlignment = Alignment.Center
@@ -416,116 +492,72 @@ fun McqPracticeScreen(
                                         imageVector = Icons.Filled.Check,
                                         contentDescription = "Correct",
                                         tint = Color.White,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier.size(19.dp)
                                     )
                                     answered && isSelected && !isCorrectOption -> Icon(
                                         imageVector = Icons.Filled.Close,
-                                        contentDescription = "Incorrect",
+                                        contentDescription = "Wrong",
                                         tint = Color.White,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier.size(19.dp)
                                     )
-                                    else -> Text(
+                                    else -> EnglishText(
                                         text = letters.getOrElse(idx) { "" },
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            color = Color.White,
-                                            fontWeight = FontWeight.Bold
-                                        )
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.ExtraBold
                                     )
                                 }
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = optionText,
-                                style = MaterialTheme.typography.titleMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = if (answered && (isCorrectOption || isSelected)) {
-                                        FontWeight.Bold
-                                    } else {
-                                        FontWeight.Medium
-                                    }
-                                ),
+                            Column(
                                 modifier = Modifier.weight(1f),
-                                textAlign = TextAlign.Center
-                            )
-                            Spacer(modifier = Modifier.width(34.dp))
+                                verticalArrangement = Arrangement.spacedBy(2.dp)
+                            ) {
+                                if (language == AppLanguage.SINDHI && optSd.isNotBlank()) {
+                                    SindhiText(
+                                        text = optSd,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    if (optEn.isNotBlank() && optEn != optSd) {
+                                        EnglishText(
+                                            text = optEn,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                } else {
+                                    EnglishText(
+                                        text = optEn.ifBlank { optSd },
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    if (optSd.isNotBlank() && optSd != optEn) {
+                                        SindhiText(
+                                            text = optSd,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(2.dp))
-
-                // Action Row: Bookmark button + Next Question pill button (matching screenshot)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onToggleBookmark,
-                        shape = RoundedCornerShape(26.dp),
-                        border = BorderStroke(
-                            1.3.dp,
-                            if (question.isBookmarked) EmeraldBright else MaterialTheme.colorScheme.outline
-                        ),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            contentColor = if (question.isBookmarked) EmeraldPrimary else MaterialTheme.colorScheme.onSurface
-                        ),
-                        modifier = Modifier
-                            .weight(0.95f)
-                            .height(52.dp)
-                            .testTag("bookmark_button")
-                    ) {
-                        Icon(
-                            imageVector = if (question.isBookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
-                            contentDescription = "Bookmark question",
-                            tint = if (question.isBookmarked) EmeraldPrimary else Color(0xFF1976D2),
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (question.isBookmarked) AppText.bookmarked(language) else AppText.bookmark(language),
-                            style = MaterialTheme.typography.labelLarge,
-                            maxLines = 1
-                        )
-                    }
-
-                    Button(
-                        onClick = onNextQuestion,
-                        shape = RoundedCornerShape(26.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = EmeraldPrimary,
-                            contentColor = Color.White
-                        ),
-                        modifier = Modifier
-                            .weight(1.15f)
-                            .height(52.dp)
-                            .testTag("next_question_button")
-                    ) {
-                        Text(
-                            text = if (qNumber == total) AppText.finishQuiz(language) else AppText.nextQuestion(language),
-                            style = MaterialTheme.typography.labelLarge.copy(
-                                color = Color.White,
-                                fontSize = 15.sp
-                            ),
-                            maxLines = 1
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-
-                // Warm yellow Explanation card revealed after answering (matching screenshot!)
+                // Clean Explanation Reveal Box after answering (Strict RTL / LTR separation)
                 AnimatedVisibility(
                     visible = answered,
                     enter = fadeIn() + expandVertically()
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (darkTheme) DarkExplanationSurface else ExplanationYellow,
                             border = BorderStroke(
                                 1.2.dp,
@@ -546,23 +578,46 @@ fun McqPracticeScreen(
                                     contentDescription = "Explanation",
                                     tint = GoldDeep,
                                     modifier = Modifier
-                                        .size(24.dp)
+                                        .size(22.dp)
                                         .padding(top = 2.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
-                                Text(
-                                    text = question.explanationText(language),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark,
-                                        fontWeight = FontWeight.Medium,
-                                        lineHeight = 22.sp
-                                    ),
-                                    modifier = Modifier.weight(1f)
-                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    EnglishText(
+                                        text = if (selectedIndex == question.correctIndex) "Correct Answer!" else "Explanation",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (selectedIndex == question.correctIndex) EmeraldPrimary else AjrakRed,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                    if (question.explanationSd.isNotBlank()) {
+                                        SindhiText(
+                                            text = question.explanationSd,
+                                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 23.sp),
+                                            color = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                    if (question.explanationSd.isNotBlank() && question.explanationEn.isNotBlank()) {
+                                        HorizontalDivider(
+                                            color = (if (darkTheme) DarkExplanationBorder else ExplanationBorder).copy(alpha = 0.45f)
+                                        )
+                                    }
+                                    if (question.explanationEn.isNotBlank()) {
+                                        EnglishText(
+                                            text = question.explanationEn,
+                                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
+                                            color = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
+                                }
                             }
                         }
 
-                        // "AI کان وڌيڪ سمجھو" (Explain with AI) Button directly below yellow explanation box
+                        // Explain with AI (100% Free)
                         val aiText = aiExplanationState.explanations[question.id]
                         val isAiLoading = aiExplanationState.loadingQuestionId == question.id
                         val aiError = aiExplanationState.errors[question.id]
@@ -572,10 +627,10 @@ fun McqPracticeScreen(
                                 onClick = { if (!isAiLoading) onExplainWithAi(question, selectedIndex) },
                                 shape = RoundedCornerShape(16.dp),
                                 color = if (darkTheme) EmeraldDark else EmeraldPrimary,
-                                border = BorderStroke(1.3.dp, GoldAccent),
+                                border = BorderStroke(1.2.dp, GoldAccent),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(50.dp)
+                                    .height(48.dp)
                                     .testTag("explain_with_ai_button")
                             ) {
                                 Row(
@@ -585,32 +640,26 @@ fun McqPracticeScreen(
                                 ) {
                                     if (isAiLoading) {
                                         CircularProgressIndicator(
-                                            color = GoldAccent,
-                                            strokeWidth = 2.4.dp,
+                                            color = GoldBright,
+                                            strokeWidth = 2.2.dp,
                                             modifier = Modifier.size(18.dp)
                                         )
-                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Spacer(modifier = Modifier.width(8.dp))
                                         Text(
                                             text = AppText.explainingWithAi(language),
-                                            style = MaterialTheme.typography.titleSmall.copy(
-                                                color = Color.White,
-                                                fontWeight = FontWeight.Bold
-                                            )
+                                            style = MaterialTheme.typography.titleSmall.copy(color = Color.White, fontWeight = FontWeight.Bold)
                                         )
                                     } else {
                                         Icon(
                                             imageVector = Icons.Filled.AutoAwesome,
                                             contentDescription = null,
-                                            tint = GoldAccent,
-                                            modifier = Modifier.size(20.dp)
+                                            tint = GoldBright,
+                                            modifier = Modifier.size(19.dp)
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
                                             text = AppText.explainWithAi(language),
-                                            style = MaterialTheme.typography.titleSmall.copy(
-                                                color = Color.White,
-                                                fontWeight = FontWeight.Bold
-                                            )
+                                            style = MaterialTheme.typography.titleSmall.copy(color = Color.White, fontWeight = FontWeight.Bold)
                                         )
                                     }
                                 }
@@ -626,23 +675,12 @@ fun McqPracticeScreen(
                             ) {
                                 Column(modifier = Modifier.padding(12.dp)) {
                                     Row(verticalAlignment = Alignment.Top) {
-                                        Icon(
-                                            imageVector = Icons.Filled.ErrorOutline,
-                                            contentDescription = null,
-                                            tint = WrongRed,
-                                            modifier = Modifier.size(18.dp)
-                                        )
+                                        Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = WrongRed, modifier = Modifier.size(18.dp))
                                         Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = aiError,
-                                            style = MaterialTheme.typography.bodyMedium.copy(color = WrongRed)
-                                        )
+                                        Text(text = aiError, style = MaterialTheme.typography.bodyMedium.copy(color = WrongRed))
                                     }
                                     if (aiError.contains("Settings", ignoreCase = true) || aiError.contains("سيٽنگز")) {
-                                        TextButton(
-                                            onClick = onOpenSettings,
-                                            modifier = Modifier.align(Alignment.End)
-                                        ) {
+                                        TextButton(onClick = onOpenSettings, modifier = Modifier.align(Alignment.End)) {
                                             Text(AppText.openSettingsAction(language))
                                         }
                                     }
@@ -654,29 +692,22 @@ fun McqPracticeScreen(
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.surface,
-                                border = BorderStroke(1.4.dp, GoldAccent),
+                                border = BorderStroke(1.3.dp, GoldAccent),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .testTag("ai_explanation_card")
                             ) {
-                                Column(modifier = Modifier.padding(14.dp)) {
+                                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(
-                                            imageVector = Icons.Filled.AutoAwesome,
-                                            contentDescription = null,
-                                            tint = GoldDeep,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
+                                        Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(18.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        EnglishText(
                                             text = AppText.aiTutorTitle(language),
-                                            style = MaterialTheme.typography.titleSmall.copy(
-                                                color = MaterialTheme.colorScheme.primary,
-                                                fontWeight = FontWeight.Bold
-                                            )
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = EmeraldPrimary,
+                                            fontWeight = FontWeight.Bold
                                         )
                                     }
-                                    Spacer(modifier = Modifier.height(8.dp))
                                     Text(
                                         text = aiText,
                                         style = MaterialTheme.typography.bodyMedium.copy(
@@ -690,7 +721,101 @@ fun McqPracticeScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+
+            // Modern Fixed Bottom Action Bar: Previous | Skip | Next / Submit
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shadowElevation = 10.dp,
+                tonalElevation = 2.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            start = 14.dp,
+                            end = 14.dp,
+                            top = 10.dp,
+                            bottom = bottomInset + 10.dp
+                        ),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedButton(
+                        onClick = onPreviousQuestion,
+                        enabled = quizState.currentIndex > 0,
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                        border = BorderStroke(
+                            1.dp,
+                            if (quizState.currentIndex > 0) EmeraldPrimary.copy(alpha = 0.6f)
+                            else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                        ),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("previous_question_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        EnglishText(
+                            text = "Prev",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (quizState.currentIndex > 0) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = onSkipQuestion,
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                        border = BorderStroke(1.dp, GoldAccent),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("skip_question_button")
+                    ) {
+                        EnglishText(
+                            text = "Skip",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = GoldDeep,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+
+                    Button(
+                        onClick = onNextQuestion,
+                        shape = RoundedCornerShape(50),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = EmeraldPrimary,
+                            contentColor = Color.White
+                        ),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("next_question_button")
+                    ) {
+                        EnglishText(
+                            text = if (qNumber == total) "Submit" else "Next",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
             }
         }
     }
@@ -733,9 +858,6 @@ private fun formatTimer(seconds: Int): String {
     val hrs = seconds / 3600
     val mins = (seconds % 3600) / 60
     val secs = seconds % 60
-    return if (hrs > 0) {
-        "%02d:%02d:%02d".format(hrs, mins, secs)
-    } else {
-        "00:%02d:%02d".format(mins, secs)
-    }
+    return if (hrs > 0) "%02d:%02d:%02d".format(hrs, mins, secs)
+    else "%02d:%02d".format(mins, secs)
 }

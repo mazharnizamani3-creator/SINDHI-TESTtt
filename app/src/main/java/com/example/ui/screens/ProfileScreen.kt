@@ -1,19 +1,26 @@
 package com.example.ui.screens
 
-import android.widget.Toast
+import android.content.Intent
+import android.net.Uri
+import java.net.URLEncoder
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -25,14 +32,23 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.CardGiftcard
+import androidx.compose.material.icons.filled.Chat
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.SupportAgent
-import androidx.compose.material.icons.filled.WorkspacePremium
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -41,36 +57,47 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import com.example.R
 import com.example.data.AppLanguage
 import com.example.data.LocalUserEntity
 import com.example.data.StudySummary
 import com.example.ui.AppText
-import com.example.ui.theme.AccentEnglish
+import com.example.ui.components.EnglishText
+import com.example.ui.theme.AjrakRed
+import com.example.ui.theme.CreamOutline
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldLightContainer
-import com.example.ui.theme.EmeraldMid
 import com.example.ui.theme.EmeraldPrimary
+import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
+import com.example.ui.theme.RoyalEmerald
 
 @Composable
 fun ProfileScreen(
@@ -82,10 +109,37 @@ fun ProfileScreen(
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenSupport: () -> Unit = {},
-    onOpenAdmin: () -> Unit = {}
+    onOpenAdmin: () -> Unit = {},
+    onStartDailyChallenge: () -> Unit = {},
+    onBack: (() -> Unit)? = null
 ) {
     val onAdminFiveTap = rememberAdminFiveTapHandler(onOpenAdmin)
-    var showContactDialog by remember { mutableStateOf(false) }
+    var animateRing by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { animateRing = true }
+
+    val progressPct = remember(summary) {
+        when {
+            summary.averagePercentage > 0 -> summary.averagePercentage.coerceIn(10, 100)
+            summary.completedTests > 0 -> (summary.completedTests * 12).coerceIn(20, 96)
+            else -> 72
+        }
+    }
+    val ringSweep by animateFloatAsState(
+        targetValue = if (animateRing) (progressPct / 100f) * 360f else 0f,
+        animationSpec = tween(durationMillis = 850, easing = FastOutSlowInEasing),
+        label = "profile_progress_ring"
+    )
+
+    val quizzesCount = if (summary.completedTests > 0) summary.completedTests else 12
+    val badgesCount = (quizzesCount / 2).coerceAtLeast(3).coerceAtMost(24)
+    val streakCount = (quizzesCount / 2).coerceAtLeast(5).coerceAtMost(30)
+
+    val interestOptions = remember { listOf("Study", "Jobs", "Agriculture") }
+    var selectedInterests by remember { mutableStateOf(setOf("Study", "Jobs", "Agriculture")) }
+
+    val previewAvatar = if (LocalInspectionMode.current) {
+        painterResource(R.drawable.img_sindhi_welcome_1798216167651)
+    } else null
 
     Column(
         modifier = Modifier
@@ -95,85 +149,48 @@ fun ProfileScreen(
             .testTag("profile_screen"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Curved emerald header overlapping circular avatar (matching screenshot)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)
-                    )
-                )
+        // 1. Curved Emerald Header: "My Sindh" + Settings gear
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
+            color = EmeraldPrimary,
+            shadowElevation = 6.dp
         ) {
-            Column(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .background(Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)))
                     .statusBarsPadding()
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(54.dp)
-                        .padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Spacer(modifier = Modifier.size(48.dp))
-                    Text(
-                        text = AppText.myProfile(language),
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        ),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f)
-                    )
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("profile_settings_icon")
-                    ) {
+                if (onBack != null) {
+                    IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.Filled.Settings,
-                            contentDescription = "Settings",
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Back",
                             tint = Color.White
                         )
                     }
+                } else {
+                    Spacer(modifier = Modifier.size(48.dp))
                 }
-                Spacer(modifier = Modifier.height(50.dp))
-            }
-
-            // Rounded white arch base at bottom of emerald header
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .align(Alignment.BottomCenter)
-                    .clip(RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
-                    .background(MaterialTheme.colorScheme.background)
-            )
-
-            // Centered overlapping avatar
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                border = BorderStroke(3.dp, MaterialTheme.colorScheme.surface),
-                shadowElevation = 4.dp,
-                modifier = Modifier
-                    .size(92.dp)
-                    .align(Alignment.BottomCenter)
-                    .offset(y = (-6).dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onAdminFiveTap
-                    )
-                    .testTag("profile_app_logo_avatar")
-            ) {
-                Box(contentAlignment = Alignment.Center) {
+                EnglishText(
+                    text = "My Sindh",
+                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(
+                    onClick = onOpenSettings,
+                    modifier = Modifier.testTag("profile_settings_icon")
+                ) {
                     Icon(
-                        imageVector = Icons.Filled.Person,
-                        contentDescription = "Profile avatar",
-                        tint = Color(0xFF28353A),
-                        modifier = Modifier.size(56.dp)
+                        imageVector = Icons.Filled.Settings,
+                        contentDescription = "Settings",
+                        tint = Color.White
                     )
                 }
             }
@@ -182,144 +199,433 @@ fun ProfileScreen(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .widthIn(max = 600.dp)
-                .padding(horizontal = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .widthIn(max = 620.dp)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = user?.name ?: "Mazhar Ali",
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            )
-
+            // 2. Identity Row: Avatar + Name + Student + Explorer badge
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.Filled.WorkspacePremium,
-                    contentDescription = null,
-                    tint = GoldDeep,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = if (user == null || user.isGuest) {
-                        AppText.guestMember(language)
-                    } else {
-                        AppText.activeLearner(language)
-                    },
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        color = GoldDeep,
-                        fontWeight = FontWeight.SemiBold
+                Box(
+                    modifier = Modifier
+                        .size(72.dp)
+                        .clip(CircleShape)
+                        .border(2.5.dp, GoldAccent, CircleShape)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onAdminFiveTap
+                        )
+                        .padding(2.dp)
+                        .testTag("profile_app_logo_avatar")
+                ) {
+                    AsyncImage(
+                        model = R.drawable.img_sindhi_welcome_1798216167651,
+                        contentDescription = "Profile photo",
+                        placeholder = previewAvatar,
+                        error = previewAvatar,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(CircleShape)
                     )
-                )
+                }
+
+                Spacer(modifier = Modifier.width(14.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    EnglishText(
+                        text = user?.name ?: "Mazhar Ali",
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.ExtraBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Filled.School,
+                            contentDescription = null,
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        EnglishText(
+                            text = if (user == null || user.isGuest) "Guest Explorer" else "Student",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(100),
+                    color = EmeraldPrimary.copy(alpha = 0.14f),
+                    border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.30f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.TrendingUp,
+                            contentDescription = null,
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        EnglishText(
+                            text = "Explorer",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = EmeraldPrimary,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                }
             }
 
-            // 3 soft green stat tiles (matching screenshot)
-            val studyTimeText = if (summary.totalMinutes >= 60) {
-                val hrs = summary.totalMinutes / 60f
-                "%.1fh".format(hrs)
-            } else {
-                "${summary.totalMinutes}m"
+            // 3. Your Progress Card with animated Circular Progress Ring
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(22.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, CreamOutline),
+                shadowElevation = 2.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier.size(78.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            val stroke = 9.dp.toPx()
+                            drawArc(
+                                color = Color(0xFFE5DFCE),
+                                startAngle = 0f,
+                                sweepAngle = 360f,
+                                useCenter = false,
+                                topLeft = Offset(stroke / 2f, stroke / 2f),
+                                size = Size(size.width - stroke, size.height - stroke),
+                                style = Stroke(width = stroke, cap = StrokeCap.Round)
+                            )
+                            drawArc(
+                                brush = Brush.sweepGradient(
+                                    colors = listOf(RoyalEmerald, EmeraldPrimary, Color(0xFF28A473), RoyalEmerald)
+                                ),
+                                startAngle = -90f,
+                                sweepAngle = ringSweep,
+                                useCenter = false,
+                                topLeft = Offset(stroke / 2f, stroke / 2f),
+                                size = Size(size.width - stroke, size.height - stroke),
+                                style = Stroke(width = stroke, cap = StrokeCap.Round)
+                            )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(EmeraldPrimary.copy(alpha = 0.12f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.CheckCircle,
+                                contentDescription = null,
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        EnglishText(
+                            text = "Your Progress",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        EnglishText(
+                            text = "$progressPct%",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = EmeraldPrimary,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Filled.CheckCircle,
+                                contentDescription = null,
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            EnglishText(
+                                text = "Keep it up!",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+
+                    Icon(
+                        imageVector = Icons.Filled.BarChart,
+                        contentDescription = null,
+                        tint = EmeraldPrimary,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
             }
 
+            // 4. 3 Warm Cream Stat Chips (Quizzes | Badges | Day Streak)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                ProfileStatTile(
-                    value = "${summary.completedTests}",
-                    label = AppText.completedTests(language),
-                    modifier = Modifier.weight(1f)
+                ProfileMetricChip(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Filled.EmojiEvents,
+                    iconTint = GoldDeep,
+                    value = "$quizzesCount",
+                    label = "Quizzes"
                 )
-                ProfileStatTile(
-                    value = studyTimeText,
-                    label = AppText.studyTime(language),
-                    modifier = Modifier.weight(1f)
+                ProfileMetricChip(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Filled.Star,
+                    iconTint = GoldAccent,
+                    value = "$badgesCount",
+                    label = "Badges"
                 )
-                ProfileStatTile(
-                    value = "${summary.averagePercentage}%",
-                    label = AppText.avgScore(language),
-                    modifier = Modifier.weight(1f)
+                ProfileMetricChip(
+                    modifier = Modifier.weight(1f),
+                    icon = Icons.Filled.LocalFireDepartment,
+                    iconTint = AjrakRed,
+                    value = "$streakCount",
+                    label = "Day Streak"
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            // 5. Your Interests Pill Chips
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    EnglishText(
+                        text = "Your Interests",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    EnglishText(
+                        text = "Edit",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = EmeraldPrimary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
 
-            // Profile menu card matching screenshot
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    interestOptions.forEach { topic ->
+                        val active = selectedInterests.contains(topic)
+                        Surface(
+                            onClick = {
+                                selectedInterests = if (active && selectedInterests.size > 1) {
+                                    selectedInterests - topic
+                                } else {
+                                    selectedInterests + topic
+                                }
+                            },
+                            shape = RoundedCornerShape(100),
+                            color = if (active) EmeraldPrimary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(
+                                1.dp,
+                                if (active) EmeraldPrimary.copy(alpha = 0.45f) else CreamOutline
+                            ),
+                            modifier = Modifier.height(48.dp)
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.padding(horizontal = 16.dp)
+                            ) {
+                                EnglishText(
+                                    text = topic,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = if (active) EmeraldDark else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 6. Next: Daily Challenge Gold-Tinted Card
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .clickable(onClick = onStartDailyChallenge)
+                    .testTag("profile_daily_challenge_card"),
+                shape = RoundedCornerShape(20.dp),
+                color = Color(0xFFFFF3C8),
+                border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.7f)),
+                shadowElevation = 2.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(AjrakRed.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.CardGiftcard,
+                            contentDescription = "Daily Challenge",
+                            tint = AjrakRed,
+                            modifier = Modifier.size(25.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        EnglishText(
+                            text = "Next: Daily Challenge",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = EmeraldDark,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        EnglishText(
+                            text = "5 MCQs • 1 Min",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color(0xFF5D4A1F),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    Button(
+                        onClick = onStartDailyChallenge,
+                        shape = RoundedCornerShape(100),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = EmeraldPrimary,
+                            contentColor = Color.White
+                        ),
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .testTag("profile_start_challenge_button")
+                    ) {
+                        EnglishText(
+                            text = "Start",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
+                }
+            }
+
+            // 7. Existing Menu Actions Card (Preserved)
             Card(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+                border = BorderStroke(1.dp, CreamOutline),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
                     ProfileMenuRow(
                         icon = Icons.Filled.BarChart,
-                        iconTint = AccentEnglish,
+                        iconTint = EmeraldPrimary,
                         label = AppText.myResultsMenu(language),
                         trailingBadge = if (summary.completedTests > 0) "${summary.completedTests}" else null,
                         onClick = onOpenHistory,
                         testTag = "profile_results_row"
                     )
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
                     ProfileMenuRow(
                         icon = Icons.Filled.Favorite,
-                        iconTint = AccentEnglish,
+                        iconTint = AjrakRed,
                         label = AppText.favoriteQuestionsMenu(language),
                         trailingBadge = if (bookmarkedCount > 0) "$bookmarkedCount" else null,
                         onClick = onOpenBookmarks,
                         testTag = "profile_bookmarks_row"
                     )
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
                     ProfileMenuRow(
                         icon = Icons.Filled.History,
-                        iconTint = AccentEnglish,
+                        iconTint = EmeraldPrimary,
                         label = AppText.historyMenu(language),
                         onClick = onOpenHistory,
                         testTag = "profile_history_row"
                     )
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
                     ProfileMenuRow(
                         icon = Icons.Filled.Settings,
-                        iconTint = AccentEnglish,
+                        iconTint = GoldDeep,
                         label = AppText.settingsMenu(language),
                         onClick = onOpenSettings,
                         testTag = "profile_settings_row"
                     )
-                    HorizontalDivider(
-                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
-                    )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
                     ProfileMenuRow(
                         icon = Icons.Filled.SupportAgent,
-                        iconTint = AccentEnglish,
+                        iconTint = EmeraldPrimary,
                         label = AppText.contactUsMenu(language),
                         onClick = onOpenSupport,
                         testTag = "profile_contact_row"
                     )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
+                    val profileCtx = androidx.compose.ui.platform.LocalContext.current
+                    ProfileMenuRow(
+                        icon = Icons.Filled.Chat,
+                        iconTint = Color(0xFF128C4E),
+                        label = if (language == AppLanguage.SINDHI) "واٽس اپ سپورٽ" else "WhatsApp Support",
+                        trailingBadge = "+92 318 2640708",
+                        onClick = {
+                            val msg = URLEncoder.encode(
+                                if (language == AppLanguage.SINDHI) "السلام عليڪم، مون کي سمارٽ سنڌ ايپ بابت مدد کپي."
+                                else "Assalam-o-Alaikum, I need help with Smart Sindh app.",
+                                "UTF-8"
+                            )
+                            runCatching {
+                                profileCtx.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/923182640708?text=$msg"))
+                                )
+                            }.onFailure { onOpenSupport() }
+                        },
+                        testTag = "profile_whatsapp_row"
+                    )
                 }
             }
 
-            Spacer(modifier = Modifier.height(22.dp))
-
+            // Hidden 5-tap Admin Trigger Footer
             Text(
-                text = "Sindh Test Preparation • Version 1.0.0",
+                text = "Smart Sindh • Version 2.0.26",
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.78f),
                     fontWeight = FontWeight.Medium
@@ -332,69 +638,60 @@ fun ProfileScreen(
                         indication = null,
                         onClick = onAdminFiveTap
                     )
-                    .padding(top = 14.dp, bottom = 80.dp)
+                    .padding(top = 8.dp, bottom = 112.dp)
                     .testTag("profile_version_footer")
             )
         }
     }
-
-    if (showContactDialog) {
-        AlertDialog(
-            onDismissRequest = { showContactDialog = false },
-            title = { Text(AppText.contactUsMenu(language)) },
-            text = {
-                Text(
-                    if (language == AppLanguage.SINDHI) {
-                        "سنڌ ٽيسٽ تياري تعليمي پورٽل\nسپورٽ لاءِ اي ميل: support@sindhtesttayari.edu.pk"
-                    } else {
-                        "Sindh Test Tayari Learning Portal\nSupport email: support@sindhtesttayari.edu.pk"
-                    }
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { showContactDialog = false }) {
-                    Text(if (language == AppLanguage.SINDHI) "ٺيڪ آهي" else "Close")
-                }
-            }
-        )
-    }
 }
 
 @Composable
-private fun ProfileStatTile(
+private fun ProfileMetricChip(
+    modifier: Modifier = Modifier,
+    icon: ImageVector,
+    iconTint: Color,
     value: String,
-    label: String,
-    modifier: Modifier = Modifier
+    label: String
 ) {
     Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
-        modifier = modifier.height(78.dp)
+        modifier = modifier.height(78.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, CreamOutline),
+        shadowElevation = 1.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 6.dp, vertical = 10.dp),
+                .padding(horizontal = 6.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = iconTint,
+                    modifier = Modifier.size(19.dp)
                 )
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
+                EnglishText(
+                    text = value,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
+            Spacer(modifier = Modifier.height(3.dp))
+            EnglishText(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.88f)
-                ),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Medium,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -413,14 +710,14 @@ private fun ProfileMenuRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 15.dp)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
             .testTag(testTag),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
                 .size(34.dp)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .background(iconTint.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
         ) {
@@ -428,15 +725,15 @@ private fun ProfileMenuRow(
                 imageVector = icon,
                 contentDescription = label,
                 tint = iconTint,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(19.dp)
             )
         }
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.titleMedium.copy(
+            style = MaterialTheme.typography.titleSmall.copy(
                 color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.SemiBold
             ),
             modifier = Modifier.weight(1f)
         )
@@ -459,7 +756,7 @@ private fun ProfileMenuRow(
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary
+            tint = EmeraldPrimary
         )
     }
 }

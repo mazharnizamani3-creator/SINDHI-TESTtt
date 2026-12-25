@@ -2,53 +2,71 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Sindh Test Preparation — Emerald (#064E3B / #0F766E), Warm White & Royal Amber Gold Palette
-val EmeraldPrimary = Color(0xFF064E3B)
-val EmeraldDark = Color(0xFF033125)
-val EmeraldMid = Color(0xFF0F766E)
-val EmeraldBright = Color(0xFF10B981)
-val EmeraldLightContainer = Color(0xFFD1FAE5)
-val EmeraldSoftSurface = Color(0xFFECFDF5)
+// Smart Sindh — Flagship 2026 Cultural Palette
+val EmeraldPrimary = Color(0xFF0B4F3A)     // Deep Emerald
+val RoyalEmerald = Color(0xFF12664C)       // Royal Emerald
+val EmeraldDark = Color(0xFF063325)
+val EmeraldMid = RoyalEmerald
+val EmeraldBright = Color(0xFF1A8763)
+val EmeraldLightContainer = Color(0xFFD6EDE4)
+val EmeraldSoftSurface = Color(0xFFECF6F1)
 
-val GoldAccent = Color(0xFFF59E0B)
-val GoldAmber = Color(0xFFD97706)
-val GoldBright = Color(0xFFFCD34D)
-val GoldDeep = Color(0xFFB45309)
+val GoldAccent = Color(0xFFD4AF37)         // Warm Gold
+val GoldAmber = Color(0xFFC49A24)
+val GoldBright = Color(0xFFEBD06B)
+val GoldDeep = Color(0xFF9A7712)
 
-val ExplanationYellow = Color(0xFFFFFBEB)
-val ExplanationBorder = Color(0xFFFCD34D)
-val ExplanationTextDark = Color(0xFF451A03)
+val CreamBackground = Color(0xFFF7F3E9)    // Flagship Cream
+val CreamCard = Color(0xFFFFFCF5)
+val CreamSurfaceVariant = Color(0xFFEDE6D6)
+val CreamOutline = Color(0xFFDCD3BE)
 
-val WrongRed = Color(0xFFC62828)
-val WrongRedContainer = Color(0xFFFDEAEA)
+val AjrakRed = Color(0xFFA94339)           // Traditional Ajrak Red
+val AjrakRedDark = Color(0xFF832F27)
+val AjrakRedSoft = Color(0xFFFBEAE8)
 
-val LightBackground = Color(0xFFF4F7F5)
-val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFEAF0EC)
-val LightOutline = Color(0xFFCFDCD5)
-val LightTextPrimary = Color(0xFF0A1F19)
-val LightTextSecondary = Color(0xFF476057)
+val CharcoalText = Color(0xFF202B27)       // Flagship Charcoal
+val CharcoalMuted = Color(0xFF53635D)
 
-// Dark mode palette (cohesive deep emerald dark theme)
+val BentoBlue = Color(0xFF1E56A0)
+val BentoBlueDark = Color(0xFF143E75)
+val BentoPurple = Color(0xFF6B3FA0)
+val BentoGold = Color(0xFFC19324)
+
+val ExplanationYellow = Color(0xFFFFF8E1)
+val ExplanationBorder = Color(0xFFE5C467)
+val ExplanationTextDark = Color(0xFF452E03)
+
+val WrongRed = Color(0xFFA94339)
+val WrongRedContainer = Color(0xFFFBEAE8)
+
+val LightBackground = CreamBackground
+val LightSurface = CreamCard
+val LightSurfaceVariant = CreamSurfaceVariant
+val LightOutline = CreamOutline
+val LightTextPrimary = CharcoalText
+val LightTextSecondary = CharcoalMuted
+
+// Dark mode palette (cohesive deep emerald & warm gold)
 val DarkBackground = Color(0xFF071A14)
-val DarkSurface = Color(0xFF0D2820)
-val DarkSurfaceVariant = Color(0xFF15382D)
-val DarkOutline = Color(0xFF235243)
+val DarkSurface = Color(0xFF0E2920)
+val DarkSurfaceVariant = Color(0xFF163A2E)
+val DarkOutline = Color(0xFF265545)
 val DarkEmeraldPrimary = Color(0xFF34D399)
-val DarkEmeraldContainer = Color(0xFF0F4A38)
-val DarkTextPrimary = Color(0xFFECFDF5)
-val DarkTextSecondary = Color(0xFFA7CFC0)
-val DarkExplanationSurface = Color(0xFF3A3010)
-val DarkExplanationBorder = Color(0xFF8C7120)
+val DarkEmeraldContainer = Color(0xFF124D3A)
+val DarkTextPrimary = Color(0xFFF7F3E9)
+val DarkTextSecondary = Color(0xFFB5CFC4)
+val DarkExplanationSurface = Color(0xFF362C0E)
+val DarkExplanationBorder = Color(0xFF9A7D24)
 
 // Subject accent colors
-val AccentSindhi = Color(0xFFD84315)
-val AccentEnglish = Color(0xFF1565C0)
-val AccentGK = Color(0xFF00838F)
+val AccentSindhi = AjrakRed
+val AccentEnglish = BentoBlue
+val AccentGK = Color(0xFF0B6E75)
 val AccentMath = Color(0xFF283593)
-val AccentScience = Color(0xFF0288D1)
-val AccentComputer = Color(0xFF1976D2)
-val AccentPakStudies = Color(0xFF064E3B)
+val AccentScience = Color(0xFF0E7490)
+val AccentComputer = Color(0xFF1D4ED8)
+val AccentPakStudies = EmeraldPrimary
 val AccentIslamiat = Color(0xFF2E7D32)
 val AccentNavy = Color(0xFF1F3B68)
-val AccentOrange = Color(0xFFE65100)
+val AccentOrange = Color(0xFFD96B27)

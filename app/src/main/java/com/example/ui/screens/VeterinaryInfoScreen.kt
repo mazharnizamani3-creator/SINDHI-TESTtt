@@ -178,50 +178,7 @@ fun VeterinaryInfoScreen(
                 }
             }
 
-            if (!isFree) {
-                item {
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = EmeraldDark,
-                        border = BorderStroke(1.2.dp, GoldAccent)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) "جهلڪ (Preview Mode)" else "Preview Mode Active",
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        color = GoldAccent,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                )
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) {
-                                        "مڪمل گائيڊ ${feature?.resolvedPriceText() ?: "Rs. 300 / mo"} ۾ ان لاڪ ڪريو."
-                                    } else {
-                                        "Unlock full guide — ${feature?.resolvedPriceText() ?: "Rs. 300 / mo"}."
-                                    },
-                                    style = MaterialTheme.typography.bodySmall.copy(color = Color.White)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Button(
-                                onClick = onUnlockClick,
-                                colors = ButtonDefaults.buttonColors(containerColor = GoldAccent, contentColor = EmeraldDark)
-                            ) {
-                                Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(if (language == AppLanguage.SINDHI) "ان لاڪ" else "Unlock", fontWeight = FontWeight.Bold)
-                            }
-                        }
-                    }
-                }
-            }
+            // All Veterinary guides are 100% free for signed-in Smart Sindh users
 
             item {
                 Row(

@@ -597,11 +597,11 @@ fun AdminDashboardScreen(
 
                     4 -> {
                         Text(
-                            "Manage Features & Pricing",
+                            "Smart Sindh Features (100% Free)",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Text(
-                            "Toggle any feature between FREE, UPGRADE, or LOCKED and customize price text. Changes save locally immediately. Use 'Copy Updated JSON' to update GitHub pricing.json.",
+                            "All tools in Smart Sindh are completely free and require only user Sign Up / Login. Pricing locks are disabled globally.",
                             style = MaterialTheme.typography.bodySmall.copy(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

@@ -166,11 +166,20 @@ fun SupportCenterScreen(
         }
     }
 
+    val displayWhatsapp = remember(supportWhatsapp) {
+        val raw = supportWhatsapp.filter { it.isDigit() }
+        if (raw.length == 12 && raw.startsWith("92")) {
+            "+${raw.substring(0, 2)} ${raw.substring(2, 5)} ${raw.substring(5)}"
+        } else {
+            supportWhatsapp.ifBlank { "+92 318 2640708" }
+        }
+    }
+
     val openWhatsApp: () -> Unit = {
-        val digits = supportWhatsapp.filter { it.isDigit() }
+        val digits = supportWhatsapp.filter { it.isDigit() }.ifBlank { "923182640708" }
         val greeting = URLEncoder.encode(
-            if (language == AppLanguage.SINDHI) "السلام عليڪم! مون کي سنڌ ٽيسٽ تياري ايپ بابت مدد کپي."
-            else "Assalam-o-Alaikum! I need help with Sindh Test Tayari app.",
+            if (language == AppLanguage.SINDHI) "السلام عليڪم، مون کي سمارٽ سنڌ ايپ بابت مدد کپي."
+            else "Assalam-o-Alaikum, I need help with Smart Sindh app.",
             "UTF-8"
         )
         runCatching {
@@ -178,8 +187,8 @@ fun SupportCenterScreen(
             context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         }.onFailure {
             onShowToast(
-                if (language == AppLanguage.SINDHI) "واٽس اپ نه کلي سگهيو ($supportWhatsapp)"
-                else "WhatsApp not available ($supportWhatsapp)"
+                if (language == AppLanguage.SINDHI) "واٽس اپ نه کلي سگهيو ($displayWhatsapp)"
+                else "WhatsApp not available ($displayWhatsapp)"
             )
         }
     }
@@ -274,10 +283,100 @@ fun SupportCenterScreen(
                 )
             }
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Prominent Direct WhatsApp Support Card
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        border = BorderStroke(1.2.dp, Color(0xFF1E8E5A)),
+                        shadowElevation = 4.dp,
+                        color = Color.Transparent,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("support_whatsapp_card")
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(Color(0xFF0A5C36), Color(0xFF128C4E), Color(0xFF1CA65C))
+                                    )
+                                )
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .clip(CircleShape)
+                                        .background(Color.White.copy(alpha = 0.20f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Chat,
+                                        contentDescription = "WhatsApp Support",
+                                        tint = Color.White,
+                                        modifier = Modifier.size(26.dp)
+                                    )
+                                }
+                                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(
+                                        text = "WhatsApp Support",
+                                        style = MaterialTheme.typography.titleMedium.copy(
+                                            color = Color.White,
+                                            fontWeight = FontWeight.ExtraBold
+                                        )
+                                    )
+                                    Text(
+                                        text = displayWhatsapp,
+                                        style = MaterialTheme.typography.titleSmall.copy(
+                                            color = GoldBright,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    )
+                                    Text(
+                                        text = if (language == AppLanguage.SINDHI) {
+                                            "سڌو واٽس اپ تي تڪڙي مدد حاصل ڪريو"
+                                        } else {
+                                            "Fast direct support for Smart Sindh users"
+                                        },
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = Color.White.copy(alpha = 0.90f)
+                                        )
+                                    )
+                                }
+                            }
+                            Button(
+                                onClick = openWhatsApp,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = Color.White,
+                                    contentColor = Color(0xFF0A5C36)
+                                ),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("support_whatsapp_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Chat,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = if (language == AppLanguage.SINDHI) "واٽس اپ تي چيٽ ڪريو" else "Chat on WhatsApp",
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                        }
+                    }
+
+                    // Secondary Email Support Card
                     ContactActionCard(
                         title = if (language == AppLanguage.SINDHI) "اي ميل سپورٽ" else "Email Support",
                         subtitle = supportEmail,
@@ -285,24 +384,14 @@ fun SupportCenterScreen(
                         containerTint = EmeraldPrimary,
                         onClick = {
                             sendEmail(
-                                "Sindh Test Tayari — Support Request",
+                                "Smart Sindh — Support Request",
                                 if (language == AppLanguage.SINDHI) "السلام عليڪم، مون کي هن موضوع بابت مدد کپي:\n"
                                 else "Assalam-o-Alaikum, I need assistance with:\n"
                             )
                         },
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .testTag("support_email_button")
-                    )
-                    ContactActionCard(
-                        title = if (language == AppLanguage.SINDHI) "واٽس اپ سپورٽ" else "WhatsApp",
-                        subtitle = supportWhatsapp,
-                        icon = Icons.Filled.Chat,
-                        containerTint = GoldDeep,
-                        onClick = openWhatsApp,
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("support_whatsapp_button")
                     )
                 }
             }

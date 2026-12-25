@@ -1,657 +1,1160 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
+import android.Manifest
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.util.Base64
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AcUnit
-import androidx.compose.material.icons.filled.Agriculture
-import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Medication
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Thermostat
-import androidx.compose.material.icons.filled.WarningAmber
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.CameraAlt
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Compare
+import androidx.compose.material.icons.rounded.Eco
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material.icons.rounded.LocalHospital
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Terrain
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
+import coil.compose.AsyncImage
 import com.example.data.AppLanguage
+import com.example.data.CropDiseaseScannerClient
+import com.example.data.DiseaseScanReport
 import com.example.data.PricingFeatureItem
-import com.example.ui.components.AjrakAccentStrip
-import com.example.ui.components.EmeraldHeaderBar
-import com.example.ui.theme.EmeraldBright
+import com.example.data.SindhCropCatalog
+import com.example.data.SindhCropInfo
+import com.example.ui.components.AjrakBorderStrip
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
+import com.example.ui.components.SmartSectionHeader
 import com.example.ui.theme.EmeraldDark
-import com.example.ui.theme.EmeraldMid
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
-import com.example.ui.theme.GoldDeep
-
-private data class SindhiCropGuide(
-    val id: String,
-    val nameSd: String,
-    val seasonSd: String,
-    val sowingSd: String,
-    val varietiesSd: String,
-    val tempOptimalSd: String,
-    val criticalThresholdSd: String,
-    val weatherImpactSd: String,
-    val preventionSd: List<String>,
-    val diseasesSd: List<String>,
-    val treatmentSd: List<String>,
-    val accent: Color
-)
-
-private val sindhiCrops = listOf(
-    SindhiCropGuide(
-        id = "bhindi",
-        nameSd = "ڀينڊي",
-        seasonSd = "بهار ۽ خريف جو ڀاڄي فصل",
-        sowingSd = "بهار لاءِ فيبروري–مارچ ۽ خريف لاءِ جون–جولاءِ بهترين وقت آهي. ٻج کي قطارن ۾ 45 سينٽي ميٽر فاصلي تي پوکيو.",
-        varietiesSd = "سبز پري، اَرڪا اناميڪا ۽ مقامي سٺي پيداوار وارا ٻج.",
-        tempOptimalSd = "بهترين گرمي پد: 24°C کان 34°C",
-        criticalThresholdSd = "خطري جي حد: 10°C کان هيٺ (سخت ٿڌ ۾ ٻج نه اُڀري ۽ پن پيلا ٿين) يا 40°C کان مٿي.",
-        weatherImpactSd = "سردي ۽ پالي ۾ ڀينڊي جي واڌ رڪجي ويندي آهي، پن سُڪي ڳاڙها/پيلا ٿيندا آهن ۽ ڦَل گهٽجي ويندو آهي.",
-        preventionSd = listOf(
-            "شام جو هلڪي آبپاشي ڪريو ته جيئن زمين جي گرمي برقرار رهي.",
-            "ٿڌي راتين ۾ فصل جي اُتر طرف کان پُراڻي گھاهه يا سُڪن پنن سان هلڪو دونهون ڪريو.",
-            "نرسري يا چھوٽن ٻوٽن کي رات جو پلاسٽڪ ٽنل يا گھاهه جي ملچنگ سان ڍڪيو."
-        ),
-        diseasesSd = listOf(
-            "پيلي رڳن وارو وائرس (اڇي مک ذريعي ڦهلجي ٿو).",
-            "پائوڊري ملڊيو (پنن تي اڇي ڦڦوندي جو تهه).",
-            "گلابي/سائي سُنڊي ۽ تيليو."
-        ),
-        treatmentSd = listOf(
-            "وائرس روڪڻ لاءِ اڇي مک تي ضابطو رکو (ايما ميڪٽن يا ايسيٽاميپرڊ گروپ، ماهر جي مشوري سان).",
-            "اڇي ڦڦوندي لاءِ سلفر بيسڊ يا فنگي سائيڊ اسپري شام جي وقت ڪريو.",
-            "دوا صرف محفوظ دستانن سان استعمال ڪريو ۽ فصل چونڊڻ کان اڳ وقفو ضرور ڏيو."
-        ),
-        accent = Color(0xFF059669)
-    ),
-    SindhiCropGuide(
-        id = "gadro",
-        nameSd = "گدرو / ڇانهين",
-        seasonSd = "بهار ۽ گرمين جو ميوو فصل",
-        sowingSd = "جنوري جي آخر کان فيبروري تائين (اڳواٽ پوک لاءِ ٽنل ۾) يا مارچ ۾ کليل ميدان ۾ پوکيو.",
-        varietiesSd = "حيدرآباد گرين، ميرپورخاص سلڪشن، رَوِي ۽ مقامي مٺيون قسمون.",
-        tempOptimalSd = "بهترين گرمي پد: 22°C کان 32°C",
-        criticalThresholdSd = "خطري جي حد: 5°C کان هيٺ پالو ماري سگهي ٿو؛ 12°C کان هيٺ گل جهڙڻ گھٽجي ويندو.",
-        weatherImpactSd = "سخت ٿڌ ۾ ول جي ڇَڏي سڙي ويندي آهي ۽ گدري جي مٺاس گھٽجي ٿي. وڌيڪ نمي سبب پنن تي داغ پون ٿا.",
-        preventionSd = listOf(
-            "ٿڌ جي اڳڪٿي هجي ته شام جو هڪ ڏينهن اڳ هلڪو پاڻي ڏيو.",
-            "پلاسٽڪ لو-ٽنل استعمال ڪريو ۽ ڏينهن جو هوا گذرڻ لاءِ پاسا کوليو.",
-            "ولن هيٺان سُڪل گھاهه يا پرالي جي ملچنگ ڪريو ته ميوو زمين جي ٿڌ کان بچي."
-        ),
-        diseasesSd = listOf(
-            "ڊائوني ملڊيو (پنن تي پيلا چٽا).",
-            "اَنٿراڪنوز ۽ پھل جي مک (Fruit Fly).",
-            "ولن جو سُڪي وڃڻ (Fusarium Wilt)."
-        ),
-        treatmentSd = listOf(
-            "فنگل داغن لاءِ مينڪوزيب يا ڪاپر آڪسي ڪلورائڊ گروپ جو فنگي سائيڊ استعمال ڪريو.",
-            "ميوو ٽُنگيندڙ مک لاءِ فيرومون ٽريپ لڳايو، غير ضروري زهر کان بچو.",
-            "پاڙ جي بيماري لاءِ صاف ٻج ۽ فصل جي ڦيرڦار (Crop Rotation) اختيار ڪريو."
-        ),
-        accent = Color(0xFFD97706)
-    ),
-    SindhiCropGuide(
-        id = "sarhen",
-        nameSd = "سرنهن",
-        seasonSd = "ربيع جو تيلدار فصل",
-        sowingSd = "آڪٽوبر جو ٻيو هفتو کان نومبر جي شروعات تائين پوکيو. بهترين نمي ۾ هڪجهڙي ٻج جي پکيڙ رکو.",
-        varietiesSd = "سنڌ سرنهن، سپر رايا، نيب ۽ لوڪل رايا.",
-        tempOptimalSd = "بهترين گرمي پد: 15°C کان 25°C",
-        criticalThresholdSd = "خطري جي حد: 2°C–4°C تائين سخت پالي ۾ ڦرين اندر داڻا سُڪي ويندا آهن.",
-        weatherImpactSd = "گل ۽ ڦريون ٺهڻ وقت شديد پالو يا وڌيڪ ڌنڌ سبب داڻا کالي رهجي وڃن ٿا ۽ تيل جي مقدار گهٽجي ٿي.",
-        preventionSd = listOf(
-            "گل اچڻ ۽ ڦرين جي مرحلي تي سخت ٿڌ کان اڳ هلڪي آبپاشي ڪريو.",
-            "رات جو دونهون (Smudging) ڪري پالي جو اثر گھٽايو.",
-            "زمين ۾ پوٽاش ۽ فاسفورس متوازن رکو ته جيئن ٻوٽو ٿڌ برداشت ڪري سگهي."
-        ),
-        diseasesSd = listOf(
-            "سائو/ڪارو تيليو (Aphid — گلن جو رس چوسيندو آهي).",
-            "اڇي کُٿي (White Rust).",
-            "الٽرنيريا بليٽ (ڦرين تي ڪارا چٽا)."
-        ),
-        treatmentSd = listOf(
-            "تيليي لاءِ نيم تيل يا مناسب افيڊ ڪنٽرول اسپري صرف تڏهن ڪريو جڏهن ماکي جي مکين جو وقت نه هجي (شام جو).",
-            "ڦڦوندي لاءِ فنگي سائيڊ (مينڪوزيب/پروپيڪونازول گروپ) زرعي ماهر جي صلاح سان استعمال ڪريو.",
-            "هميشه صاف پاڻي ۽ صحيح مقدار ماپي اسپري ڪريو."
-        ),
-        accent = Color(0xFFB45309)
-    ),
-    SindhiCropGuide(
-        id = "saryoon",
-        nameSd = "ساريون",
-        seasonSd = "خريف جو اهم اناج فصل",
-        sowingSd = "مئي–جون ۾ نرسري پوکيو ۽ جون–جولاءِ ۾ منتقلي ڪريو. بدين، لاڙڪاڻي، شڪارپور ۽ ٺٽي لاءِ اهم فصل آهي.",
-        varietiesSd = "آري-6، سپيريئر، باسمتي قسمون ۽ ڊي آر-92.",
-        tempOptimalSd = "بهترين گرمي پد: 25°C کان 35°C",
-        criticalThresholdSd = "خطري جي حد: 15°C کان هيٺ واڌ رڪجي ويندي؛ 38°C کان مٿي گلن جو زرخيز ٿيڻ متاثر ٿئي ٿو.",
-        weatherImpactSd = "وقت کان اڳ ٿڌ يا هوا سان گڏ برسات فصل کي ڪيرائي (Lodging) سگهي ٿي ۽ داڻا اڌ ڀريل رهن ٿا.",
-        preventionSd = listOf(
-            "شديد گرمي يا تيز هوا ۾ مناسب پاڻي جي سطح (2–3 انچ) برقرار رکو.",
-            "وڌيڪ يوريا هڪ ئي وقت نه ڏيو ته جيئن تَنا ڪمزور نه ٿين.",
-            "آبپاشي جو پاڻي سڌي نڪاس سان رکڻ سان ڦڦوندي جو خطرو گھٽجي ٿو."
-        ),
-        diseasesSd = listOf(
-            "تَني جي سُنڊي (Stem Borer).",
-            "پنن جو بلاسٽ ۽ ڀورا چٽا (Brown Spot).",
-            "پت جھڙ / بئڪٽيريل ليف بليٽ."
-        ),
-        treatmentSd = listOf(
-            "سُنڊي لاءِ داڻيدار دوائون يا مناسب جيت مار دوائون ماهر جي هدايت سان ڏيو.",
-            "بلاسٽ لاءِ ٽرائي سائيڪلازول يا ازوڪسي اسٽروبن گروپ جو فنگي سائيڊ استعمال ڪريو.",
-            "پٽڪي ۽ مڇن لاءِ محفوظ ماسڪ ۽ دستانا ضرور پائيندا رهو."
-        ),
-        accent = Color(0xFF0F766E)
-    ),
-    SindhiCropGuide(
-        id = "kanak",
-        nameSd = "ڪڻڪ",
-        seasonSd = "ربيع جو بنيادي غذائي فصل",
-        sowingSd = "نومبر جو پهريون کان ٽيون هفتو بهترين وقت آهي. دير سان پوکڻ سان داڻي جو وزن گھٽجي ويندو آهي.",
-        varietiesSd = "ٽنڊوڄام-83، ٽي ڊي-1، بينظير، ايم ايڇ-21 ۽ عروج.",
-        tempOptimalSd = "بهترين گرمي پد: اُڀار لاءِ 15°C–22°C، پَڪڻ لاءِ 20°C–28°C",
-        criticalThresholdSd = "خطري جي حد: 35°C کان مٿي مارچ–اپريل ۾ داڻا سُڪي وڃن ٿا؛ 0°C–2°C سخت پالو.",
-        weatherImpactSd = "وقت کان اڳ گرمي (Heat Wave) سبب داڻا ڀرجڻ کان اڳ سُڪي وڃن ٿا ۽ پيداوار 15–25% تائين گھٽجي سگهي ٿي.",
-        preventionSd = listOf(
-            "پهرين آبپاشي 21–25 ڏينهن تي لازمي ڪريو (مُنڍ مضبوط ٿيندو).",
-            "فيبروري–مارچ ۾ گرم هوا جي اڳڪٿي تي شام جو هلڪي آبپاشي ڪريو.",
-            "زمين کي ليزر ليول ڪيو ته جيئن پاڻي هڪجهڙو پهچي ۽ تيز هوا ۾ فصل نه ڪِري."
-        ),
-        diseasesSd = listOf(
-            "پنن جي ڪُنگي / پيلي ڪُنگي (Yellow & Leaf Rust).",
-            "ڪاري ڪُنگي / اسٽم رسٽ ۽ لُوز اسمٽ.",
-            "سائي تيليي جو حملو ۽ گاهه (Broadleaf weeds)."
-        ),
-        treatmentSd = listOf(
-            "ڪُنگي نظر اچڻ تي فوري طور پروپيڪونازول يا ٽيبيوڪونازول گروپ جو فنگي سائيڊ اسپري ڪريو.",
-            "بيج پوکڻ کان اڳ ڦڦوندي مار دوا سان ٻج جو علاج ڪريو.",
-            "نارڊ / گاهه مار دوائون صرف صاف ڏينهن ۽ صحيح ناپ سان اسپري ڪريو."
-        ),
-        accent = Color(0xFF064E3B)
-    )
-)
+import kotlinx.coroutines.launch
+import java.io.ByteArrayOutputStream
 
 @Composable
 fun AgricultureHubScreen(
     language: AppLanguage,
-    feature: PricingFeatureItem?,
+    feature: PricingFeatureItem? = null,
+    crops: List<SindhCropInfo> = SindhCropCatalog.defaultCrops,
+    geminiApiKey: String = "",
+    autoLaunchScanner: Boolean = false,
     onBack: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     onUpgradeClick: () -> Unit = {}
 ) {
-    // Agriculture Hub is 100% unlocked & presented strictly in Sindhi (RTL)
-    var selectedTab by remember { mutableStateOf("ALL") }
-    var expandedCropId by remember { mutableStateOf<String?>("bhindi") }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val scannerClient = remember { CropDiseaseScannerClient() }
 
-    val filters = listOf(
-        "ALL" to "سڀ",
-        "CROPS" to "فصل",
-        "WEATHER" to "موسمي اثر ۽ بچاءُ",
-        "DISEASES" to "بيماريون",
-        "TREATMENT" to "دوائون/علاج"
-    )
+    var selectedCrop by remember { mutableStateOf<SindhCropInfo?>(null) }
+    var activeReport by remember { mutableStateOf<DiseaseScanReport?>(null) }
+    var capturedBitmap by remember { mutableStateOf<Bitmap?>(null) }
+    var isScanning by remember { mutableStateOf(false) }
+    var scanError by remember { mutableStateOf<String?>(null) }
+    var scanHintCrop by remember { mutableStateOf("") }
 
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .testTag("agriculture_hub_screen")
-        ) {
-            EmeraldHeaderBar(
-                title = "زراعت هب — سنڌ",
-                onBackClick = onBack
-            )
+    BackHandler(enabled = activeReport != null || selectedCrop != null) {
+        if (activeReport != null) activeReport = null
+        else selectedCrop = null
+    }
 
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 680.dp)
-                    .align(Alignment.CenterHorizontally),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // Fully Unlocked Emerald & Gold Sindhi Hero Banner
-                item {
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        border = BorderStroke(1.3.dp, GoldAccent.copy(alpha = 0.85f)),
-                        color = Color.Transparent,
-                        shadowElevation = 3.dp,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)))
-                        ) {
-                            AjrakAccentStrip(height = 3.5.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .clip(RoundedCornerShape(12.dp))
-                                                .background(GoldAccent.copy(alpha = 0.22f)),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(Icons.Filled.Agriculture, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
-                                        }
-                                        Column {
-                                            Text(
-                                                text = "سنڌ زرعي رهنمائي",
-                                                style = MaterialTheme.typography.titleMedium.copy(
-                                                    color = Color.White,
-                                                    fontWeight = FontWeight.Bold
-                                                )
-                                            )
-                                            Text(
-                                                text = "ڀينڊي • گدرو • سرنهن • ساريون • ڪڻڪ",
-                                                style = MaterialTheme.typography.labelSmall.copy(
-                                                    color = GoldBright.copy(alpha = 0.92f)
-                                                )
-                                            )
-                                        }
-                                    }
-                                    Surface(
-                                        shape = RoundedCornerShape(10.dp),
-                                        color = EmeraldBright.copy(alpha = 0.25f),
-                                        border = BorderStroke(0.8.dp, EmeraldBright)
-                                    ) {
-                                        Text(
-                                            text = "مفت • کليل",
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                color = Color.White,
-                                                fontWeight = FontWeight.Bold
-                                            ),
-                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
-                                        )
-                                    }
-                                }
-                                Text(
-                                    text = "هي سموري زرعي معلومات سڀني هارين ۽ شاگردن لاءِ بلڪل مفت آهي. سردي ۽ گرمي پد جا اثر، اڳواٽ بچاءُ جا طريقا، بيمارين جي سڃاڻپ ۽ دوائن جي محفوظ استعمال بابت مڪمل رهنمائي.",
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        color = Color.White.copy(alpha = 0.92f),
-                                        lineHeight = 20.sp
-                                    )
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Filter Tabs
-                item {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        filters.forEach { (key, label) ->
-                            FilterChip(
-                                selected = selectedTab == key,
-                                onClick = { selectedTab = key },
-                                label = { Text(label, maxLines = 1, fontWeight = FontWeight.SemiBold) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = EmeraldPrimary,
-                                    selectedLabelColor = Color.White
-                                )
-                            )
-                        }
-                    }
-                }
-
-                // Quick Temperature & Frost Protection Summary (visible in ALL and WEATHER)
-                if (selectedTab == "ALL" || selectedTab == "WEATHER") {
-                    item {
-                        Card(
-                            shape = RoundedCornerShape(18.dp),
-                            border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.7f)),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(14.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(36.dp)
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .background(GoldAccent.copy(alpha = 0.2f)),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(Icons.Filled.AcUnit, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(20.dp))
-                                    }
-                                    Text(
-                                        text = "سردي ۽ گرمي پد جا اثر — عام اڳواٽ بچاءُ",
-                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                                    )
-                                }
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                                AgriBulletRow(
-                                    icon = Icons.Filled.Thermostat,
-                                    tint = Color(0xFFB91C1C),
-                                    text = "پالي جي حد: 0°C کان 5°C تائين گدري، ڀينڊي ۽ سرنهن کي سخت نقصان جو خطرو."
-                                )
-                                AgriBulletRow(
-                                    icon = Icons.Filled.Shield,
-                                    tint = EmeraldPrimary,
-                                    text = "دونهون (Smudging): سخت ٿڌ واري رات ۾ اُتر پاسي کان سُڪل پن ۽ پرالي جلائي هلڪو دونهون ڪريو."
-                                )
-                                AgriBulletRow(
-                                    icon = Icons.Filled.Eco,
-                                    tint = EmeraldMid,
-                                    text = "هلڪي آبپاشي ۽ ملچنگ: ٿڌ جي اڳڪٿي کان هڪ ڏينهن اڳ شام جو هلڪو پاڻي ڏيو ۽ ٻوٽن کي پرالي/پلاسٽڪ سان ڍڪيو."
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // 5 Crop Guide Cards (strictly Sindhi)
-                items(sindhiCrops, key = { it.id }) { crop ->
-                    val isExpanded = expandedCropId == crop.id || selectedTab != "ALL"
-                    SindhiCropCard(
-                        crop = crop,
-                        selectedTab = selectedTab,
-                        isExpanded = isExpanded,
-                        onToggle = {
-                            expandedCropId = if (expandedCropId == crop.id) null else crop.id
-                        }
-                    )
-                }
-
-                // Safe Pesticide Usage Warning Card (visible in ALL & TREATMENT)
-                if (selectedTab == "ALL" || selectedTab == "TREATMENT") {
-                    item {
-                        Surface(
-                            shape = RoundedCornerShape(16.dp),
-                            color = Color(0xFFFFFBEB),
-                            border = BorderStroke(1.dp, GoldAccent),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(14.dp),
-                                verticalAlignment = Alignment.Top,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(22.dp))
-                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(
-                                        text = "دوائن جي محفوظ استعمال جي هدايت",
-                                        style = MaterialTheme.typography.titleSmall.copy(
-                                            color = Color(0xFF78350F),
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    )
-                                    Text(
-                                        text = "ڪنهن به جيت مار يا فنگي سائيڊ دوا جي اسپري کان اڳ مقامي زرعي آفيسر کان تصديق ڪريو. اسپري صبح يا شام جي ٿڌي وقت ڪريو، ماسڪ ۽ دستانا ضرور استعمال ڪريو ۽ خالي دٻن کي ٻارن کان پري محفوظ تلف ڪريو.",
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            color = Color(0xFF451A03),
-                                            lineHeight = 19.sp
-                                        )
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-
-                item { Spacer(Modifier.height(24.dp)) }
+    fun runScan(base64: String, bitmap: Bitmap, cropHint: String) {
+        capturedBitmap = bitmap
+        scanError = null
+        activeReport = null
+        isScanning = true
+        scope.launch {
+            try {
+                val report = scannerClient.scanCropImage(
+                    apiKey = geminiApiKey,
+                    jpegBase64 = base64,
+                    cropHintEn = cropHint,
+                    language = language
+                )
+                activeReport = report
+            } catch (e: Exception) {
+                scanError = e.localizedMessage ?: "Failed to analyze crop photo."
+            } finally {
+                isScanning = false
             }
         }
     }
-}
 
-@Composable
-private fun SindhiCropCard(
-    crop: SindhiCropGuide,
-    selectedTab: String,
-    isExpanded: Boolean,
-    onToggle: () -> Unit
-) {
-    Card(
-        onClick = onToggle,
-        shape = RoundedCornerShape(18.dp),
-        border = BorderStroke(1.dp, if (isExpanded) crop.accent.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (isExpanded) 3.dp else 1.5.dp),
+    val galleryLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                try {
+                    val (bmp, b64) = scannerClient.loadCompressedJpegBase64(context, uri)
+                    runScan(b64, bmp, scanHintCrop)
+                } catch (e: Exception) {
+                    scanError = e.localizedMessage ?: "Failed to read image."
+                }
+            }
+        }
+    }
+
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap ->
+        if (bitmap != null) {
+            val out = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)
+            val b64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+            runScan(b64, bitmap, scanHintCrop)
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            cameraLauncher.launch(null)
+        } else {
+            scanError = if (language == AppLanguage.SINDHI) {
+                "ڪيمرا جي اجازت گهربل آهي. اوهان گيلري مان به فوٽو اپ لوڊ ڪري سگهو ٿا."
+            } else {
+                "Camera permission is required. You can also upload a photo from your gallery."
+            }
+        }
+    }
+
+    val launchCamera: () -> Unit = {
+        val granted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) cameraLauncher.launch(null)
+        else cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+    }
+
+    val launchGallery: () -> Unit = {
+        galleryLauncher.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
+
+    LaunchedEffect(autoLaunchScanner) {
+        if (autoLaunchScanner && activeReport == null && !isScanning) {
+            // Keep UI ready right on the scanner card without unexpected permission popup
+        }
+    }
+
+    val currentReport = activeReport
+    if (currentReport != null) {
+        DiseaseReportDetailView(
+            report = currentReport,
+            photoBitmap = capturedBitmap,
+            onBack = { activeReport = null },
+            onScanAnother = {
+                activeReport = null
+                launchGallery()
+            }
+        )
+        return
+    }
+
+    val statusTopPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val horizontalCrops = remember(crops) {
+        val priority = listOf("rice", "wheat", "cotton", "sugarcane")
+        val picked = priority.mapNotNull { key ->
+            crops.firstOrNull { it.nameEn.lowercase().contains(key) || it.id.lowercase().contains(key) }
+        }
+        (picked + crops).distinctBy { it.id }.take(6)
+    }
+
+    Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .testTag("agri_crop_card_${crop.id}")
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
     ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            AjrakAccentStrip(height = 3.dp, backgroundColor = crop.accent, goldColor = GoldBright)
-            Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+        // Curved Emerald Header: Smart Kisan / سمارٽ هاري
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(bottomStart = 26.dp, bottomEnd = 26.dp),
+            color = EmeraldPrimary,
+            shadowElevation = 6.dp
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary))
+                    )
+                    .padding(top = statusTopPadding + 6.dp, start = 6.dp, end = 12.dp, bottom = 14.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                IconButton(onClick = onBack, modifier = Modifier.testTag("farmer_back_button")) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = "Back",
+                        tint = Color.White
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFF4ADE80).copy(alpha = 0.22f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Eco,
+                        contentDescription = null,
+                        tint = Color(0xFF86EFAC),
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    EnglishText(
+                        text = "Smart Kisan",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.White,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    SindhiText(
+                        text = "سمارٽ هاري",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = GoldBright,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(
+                        imageVector = Icons.Rounded.Notifications,
+                        contentDescription = "Alerts and Settings",
+                        tint = Color.White
+                    )
+                }
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 116.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            // FLAGSHIP AI CROP DISEASE SCANNER BANNER CARD
+            item {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(22.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+                    shadowElevation = 5.dp
+                ) {
+                    Column {
+                        // Vibrant lush green field banner header
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(106.dp)
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF65B34A), Color(0xFF2D8A3E), Color(0xFF14532D))
+                                    )
+                                )
+                        ) {
+                            AsyncImage(
+                                model = horizontalCrops.firstOrNull { it.localDrawableRes != null }?.localDrawableRes,
+                                contentDescription = "Lush crop field",
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.verticalGradient(
+                                            listOf(Color(0xFF14532D).copy(alpha = 0.25f), Color(0xFF0B4F3A).copy(alpha = 0.65f))
+                                        )
+                                    )
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(100),
+                                color = Color.Black.copy(alpha = 0.45f),
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(10.dp)
+                            ) {
+                                EnglishText(
+                                    text = "Gemini Vision AI",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            EnglishText(
+                                text = "AI Crop Disease Scanner",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.ExtraBold,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            EnglishText(
+                                text = "Snap a leaf photo & get instant results",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            SindhiText(
+                                text = "بيمار پن يا فصل جو صاف فوٽو وٺو ۽ فوري علاج ڄاڻو",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = EmeraldPrimary,
+                                textAlign = TextAlign.Center
+                            )
+
+                            Spacer(modifier = Modifier.height(14.dp))
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Button(
+                                    onClick = {
+                                        scanHintCrop = selectedCrop?.nameEn.orEmpty()
+                                        launchCamera()
+                                    },
+                                    enabled = !isScanning,
+                                    modifier = Modifier
+                                        .weight(1.4f)
+                                        .height(50.dp)
+                                        .testTag("farmer_camera_scan_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = EmeraldPrimary,
+                                        contentColor = Color.White
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CameraAlt,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    EnglishText(
+                                        text = "Scan Now",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
+
+                                OutlinedButton(
+                                    onClick = {
+                                        scanHintCrop = selectedCrop?.nameEn.orEmpty()
+                                        launchGallery()
+                                    },
+                                    enabled = !isScanning,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(50.dp)
+                                        .testTag("farmer_gallery_scan_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.2.dp, EmeraldPrimary.copy(alpha = 0.45f)),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = EmeraldPrimary)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.PhotoLibrary,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    EnglishText(
+                                        text = "Gallery",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+
+                            if (isScanning) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(EmeraldPrimary.copy(alpha = 0.10f))
+                                        .padding(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center
+                                ) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(20.dp),
+                                        color = EmeraldPrimary,
+                                        strokeWidth = 2.5.dp
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    SindhiText(
+                                        text = "فوٽو جي جاچ جاري آهي...",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = EmeraldPrimary
+                                    )
+                                }
+                            }
+
+                            if (scanError != null) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp),
+                                    color = Color(0xFF7F1D1D).copy(alpha = 0.9f),
+                                    border = BorderStroke(1.dp, Color(0xFFFCA5A5).copy(alpha = 0.6f))
+                                ) {
+                                    Column(modifier = Modifier.padding(12.dp)) {
+                                        EnglishText(
+                                            text = scanError.orEmpty(),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = Color(0xFFFEE2E2)
+                                        )
+                                        if (geminiApiKey.isBlank()) {
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Button(
+                                                onClick = onOpenSettings,
+                                                shape = RoundedCornerShape(10.dp),
+                                                colors = ButtonDefaults.buttonColors(
+                                                    containerColor = Color.White,
+                                                    contentColor = Color(0xFF7F1D1D)
+                                                ),
+                                                modifier = Modifier.height(48.dp)
+                                            ) {
+                                                Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
+                                                Spacer(modifier = Modifier.width(6.dp))
+                                                EnglishText("Open Settings", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // HORIZONTAL MAJOR CROPS ROW (Rice | Wheat | Cotton | Sugarcane)
+            item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
+                    EnglishText(
+                        text = "Major Crops",
+                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.ExtraBold
+                    )
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { selectedCrop = crops.firstOrNull() }
+                            .padding(horizontal = 4.dp, vertical = 4.dp)
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(42.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(crop.accent.copy(alpha = 0.14f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(Icons.Filled.Eco, contentDescription = null, tint = crop.accent, modifier = Modifier.size(23.dp))
-                        }
-                        Column {
-                            Text(
-                                text = crop.nameSd,
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                            )
-                            Text(
-                                text = crop.seasonSd,
-                                style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            )
-                        }
+                        EnglishText(
+                            text = "View All",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = EmeraldPrimary,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.width(3.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(15.dp)
+                        )
                     }
-                    Icon(
-                        imageVector = if (isExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
-                        contentDescription = null,
-                        tint = crop.accent
-                    )
                 }
 
-                AnimatedVisibility(visible = isExpanded) {
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                        if (selectedTab == "ALL" || selectedTab == "CROPS") {
-                            CropSectionBlock(
-                                title = "پوکائي ۽ مشهور قسمون",
-                                icon = Icons.Filled.Agriculture,
-                                accent = crop.accent
-                            ) {
-                                Text(crop.sowingSd, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp))
-                                Spacer(Modifier.height(4.dp))
-                                Text("قسمون: ${crop.varietiesSd}", style = MaterialTheme.typography.labelMedium.copy(color = EmeraldPrimary, fontWeight = FontWeight.SemiBold))
-                            }
-                        }
-
-                        if (selectedTab == "ALL" || selectedTab == "WEATHER") {
-                            CropSectionBlock(
-                                title = "سردي ۽ گرمي پد جا اثر ۽ اڳواٽ بچاءُ",
-                                icon = Icons.Filled.Thermostat,
-                                accent = GoldDeep
-                            ) {
-                                Text(crop.tempOptimalSd, style = MaterialTheme.typography.labelMedium.copy(color = EmeraldPrimary, fontWeight = FontWeight.Bold))
-                                Text(crop.criticalThresholdSd, style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFF991B1B), fontWeight = FontWeight.SemiBold, lineHeight = 19.sp))
-                                Spacer(Modifier.height(2.dp))
-                                Text(crop.weatherImpactSd, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp))
-                                Spacer(Modifier.height(4.dp))
-                                crop.preventionSd.forEach { step ->
-                                    AgriBulletRow(icon = Icons.Filled.CheckCircle, tint = EmeraldPrimary, text = step)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(horizontalCrops, key = { "mini_${it.id}" }) { crop ->
+                        val accent = Color(crop.accentColorHex)
+                        Surface(
+                            modifier = Modifier
+                                .width(92.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable { selectedCrop = crop }
+                                .testTag("kisan_quick_crop_${crop.id}"),
+                            shape = RoundedCornerShape(16.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                            shadowElevation = 2.dp
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(84.dp)
+                                        .background(accent.copy(alpha = 0.18f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    AsyncImage(
+                                        model = crop.localDrawableRes ?: crop.imageUrl,
+                                        contentDescription = crop.nameEn,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
                                 }
-                            }
-                        }
-
-                        if (selectedTab == "ALL" || selectedTab == "DISEASES") {
-                            CropSectionBlock(
-                                title = "عام بيماريون ۽ جيت",
-                                icon = Icons.Filled.BugReport,
-                                accent = Color(0xFFB91C1C)
-                            ) {
-                                crop.diseasesSd.forEach { d ->
-                                    AgriBulletRow(icon = Icons.Filled.BugReport, tint = Color(0xFFB91C1C), text = d)
-                                }
-                            }
-                        }
-
-                        if (selectedTab == "ALL" || selectedTab == "TREATMENT") {
-                            CropSectionBlock(
-                                title = "بيماري کان پوءِ علاج ۽ دوائن جي رهنمائي",
-                                icon = Icons.Filled.Medication,
-                                accent = EmeraldMid
-                            ) {
-                                crop.treatmentSd.forEach { tr ->
-                                    AgriBulletRow(icon = Icons.Filled.Medication, tint = EmeraldMid, text = tr)
-                                }
+                                EnglishText(
+                                    text = crop.nameEn.substringBefore(" "),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 7.dp)
+                                )
                             }
                         }
                     }
                 }
             }
-        }
-    }
-}
 
-@Composable
-private fun CropSectionBlock(
-    title: String,
-    icon: ImageVector,
-    accent: Color,
-    content: @Composable () -> Unit
-) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = accent.copy(alpha = 0.06f),
-        border = BorderStroke(0.7.dp, accent.copy(alpha = 0.25f)),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(
-            modifier = Modifier.padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        color = accent,
-                        fontWeight = FontWeight.Bold
-                    )
+            // Full Crop Guides List
+            item {
+                SmartSectionHeader(
+                    icon = Icons.Rounded.Eco,
+                    titleEn = "Sindh Crop Guides (${crops.size})",
+                    titleSd = "سنڌ جون اهم فصلون ۽ رهنمائي",
+                    accentColor = EmeraldPrimary
                 )
             }
-            content()
+
+        // Crop cards
+        items(crops, key = { it.id }) { crop ->
+            CropGuideCard(
+                crop = crop,
+                expanded = selectedCrop?.id == crop.id,
+                onToggleExpand = {
+                    selectedCrop = if (selectedCrop?.id == crop.id) null else crop
+                },
+                onOpenDiseaseGuide = { report ->
+                    capturedBitmap = null
+                    activeReport = report
+                },
+                onScanThisCrop = {
+                    scanHintCrop = crop.nameEn
+                    launchCamera()
+                }
+            )
+        }
+    }
+    }
+}
+
+@Composable
+private fun CropGuideCard(
+    crop: SindhCropInfo,
+    expanded: Boolean,
+    onToggleExpand: () -> Unit,
+    onOpenDiseaseGuide: (DiseaseScanReport) -> Unit,
+    onScanThisCrop: () -> Unit
+) {
+    val accent = Color(crop.accentColorHex)
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onToggleExpand)
+            .testTag("crop_card_${crop.id}"),
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(if (expanded) 1.6.dp else 1.dp, accent.copy(alpha = if (expanded) 0.7f else 0.25f)),
+        shadowElevation = if (expanded) 6.dp else 2.dp
+    ) {
+        Column {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(152.dp)
+                    .background(accent.copy(alpha = 0.14f))
+            ) {
+                AsyncImage(
+                    model = crop.localDrawableRes ?: crop.imageUrl,
+                    contentDescription = crop.nameEn,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f))
+                            )
+                        )
+                )
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(14.dp)
+                ) {
+                    SindhiText(
+                        text = crop.nameSd,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.White,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    EnglishText(
+                        text = crop.nameEn,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = GoldBright,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(12.dp),
+                    shape = RoundedCornerShape(100),
+                    color = accent.copy(alpha = 0.92f)
+                ) {
+                    EnglishText(
+                        text = if (expanded) "Hide Guide" else "View Guide",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
+
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SindhiText(
+                    text = crop.summarySd,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                EnglishText(
+                    text = crop.summaryEn,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                // Quick icon specs
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    CropFactChip(
+                        modifier = Modifier.weight(1f),
+                        icon = Icons.Rounded.WbSunny,
+                        textSd = crop.seasonSd,
+                        tint = Color(0xFFD97706)
+                    )
+                    CropFactChip(
+                        modifier = Modifier.weight(1f),
+                        icon = Icons.Rounded.WaterDrop,
+                        textSd = crop.waterSd,
+                        tint = Color(0xFF0284C7)
+                    )
+                }
+
+                if (expanded) {
+                    CropFactChip(
+                        modifier = Modifier.fillMaxWidth(),
+                        icon = Icons.Rounded.Terrain,
+                        textSd = crop.soilSd,
+                        tint = Color(0xFF78350F)
+                    )
+
+                    if (crop.commonDiseases.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        SindhiText(
+                            text = "عام بيماريون ۽ علاج",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color(0xFFB91C1C),
+                            fontWeight = FontWeight.Bold
+                        )
+                        crop.commonDiseases.forEach { disease ->
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .clickable { onOpenDiseaseGuide(disease) },
+                                shape = RoundedCornerShape(14.dp),
+                                color = Color(0xFFFEF2F2),
+                                border = BorderStroke(1.dp, Color(0xFFFECACA))
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.BugReport,
+                                        contentDescription = null,
+                                        tint = Color(0xFFDC2626),
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        SindhiText(
+                                            text = disease.diseaseNameSd,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = Color(0xFF7F1D1D),
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                        EnglishText(
+                                            text = disease.diseaseNameEn,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = Color(0xFF991B1B)
+                                        )
+                                    }
+                                    EnglishText(
+                                        text = "Open Report",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFFDC2626),
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Button(
+                        onClick = onScanThisCrop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = accent)
+                    ) {
+                        Icon(Icons.Rounded.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        EnglishText(
+                            text = "Scan ${crop.nameEn} Photo",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun AgriBulletRow(icon: ImageVector, tint: Color, text: String) {
-    Row(
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        modifier = Modifier.padding(vertical = 1.dp)
+private fun CropFactChip(
+    modifier: Modifier = Modifier,
+    icon: ImageVector,
+    textSd: String,
+    tint: Color
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(12.dp),
+        color = tint.copy(alpha = 0.08f),
+        border = BorderStroke(1.dp, tint.copy(alpha = 0.22f))
     ) {
-        Box(
-            modifier = Modifier
-                .padding(top = 4.dp)
-                .size(16.dp)
-                .clip(CircleShape)
-                .background(tint.copy(alpha = 0.14f)),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.Top
         ) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            SindhiText(
+                text = textSd,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface,
-                lineHeight = 19.sp
-            ),
-            modifier = Modifier.weight(1f)
-        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DiseaseReportDetailView(
+    report: DiseaseScanReport,
+    photoBitmap: Bitmap? = null,
+    onBack: () -> Unit,
+    onScanAnother: () -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .safeDrawingPadding(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.Rounded.Close, contentDescription = "Close", tint = EmeraldPrimary)
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    EnglishText(
+                        text = "Disease Identification Report",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = EmeraldPrimary,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    SindhiText(
+                        text = "فصل جي بيماري جي مڪمل رپورٽ",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        // Photo preview + Disease Title Header Card
+        item {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = Color(0xFF7F1D1D),
+                shadowElevation = 6.dp
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    if (photoBitmap != null) {
+                        Image(
+                            bitmap = photoBitmap.asImageBitmap(),
+                            contentDescription = "Scanned crop photo",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(190.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(100),
+                            color = Color.White.copy(alpha = 0.2f)
+                        ) {
+                            EnglishText(
+                                text = report.cropNameEn.ifBlank { "Crop Analysis" },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                        if (report.confidenceLabel.isNotBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(100),
+                                color = GoldAccent
+                            ) {
+                                EnglishText(
+                                    text = "Confidence: ${report.confidenceLabel}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = EmeraldDark,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    SindhiText(
+                        text = report.diseaseNameSd,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = GoldBright,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    EnglishText(
+                        text = report.diseaseNameEn,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+
+        // 1. Similar-Looking Diseases
+        if (report.similarDiseases.isNotEmpty()) {
+            item {
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, Color(0xFFF59E0B).copy(alpha = 0.5f))
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.Compare, contentDescription = null, tint = Color(0xFFD97706), modifier = Modifier.size(20.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Column {
+                                EnglishText("Similar-Looking Diseases", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                                SindhiText("هڪجهڙيون نظر ايندڙ ٻيون بيماريون", style = MaterialTheme.typography.labelSmall, color = Color(0xFFD97706))
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            report.similarDiseases.forEach { sim ->
+                                Surface(
+                                    shape = RoundedCornerShape(100),
+                                    color = Color(0xFFFFFBEB),
+                                    border = BorderStroke(1.dp, Color(0xFFFCD34D))
+                                ) {
+                                    EnglishText(
+                                        text = sim,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color(0xFF78350F),
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Complete Identification Details (Symptoms)
+        item {
+            ReportDetailSectionCard(
+                icon = Icons.Rounded.BugReport,
+                titleEn = "Identification Details (Symptoms)",
+                titleSd = "سڃاڻپ جون مڪمل نشانيون",
+                bodySd = report.identificationDetailsSd,
+                bodyEn = report.identificationDetailsEn,
+                accentColor = Color(0xFF0284C7)
+            )
+        }
+
+        // 3. Impact / Loss on the Crop
+        item {
+            ReportDetailSectionCard(
+                icon = Icons.Rounded.Warning,
+                titleEn = "Impact & Crop Loss",
+                titleSd = "فصل تي اثر ۽ نقصان",
+                bodySd = report.impactLossSd,
+                bodyEn = report.impactLossEn,
+                accentColor = Color(0xFFEA580C)
+            )
+        }
+
+        // 4. Main Cause
+        item {
+            ReportDetailSectionCard(
+                icon = Icons.Rounded.Science,
+                titleEn = "Main Cause",
+                titleSd = "بيماري جو بنيادي سبب",
+                bodySd = report.mainCauseSd,
+                bodyEn = report.mainCauseEn,
+                accentColor = Color(0xFF7C3AED)
+            )
+        }
+
+        // 5. Treatment / Pesticides
+        item {
+            ReportDetailSectionCard(
+                icon = Icons.Rounded.LocalHospital,
+                titleEn = "Treatment & Pesticides",
+                titleSd = "علاج، دوائون ۽ اسپري جو مقدار",
+                bodySd = report.treatmentPesticidesSd,
+                bodyEn = report.treatmentPesticidesEn,
+                accentColor = Color(0xFFDC2626)
+            )
+        }
+
+        // 6. Organic / Medicine-Free Prevention
+        item {
+            ReportDetailSectionCard(
+                icon = Icons.Rounded.HealthAndSafety,
+                titleEn = "Organic / Medicine-Free Prevention",
+                titleSd = "بنا دوائي جي فصل کي بچائڻ جا قدرتي طريقا",
+                bodySd = report.organicPreventionSd,
+                bodyEn = report.organicPreventionEn,
+                accentColor = Color(0xFF15803D)
+            )
+        }
+
+        item {
+            Button(
+                onClick = onScanAnother,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
+            ) {
+                Icon(Icons.Rounded.CameraAlt, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                EnglishText(
+                    text = "Scan Another Photo",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReportDetailSectionCard(
+    icon: ImageVector,
+    titleEn: String,
+    titleSd: String,
+    bodySd: String,
+    bodyEn: String,
+    accentColor: Color
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.28f))
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(accentColor.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(icon, contentDescription = null, tint = accentColor, modifier = Modifier.size(18.dp))
+                }
+                Spacer(modifier = Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    EnglishText(
+                        text = titleEn,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = accentColor,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    SindhiText(
+                        text = titleSd,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            if (bodySd.isNotBlank()) {
+                SindhiText(
+                    text = bodySd,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (bodyEn.isNotBlank()) {
+                EnglishText(
+                    text = bodyEn,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
     }
 }

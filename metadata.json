@@ -1,6 +1,6 @@
 {
-  "name": "Sindh Test Preparation",
-  "description": "Bilingual Sindhi and English exam preparation app for STS, SPSC, Sindh Police, Teaching, and IBA Sukkur tests with MCQs, mock tests, past papers, bookmarks, and offline progress tracking.",
+  "name": "Smart Sindh",
+  "description": "Smart Sindh: Bilingual Sindhi and English app for students, job seekers, and farmers featuring AI crop disease scanning, live Firestore admin updates, grammar notes, PST/JEST test prep, quick quizzes, scheduled mock tests, weather, and Islamic/Sindhi calendars.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

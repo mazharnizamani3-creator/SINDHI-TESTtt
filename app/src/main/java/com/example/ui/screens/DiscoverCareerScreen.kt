@@ -228,16 +228,16 @@ fun DiscoverCareerScreen(
             icon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = GoldDeep) },
             title = {
                 Text(
-                    text = "${feature.title(language)} • LOCKED",
+                    text = "${feature.title(language)} • FREE",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
             },
             text = {
                 Text(
                     text = if (language == AppLanguage.SINDHI) {
-                        "هي سروس هن وقت ايڊمن طرفان بند (LOCKED / Coming Soon) رکي وئي آهي. جڏهن منتظم طرفان فعال ڪئي ويندي ته هتي خودڪار کلي ويندي."
+                        "هي سروس سڀني سمارٽ سنڌ يوزرز لاءِ 100٪ مفت آهي. صرف مفت اڪائونٽ سان لاگ ان ڪريو."
                     } else {
-                        "This feature is currently locked by the administrator (Coming Soon). It will become available once enabled in an upcoming update."
+                        "This feature is 100% free for all Smart Sindh users. Simply sign up or log in to access everything."
                     },
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -251,19 +251,29 @@ fun DiscoverCareerScreen(
     }
 
     paymentFeature?.let { feature ->
-        ManualPaymentDialog(
-            language = language,
-            feature = feature,
-            config = pricingState.bundle.paymentConfig,
-            userName = userName ?: "Student",
-            onDismiss = { paymentFeature = null },
-            onSubmit = { method, txnId, onDone ->
-                onSubmitPayment(feature, method, txnId) { ok ->
-                    onDone(ok)
-                    if (ok) paymentFeature = null
-                }
+        AlertDialog(
+            onDismissRequest = { paymentFeature = null },
+            title = {
+                Text(
+                    text = feature.title(language),
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                )
             },
-            onShowToast = onShowToast
+            text = {
+                Text(
+                    text = if (language == AppLanguage.SINDHI) {
+                        "سمارٽ سنڌ جا سڀئي اوزار 100٪ مفت آهن — ڪا به فيس ناهي. صرف مفت اڪائونٽ سان لاگ ان ڪريو."
+                    } else {
+                        "All Smart Sindh tools are 100% free — no payment or subscription needed. Simply sign in with a free account."
+                    },
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { paymentFeature = null }) {
+                    Text(if (language == AppLanguage.SINDHI) "ٺيڪ آهي" else "Got It")
+                }
+            }
         )
     }
 }
@@ -809,48 +819,26 @@ private fun PricingPlansTab(
         }
 
         items(pricingState.bundle.features, key = { it.id }) { feature ->
-            val pending = pendingPayments.firstOrNull { it.featureId == feature.id }
             val isVet = feature.id == "veterinary_info"
             val isAgri = feature.id == "agriculture_hub"
             val isNovel = feature.id == "novel_reader"
-            val isLocked = feature.access == FeatureAccessLevel.LOCKED
-            val isUpgrade = feature.access == FeatureAccessLevel.UPGRADE
-            val badgeBg = when (feature.access) {
-                FeatureAccessLevel.FREE -> EmeraldBright.copy(alpha = 0.16f)
-                FeatureAccessLevel.UPGRADE -> GoldAccent.copy(alpha = 0.28f)
-                FeatureAccessLevel.LOCKED -> MaterialTheme.colorScheme.surfaceVariant
-            }
-            val badgeFg = when (feature.access) {
-                FeatureAccessLevel.FREE -> EmeraldPrimary
-                FeatureAccessLevel.UPGRADE -> GoldDeep
-                FeatureAccessLevel.LOCKED -> MaterialTheme.colorScheme.onSurfaceVariant
-            }
+            val badgeBg = EmeraldBright.copy(alpha = 0.16f)
+            val badgeFg = EmeraldPrimary
 
             Card(
                 onClick = {
                     when {
-                        isLocked -> onLockedFeatureClick(feature)
                         isAgri -> onOpenAgriculture()
                         isVet -> onOpenVeterinary()
-                        isUpgrade -> onUnlockClick(feature)
+                        else -> onLockedFeatureClick(feature)
                     }
                 },
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(
-                    if (isAgri || isVet) 1.5.dp else 1.dp,
-                    when {
-                        isLocked -> MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
-                        isAgri || isVet -> GoldAccent
-                        else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
-                    }
+                    if (isAgri || isVet) 1.4.dp else 1.dp,
+                    if (isAgri || isVet) GoldAccent else EmeraldPrimary.copy(alpha = 0.35f)
                 ),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (isLocked) {
-                        MaterialTheme.colorScheme.surface.copy(alpha = 0.72f)
-                    } else {
-                        MaterialTheme.colorScheme.surface
-                    }
-                ),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("pricing_card_${feature.id}")
@@ -871,29 +859,20 @@ private fun PricingPlansTab(
                                     .size(40.dp)
                                     .clip(CircleShape)
                                     .background(
-                                        when {
-                                            isLocked -> MaterialTheme.colorScheme.surfaceVariant
-                                            isAgri || isVet -> GoldAccent.copy(alpha = 0.22f)
-                                            else -> EmeraldPrimary.copy(alpha = 0.12f)
-                                        }
+                                        if (isAgri || isVet) GoldAccent.copy(alpha = 0.22f)
+                                        else EmeraldPrimary.copy(alpha = 0.12f)
                                     ),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = when {
-                                        isLocked -> Icons.Filled.Lock
                                         isAgri -> Icons.Filled.Agriculture
                                         isVet -> Icons.Filled.MedicalServices
                                         isNovel -> Icons.Filled.MenuBook
-                                        feature.access == FeatureAccessLevel.FREE -> Icons.Filled.CheckCircle
-                                        else -> Icons.Filled.AccountBalanceWallet
+                                        else -> Icons.Filled.CheckCircle
                                     },
                                     contentDescription = null,
-                                    tint = when {
-                                        isLocked -> MaterialTheme.colorScheme.onSurfaceVariant
-                                        isAgri || isVet -> GoldDeep
-                                        else -> EmeraldPrimary
-                                    },
+                                    tint = if (isAgri || isVet) GoldDeep else EmeraldPrimary,
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
@@ -902,14 +881,14 @@ private fun PricingPlansTab(
                                     text = feature.title(language),
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        color = if (isLocked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+                                        color = MaterialTheme.colorScheme.onSurface
                                     )
                                 )
                                 Text(
-                                    text = feature.resolvedPriceText(),
+                                    text = if (language == AppLanguage.SINDHI) "مفت • لاگ ان سان" else "100% Free • Sign In",
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        color = if (isUpgrade) GoldDeep else MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontWeight = if (isUpgrade) FontWeight.SemiBold else FontWeight.Normal
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.SemiBold
                                     )
                                 )
                             }
@@ -917,16 +896,12 @@ private fun PricingPlansTab(
 
                         Surface(shape = RoundedCornerShape(10.dp), color = badgeBg) {
                             Text(
-                                text = when (feature.access) {
-                                    FeatureAccessLevel.FREE -> if (language == AppLanguage.SINDHI) "مفت" else "FREE"
-                                    FeatureAccessLevel.UPGRADE -> "UPGRADE • ${feature.resolvedPriceText()}"
-                                    FeatureAccessLevel.LOCKED -> "LOCKED / Coming Soon"
-                                },
+                                text = if (language == AppLanguage.SINDHI) "مفت" else "FREE",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     color = badgeFg,
                                     fontWeight = FontWeight.ExtraBold
                                 ),
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp)
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                             )
                         }
                     }
@@ -944,80 +919,28 @@ private fun PricingPlansTab(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = if (isLocked) MaterialTheme.colorScheme.outline else EmeraldBright, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = EmeraldBright, modifier = Modifier.size(15.dp))
                             Text(h, style = MaterialTheme.typography.bodySmall)
                         }
                     }
 
-                    if (pending != null) {
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = GoldAccent.copy(alpha = 0.16f),
-                            border = BorderStroke(0.8.dp, GoldAccent)
+                    if (isAgri || isVet) {
+                        Button(
+                            onClick = { if (isAgri) onOpenAgriculture() else onOpenVeterinary() },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = EmeraldPrimary,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp)
+                                .testTag("open_${feature.id}_button")
                         ) {
                             Text(
-                                text = if (language == AppLanguage.SINDHI) {
-                                    "تصديق هيٺ • ${pending.method} ID: ${pending.transactionId}"
-                                } else {
-                                    "Pending Verification • ${pending.method} ID: ${pending.transactionId}"
-                                },
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    color = GoldDeep,
-                                    fontWeight = FontWeight.Bold
-                                ),
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                text = if (language == AppLanguage.SINDHI) "مفت کوليو" else "Open Free Tool →",
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
                             )
-                        }
-                    }
-
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (isAgri || isVet) {
-                            OutlinedButton(
-                                onClick = { if (isAgri) onOpenAgriculture() else onOpenVeterinary() },
-                                border = BorderStroke(1.dp, EmeraldPrimary),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text(
-                                    if (feature.access == FeatureAccessLevel.FREE) {
-                                        if (language == AppLanguage.SINDHI) "کوليو" else "Open Hub"
-                                    } else {
-                                        if (language == AppLanguage.SINDHI) "جهلڪ ڏسو" else "Preview"
-                                    },
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1
-                                )
-                            }
-                        }
-                        if (isUpgrade) {
-                            Button(
-                                onClick = { onUnlockClick(feature) },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = EmeraldPrimary,
-                                    contentColor = Color.White
-                                ),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("unlock_${feature.id}_button")
-                            ) {
-                                Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    if (language == AppLanguage.SINDHI) "اپ گريڊ / ادائگي" else "Upgrade Details",
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1
-                                )
-                            }
-                        }
-                        if (isLocked) {
-                            OutlinedButton(
-                                onClick = { onLockedFeatureClick(feature) },
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Filled.Lock, contentDescription = null, modifier = Modifier.size(15.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(if (language == AppLanguage.SINDHI) "بند • جلد اچي رهيو آهي" else "Admin Locked", maxLines = 1)
-                            }
                         }
                     }
                 }

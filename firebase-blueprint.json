@@ -1,0 +1,248 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Smart Sindh user profile isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "role": { "type": "string", "enum": ["student", "farmer"], "description": "Non-privileged user role" },
+        "preferredLanguage": { "type": "string", "enum": ["sd", "en"], "description": "Preferred UI language" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on change" }
+      },
+      "required": ["userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "McqItem": {
+      "title": "McqItem",
+      "description": "Bilingual Sindhi-English MCQ managed live by Smart Sindh admins.",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "questionSd": { "type": "string" },
+        "questionEn": { "type": "string" },
+        "optionASd": { "type": "string" },
+        "optionBSd": { "type": "string" },
+        "optionCSd": { "type": "string" },
+        "optionDSd": { "type": "string" },
+        "optionAEn": { "type": "string" },
+        "optionBEn": { "type": "string" },
+        "optionCEn": { "type": "string" },
+        "optionDEn": { "type": "string" },
+        "correctIndex": { "type": "integer" },
+        "explanationSd": { "type": "string" },
+        "explanationEn": { "type": "string" },
+        "pastPaper": { "type": "boolean" },
+        "pastPaperYear": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "subjectId", "categoryId", "questionSd", "questionEn",
+        "optionASd", "optionBSd", "optionCSd", "optionDSd",
+        "optionAEn", "optionBEn", "optionCEn", "optionDEn",
+        "correctIndex", "explanationSd", "explanationEn",
+        "pastPaper", "createdAt", "updatedAt"
+      ]
+    },
+    "GrammarChapterDoc": {
+      "title": "GrammarChapterDoc",
+      "description": "Live bilingual Sindhi-English grammar chapter metadata.",
+      "type": "object",
+      "properties": {
+        "number": { "type": "integer" },
+        "titleEn": { "type": "string" },
+        "titleSd": { "type": "string" },
+        "subtitleEn": { "type": "string" },
+        "subtitleSd": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "titleEn", "titleSd", "subtitleEn", "subtitleSd", "createdAt", "updatedAt"]
+    },
+    "GrammarTopicDoc": {
+      "title": "GrammarTopicDoc",
+      "description": "Individual bilingual grammar topic belonging to a chapter.",
+      "type": "object",
+      "properties": {
+        "chapterNumber": { "type": "integer" },
+        "orderIndex": { "type": "integer" },
+        "titleEn": { "type": "string" },
+        "titleSd": { "type": "string" },
+        "definitionEn": { "type": "string" },
+        "definitionSd": { "type": "string" },
+        "examples": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chapterNumber", "orderIndex", "titleEn", "titleSd", "definitionEn", "definitionSd", "examples", "createdAt", "updatedAt"]
+    },
+    "CropGuideDoc": {
+      "title": "CropGuideDoc",
+      "description": "Sindh major crop profile with photography and seasonal guidance.",
+      "type": "object",
+      "properties": {
+        "nameSd": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "seasonSd": { "type": "string" },
+        "seasonEn": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "soilSd": { "type": "string" },
+        "soilEn": { "type": "string" },
+        "waterSd": { "type": "string" },
+        "waterEn": { "type": "string" },
+        "summarySd": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameSd", "nameEn", "seasonSd", "seasonEn", "imageUrl", "soilSd", "soilEn", "waterSd", "waterEn", "summarySd", "summaryEn", "createdAt", "updatedAt"]
+    },
+    "CropDiseaseDoc": {
+      "title": "CropDiseaseDoc",
+      "description": "Detailed crop disease or pest reference guide for farmers.",
+      "type": "object",
+      "properties": {
+        "cropId": { "type": "string" },
+        "nameSd": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "symptomsSd": { "type": "string" },
+        "symptomsEn": { "type": "string" },
+        "impactSd": { "type": "string" },
+        "impactEn": { "type": "string" },
+        "causeSd": { "type": "string" },
+        "causeEn": { "type": "string" },
+        "treatmentSd": { "type": "string" },
+        "treatmentEn": { "type": "string" },
+        "organicPreventionSd": { "type": "string" },
+        "organicPreventionEn": { "type": "string" },
+        "similarNames": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "cropId", "nameSd", "nameEn", "symptomsSd", "symptomsEn",
+        "impactSd", "impactEn", "causeSd", "causeEn",
+        "treatmentSd", "treatmentEn", "organicPreventionSd", "organicPreventionEn",
+        "similarNames", "createdAt", "updatedAt"
+      ]
+    },
+    "MockScheduleConfig": {
+      "title": "MockScheduleConfig",
+      "description": "Admin-configured scheduled mock test auto-start timing.",
+      "type": "object",
+      "properties": {
+        "titleSd": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "scheduledStartEpochMs": { "type": "integer" },
+        "durationPerQuestionSec": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleSd", "titleEn", "scheduledStartEpochMs", "durationPerQuestionSec", "totalQuestions", "enabled", "updatedAt"]
+    },
+    "DailyWordConfig": {
+      "title": "DailyWordConfig",
+      "description": "Admin-managed Daily Word of the Day refreshed every 12 hours.",
+      "type": "object",
+      "properties": {
+        "word": { "type": "string" },
+        "pronunciation": { "type": "string" },
+        "meaningEn": { "type": "string" },
+        "meaningSd": { "type": "string" },
+        "exampleEn": { "type": "string" },
+        "exampleSd": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["word", "pronunciation", "meaningEn", "meaningSd", "exampleEn", "exampleSd", "updatedAt"]
+    },
+    "NoticeDoc": {
+      "title": "NoticeDoc",
+      "description": "Live notice/announcement displayed across Smart Sindh.",
+      "type": "object",
+      "properties": {
+        "titleSd": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodySd": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleSd", "titleEn", "bodySd", "bodyEn", "badgeText", "active", "createdAt", "updatedAt"]
+    },
+    "OpportunityDoc": {
+      "title": "OpportunityDoc",
+      "description": "Live Jobs, Scholarships, and Internships synced via Firestore.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["JOB", "SCHOLARSHIP", "INTERNSHIP"] },
+        "category": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "titleSd": { "type": "string" },
+        "organizationEn": { "type": "string" },
+        "organizationSd": { "type": "string" },
+        "locationEn": { "type": "string" },
+        "locationSd": { "type": "string" },
+        "lastDate": { "type": "string" },
+        "applyUrl": { "type": "string" },
+        "detailsEn": { "type": "string" },
+        "detailsSd": { "type": "string" },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type", "category", "titleEn", "titleSd",
+        "organizationEn", "organizationSd",
+        "locationEn", "locationSd", "lastDate",
+        "applyUrl", "detailsEn", "detailsSd",
+        "featured", "active", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated by owner UID."
+    },
+    "/mcqs/{mcqId}": {
+      "schema": { "$ref": "#/entities/McqItem" },
+      "description": "Shared curriculum MCQs readable by signed-in users, writable by admins."
+    },
+    "/grammar_chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/GrammarChapterDoc" },
+      "description": "Shared grammar chapters readable by signed-in users, writable by admins."
+    },
+    "/grammar_topics/{topicId}": {
+      "schema": { "$ref": "#/entities/GrammarTopicDoc" },
+      "description": "Shared grammar topics readable by signed-in users, writable by admins."
+    },
+    "/crop_guides/{cropId}": {
+      "schema": { "$ref": "#/entities/CropGuideDoc" },
+      "description": "Sindh crop guides readable by signed-in users, writable by admins."
+    },
+    "/crop_diseases/{diseaseId}": {
+      "schema": { "$ref": "#/entities/CropDiseaseDoc" },
+      "description": "Crop disease guides readable by signed-in users, writable by admins."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/MockScheduleConfig" },
+      "description": "Global admin-controlled configuration docs (mock_schedule, daily_word)."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeDoc" },
+      "description": "Global Smart Sindh notices readable by signed-in users, writable by admins."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/OpportunityDoc" },
+      "description": "Live jobs, scholarships, and internships readable by signed-in users, writable by admins."
+    }
+  }
+}

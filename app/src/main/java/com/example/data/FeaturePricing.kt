@@ -16,11 +16,8 @@ enum class FeatureAccessLevel {
     LOCKED;
 
     companion object {
-        fun fromRaw(raw: String): FeatureAccessLevel = when (raw.trim().lowercase()) {
-            "free" -> FREE
-            "upgrade", "paid" -> UPGRADE
-            else -> LOCKED
-        }
+        // All Smart Sindh tools are 100% free (sign-in required only)
+        fun fromRaw(@Suppress("UNUSED_PARAMETER") raw: String): FeatureAccessLevel = FREE
     }
 }
 
@@ -53,13 +50,7 @@ data class PricingFeatureItem(
     val highlightsSd: List<String> = emptyList(),
     val highlightsEn: List<String> = emptyList()
 ) {
-    fun resolvedPriceText(): String = priceText.ifBlank {
-        when (access) {
-            FeatureAccessLevel.FREE -> "Free"
-            FeatureAccessLevel.LOCKED -> "Coming Soon"
-            FeatureAccessLevel.UPGRADE -> if (pricePkr > 0) "PKR $pricePkr" else "Upgrade"
-        }
-    }
+    fun resolvedPriceText(): String = "Free • Sign In"
     fun title(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) titleSd.ifBlank { titleEn } else titleEn.ifBlank { titleSd }
     fun description(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) descriptionSd.ifBlank { descriptionEn } else descriptionEn.ifBlank { descriptionSd }
     fun highlights(lang: AppLanguage) = if (lang == AppLanguage.SINDHI) highlightsSd.ifEmpty { highlightsEn } else highlightsEn.ifEmpty { highlightsSd }

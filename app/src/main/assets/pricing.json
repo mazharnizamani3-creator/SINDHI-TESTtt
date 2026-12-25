@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "paymentConfig": {
-    "jazzCashTitle": "Sindh Test Preparation",
-    "jazzCashNumber": "03252576654",
-    "easyPaisaTitle": "Sindh Test Preparation",
-    "easyPaisaNumber": "03252576654",
+    "jazzCashTitle": "Smart Sindh",
+    "jazzCashNumber": "",
+    "easyPaisaTitle": "Smart Sindh",
+    "easyPaisaNumber": "",
     "whatsappNumber": "+923182640708",
     "emailAddress": "mazharnizamani903@gmail.com",
-    "instructionsSd": "هيٺ ڏنل JazzCash يا EasyPaisa نمبر تي رقم موڪلي، ٽرانزيڪشن ID داخل ڪريو ۽ اسڪرين شاٽ واٽس ايپ تي موڪليو يا اي ميل ذريعي درخواست موڪليو. تصديق بعد رسائي کلي ويندي.",
-    "instructionsEn": "Send the listed fee to JazzCash or EasyPaisa below, enter your Transaction ID, and share the payment screenshot on WhatsApp or request via Email for manual verification."
+    "instructionsSd": "سمارٽ سنڌ جا سڀئي اوزار ۽ سهولتون 100٪ مفت آهن. صرف مفت اڪائونٽ لاگ ان ڪريو.",
+    "instructionsEn": "All Smart Sindh tools and features are 100% free. Simply sign up or log in with a free account."
   },
   "features": [
     {
@@ -17,53 +17,52 @@
       "status": "FREE",
       "access": "free",
       "pricePkr": 0,
-      "priceText": "مفت / Free",
-      "durationLabel": "Free Access",
+      "priceText": "Free • Sign In",
+      "durationLabel": "100% Free",
       "titleSd": "زراعت هب (فصلن جي معلومات)",
-      "titleEn": "Agriculture Hub (Sindh Farming)",
+      "titleEn": "Agriculture Hub (Smart Kisan)",
       "descriptionSd": "سنڌ جا فصل، آبپاشي، ڀاڻن جو استعمال، ڪيڙن جو تدارڪ، زرعي گائيڊز ۽ امتحاني MCQs.",
-      "descriptionEn": "Sindh crops, irrigation, fertilizer timing, pest control, farming guides, and agriculture MCQs.",
+      "descriptionEn": "Sindh crops, irrigation, fertilizer timing, pest control, farming guides, and AI crop scanner.",
       "highlightsSd": [
         "ڪڻڪ، چانور، ڪپهه ۽ ڪمند جي سنڀال",
         "آبپاشي ۽ متوازن ڀاڻن جو شيڊول",
         "ڪيڙن ۽ بيمارين جو تحفظ",
-        "زرعي MCQs ۽ رهنمائي"
+        "مفت اڪائونٽ سان مڪمل رسائي"
       ],
       "highlightsEn": [
         "Wheat, rice, cotton & sugarcane guides",
         "Irrigation & fertilizer schedule",
         "Pest & disease control tips",
-        "Sindh Agriculture MCQs"
+        "100% free with your account"
       ]
     },
     {
       "id": "novel_reader",
-      "badge": "LOCKED",
-      "status": "LOCKED",
-      "access": "locked",
+      "badge": "FREE",
+      "status": "FREE",
+      "access": "free",
       "pricePkr": 0,
-      "priceText": "Coming Soon",
-      "durationLabel": "Admin Locked",
-      "titleSd": "ناول ريڊر (سنڌي ۽ اردو ناول)",
-      "titleEn": "Novel Reader (Sindhi & Urdu Novels)",
-      "descriptionSd": "کلاسڪ ۽ جديد سنڌي ۽ اردو ادب پڙهڻ لاءِ خاص ريڊر — جلد اچي رهيو آهي.",
-      "descriptionEn": "Dedicated reader for classic and modern Sindhi & Urdu novels — locked by Admin until launch.",
+      "priceText": "Free • Sign In",
+      "durationLabel": "100% Free",
+      "titleSd": "ناول ريڊر (سنڌي ۽ اردو ادب)",
+      "titleEn": "Novel Reader (Sindhi & Urdu Literature)",
+      "descriptionSd": "کلاسڪ ۽ جديد سنڌي ۽ اردو ادب پڙهڻ لاءِ مفت ريڊر.",
+      "descriptionEn": "Dedicated free reader for classic and modern Sindhi & Urdu literature.",
       "highlightsSd": [
-        "آف لائين پڙهڻ جي سهولت جلد",
-        "ايڊمن طرفان بند (Coming Soon)"
+        "مفت اڪائونٽ سان سڀني لاءِ دستياب"
       ],
       "highlightsEn": [
-        "Coming soon after Admin release"
+        "Included free for all signed-in users"
       ]
     },
     {
       "id": "veterinary_info",
-      "badge": "UPGRADE",
-      "status": "UPGRADE",
-      "access": "upgrade",
-      "pricePkr": 300,
-      "priceText": "Rs. 300 / mo",
-      "durationLabel": "Monthly",
+      "badge": "FREE",
+      "status": "FREE",
+      "access": "free",
+      "pricePkr": 0,
+      "priceText": "Free • Sign In",
+      "durationLabel": "100% Free",
       "titleSd": "وٽرنري معلومات (جانورن جي ڄاڻ)",
       "titleEn": "Veterinary Information Hub",
       "descriptionSd": "مينهن، ڳئون، ٻڪرين ۽ رڍن جي سنڀال، عام بيمارين جي سڃاڻپ، ويڪسينيشن شيڊول ۽ هنگامي ابتدائي امداد.",
@@ -85,39 +84,39 @@
       "status": "FREE",
       "access": "free",
       "pricePkr": 0,
-      "priceText": "Free",
-      "durationLabel": "Free Access",
+      "priceText": "Free • Sign In",
+      "durationLabel": "100% Free",
       "titleSd": "آن لائين ماڪ ٽيسٽس ۽ نتيجا",
       "titleEn": "Online Mock Tests & Analytics",
-      "descriptionSd": "PST، JEST، EST، SPSC ۽ سنڌ پوليس لاءِ 15 سيڪنڊ ٽائمر سان مڪمل مشق.",
+      "descriptionSd": "PST، JEST، EST، SPSC ۽ سنڌ پوليس لاءِ ٽائمر سان مڪمل مشق.",
       "descriptionEn": "Full timed mock tests for PST, JEST, EST, SPSC & Sindh Police with instant score cards.",
       "highlightsSd": [
-        "سخت 15 سيڪنڊ ٽائمر ۽ نيگيٽو مارڪنگ",
+        "سخت ٽائمر ۽ فوري نتيجا",
         "غلطين جي خودڪار نوٽ بڪ"
       ],
       "highlightsEn": [
-        "Strict 15-second timer & negative marking",
+        "Timed exam mode & instant scoring",
         "Automatic Mistake Notebook review"
       ]
     },
     {
       "id": "ai_study_pack",
-      "badge": "UPGRADE",
-      "status": "UPGRADE",
-      "access": "upgrade",
-      "pricePkr": 500,
-      "priceText": "Rs. 500 / mo",
-      "durationLabel": "Monthly",
-      "titleSd": "امتحاني گائيڊ ۽ پريميئم پيڪ",
+      "badge": "FREE",
+      "status": "FREE",
+      "access": "free",
+      "pricePkr": 0,
+      "priceText": "Free • Sign In",
+      "durationLabel": "100% Free",
+      "titleSd": "امتحاني گائيڊ ۽ مطالعو پيڪ",
       "titleEn": "Complete Exam Preparation Pass",
-      "descriptionSd": "حل ٿيل گذريل پيپرز جو اضافي ذخيرو ۽ ترجيحي واٽس ايپ سپورٽ.",
-      "descriptionEn": "Extended solved past papers pack and priority WhatsApp study support.",
+      "descriptionSd": "حل ٿيل گذريل پيپرز جو ذخيرو ۽ سڌي واٽس ايپ سپورٽ — سڀني لاءِ مفت.",
+      "descriptionEn": "Solved past papers archive and direct WhatsApp study support — free for everyone.",
       "highlightsSd": [
-        "سڀني مستقبل جي گائيڊز تائين ترجيحي رسائي",
+        "سڀني امتحاني گائيڊز تائين مفت رسائي",
         "سڌي واٽس ايپ سپورٽ"
       ],
       "highlightsEn": [
-        "Priority access to new study packs",
+        "Free access to all study packs",
         "Direct WhatsApp guidance support"
       ]
     }

@@ -95,8 +95,11 @@ object NavRoutes {
     const val PRICING_PLANS = "pricing_plans"
     const val VETERINARY_INFO = "veterinary_info"
     const val AGRICULTURE_HUB = "agriculture_hub"
+    const val CROP_SCANNER = "crop_scanner"
     const val GRAMMAR_NOTES = "grammar_notes"
     const val BLOOD_DONATION = "blood_donation"
+    const val JOBS_SCHOLARSHIPS = "jobs_scholarships"
+    const val HERITAGE_EXPLORER = "heritage_explorer"
 }
 
 /** Wraps text containing English dates, numbers, or units with Unicode LTR isolate marks. */
@@ -259,35 +262,46 @@ fun SindhBottomNavBar(
         )
     )
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surface,
-        tonalElevation = 6.dp,
-        shadowElevation = 8.dp
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Column(modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.55f))
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("floating_bottom_nav_bar"),
+            shape = RoundedCornerShape(32.dp),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.98f),
+            border = androidx.compose.foundation.BorderStroke(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)
+            ),
+            tonalElevation = 6.dp,
+            shadowElevation = 14.dp
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(68.dp)
-                    .padding(horizontal = 4.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                    .height(66.dp)
+                    .padding(horizontal = 6.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 items.forEach { item ->
                     val selected = currentRoute == item.route
-                    val contentColor = if (selected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
+                    val pillColor = if (selected) EmeraldPrimary else Color.Transparent
+                    val iconTint = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
+                    val labelColor = if (selected) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                     val interactionSource = remember { MutableInteractionSource() }
+
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .height(58.dp)
-                            .clip(RoundedCornerShape(14.dp))
+                            .height(54.dp)
+                            .clip(RoundedCornerShape(24.dp))
                             .clickable(
                                 interactionSource = interactionSource,
                                 indication = ripple(bounded = true),
@@ -299,21 +313,15 @@ fun SindhBottomNavBar(
                     ) {
                         Box(
                             modifier = Modifier
-                                .clip(CircleShape)
-                                .background(
-                                    if (selected) {
-                                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.90f)
-                                    } else {
-                                        Color.Transparent
-                                    }
-                                )
-                                .padding(horizontal = 12.dp, vertical = 4.dp),
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(pillColor)
+                                .padding(horizontal = 14.dp, vertical = 5.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = if (selected) item.selectedIcon else item.unselectedIcon,
                                 contentDescription = item.label,
-                                tint = contentColor,
+                                tint = iconTint,
                                 modifier = Modifier.size(21.dp)
                             )
                         }
@@ -321,10 +329,10 @@ fun SindhBottomNavBar(
                         Text(
                             text = item.label,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                fontSize = 10.5.sp
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                                fontSize = 10.sp
                             ),
-                            color = contentColor,
+                            color = labelColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

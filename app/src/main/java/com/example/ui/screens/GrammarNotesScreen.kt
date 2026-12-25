@@ -61,11 +61,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.AppLanguage
+import com.example.data.GrammarChapter
 import com.example.data.GrammarNotesRepository
 import com.example.data.GrammarTable
 import com.example.data.GrammarTopic
 import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldMid
@@ -77,17 +80,24 @@ import com.example.ui.theme.GoldDeep
 @Composable
 fun GrammarNotesScreen(
     language: AppLanguage,
+    chapters: List<GrammarChapter> = GrammarNotesRepository.grammarChapters,
     onBack: () -> Unit
 ) {
-    val chapters = remember { GrammarNotesRepository.grammarChapters }
-    var selectedChapterNumber by remember { mutableIntStateOf(chapters.first().number) }
+    val safeChapters = remember(chapters) {
+        if (chapters.isEmpty()) GrammarNotesRepository.grammarChapters else chapters
+    }
+    var selectedChapterNumber by remember(safeChapters) {
+        mutableIntStateOf(
+            safeChapters.firstOrNull()?.number ?: 1
+        )
+    }
     var searchQuery by remember { mutableStateOf("") }
-    var expandedTopicId by remember(selectedChapterNumber) {
-        mutableStateOf(chapters.firstOrNull { it.number == selectedChapterNumber }?.topics?.firstOrNull()?.id)
+    var expandedTopicId by remember(selectedChapterNumber, safeChapters) {
+        mutableStateOf(safeChapters.firstOrNull { it.number == selectedChapterNumber }?.topics?.firstOrNull()?.id)
     }
 
-    val activeChapter = remember(selectedChapterNumber) {
-        chapters.firstOrNull { it.number == selectedChapterNumber } ?: chapters.first()
+    val activeChapter = remember(selectedChapterNumber, safeChapters) {
+        safeChapters.firstOrNull { it.number == selectedChapterNumber } ?: safeChapters.first()
     }
 
     val visibleTopics = remember(activeChapter, searchQuery) {
@@ -155,23 +165,23 @@ fun GrammarNotesScreen(
                                 Icon(Icons.Filled.Translate, contentDescription = null, tint = GoldBright, modifier = Modifier.size(26.dp))
                             }
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) "سنڌي ۽ انگريزي گريمر نوٽس" else "Sindhi-English Grammar Notes",
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        color = Color.White,
-                                        fontWeight = FontWeight.Bold
-                                    )
+                                EnglishText(
+                                    text = "Sindhi-English Grammar Notes",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.Bold
                                 )
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) {
-                                        "Glitter Gold English Grammar • باب 1 ۽ باب 2 (وڌيڪ باب جلد شامل ٿيندا)"
-                                    } else {
-                                        "Glitter Gold Grammar • Chapters 1 & 2 ready (Expandable for Ch 3+)"
-                                    },
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = GoldBright.copy(alpha = 0.9f)
-                                    ),
-                                    maxLines = 2
+                                SindhiText(
+                                    text = "سنڌي ۽ انگريزي گريمر نوٽس",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                EnglishText(
+                                    text = "${safeChapters.size} Chapters ready • Live synced with cloud admin",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    maxLines = 1
                                 )
                             }
                         }
@@ -187,7 +197,7 @@ fun GrammarNotesScreen(
                         .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    chapters.forEach { chapter ->
+                    safeChapters.forEach { chapter ->
                         val isSelected = chapter.number == selectedChapterNumber
                         FilterChip(
                             selected = isSelected,
@@ -200,15 +210,21 @@ fun GrammarNotesScreen(
                                 )
                             },
                             label = {
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) {
-                                        "باب ${chapter.number}: ${chapter.titleSd}"
-                                    } else {
-                                        "Ch ${chapter.number}: ${chapter.titleEn}"
-                                    },
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    maxLines = 1
-                                )
+                                if (language == AppLanguage.SINDHI) {
+                                    SindhiText(
+                                        text = "باب ${chapter.number}: ${chapter.titleSd}",
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
+                                } else {
+                                    EnglishText(
+                                        text = "Ch ${chapter.number}: ${chapter.titleEn}",
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1
+                                    )
+                                }
                             },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = EmeraldPrimary,
@@ -261,22 +277,38 @@ fun GrammarNotesScreen(
                     border = BorderStroke(0.8.dp, EmeraldPrimary.copy(alpha = 0.25f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            text = if (language == AppLanguage.SINDHI) {
-                                "باب ${activeChapter.number}: ${activeChapter.titleSd} (${activeChapter.titleEn})"
-                            } else {
-                                "Chapter ${activeChapter.number}: ${activeChapter.titleEn} (${activeChapter.titleSd})"
-                            },
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                color = EmeraldPrimary,
-                                fontWeight = FontWeight.Bold
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        EnglishText(
+                            text = "Chapter ${activeChapter.number}: ${activeChapter.titleEn}",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = EmeraldPrimary,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        SindhiText(
+                            text = "باب ${activeChapter.number}: ${activeChapter.titleSd}",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = GoldDeep,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        EnglishText(
+                            text = activeChapter.subtitleEn,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        if (activeChapter.subtitleSd.isNotBlank()) {
+                            SindhiText(
+                                text = activeChapter.subtitleSd,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.fillMaxWidth()
                             )
-                        )
-                        Text(
-                            text = if (language == AppLanguage.SINDHI) activeChapter.subtitleSd else activeChapter.subtitleEn,
-                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        )
+                        }
                     }
                 }
             }
@@ -502,13 +534,20 @@ private fun GrammarTopicCard(
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(16.dp))
-                                        Text(
-                                            text = "Points to Ponder / اہم نڪتا",
-                                            style = MaterialTheme.typography.labelMedium.copy(
+                                        Column {
+                                            EnglishText(
+                                                text = "Points to Ponder",
+                                                style = MaterialTheme.typography.labelMedium,
                                                 color = GoldDeep,
                                                 fontWeight = FontWeight.Bold
                                             )
-                                        )
+                                            SindhiText(
+                                                text = "اهم نڪتا",
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = GoldDeep,
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                        }
                                     }
                                     topic.notes.forEach { note ->
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {

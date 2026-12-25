@@ -1,8 +1,7 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,31 +9,34 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.PhoneAndroid
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -44,21 +46,24 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -66,450 +71,699 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.R
+import androidx.credentials.CredentialManager
 import com.example.data.AppLanguage
-import com.example.ui.AppText
+import com.example.data.launchInteractiveGoogleSignIn
 import com.example.ui.AuthFeedback
-import com.example.ui.components.GoldEmeraldWaveTop
+import com.example.ui.components.AjrakBorderStrip
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhLandmarksSilhouette
+import com.example.ui.components.SindhiText
+import com.example.ui.theme.AjrakRed
+import com.example.ui.theme.CharcoalMuted
+import com.example.ui.theme.CharcoalText
+import com.example.ui.theme.CreamBackground
+import com.example.ui.theme.CreamCard
+import com.example.ui.theme.CreamOutline
+import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldPrimary
+import com.example.ui.theme.GoldAccent
+import com.example.ui.theme.GoldBright
+import com.example.ui.theme.RoyalEmerald
+import com.google.firebase.auth.FirebaseUser
 
 @Composable
 fun AuthScreen(
     language: AppLanguage,
-    feedback: AuthFeedback,
-    onLogin: (identifier: String, password: String) -> Unit,
-    onRegister: (name: String, identifier: String, password: String) -> Unit,
+    feedback: AuthFeedback = AuthFeedback(),
+    onGoogleAuthSuccess: (FirebaseUser) -> Unit = {},
+    onLogin: (String, String) -> Unit = { _, _ -> },
+    onRegister: (String, String, String) -> Unit = { _, _, _ -> },
     onGuestLogin: () -> Unit,
-    onForgotPasswordEmail: (email: String, onDone: (String) -> Unit) -> Unit,
+    onForgotPasswordEmail: (String, (String) -> Unit) -> Unit = { _, _ -> },
     onToggleLanguage: () -> Unit,
-    onClearError: () -> Unit
+    onClearError: () -> Unit = {}
 ) {
-    var isRegisterMode by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val credentialManager = remember(context) { CredentialManager.create(context) }
+
+    var selectedTab by remember { mutableIntStateOf(0) } // 0 = Login, 1 = Sign Up
     var fullName by remember { mutableStateOf("") }
-    var identifier by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var showForgotDialog by remember { mutableStateOf(false) }
+    var rememberMe by remember { mutableStateOf(true) }
+    var isGoogleLoading by remember { mutableStateOf(false) }
+    var localError by remember { mutableStateOf<String?>(null) }
 
-    Box(
+    var showForgotDialog by remember { mutableStateOf(false) }
+    var forgotEmail by remember { mutableStateOf("") }
+    var forgotResult by remember { mutableStateOf<String?>(null) }
+
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surface)
-            .testTag("auth_screen")
+            .background(CreamBackground)
+            .verticalScroll(rememberScrollState())
     ) {
-        // Faint heritage silhouette at bottom matching reference design
-        Image(
-            painter = painterResource(id = R.drawable.ic_sindh_monument),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth,
+        // 1. WARM MOHENJO-DARO HEADER BANNER WITH AJRAK CORNER TRIM
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .alpha(0.14f)
-        )
-
-        // Top wave accent
-        GoldEmeraldWaveTop(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .height(82.dp)
-        )
-
-        // Language switch chip in top corner
-        Surface(
-            onClick = onToggleLanguage,
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .statusBarsPadding()
-                .padding(top = 12.dp, end = 16.dp)
-                .testTag("auth_language_toggle")
+                .height(220.dp)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFF6E7C1),
+                            Color(0xFFE9C98A),
+                            Color(0xFFC9934F)
+                        )
+                    )
+                )
         ) {
-            Text(
-                text = if (language == AppLanguage.SINDHI) "English" else "سنڌي",
-                style = MaterialTheme.typography.labelLarge.copy(
-                    color = MaterialTheme.colorScheme.primary
-                ),
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+            // Subtle sunlit Mohenjo-daro & Indus River silhouette
+            SindhLandmarksSilhouette(
+                modifier = Modifier.fillMaxSize(),
+                silhouetteColor = Color(0xFF7C4D22),
+                bridgeHighlightColor = Color(0xFFFFF4C7),
+                riverTopColor = Color(0xFF0F6B50),
+                riverBottomColor = EmeraldDark,
+                horizonGlowColor = Color(0xFFFFF8DC),
+                horizonGlowAlpha = 0.55f,
+                goldRimAlpha = 0.85f
             )
+
+            // Diagonal Ajrak Red top-right ribbon corner accent
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val corner = Path().apply {
+                    moveTo(size.width * 0.72f, 0f)
+                    lineTo(size.width, 0f)
+                    lineTo(size.width, size.height * 0.48f)
+                    close()
+                }
+                drawPath(corner, color = AjrakRed.copy(alpha = 0.90f))
+                drawLine(
+                    color = GoldBright,
+                    start = Offset(size.width * 0.72f, 0f),
+                    end = Offset(size.width, size.height * 0.48f),
+                    strokeWidth = 2.5.dp.toPx()
+                )
+                drawLine(
+                    color = Color.White.copy(alpha = 0.45f),
+                    start = Offset(size.width * 0.79f, 0f),
+                    end = Offset(size.width, size.height * 0.36f),
+                    strokeWidth = 1.2.dp.toPx(),
+                    // subtle woven stripe
+                )
+            }
+
+            // Safe top bar: Brand pill & language switcher
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .safeDrawingPadding()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(100),
+                    color = EmeraldDark.copy(alpha = 0.82f),
+                    border = BorderStroke(1.dp, GoldBright.copy(alpha = 0.7f))
+                ) {
+                    EnglishText(
+                        text = "SMART SINDH",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = GoldBright,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(100),
+                    color = CreamCard.copy(alpha = 0.94f),
+                    border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.25f)),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(100))
+                        .clickable { onToggleLanguage() }
+                        .testTag("auth_language_toggle")
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Language,
+                            contentDescription = "Switch Language",
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                        EnglishText(
+                            text = if (language == AppLanguage.SINDHI) "EN / سنڌي" else "سنڌي / EN",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = EmeraldDark,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
+            // Banner Title floating near bottom-left of Mohenjo-daro artwork
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 20.dp, bottom = 36.dp)
+            ) {
+                EnglishText(
+                    text = "Smart Sindh",
+                    style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp),
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                SindhiText(
+                    text = "سمارٽ سنڌ — ڀليڪار",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = GoldBright,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
 
-        Column(
+        // 2. MODERN CREAM CARD OVERLAPPING BANNER
+        Surface(
             modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .windowInsetsPadding(WindowInsets.navigationBars)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxWidth()
+                .offset(y = (-24).dp)
+                .padding(horizontal = 18.dp),
+            shape = RoundedCornerShape(28.dp),
+            color = CreamCard,
+            border = BorderStroke(1.dp, CreamOutline),
+            shadowElevation = 10.dp
         ) {
-            Spacer(modifier = Modifier.height(64.dp))
-
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .widthIn(max = 460.dp),
+                    .padding(horizontal = 20.dp, vertical = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_sindh_brand_logo),
-                    contentDescription = "Sindh Test Tayari logo",
-                    modifier = Modifier.size(width = 112.dp, height = 90.dp)
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = AppText.appName(language),
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    ),
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = AppText.authTagline(language),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    ),
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(22.dp))
-
-                // Segmented Login / Register Pill matching screenshot
+                // Login / Sign Up Pill Toggle
                 Surface(
-                    shape = RoundedCornerShape(28.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(100),
+                    color = Color(0xFFEDE6D6),
+                    border = BorderStroke(1.dp, CreamOutline)
                 ) {
                     Row(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillMaxWidth()
                             .padding(4.dp)
                     ) {
-                        val registerSelected = isRegisterMode
-                        val loginSelected = !isRegisterMode
-
-                        Box(
+                        AuthPillSwitch(
+                            label = "Login",
+                            selected = selectedTab == 0,
                             modifier = Modifier
                                 .weight(1f)
-                                .fillMaxSize()
-                                .clip(RoundedCornerShape(24.dp))
-                                .background(
-                                    if (registerSelected) EmeraldPrimary else Color.Transparent
-                                )
-                                .clickable {
-                                    isRegisterMode = true
-                                    onClearError()
-                                }
-                                .testTag("tab_register"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = AppText.register(language),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (registerSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        Box(
+                                .testTag("auth_tab_login"),
+                            onClick = {
+                                selectedTab = 0
+                                localError = null
+                                onClearError()
+                            }
+                        )
+                        AuthPillSwitch(
+                            label = "Sign Up",
+                            selected = selectedTab == 1,
                             modifier = Modifier
                                 .weight(1f)
-                                .fillMaxSize()
-                                .clip(RoundedCornerShape(24.dp))
-                                .background(
-                                    if (loginSelected) EmeraldPrimary else Color.Transparent
-                                )
-                                .clickable {
-                                    isRegisterMode = false
-                                    onClearError()
-                                }
-                                .testTag("tab_login"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = AppText.login(language),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (loginSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                                .testTag("auth_tab_signup"),
+                            onClick = {
+                                selectedTab = 1
+                                localError = null
+                                onClearError()
+                            }
+                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))
 
-                val fieldColors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
-                )
-
-                AnimatedVisibility(visible = isRegisterMode) {
-                    Column {
-                        OutlinedTextField(
-                            value = fullName,
-                            onValueChange = {
-                                fullName = it
-                                onClearError()
-                            },
-                            placeholder = { Text(AppText.fullNameHint(language)) },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Filled.Person,
-                                    contentDescription = "Name",
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                            },
-                            singleLine = true,
-                            shape = RoundedCornerShape(16.dp),
-                            colors = fieldColors,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("name_input")
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
-                    }
+                // Optional Name Field (Sign Up)
+                if (selectedTab == 1) {
+                    OutlinedTextField(
+                        value = fullName,
+                        onValueChange = { fullName = it; localError = null },
+                        label = { EnglishText("Full Name", color = CharcoalMuted) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Person,
+                                contentDescription = null,
+                                tint = EmeraldPrimary
+                            )
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = authTextFieldColors(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("auth_name_input")
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
                 }
 
+                // Email Address Field
                 OutlinedTextField(
-                    value = identifier,
-                    onValueChange = {
-                        identifier = it
-                        onClearError()
-                    },
-                    placeholder = { Text(AppText.phoneOrEmailHint(language)) },
+                    value = email,
+                    onValueChange = { email = it; localError = null },
+                    label = { EnglishText("Email Address", color = CharcoalMuted) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Filled.PhoneAndroid,
-                            contentDescription = "Phone or Email",
-                            tint = MaterialTheme.colorScheme.primary
+                            imageVector = Icons.Rounded.Email,
+                            contentDescription = null,
+                            tint = EmeraldPrimary
                         )
                     },
-                    singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    singleLine = true,
                     shape = RoundedCornerShape(16.dp),
-                    colors = fieldColors,
+                    colors = authTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("identifier_input")
+                        .testTag("auth_email_input")
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                // Password Field with visibility toggle
                 OutlinedTextField(
                     value = password,
-                    onValueChange = {
-                        password = it
-                        onClearError()
-                    },
-                    placeholder = { Text(AppText.passwordHint(language)) },
+                    onValueChange = { password = it; localError = null },
+                    label = { EnglishText("Password", color = CharcoalMuted) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Filled.Lock,
-                            contentDescription = "Password",
-                            tint = MaterialTheme.colorScheme.primary
+                            imageVector = Icons.Rounded.Lock,
+                            contentDescription = null,
+                            tint = EmeraldPrimary
                         )
                     },
                     trailingIcon = {
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                        IconButton(
+                            onClick = { passwordVisible = !passwordVisible },
+                            modifier = Modifier.testTag("auth_password_toggle")
+                        ) {
                             Icon(
-                                imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
-                                contentDescription = "Toggle password visibility",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                imageVector = if (passwordVisible) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+                                contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                                tint = CharcoalMuted
                             )
                         }
                     },
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    singleLine = true,
                     shape = RoundedCornerShape(16.dp),
-                    colors = fieldColors,
+                    colors = authTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .testTag("password_input")
+                        .testTag("auth_password_input")
                 )
 
-                AnimatedVisibility(visible = feedback.errorMessage != null) {
-                    Text(
-                        text = feedback.errorMessage.orEmpty(),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        textAlign = TextAlign.Center
-                    )
-                }
+                Spacer(modifier = Modifier.height(6.dp))
 
-                Spacer(modifier = Modifier.height(18.dp))
-
-                Button(
-                    onClick = {
-                        if (isRegisterMode) {
-                            onRegister(fullName, identifier, password)
-                        } else {
-                            onLogin(identifier, password)
-                        }
-                    },
-                    enabled = !feedback.isLoading,
-                    shape = RoundedCornerShape(28.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = EmeraldPrimary,
-                        contentColor = Color.White
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(54.dp)
-                        .testTag("auth_submit_button")
+                // Remember Me & Forgot Password Row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    if (feedback.isLoading) {
-                        CircularProgressIndicator(
-                            color = Color.White,
-                            strokeWidth = 2.5.dp,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    } else {
-                        Text(
-                            text = if (isRegisterMode) AppText.registerButton(language) else AppText.loginButton(language),
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { rememberMe = !rememberMe }
+                            .padding(end = 6.dp)
+                    ) {
+                        Checkbox(
+                            checked = rememberMe,
+                            onCheckedChange = { rememberMe = it },
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = EmeraldPrimary,
+                                checkmarkColor = Color.White,
+                                uncheckedColor = CharcoalMuted
                             )
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
+                        EnglishText(
+                            text = "Remember Me",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = CharcoalText,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    if (selectedTab == 0) {
+                        TextButton(
+                            onClick = {
+                                forgotEmail = email
+                                forgotResult = null
+                                showForgotDialog = true
+                            },
+                            modifier = Modifier.height(48.dp)
+                        ) {
+                            EnglishText(
+                                text = "Forgot Password?",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = EmeraldPrimary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+
+                // Inline Validation / Feedback Error
+                val errorText = localError ?: feedback.errorMessage
+                if (!errorText.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = AjrakRed.copy(alpha = 0.10f),
+                        border = BorderStroke(1.dp, AjrakRed.copy(alpha = 0.4f))
+                    ) {
+                        EnglishText(
+                            text = errorText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = AjrakRed,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(10.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
+                // Primary Emerald Submit Button: Login -> / Sign Up ->
+                Button(
+                    onClick = {
+                        val trimmedEmail = email.trim()
+                        val trimmedPass = password.trim()
+                        if (selectedTab == 0) {
+                            if (trimmedEmail.isBlank() || trimmedPass.isBlank()) {
+                                localError = "Please enter your email and password."
+                            } else {
+                                localError = null
+                                onLogin(trimmedEmail, trimmedPass)
+                            }
+                        } else {
+                            if (fullName.trim().length < 2) {
+                                localError = "Please enter your full name."
+                            } else if (trimmedEmail.isBlank() || trimmedPass.length < 4) {
+                                localError = "Enter a valid email and a password (4+ characters)."
+                            } else {
+                                localError = null
+                                onRegister(fullName.trim(), trimmedEmail, trimmedPass)
+                            }
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .testTag("auth_submit_button"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = EmeraldPrimary,
+                        contentColor = Color.White
+                    )
+                ) {
+                    EnglishText(
+                        text = if (selectedTab == 0) "Login" else "Sign Up",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Color.White,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        contentDescription = null,
+                        tint = GoldBright,
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // — OR — Divider
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outline)
-                    Text(
-                        text = AppText.orText(language),
-                        style = MaterialTheme.typography.labelLarge.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
+                    HorizontalDivider(modifier = Modifier.weight(1f), color = CreamOutline)
+                    EnglishText(
+                        text = "OR",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = CharcoalMuted,
+                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 12.dp)
                     )
-                    HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.outline)
+                    HorizontalDivider(modifier = Modifier.weight(1f), color = CreamOutline)
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
-                // Real working Guest Login button (cleanly avoids non-functional OAuth dead-ends)
-                OutlinedButton(
-                    onClick = onGuestLogin,
-                    enabled = !feedback.isLoading,
-                    shape = RoundedCornerShape(26.dp),
-                    border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    ),
+                // Google Sign-In (Credential Manager -> Firebase Auth)
+                Button(
+                    onClick = {
+                        localError = null
+                        isGoogleLoading = true
+                        launchInteractiveGoogleSignIn(
+                            context = context,
+                            credentialManager = credentialManager,
+                            scope = scope,
+                            onAuthSuccess = { user ->
+                                isGoogleLoading = false
+                                onGoogleAuthSuccess(user)
+                            },
+                            onAuthError = { msg ->
+                                isGoogleLoading = false
+                                localError = msg
+                            },
+                            onAuthCancelled = {
+                                isGoogleLoading = false
+                            }
+                        )
+                    },
+                    enabled = !isGoogleLoading,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp)
-                        .testTag("guest_login_button")
+                        .height(50.dp)
+                        .testTag("google_sign_in_button"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = GoldAccent.copy(alpha = 0.22f),
+                        contentColor = EmeraldDark
+                    ),
+                    border = BorderStroke(1.2.dp, GoldAccent)
+                ) {
+                    if (isGoogleLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = EmeraldPrimary,
+                            strokeWidth = 2.4.dp
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .clip(CircleShape)
+                                .background(EmeraldPrimary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            EnglishText(
+                                text = "G",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        EnglishText(
+                            text = "Continue with Google",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = EmeraldDark,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Continue as Guest Outlined Pill
+                OutlinedButton(
+                    onClick = onGuestLogin,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("continue_as_guest_button"),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.2.dp, CreamOutline),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = Color.White.copy(alpha = 0.7f),
+                        contentColor = CharcoalText
+                    )
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Person,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
+                        imageVector = Icons.Rounded.AccountCircle,
+                        contentDescription = "Guest Mode",
+                        tint = EmeraldPrimary,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Text(
-                        text = AppText.guestButton(language),
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    EnglishText(
+                        text = "Continue as Guest",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = CharcoalText,
+                        fontWeight = FontWeight.Bold
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                TextButton(
-                    onClick = { showForgotDialog = true },
-                    modifier = Modifier.testTag("forgot_password_button")
-                ) {
-                    Text(
-                        text = AppText.forgotPassword(language),
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontWeight = FontWeight.Medium
-                        )
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(48.dp))
+                SindhiText(
+                    text = "گوگل لاگ ان سان لائيو اپڊيٽ ۽ ايڊمن پينل کُلي ويندو",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = CharcoalMuted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
+
+        // 3. Footer Greeting + Ajrak Emerald-Gold Trim
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 14.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            EnglishText(
+                text = "Welcome to Smart Sindh",
+                style = MaterialTheme.typography.labelMedium,
+                color = CharcoalMuted,
+                fontWeight = FontWeight.SemiBold
+            )
+            Spacer(modifier = Modifier.width(5.dp))
+            Icon(
+                imageVector = Icons.Rounded.Favorite,
+                contentDescription = null,
+                tint = AjrakRed,
+                modifier = Modifier.size(15.dp)
+            )
+        }
+
+        AjrakBorderStrip(
+            height = 10.dp,
+            primaryColor = EmeraldPrimary,
+            accentColor = GoldBright,
+            backgroundColor = EmeraldDark
+        )
     }
 
     if (showForgotDialog) {
-        var resetEmail by remember { mutableStateOf(identifier) }
-        var resetResult by remember { mutableStateOf<String?>(null) }
-
         AlertDialog(
             onDismissRequest = { showForgotDialog = false },
-            title = { Text(AppText.forgotPassword(language)) },
+            containerColor = CreamCard,
+            title = {
+                EnglishText(
+                    text = "Reset Password",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = EmeraldDark,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        if (language == AppLanguage.SINDHI) {
-                            "پاسورڊ ري سيٽ لنڪ حاصل ڪرڻ لاءِ پنهنجي اي ميل داخل ڪريو:"
-                        } else {
-                            "Enter your registered email to receive a password reset link:"
-                        }
+                    EnglishText(
+                        text = "Enter your registered email address to receive reset guidance.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = CharcoalMuted
                     )
                     OutlinedTextField(
-                        value = resetEmail,
-                        onValueChange = { resetEmail = it },
-                        placeholder = { Text("student@email.com") },
+                        value = forgotEmail,
+                        onValueChange = { forgotEmail = it },
+                        label = { EnglishText("Email Address") },
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = authTextFieldColors(),
                         modifier = Modifier.fillMaxWidth()
                     )
-                    if (resetResult != null) {
-                        Text(
-                            text = resetResult.orEmpty(),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                    if (!forgotResult.isNullOrBlank()) {
+                        EnglishText(
+                            text = forgotResult.orEmpty(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = EmeraldPrimary,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
             },
             confirmButton = {
-                TextButton(
+                Button(
                     onClick = {
-                        onForgotPasswordEmail(resetEmail) { msg -> resetResult = msg }
-                    }
+                        onForgotPasswordEmail(forgotEmail.trim()) { msg ->
+                            forgotResult = msg
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text(if (language == AppLanguage.SINDHI) "موڪليو" else "Send Link")
+                    EnglishText("Send", color = Color.White, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showForgotDialog = false }) {
-                    Text(if (language == AppLanguage.SINDHI) "بند ڪريو" else "Close")
+                    EnglishText("Close", color = CharcoalMuted)
                 }
             }
         )
     }
 }
+
+@Composable
+private fun AuthPillSwitch(
+    label: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(100))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(100),
+        color = if (selected) RoyalEmerald else Color.Transparent,
+        shadowElevation = if (selected) 2.dp else 0.dp
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            EnglishText(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (selected) Color.White else CharcoalText,
+                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold
+            )
+        }
+    }
+}
+
+@Composable
+private fun authTextFieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = EmeraldPrimary,
+    unfocusedBorderColor = CreamOutline,
+    focusedContainerColor = Color.White,
+    unfocusedContainerColor = Color.White.copy(alpha = 0.85f),
+    focusedTextColor = CharcoalText,
+    unfocusedTextColor = CharcoalText,
+    cursorColor = EmeraldPrimary
+)

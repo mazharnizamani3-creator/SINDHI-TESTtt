@@ -1,329 +1,398 @@
 package com.example.ui.screens
 
-import android.graphics.ImageDecoder
-import android.graphics.drawable.AnimatedImageDrawable
-import android.os.Build
-import android.webkit.WebView
-import android.widget.ImageView
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
+import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.AppLanguage
-import com.example.ui.AppText
-import com.example.ui.components.AjrakGoldDivider
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
+import com.example.ui.theme.AjrakRed
+import com.example.ui.theme.AjrakRedDark
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
+import com.example.ui.theme.RoyalEmerald
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @Composable
 fun SplashScreen(
     language: AppLanguage,
     onTimeout: () -> Unit
 ) {
-    val context = LocalContext.current
-    val bgResId = remember(context) {
-        context.resources.getIdentifier("welcome_bg", "drawable", context.packageName)
-    }
-    val gifResId = remember(context) {
-        context.resources.getIdentifier("bhalekar", "drawable", context.packageName)
-    }
+    var started by remember { mutableStateOf(false) }
 
-    val screenAlpha = remember { Animatable(1f) }
-    val emblemScale = remember { Animatable(0.78f) }
-    val welcomeAlpha = remember { Animatable(0f) }
-    val metaAlpha = remember { Animatable(0f) }
-
-    val infinite = rememberInfiniteTransition(label = "splash_ring")
-    val spinAngle by infinite.animateFloat(
+    val infiniteTransition = rememberInfiniteTransition(label = "smart_sindh_splash")
+    val bowTilt by infiniteTransition.animateFloat(
+        initialValue = -1.6f,
+        targetValue = 2.4f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1650, easing = EaseInOutSine),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "bow_tilt"
+    )
+    val haloScale by infiniteTransition.animateFloat(
+        initialValue = 0.96f,
+        targetValue = 1.07f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = EaseInOutSine),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "halo_scale"
+    )
+    val floatOffset by infiniteTransition.animateFloat(
+        initialValue = -4f,
+        targetValue = 5f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1950, easing = EaseInOutSine),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "float_offset"
+    )
+    val ringRotation by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1400, easing = LinearEasing),
+            animation = tween(1150, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
-        label = "spin"
+        label = "gold_ring"
     )
-    val glowPulse by infinite.animateFloat(
-        initialValue = 0.22f,
-        targetValue = 0.36f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1800, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "glow"
+
+    val brandAlpha by animateFloatAsState(
+        targetValue = if (started) 1f else 0f,
+        animationSpec = tween(durationMillis = 850, easing = FastOutSlowInEasing),
+        label = "brand_alpha"
+    )
+    val illustrationScale by animateFloatAsState(
+        targetValue = if (started) 1f else 0.88f,
+        animationSpec = tween(durationMillis = 800, easing = FastOutSlowInEasing),
+        label = "illustration_scale"
     )
 
     LaunchedEffect(Unit) {
-        launch {
-            emblemScale.animateTo(
-                targetValue = 1f,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessLow
-                )
-            )
-        }
-        launch {
-            delay(180)
-            welcomeAlpha.animateTo(1f, animationSpec = tween(520, easing = FastOutSlowInEasing))
-        }
-        launch {
-            delay(460)
-            metaAlpha.animateTo(1f, animationSpec = tween(540, easing = FastOutSlowInEasing))
-        }
-        delay(2800)
-        screenAlpha.animateTo(0f, animationSpec = tween(380, easing = FastOutSlowInEasing))
+        started = true
+        delay(2500L)
         onTimeout()
     }
+
+    val previewPainter = if (LocalInspectionMode.current) {
+        painterResource(R.drawable.img_sindhi_welcome_1798216167651)
+    } else null
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(EmeraldPrimary)
-            .alpha(screenAlpha.value)
-            .testTag("splash_screen")
-    ) {
-        // 1. Sukkur Bridge Sunset Background (res/drawable/welcome_bg.png)
-        if (bgResId != 0) {
-            Image(
-                painter = painterResource(id = bgResId),
-                contentDescription = "Sukkur Bridge Sunset",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            // Soft dark emerald gradient overlay so text & GIF pop cleanly
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(
-                                EmeraldDark.copy(alpha = 0.55f),
-                                EmeraldDark.copy(alpha = 0.35f),
-                                EmeraldDark.copy(alpha = 0.78f)
-                            )
-                        )
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        EmeraldDark,
+                        EmeraldPrimary,
+                        RoyalEmerald,
+                        EmeraldDark
                     )
+                )
+            )
+    ) {
+        // Ajrak corner geometric motifs & warm gold radial halo
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val haloCenter = Offset(size.width / 2f, size.height * 0.37f)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        GoldAccent.copy(alpha = 0.24f),
+                        GoldAccent.copy(alpha = 0.06f),
+                        Color.Transparent
+                    ),
+                    center = haloCenter,
+                    radius = size.minDimension * 0.60f * haloScale
+                ),
+                radius = size.minDimension * 0.60f * haloScale,
+                center = haloCenter
+            )
+            drawCircle(
+                color = GoldBright.copy(alpha = 0.22f),
+                radius = size.minDimension * 0.36f * haloScale,
+                center = haloCenter,
+                style = Stroke(width = 1.6.dp.toPx())
+            )
+            drawCircle(
+                color = AjrakRed.copy(alpha = 0.28f),
+                radius = size.minDimension * 0.40f,
+                center = haloCenter,
+                style = Stroke(width = 1.2.dp.toPx())
+            )
+
+            // Top-left Ajrak diagonal corner motif
+            drawAjrakCornerMotif(
+                originX = 0f,
+                originY = 0f,
+                dirX = 1f,
+                dirY = 1f,
+                sizePx = size.minDimension * 0.30f
+            )
+            // Top-right subtle gold accent corner
+            drawAjrakCornerMotif(
+                originX = size.width,
+                originY = 0f,
+                dirX = -1f,
+                dirY = 1f,
+                sizePx = size.minDimension * 0.22f,
+                accentOnly = true
+            )
+            // Bottom-left Ajrak corner motif
+            drawAjrakCornerMotif(
+                originX = 0f,
+                originY = size.height,
+                dirX = 1f,
+                dirY = -1f,
+                sizePx = size.minDimension * 0.34f
+            )
+            // Bottom-right Ajrak corner motif
+            drawAjrakCornerMotif(
+                originX = size.width,
+                originY = size.height,
+                dirX = -1f,
+                dirY = -1f,
+                sizePx = size.minDimension * 0.34f
             )
         }
 
-        // 2. Centered Bhalekar GIF (res/drawable/bhalekar.gif) + Title
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .padding(horizontal = 24.dp),
+                .safeDrawingPadding()
+                .padding(horizontal = 24.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Box(
-                modifier = Modifier
-                    .size(216.dp)
-                    .scale(emblemScale.value),
-                contentAlignment = Alignment.Center
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Animated Sindhi welcome graphic + Flagship branding
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
             ) {
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(GoldBright.copy(alpha = glowPulse), Color.Transparent),
-                            center = Offset(size.width / 2f, size.height / 2f),
-                            radius = size.width * 0.52f
+                Box(
+                    modifier = Modifier
+                        .size(278.dp)
+                        .scale(illustrationScale)
+                        .graphicsLayer {
+                            translationY = floatOffset
+                            rotationZ = bowTilt
+                            transformOrigin = TransformOrigin(0.5f, 0.92f)
+                        }
+                        .clip(CircleShape)
+                        .background(
+                            Brush.radialGradient(
+                                listOf(GoldBright.copy(alpha = 0.28f), EmeraldPrimary.copy(alpha = 0.85f))
+                            )
                         )
-                    )
-                    drawCircle(
-                        color = GoldAccent.copy(alpha = 0.55f),
-                        radius = size.minDimension * 0.48f,
-                        style = Stroke(width = 2.dp.toPx())
-                    )
-                }
-
-                if (gifResId != 0) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        AndroidView(
-                            factory = { ctx ->
-                                ImageView(ctx).apply {
-                                    scaleType = ImageView.ScaleType.CENTER_CROP
-                                    val source = ImageDecoder.createSource(ctx.resources, gifResId)
-                                    val drawable = ImageDecoder.decodeDrawable(source)
-                                    setImageDrawable(drawable)
-                                    if (drawable is AnimatedImageDrawable) {
-                                        drawable.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
-                                        drawable.start()
-                                    }
-                                }
-                            },
-                            modifier = Modifier
-                                .size(188.dp)
-                                .clip(RoundedCornerShape(24.dp))
-                                .testTag("splash_bhalekar_gif")
+                        .border(
+                            width = 3.dp,
+                            brush = Brush.linearGradient(listOf(GoldBright, AjrakRed, GoldAccent)),
+                            shape = CircleShape
                         )
-                    } else {
-                        AndroidView(
-                            factory = { ctx ->
-                                WebView(ctx).apply {
-                                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
-                                    loadDataWithBaseURL(
-                                        null,
-                                        "<html><body style='margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;height:100vh;'><img src='android.resource://${ctx.packageName}/drawable/bhalekar' style='width:100%;height:100%;object-fit:cover;'/></body></html>",
-                                        "text/html",
-                                        "UTF-8",
-                                        null
-                                    )
-                                }
-                            },
-                            modifier = Modifier
-                                .size(188.dp)
-                                .clip(RoundedCornerShape(24.dp))
-                                .testTag("splash_bhalekar_gif")
-                        )
-                    }
-                } else {
-                    Box(
+                        .padding(6.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    AsyncImage(
+                        model = R.drawable.img_sindhi_welcome_1798216167651,
+                        contentDescription = "Smart Sindh welcoming illustration wearing Ajrak and Sindhi Topi",
+                        placeholder = previewPainter,
+                        error = previewPainter,
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(164.dp)
+                            .fillMaxSize()
                             .clip(CircleShape)
-                            .background(EmeraldDark.copy(alpha = 0.55f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.ic_sindh_brand_logo),
-                            contentDescription = "Sindh Test Preparation logo",
-                            modifier = Modifier.size(width = 132.dp, height = 108.dp)
-                        )
-                    }
+                    )
                 }
-            }
 
-            Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(28.dp))
 
-            Text(
-                text = "ڀليڪار",
-                style = MaterialTheme.typography.displaySmall.copy(
+                // Strictly separated English LTR & Sindhi RTL branding
+                EnglishText(
+                    text = "Smart Sindh",
+                    style = MaterialTheme.typography.displaySmall.copy(
+                        fontSize = 38.sp,
+                        letterSpacing = 0.8.sp
+                    ),
+                    color = Color.White,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.alpha(brandAlpha)
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                SindhiText(
+                    text = "سمارٽ سنڌ",
+                    style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp),
                     color = GoldBright,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 40.sp,
-                    lineHeight = 50.sp
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .alpha(welcomeAlpha.value)
-                    .testTag("splash_welcome_text")
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            AjrakGoldDivider(
-                color = GoldBright,
-                accentColor = GoldAccent,
-                height = 16.dp,
-                modifier = Modifier
-                    .widthIn(max = 220.dp)
-                    .alpha(metaAlpha.value)
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "سنڌ ٽيسٽ تياري",
-                style = MaterialTheme.typography.titleLarge.copy(
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(metaAlpha.value)
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = AppText.tagline(language),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = Color.White.copy(alpha = 0.90f),
-                    letterSpacing = 0.8.sp
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(metaAlpha.value)
-            )
-        }
-
-        // Bottom subtle golden spinner
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(bottom = 26.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Canvas(modifier = Modifier.size(28.dp)) {
-                drawArc(
-                    color = Color.White.copy(alpha = 0.25f),
-                    startAngle = 0f,
-                    sweepAngle = 360f,
-                    useCenter = false,
-                    style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.alpha(brandAlpha)
                 )
-                drawArc(
-                    color = GoldBright,
-                    startAngle = spinAngle,
-                    sweepAngle = 190f,
-                    useCenter = false,
-                    style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                EnglishText(
+                    text = "Knowledge  •  Opportunity  •  Community",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = Color(0xFFD6EDE4),
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.alpha(brandAlpha)
+                )
+            }
+
+            // Gold circular loading ring + subtle Sindhi welcome line
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(brandAlpha),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Box(
+                    modifier = Modifier.size(52.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val stroke = 4.dp.toPx()
+                        drawArc(
+                            color = GoldAccent.copy(alpha = 0.22f),
+                            startAngle = 0f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            topLeft = Offset(stroke / 2f, stroke / 2f),
+                            size = Size(size.width - stroke, size.height - stroke),
+                            style = Stroke(width = stroke, cap = StrokeCap.Round)
+                        )
+                        drawArc(
+                            brush = Brush.sweepGradient(
+                                colors = listOf(Color.Transparent, GoldAccent, GoldBright, Color.White)
+                            ),
+                            startAngle = ringRotation,
+                            sweepAngle = 240f,
+                            useCenter = false,
+                            topLeft = Offset(stroke / 2f, stroke / 2f),
+                            size = Size(size.width - stroke, size.height - stroke),
+                            style = Stroke(width = stroke, cap = StrokeCap.Round)
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                SindhiText(
+                    text = if (language == AppLanguage.SINDHI) {
+                        "سنڌ جي تعليم، روزگار ۽ زراعت جو جديد مرڪز"
+                    } else {
+                        "ڀليڪار — سمارٽ سنڌ"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = GoldBright.copy(alpha = 0.90f),
+                    textAlign = TextAlign.Center
                 )
             }
         }
+    }
+}
+
+private fun DrawScope.drawAjrakCornerMotif(
+    originX: Float,
+    originY: Float,
+    dirX: Float,
+    dirY: Float,
+    sizePx: Float,
+    accentOnly: Boolean = false
+) {
+    val outer = Path().apply {
+        moveTo(originX, originY)
+        lineTo(originX + dirX * sizePx, originY)
+        lineTo(originX, originY + dirY * sizePx)
+        close()
+    }
+    if (!accentOnly) {
+        drawPath(outer, color = AjrakRedDark.copy(alpha = 0.42f))
+    }
+
+    val bands = listOf(0.86f, 0.66f, 0.44f)
+    bands.forEachIndexed { idx, frac ->
+        val p1 = Offset(originX + dirX * (sizePx * frac), originY)
+        val p2 = Offset(originX, originY + dirY * (sizePx * frac))
+        drawLine(
+            color = if (idx == 0) GoldBright.copy(alpha = 0.45f) else AjrakRed.copy(alpha = 0.55f),
+            start = p1,
+            end = p2,
+            strokeWidth = if (idx == 0) 2.2.dp.toPx() else 1.4.dp.toPx()
+        )
+    }
+
+    // Small diamond row along the inner edge
+    val dots = 5
+    for (i in 1 until dots) {
+        val t = i.toFloat() / dots
+        val cx = originX + dirX * (sizePx * 0.74f * t)
+        val cy = originY + dirY * (sizePx * 0.74f * (1f - t))
+        val r = 4.5.dp.toPx()
+        val diamond = Path().apply {
+            moveTo(cx, cy - r)
+            lineTo(cx + r, cy)
+            lineTo(cx, cy + r)
+            lineTo(cx - r, cy)
+            close()
+        }
+        drawPath(diamond, color = GoldBright.copy(alpha = if (accentOnly) 0.30f else 0.62f))
     }
 }

@@ -23,6 +23,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Sindh Test Tayari"
+rootProject.name = "Smart Sindh"
 
 include(":app")
