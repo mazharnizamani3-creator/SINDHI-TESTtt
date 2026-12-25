@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -19,27 +20,31 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.AcUnit
 import androidx.compose.material.icons.filled.Agriculture
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Eco
-import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.Science
-import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Medication
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Thermostat
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,113 +55,169 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.AppLanguage
-import com.example.data.FeatureAccessLevel
 import com.example.data.PricingFeatureItem
 import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.EmeraldHeaderBar
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
+import com.example.ui.theme.EmeraldMid
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
 
-private data class AgriTopic(
+private data class SindhiCropGuide(
     val id: String,
-    val category: String,
-    val titleSd: String,
-    val titleEn: String,
-    val bodySd: String,
-    val bodyEn: String,
-    val icon: ImageVector
+    val nameSd: String,
+    val seasonSd: String,
+    val sowingSd: String,
+    val varietiesSd: String,
+    val tempOptimalSd: String,
+    val criticalThresholdSd: String,
+    val weatherImpactSd: String,
+    val preventionSd: List<String>,
+    val diseasesSd: List<String>,
+    val treatmentSd: List<String>,
+    val accent: Color
 )
 
-private val sindhAgriTopics = listOf(
-    AgriTopic(
-        id = "agri-crops-wheat",
-        category = "CROPS",
-        titleSd = "ڪڻڪ (Wheat) — ربيع جو بنيادي فصل",
-        titleEn = "Wheat (Sindh Rabi Staple Crop)",
-        bodySd = "پوکائي جو بهترين وقت: نومبر جو پهريون ۽ ٻيو هفتو. سنڌ جي مشهور قسمن ۾ ٽنڊوڄام-83، عروج ۽ اسد شامل آهن. زمين جي تياري وقت ٻه ڀيرا هَل هلايو ۽ ليزر ليولنگ ڪريو ته جيئن پاڻي برابر پهچي.",
-        bodyEn = "Best sowing window in Sindh: early to mid-November. Popular recommended varieties include TD-1, TJ-83, and Benazir. Use laser land leveling for uniform irrigation and stronger tillering.",
-        icon = Icons.Filled.Eco
+private val sindhiCrops = listOf(
+    SindhiCropGuide(
+        id = "bhindi",
+        nameSd = "ڀينڊي",
+        seasonSd = "بهار ۽ خريف جو ڀاڄي فصل",
+        sowingSd = "بهار لاءِ فيبروري–مارچ ۽ خريف لاءِ جون–جولاءِ بهترين وقت آهي. ٻج کي قطارن ۾ 45 سينٽي ميٽر فاصلي تي پوکيو.",
+        varietiesSd = "سبز پري، اَرڪا اناميڪا ۽ مقامي سٺي پيداوار وارا ٻج.",
+        tempOptimalSd = "بهترين گرمي پد: 24°C کان 34°C",
+        criticalThresholdSd = "خطري جي حد: 10°C کان هيٺ (سخت ٿڌ ۾ ٻج نه اُڀري ۽ پن پيلا ٿين) يا 40°C کان مٿي.",
+        weatherImpactSd = "سردي ۽ پالي ۾ ڀينڊي جي واڌ رڪجي ويندي آهي، پن سُڪي ڳاڙها/پيلا ٿيندا آهن ۽ ڦَل گهٽجي ويندو آهي.",
+        preventionSd = listOf(
+            "شام جو هلڪي آبپاشي ڪريو ته جيئن زمين جي گرمي برقرار رهي.",
+            "ٿڌي راتين ۾ فصل جي اُتر طرف کان پُراڻي گھاهه يا سُڪن پنن سان هلڪو دونهون ڪريو.",
+            "نرسري يا چھوٽن ٻوٽن کي رات جو پلاسٽڪ ٽنل يا گھاهه جي ملچنگ سان ڍڪيو."
+        ),
+        diseasesSd = listOf(
+            "پيلي رڳن وارو وائرس (اڇي مک ذريعي ڦهلجي ٿو).",
+            "پائوڊري ملڊيو (پنن تي اڇي ڦڦوندي جو تهه).",
+            "گلابي/سائي سُنڊي ۽ تيليو."
+        ),
+        treatmentSd = listOf(
+            "وائرس روڪڻ لاءِ اڇي مک تي ضابطو رکو (ايما ميڪٽن يا ايسيٽاميپرڊ گروپ، ماهر جي مشوري سان).",
+            "اڇي ڦڦوندي لاءِ سلفر بيسڊ يا فنگي سائيڊ اسپري شام جي وقت ڪريو.",
+            "دوا صرف محفوظ دستانن سان استعمال ڪريو ۽ فصل چونڊڻ کان اڳ وقفو ضرور ڏيو."
+        ),
+        accent = Color(0xFF059669)
     ),
-    AgriTopic(
-        id = "agri-crops-rice-cotton",
-        category = "CROPS",
-        titleSd = "ساريون (Rice) ۽ ڪپهه (Cotton) — خريف جا فصل",
-        titleEn = "Rice & Cotton (Kharif Season Crops)",
-        bodySd = "بدين، لاڙڪاڻي ۽ ٺٽي ۾ سارين (IRRI-6، سُپيريئر) لاءِ مئي–جون ۾ نرسري تيار ڪريو. ڪپهه لاءِ ٽنڊو الهيار، ميرپورخاص ۽ خيرپور ۾ مناسب صف بندي ۽ صاف ٻج استعمال ڪريو.",
-        bodyEn = "In Badin, Larkana, and Thatta, sow rice nurseries in May–June (IRRI-6, Super). For cotton across Lower and Central Sindh, choose certified heat-tolerant seed with recommended row spacing.",
-        icon = Icons.Filled.Agriculture
+    SindhiCropGuide(
+        id = "gadro",
+        nameSd = "گدرو / ڇانهين",
+        seasonSd = "بهار ۽ گرمين جو ميوو فصل",
+        sowingSd = "جنوري جي آخر کان فيبروري تائين (اڳواٽ پوک لاءِ ٽنل ۾) يا مارچ ۾ کليل ميدان ۾ پوکيو.",
+        varietiesSd = "حيدرآباد گرين، ميرپورخاص سلڪشن، رَوِي ۽ مقامي مٺيون قسمون.",
+        tempOptimalSd = "بهترين گرمي پد: 22°C کان 32°C",
+        criticalThresholdSd = "خطري جي حد: 5°C کان هيٺ پالو ماري سگهي ٿو؛ 12°C کان هيٺ گل جهڙڻ گھٽجي ويندو.",
+        weatherImpactSd = "سخت ٿڌ ۾ ول جي ڇَڏي سڙي ويندي آهي ۽ گدري جي مٺاس گھٽجي ٿي. وڌيڪ نمي سبب پنن تي داغ پون ٿا.",
+        preventionSd = listOf(
+            "ٿڌ جي اڳڪٿي هجي ته شام جو هڪ ڏينهن اڳ هلڪو پاڻي ڏيو.",
+            "پلاسٽڪ لو-ٽنل استعمال ڪريو ۽ ڏينهن جو هوا گذرڻ لاءِ پاسا کوليو.",
+            "ولن هيٺان سُڪل گھاهه يا پرالي جي ملچنگ ڪريو ته ميوو زمين جي ٿڌ کان بچي."
+        ),
+        diseasesSd = listOf(
+            "ڊائوني ملڊيو (پنن تي پيلا چٽا).",
+            "اَنٿراڪنوز ۽ پھل جي مک (Fruit Fly).",
+            "ولن جو سُڪي وڃڻ (Fusarium Wilt)."
+        ),
+        treatmentSd = listOf(
+            "فنگل داغن لاءِ مينڪوزيب يا ڪاپر آڪسي ڪلورائڊ گروپ جو فنگي سائيڊ استعمال ڪريو.",
+            "ميوو ٽُنگيندڙ مک لاءِ فيرومون ٽريپ لڳايو، غير ضروري زهر کان بچو.",
+            "پاڙ جي بيماري لاءِ صاف ٻج ۽ فصل جي ڦيرڦار (Crop Rotation) اختيار ڪريو."
+        ),
+        accent = Color(0xFFD97706)
     ),
-    AgriTopic(
-        id = "agri-irrigation",
-        category = "IRRIGATION",
-        titleSd = "آبپاشي ۽ پاڻي جو بچاءُ",
-        titleEn = "Irrigation Timing & Water Conservation",
-        bodySd = "ڪڻڪ لاءِ پهرين آبپاشي پوکائي کان 21–25 ڏينهن پوءِ (Crown Root stage) تمام ضروري آهي. خشڪ علائقن لاءِ ڊرپ يا بيد-فرّو آبپاشي ذريعي 30% تائين پاڻي بچائي سگهجي ٿو.",
-        bodyEn = "For wheat, the first irrigation at 21–25 days (crown root initiation) is critical. Raised-bed furrows and drip irrigation save up to 30% canal water while preventing waterlogging.",
-        icon = Icons.Filled.WaterDrop
+    SindhiCropGuide(
+        id = "sarhen",
+        nameSd = "سرنهن",
+        seasonSd = "ربيع جو تيلدار فصل",
+        sowingSd = "آڪٽوبر جو ٻيو هفتو کان نومبر جي شروعات تائين پوکيو. بهترين نمي ۾ هڪجهڙي ٻج جي پکيڙ رکو.",
+        varietiesSd = "سنڌ سرنهن، سپر رايا، نيب ۽ لوڪل رايا.",
+        tempOptimalSd = "بهترين گرمي پد: 15°C کان 25°C",
+        criticalThresholdSd = "خطري جي حد: 2°C–4°C تائين سخت پالي ۾ ڦرين اندر داڻا سُڪي ويندا آهن.",
+        weatherImpactSd = "گل ۽ ڦريون ٺهڻ وقت شديد پالو يا وڌيڪ ڌنڌ سبب داڻا کالي رهجي وڃن ٿا ۽ تيل جي مقدار گهٽجي ٿي.",
+        preventionSd = listOf(
+            "گل اچڻ ۽ ڦرين جي مرحلي تي سخت ٿڌ کان اڳ هلڪي آبپاشي ڪريو.",
+            "رات جو دونهون (Smudging) ڪري پالي جو اثر گھٽايو.",
+            "زمين ۾ پوٽاش ۽ فاسفورس متوازن رکو ته جيئن ٻوٽو ٿڌ برداشت ڪري سگهي."
+        ),
+        diseasesSd = listOf(
+            "سائو/ڪارو تيليو (Aphid — گلن جو رس چوسيندو آهي).",
+            "اڇي کُٿي (White Rust).",
+            "الٽرنيريا بليٽ (ڦرين تي ڪارا چٽا)."
+        ),
+        treatmentSd = listOf(
+            "تيليي لاءِ نيم تيل يا مناسب افيڊ ڪنٽرول اسپري صرف تڏهن ڪريو جڏهن ماکي جي مکين جو وقت نه هجي (شام جو).",
+            "ڦڦوندي لاءِ فنگي سائيڊ (مينڪوزيب/پروپيڪونازول گروپ) زرعي ماهر جي صلاح سان استعمال ڪريو.",
+            "هميشه صاف پاڻي ۽ صحيح مقدار ماپي اسپري ڪريو."
+        ),
+        accent = Color(0xFFB45309)
     ),
-    AgriTopic(
-        id = "agri-fertilizer",
-        category = "FERTILIZERS",
-        titleSd = "متوازن ڀاڻ (NPK) جو استعمال",
-        titleEn = "Balanced Fertilizer (NPK) Management",
-        bodySd = "پوکائي وقت DAP (فاسفورس) ۽ پوٽاش زمين ۾ شامل ڪريو، جڏهن ته يوريا (نائٽروجن) کي 2–3 قسطن ۾ آبپاشي سان ڏيو ته جيئن فصل جو قد مضبوط رهي ۽ ڀاڻ ضايع نه ٿئي.",
-        bodyEn = "Apply DAP (Phosphorus) and Potash as a basal dose during land prep, and split Urea (Nitrogen) across 2–3 irrigation intervals to maximize uptake and reduce leaching losses.",
-        icon = Icons.Filled.Science
+    SindhiCropGuide(
+        id = "saryoon",
+        nameSd = "ساريون",
+        seasonSd = "خريف جو اهم اناج فصل",
+        sowingSd = "مئي–جون ۾ نرسري پوکيو ۽ جون–جولاءِ ۾ منتقلي ڪريو. بدين، لاڙڪاڻي، شڪارپور ۽ ٺٽي لاءِ اهم فصل آهي.",
+        varietiesSd = "آري-6، سپيريئر، باسمتي قسمون ۽ ڊي آر-92.",
+        tempOptimalSd = "بهترين گرمي پد: 25°C کان 35°C",
+        criticalThresholdSd = "خطري جي حد: 15°C کان هيٺ واڌ رڪجي ويندي؛ 38°C کان مٿي گلن جو زرخيز ٿيڻ متاثر ٿئي ٿو.",
+        weatherImpactSd = "وقت کان اڳ ٿڌ يا هوا سان گڏ برسات فصل کي ڪيرائي (Lodging) سگهي ٿي ۽ داڻا اڌ ڀريل رهن ٿا.",
+        preventionSd = listOf(
+            "شديد گرمي يا تيز هوا ۾ مناسب پاڻي جي سطح (2–3 انچ) برقرار رکو.",
+            "وڌيڪ يوريا هڪ ئي وقت نه ڏيو ته جيئن تَنا ڪمزور نه ٿين.",
+            "آبپاشي جو پاڻي سڌي نڪاس سان رکڻ سان ڦڦوندي جو خطرو گھٽجي ٿو."
+        ),
+        diseasesSd = listOf(
+            "تَني جي سُنڊي (Stem Borer).",
+            "پنن جو بلاسٽ ۽ ڀورا چٽا (Brown Spot).",
+            "پت جھڙ / بئڪٽيريل ليف بليٽ."
+        ),
+        treatmentSd = listOf(
+            "سُنڊي لاءِ داڻيدار دوائون يا مناسب جيت مار دوائون ماهر جي هدايت سان ڏيو.",
+            "بلاسٽ لاءِ ٽرائي سائيڪلازول يا ازوڪسي اسٽروبن گروپ جو فنگي سائيڊ استعمال ڪريو.",
+            "پٽڪي ۽ مڇن لاءِ محفوظ ماسڪ ۽ دستانا ضرور پائيندا رهو."
+        ),
+        accent = Color(0xFF0F766E)
     ),
-    AgriTopic(
-        id = "agri-pest",
-        category = "PESTS",
-        titleSd = "جيتن کان بچاءُ (IPM) ۽ محفوظ اسپري",
-        titleEn = "Integrated Pest Management (IPM)",
-        bodySd = "ڪپهه تي اڇي مک، گُلابي سُنڊي ۽ سبز تيلي لاءِ باقاعده فيلڊ اسڪائوٽنگ ڪريو. دوائون صرف زرعي ماهر جي مشوري سان، صبح يا شام جو ٿڌي وقت اسپري ڪريو ۽ حفاظت وارا دستانا پائيندا رهو.",
-        bodyEn = "Scout cotton and vegetable plots weekly for whitefly, pink bollworm, and aphids. Prefer biological/IPM controls first, spray only during cool mornings/evenings, and always wear protective gear.",
-        icon = Icons.Filled.BugReport
-    )
-)
-
-private data class AgriMcq(
-    val id: String,
-    val questionEn: String,
-    val questionSd: String,
-    val options: List<String>,
-    val correctIndex: Int,
-    val explanation: String
-)
-
-private val sampleAgriMcqs = listOf(
-    AgriMcq(
-        id = "am-1",
-        questionEn = "Which barrage in Sindh irrigates the largest canal command area in Pakistan?",
-        questionSd = "سنڌ جو ڪهڙو بئراج پاڪستان جي سڀ کان وڏي نهري نظام کي پاڻي ڏئي ٿو؟",
-        options = listOf("Guddu Barrage", "Sukkur Barrage", "Kotri Barrage", "Taunsa Barrage"),
-        correctIndex = 1,
-        explanation = "Sukkur Barrage (completed 1932) operates 7 major canals across Sindh."
-    ),
-    AgriMcq(
-        id = "am-2",
-        questionEn = "Which nutrient does Urea fertilizer primarily supply to crops?",
-        questionSd = "يوريا ڀاڻ فصلن کي بنيادي طور ڪهڙو غذائي جزو مهيا ڪري ٿو؟",
-        options = listOf("Potassium (K)", "Phosphorus (P)", "Nitrogen (N)", "Calcium (Ca)"),
-        correctIndex = 2,
-        explanation = "Urea contains approximately 46% Nitrogen, essential for leafy vegetative growth."
-    ),
-    AgriMcq(
-        id = "am-3",
-        questionEn = "Which crop season includes Wheat, Mustard, and Gram in Sindh?",
-        questionSd = "سنڌ ۾ ڪڻڪ، سرنهن ۽ چڻا ڪهڙي زرعي موسم جا فصل آهن؟",
-        options = listOf("Kharif", "Rabi", "Zaid Kharif", "Monsoon Only"),
-        correctIndex = 1,
-        explanation = "Rabi (winter) crops are sown in Oct–Dec and harvested in Mar–May."
+    SindhiCropGuide(
+        id = "kanak",
+        nameSd = "ڪڻڪ",
+        seasonSd = "ربيع جو بنيادي غذائي فصل",
+        sowingSd = "نومبر جو پهريون کان ٽيون هفتو بهترين وقت آهي. دير سان پوکڻ سان داڻي جو وزن گھٽجي ويندو آهي.",
+        varietiesSd = "ٽنڊوڄام-83، ٽي ڊي-1، بينظير، ايم ايڇ-21 ۽ عروج.",
+        tempOptimalSd = "بهترين گرمي پد: اُڀار لاءِ 15°C–22°C، پَڪڻ لاءِ 20°C–28°C",
+        criticalThresholdSd = "خطري جي حد: 35°C کان مٿي مارچ–اپريل ۾ داڻا سُڪي وڃن ٿا؛ 0°C–2°C سخت پالو.",
+        weatherImpactSd = "وقت کان اڳ گرمي (Heat Wave) سبب داڻا ڀرجڻ کان اڳ سُڪي وڃن ٿا ۽ پيداوار 15–25% تائين گھٽجي سگهي ٿي.",
+        preventionSd = listOf(
+            "پهرين آبپاشي 21–25 ڏينهن تي لازمي ڪريو (مُنڍ مضبوط ٿيندو).",
+            "فيبروري–مارچ ۾ گرم هوا جي اڳڪٿي تي شام جو هلڪي آبپاشي ڪريو.",
+            "زمين کي ليزر ليول ڪيو ته جيئن پاڻي هڪجهڙو پهچي ۽ تيز هوا ۾ فصل نه ڪِري."
+        ),
+        diseasesSd = listOf(
+            "پنن جي ڪُنگي / پيلي ڪُنگي (Yellow & Leaf Rust).",
+            "ڪاري ڪُنگي / اسٽم رسٽ ۽ لُوز اسمٽ.",
+            "سائي تيليي جو حملو ۽ گاهه (Broadleaf weeds)."
+        ),
+        treatmentSd = listOf(
+            "ڪُنگي نظر اچڻ تي فوري طور پروپيڪونازول يا ٽيبيوڪونازول گروپ جو فنگي سائيڊ اسپري ڪريو.",
+            "بيج پوکڻ کان اڳ ڦڦوندي مار دوا سان ٻج جو علاج ڪريو.",
+            "نارڊ / گاهه مار دوائون صرف صاف ڏينهن ۽ صحيح ناپ سان اسپري ڪريو."
+        ),
+        accent = Color(0xFF064E3B)
     )
 )
 
@@ -165,264 +226,432 @@ fun AgricultureHubScreen(
     language: AppLanguage,
     feature: PricingFeatureItem?,
     onBack: () -> Unit,
-    onUpgradeClick: () -> Unit
+    onUpgradeClick: () -> Unit = {}
 ) {
-    val isUpgradeRequired = feature == null || feature.access == FeatureAccessLevel.UPGRADE
-    val priceBadge = feature?.resolvedPriceText() ?: "$5 / month"
+    // Agriculture Hub is 100% unlocked & presented strictly in Sindhi (RTL)
     var selectedTab by remember { mutableStateOf("ALL") }
+    var expandedCropId by remember { mutableStateOf<String?>("bhindi") }
 
     val filters = listOf(
-        "ALL" to if (language == AppLanguage.SINDHI) "سڀ" else "All",
-        "CROPS" to if (language == AppLanguage.SINDHI) "فصل" else "Crops",
-        "IRRIGATION" to if (language == AppLanguage.SINDHI) "آبپاشي" else "Irrigation",
-        "FERTILIZERS" to if (language == AppLanguage.SINDHI) "ڀاڻ" else "Fertilizers",
-        "PESTS" to if (language == AppLanguage.SINDHI) "جيت مار" else "Pest Control",
-        "MCQS" to if (language == AppLanguage.SINDHI) "زرعي MCQs" else "Farming MCQs"
+        "ALL" to "سڀ",
+        "CROPS" to "فصل",
+        "WEATHER" to "موسمي اثر ۽ بچاءُ",
+        "DISEASES" to "بيماريون",
+        "TREATMENT" to "دوائون/علاج"
     )
 
-    val visibleTopics = remember(selectedTab) {
-        if (selectedTab == "ALL") sindhAgriTopics else sindhAgriTopics.filter { it.category == selectedTab }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .testTag("agriculture_hub_screen")
-    ) {
-        EmeraldHeaderBar(
-            title = if (language == AppLanguage.SINDHI) "زراعت هب (Agriculture)" else "Agriculture Hub",
-            onBackClick = onBack
-        )
-
-        LazyColumn(
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .widthIn(max = 680.dp)
-                .align(Alignment.CenterHorizontally),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .background(MaterialTheme.colorScheme.background)
+                .testTag("agriculture_hub_screen")
         ) {
-            // Royal-gold UPGRADE Hero Banner (NOT locked!)
-            item {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    border = BorderStroke(1.5.dp, GoldAccent),
-                    color = Color.Transparent,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
+            EmeraldHeaderBar(
+                title = "زراعت هب — سنڌ",
+                onBackClick = onBack
+            )
+
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 680.dp)
+                    .align(Alignment.CenterHorizontally),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Fully Unlocked Emerald & Gold Sindhi Hero Banner
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(22.dp),
+                        border = BorderStroke(1.3.dp, GoldAccent.copy(alpha = 0.85f)),
+                        color = Color.Transparent,
+                        shadowElevation = 3.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)))
+                        ) {
+                            AjrakAccentStrip(height = 3.5.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .clip(RoundedCornerShape(12.dp))
+                                                .background(GoldAccent.copy(alpha = 0.22f)),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(Icons.Filled.Agriculture, contentDescription = null, tint = GoldBright, modifier = Modifier.size(24.dp))
+                                        }
+                                        Column {
+                                            Text(
+                                                text = "سنڌ زرعي رهنمائي",
+                                                style = MaterialTheme.typography.titleMedium.copy(
+                                                    color = Color.White,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            )
+                                            Text(
+                                                text = "ڀينڊي • گدرو • سرنهن • ساريون • ڪڻڪ",
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    color = GoldBright.copy(alpha = 0.92f)
+                                                )
+                                            )
+                                        }
+                                    }
+                                    Surface(
+                                        shape = RoundedCornerShape(10.dp),
+                                        color = EmeraldBright.copy(alpha = 0.25f),
+                                        border = BorderStroke(0.8.dp, EmeraldBright)
+                                    ) {
+                                        Text(
+                                            text = "مفت • کليل",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold
+                                            ),
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                }
+                                Text(
+                                    text = "هي سموري زرعي معلومات سڀني هارين ۽ شاگردن لاءِ بلڪل مفت آهي. سردي ۽ گرمي پد جا اثر، اڳواٽ بچاءُ جا طريقا، بيمارين جي سڃاڻپ ۽ دوائن جي محفوظ استعمال بابت مڪمل رهنمائي.",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = Color.White.copy(alpha = 0.92f),
+                                        lineHeight = 20.sp
+                                    )
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Filter Tabs
+                item {
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary)))
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        AjrakAccentStrip(height = 3.5.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        filters.forEach { (key, label) ->
+                            FilterChip(
+                                selected = selectedTab == key,
+                                onClick = { selectedTab = key },
+                                label = { Text(label, maxLines = 1, fontWeight = FontWeight.SemiBold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = EmeraldPrimary,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                    }
+                }
+
+                // Quick Temperature & Frost Protection Summary (visible in ALL and WEATHER)
+                if (selectedTab == "ALL" || selectedTab == "WEATHER") {
+                    item {
+                        Card(
+                            shape = RoundedCornerShape(18.dp),
+                            border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.7f)),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
-                                    Icon(Icons.Filled.Agriculture, contentDescription = null, tint = GoldBright, modifier = Modifier.size(28.dp))
+                                    Box(
+                                        modifier = Modifier
+                                            .size(36.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(GoldAccent.copy(alpha = 0.2f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(Icons.Filled.AcUnit, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(20.dp))
+                                    }
                                     Text(
-                                        text = if (language == AppLanguage.SINDHI) "سنڌ زرعي رهنمائي" else "Sindh Farming Guide",
-                                        style = MaterialTheme.typography.titleMedium.copy(
-                                            color = Color.White,
+                                        text = "سردي ۽ گرمي پد جا اثر — عام اڳواٽ بچاءُ",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                    )
+                                }
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                                AgriBulletRow(
+                                    icon = Icons.Filled.Thermostat,
+                                    tint = Color(0xFFB91C1C),
+                                    text = "پالي جي حد: 0°C کان 5°C تائين گدري، ڀينڊي ۽ سرنهن کي سخت نقصان جو خطرو."
+                                )
+                                AgriBulletRow(
+                                    icon = Icons.Filled.Shield,
+                                    tint = EmeraldPrimary,
+                                    text = "دونهون (Smudging): سخت ٿڌ واري رات ۾ اُتر پاسي کان سُڪل پن ۽ پرالي جلائي هلڪو دونهون ڪريو."
+                                )
+                                AgriBulletRow(
+                                    icon = Icons.Filled.Eco,
+                                    tint = EmeraldMid,
+                                    text = "هلڪي آبپاشي ۽ ملچنگ: ٿڌ جي اڳڪٿي کان هڪ ڏينهن اڳ شام جو هلڪو پاڻي ڏيو ۽ ٻوٽن کي پرالي/پلاسٽڪ سان ڍڪيو."
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // 5 Crop Guide Cards (strictly Sindhi)
+                items(sindhiCrops, key = { it.id }) { crop ->
+                    val isExpanded = expandedCropId == crop.id || selectedTab != "ALL"
+                    SindhiCropCard(
+                        crop = crop,
+                        selectedTab = selectedTab,
+                        isExpanded = isExpanded,
+                        onToggle = {
+                            expandedCropId = if (expandedCropId == crop.id) null else crop.id
+                        }
+                    )
+                }
+
+                // Safe Pesticide Usage Warning Card (visible in ALL & TREATMENT)
+                if (selectedTab == "ALL" || selectedTab == "TREATMENT") {
+                    item {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xFFFFFBEB),
+                            border = BorderStroke(1.dp, GoldAccent),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(14.dp),
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(22.dp))
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text(
+                                        text = "دوائن جي محفوظ استعمال جي هدايت",
+                                        style = MaterialTheme.typography.titleSmall.copy(
+                                            color = Color(0xFF78350F),
                                             fontWeight = FontWeight.Bold
                                         )
                                     )
-                                }
-                                if (isUpgradeRequired) {
-                                    Surface(
-                                        shape = RoundedCornerShape(10.dp),
-                                        color = GoldAccent
-                                    ) {
-                                        Text(
-                                            text = "UPGRADE • $priceBadge",
-                                            style = MaterialTheme.typography.labelSmall.copy(
-                                                color = EmeraldDark,
-                                                fontWeight = FontWeight.ExtraBold
-                                            ),
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                        )
-                                    }
-                                }
-                            }
-                            Text(
-                                text = if (language == AppLanguage.SINDHI) {
-                                    "فصلن، آبپاشي، ڀاڻ، جيتن کان بچاءُ ۽ زرعي MCQs جي عملي معلومات. هي سروس بند (LOCKED) ناهي — توهان هيٺ مفت جهلڪ پڙهي سگهو ٿا."
-                                } else {
-                                    "Practical Sindh guides covering crops, irrigation, fertilizers, pest control, and exam MCQs. Explore the preview below or upgrade for full access."
-                                },
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = Color.White.copy(alpha = 0.9f),
-                                    lineHeight = 19.sp
-                                )
-                            )
-                            if (isUpgradeRequired) {
-                                Button(
-                                    onClick = onUpgradeClick,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = GoldAccent,
-                                        contentColor = EmeraldDark
-                                    ),
-                                    shape = RoundedCornerShape(12.dp),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(48.dp)
-                                        .testTag("agriculture_upgrade_cta")
-                                ) {
-                                    Icon(Icons.Filled.AccountBalanceWallet, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(Modifier.width(8.dp))
                                     Text(
-                                        text = if (language == AppLanguage.SINDHI) "اپ گريڊ ۽ ادائگي جا تفصيل ($priceBadge)" else "Upgrade & Payment Details ($priceBadge)",
-                                        fontWeight = FontWeight.Bold
+                                        text = "ڪنهن به جيت مار يا فنگي سائيڊ دوا جي اسپري کان اڳ مقامي زرعي آفيسر کان تصديق ڪريو. اسپري صبح يا شام جي ٿڌي وقت ڪريو، ماسڪ ۽ دستانا ضرور استعمال ڪريو ۽ خالي دٻن کي ٻارن کان پري محفوظ تلف ڪريو.",
+                                        style = MaterialTheme.typography.bodySmall.copy(
+                                            color = Color(0xFF451A03),
+                                            lineHeight = 19.sp
+                                        )
                                     )
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // Category Filter Chips
-            item {
+                item { Spacer(Modifier.height(24.dp)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SindhiCropCard(
+    crop: SindhiCropGuide,
+    selectedTab: String,
+    isExpanded: Boolean,
+    onToggle: () -> Unit
+) {
+    Card(
+        onClick = onToggle,
+        shape = RoundedCornerShape(18.dp),
+        border = BorderStroke(1.dp, if (isExpanded) crop.accent.copy(alpha = 0.55f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (isExpanded) 3.dp else 1.5.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("agri_crop_card_${crop.id}")
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            AjrakAccentStrip(height = 3.dp, backgroundColor = crop.accent, goldColor = GoldBright)
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    filters.forEach { (key, label) ->
-                        FilterChip(
-                            selected = selectedTab == key,
-                            onClick = { selectedTab = key },
-                            label = { Text(label, maxLines = 1) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = EmeraldPrimary,
-                                selectedLabelColor = Color.White
-                            )
-                        )
-                    }
-                }
-            }
-
-            if (selectedTab != "MCQS") {
-                items(visibleTopics, key = { it.id }) { topic ->
-                    Card(
-                        shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.25f)),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(38.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(EmeraldPrimary.copy(alpha = 0.12f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(topic.icon, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(22.dp))
-                                }
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) topic.titleSd else topic.titleEn,
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                            Text(
-                                text = if (language == AppLanguage.SINDHI) topic.bodySd else topic.bodyEn,
-                                style = MaterialTheme.typography.bodySmall.copy(
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    lineHeight = 20.sp
-                                )
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (selectedTab == "ALL" || selectedTab == "MCQS") {
-                item {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(top = 4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Icon(Icons.Filled.Quiz, contentDescription = null, tint = GoldDeep)
-                        Text(
-                            text = if (language == AppLanguage.SINDHI) "حل ٿيل زرعي MCQs" else "Solved Farming MCQs (Preview)",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                        )
-                    }
-                }
-
-                items(sampleAgriMcqs, key = { it.id }) { mcq ->
-                    Card(
-                        shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.65f)),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(crop.accent.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center
                         ) {
+                            Icon(Icons.Filled.Eco, contentDescription = null, tint = crop.accent, modifier = Modifier.size(23.dp))
+                        }
+                        Column {
                             Text(
-                                text = if (language == AppLanguage.SINDHI) mcq.questionSd else mcq.questionEn,
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                                text = crop.nameSd,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                             )
-                            mcq.options.forEachIndexed { idx, option ->
-                                val isCorrect = idx == mcq.correctIndex
-                                Surface(
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = if (isCorrect) EmeraldBright.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                                    border = if (isCorrect) BorderStroke(1.dp, EmeraldPrimary) else null,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween
-                                    ) {
-                                        Text(
-                                            text = "${('A' + idx)}. $option",
-                                            style = MaterialTheme.typography.bodySmall.copy(
-                                                fontWeight = if (isCorrect) FontWeight.Bold else FontWeight.Normal,
-                                                color = if (isCorrect) EmeraldDark else MaterialTheme.colorScheme.onSurface
-                                            )
-                                        )
-                                        if (isCorrect) {
-                                            Icon(Icons.Filled.CheckCircle, contentDescription = "Correct", tint = EmeraldPrimary, modifier = Modifier.size(16.dp))
-                                        }
-                                    }
-                                }
-                            }
                             Text(
-                                text = mcq.explanation,
+                                text = crop.seasonSd,
                                 style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
                         }
                     }
+                    Icon(
+                        imageVector = if (isExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                        contentDescription = null,
+                        tint = crop.accent
+                    )
+                }
+
+                AnimatedVisibility(visible = isExpanded) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+
+                        if (selectedTab == "ALL" || selectedTab == "CROPS") {
+                            CropSectionBlock(
+                                title = "پوکائي ۽ مشهور قسمون",
+                                icon = Icons.Filled.Agriculture,
+                                accent = crop.accent
+                            ) {
+                                Text(crop.sowingSd, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp))
+                                Spacer(Modifier.height(4.dp))
+                                Text("قسمون: ${crop.varietiesSd}", style = MaterialTheme.typography.labelMedium.copy(color = EmeraldPrimary, fontWeight = FontWeight.SemiBold))
+                            }
+                        }
+
+                        if (selectedTab == "ALL" || selectedTab == "WEATHER") {
+                            CropSectionBlock(
+                                title = "سردي ۽ گرمي پد جا اثر ۽ اڳواٽ بچاءُ",
+                                icon = Icons.Filled.Thermostat,
+                                accent = GoldDeep
+                            ) {
+                                Text(crop.tempOptimalSd, style = MaterialTheme.typography.labelMedium.copy(color = EmeraldPrimary, fontWeight = FontWeight.Bold))
+                                Text(crop.criticalThresholdSd, style = MaterialTheme.typography.bodySmall.copy(color = Color(0xFF991B1B), fontWeight = FontWeight.SemiBold, lineHeight = 19.sp))
+                                Spacer(Modifier.height(2.dp))
+                                Text(crop.weatherImpactSd, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp))
+                                Spacer(Modifier.height(4.dp))
+                                crop.preventionSd.forEach { step ->
+                                    AgriBulletRow(icon = Icons.Filled.CheckCircle, tint = EmeraldPrimary, text = step)
+                                }
+                            }
+                        }
+
+                        if (selectedTab == "ALL" || selectedTab == "DISEASES") {
+                            CropSectionBlock(
+                                title = "عام بيماريون ۽ جيت",
+                                icon = Icons.Filled.BugReport,
+                                accent = Color(0xFFB91C1C)
+                            ) {
+                                crop.diseasesSd.forEach { d ->
+                                    AgriBulletRow(icon = Icons.Filled.BugReport, tint = Color(0xFFB91C1C), text = d)
+                                }
+                            }
+                        }
+
+                        if (selectedTab == "ALL" || selectedTab == "TREATMENT") {
+                            CropSectionBlock(
+                                title = "بيماري کان پوءِ علاج ۽ دوائن جي رهنمائي",
+                                icon = Icons.Filled.Medication,
+                                accent = EmeraldMid
+                            ) {
+                                crop.treatmentSd.forEach { tr ->
+                                    AgriBulletRow(icon = Icons.Filled.Medication, tint = EmeraldMid, text = tr)
+                                }
+                            }
+                        }
+                    }
                 }
             }
-
-            item { Spacer(Modifier.height(16.dp)) }
         }
+    }
+}
+
+@Composable
+private fun CropSectionBlock(
+    title: String,
+    icon: ImageVector,
+    accent: Color,
+    content: @Composable () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = accent.copy(alpha = 0.06f),
+        border = BorderStroke(0.7.dp, accent.copy(alpha = 0.25f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        color = accent,
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+private fun AgriBulletRow(icon: ImageVector, tint: Color, text: String) {
+    Row(
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        modifier = Modifier.padding(vertical = 1.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(top = 4.dp)
+                .size(16.dp)
+                .clip(CircleShape)
+                .background(tint.copy(alpha = 0.14f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(11.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodySmall.copy(
+                color = MaterialTheme.colorScheme.onSurface,
+                lineHeight = 19.sp
+            ),
+            modifier = Modifier.weight(1f)
+        )
     }
 }

@@ -70,7 +70,8 @@ fun ComingSoonEcosystemSection(
     language: AppLanguage,
     notifiedIds: Set<String>,
     onServiceClick: (EcosystemService) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    unlockedIds: Set<String> = emptySet()
 ) {
     val rows = EcosystemService.entries.chunked(2)
 
@@ -111,10 +112,12 @@ fun ComingSoonEcosystemSection(
             ) {
                 pair.forEach { service ->
                     val isNotified = notifiedIds.contains(service.id)
+                    val isUnlocked = unlockedIds.contains(service.id)
                     ComingSoonServiceCard(
                         service = service,
                         language = language,
                         isNotified = isNotified,
+                        isUnlocked = isUnlocked,
                         onClick = { onServiceClick(service) },
                         modifier = Modifier.weight(1f)
                     )
@@ -132,18 +135,27 @@ private fun ComingSoonServiceCard(
     service: EcosystemService,
     language: AppLanguage,
     isNotified: Boolean,
+    isUnlocked: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val isBloodService = service == EcosystemService.BLOOD_DONOR_NETWORK && isUnlocked
+    val borderColor = when {
+        isBloodService -> Color(0xFFC62828).copy(alpha = 0.72f)
+        isUnlocked -> EmeraldPrimary
+        isNotified -> GoldAccent
+        else -> GoldAccent.copy(alpha = 0.40f)
+    }
+
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
+        color = if (isUnlocked) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
         border = BorderStroke(
-            width = 1.dp,
-            color = if (isNotified) GoldAccent else GoldAccent.copy(alpha = 0.40f)
+            width = if (isUnlocked) 1.4.dp else 1.dp,
+            color = borderColor
         ),
-        shadowElevation = 0.5.dp,
+        shadowElevation = if (isUnlocked) 2.5.dp else 0.5.dp,
         modifier = modifier
             .height(118.dp)
             .testTag("coming_soon_${service.id}")
@@ -152,8 +164,8 @@ private fun ComingSoonServiceCard(
             // Muted thin Ajrak accent strip
             AjrakAccentStrip(
                 height = 3.dp,
-                backgroundColor = EmeraldDark.copy(alpha = 0.85f),
-                goldColor = GoldAccent.copy(alpha = 0.70f)
+                backgroundColor = if (isBloodService) Color(0xFFB71C1C) else EmeraldDark.copy(alpha = if (isUnlocked) 1f else 0.85f),
+                goldColor = if (isUnlocked) GoldBright else GoldAccent.copy(alpha = 0.70f)
             )
 
             Box(
@@ -162,15 +174,22 @@ private fun ComingSoonServiceCard(
                     .fillMaxWidth()
                     .background(
                         Brush.verticalGradient(
-                            colors = listOf(
-                                EmeraldPrimary.copy(alpha = 0.04f),
-                                GoldAccent.copy(alpha = 0.06f)
-                            )
+                            colors = if (isBloodService) {
+                                listOf(
+                                    Color(0xFFC62828).copy(alpha = 0.08f),
+                                    EmeraldPrimary.copy(alpha = 0.04f)
+                                )
+                            } else {
+                                listOf(
+                                    EmeraldPrimary.copy(alpha = 0.04f),
+                                    GoldAccent.copy(alpha = 0.06f)
+                                )
+                            }
                         )
                     )
                     .padding(horizontal = 10.dp, vertical = 8.dp)
             ) {
-                // Top badge row: Lock icon & subtle golden Coming Soon / جلد pill
+                // Top badge row: Open badge for unlocked services, Lock + Coming Soon for others
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -180,51 +199,64 @@ private fun ComingSoonServiceCard(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(6.dp),
-                        color = GoldAccent.copy(alpha = if (isNotified) 0.34f else 0.18f),
-                        border = BorderStroke(0.6.dp, GoldAccent.copy(alpha = 0.55f))
+                        color = when {
+                            isUnlocked -> EmeraldPrimary.copy(alpha = 0.14f)
+                            isNotified -> GoldAccent.copy(alpha = 0.34f)
+                            else -> GoldAccent.copy(alpha = 0.18f)
+                        },
+                        border = BorderStroke(
+                            0.6.dp,
+                            if (isUnlocked) EmeraldPrimary.copy(alpha = 0.55f) else GoldAccent.copy(alpha = 0.55f)
+                        )
                     ) {
                         Text(
-                            text = if (isNotified) {
-                                if (language == AppLanguage.SINDHI) "فعال ✓" else "Alert On"
-                            } else {
-                                AppText.comingSoonBadge(language)
+                            text = when {
+                                isUnlocked -> if (language == AppLanguage.SINDHI) "کليل • مفت" else "OPEN • FREE"
+                                isNotified -> if (language == AppLanguage.SINDHI) "فعال ✓" else "Alert On"
+                                else -> AppText.comingSoonBadge(language)
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
-                                color = if (language == AppLanguage.SINDHI) GoldDeep else GoldDeep,
+                                color = if (isUnlocked) EmeraldPrimary else GoldDeep,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 9.5.sp
                             ),
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
-                    Icon(
-                        imageVector = if (isNotified) Icons.Filled.NotificationsActive else Icons.Filled.Lock,
-                        contentDescription = "Locked feature",
-                        tint = GoldDeep.copy(alpha = 0.85f),
-                        modifier = Modifier.size(15.dp)
-                    )
+                    if (!isUnlocked) {
+                        Icon(
+                            imageVector = if (isNotified) Icons.Filled.NotificationsActive else Icons.Filled.Lock,
+                            contentDescription = "Locked feature",
+                            tint = GoldDeep.copy(alpha = 0.85f),
+                            modifier = Modifier.size(15.dp)
+                        )
+                    }
                 }
 
-                // Frosted center icon & title
+                // Center icon & title
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .align(Alignment.Center)
                         .padding(top = 14.dp)
-                        .alpha(0.86f),
+                        .alpha(if (isUnlocked) 1f else 0.86f),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Box(
                         modifier = Modifier
                             .size(38.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(EmeraldPrimary.copy(alpha = 0.11f)),
+                            .background(
+                                if (isBloodService) Color(0xFFC62828).copy(alpha = 0.14f)
+                                else EmeraldPrimary.copy(alpha = 0.11f)
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = ecosystemIcon(service),
                             contentDescription = service.title(language),
-                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.88f),
+                            tint = if (isBloodService) Color(0xFFC62828)
+                            else MaterialTheme.colorScheme.primary.copy(alpha = if (isUnlocked) 1f else 0.88f),
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -233,7 +265,7 @@ private fun ComingSoonServiceCard(
                         text = service.title(language),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isUnlocked) 1f else 0.88f),
                             fontSize = 12.5.sp,
                             lineHeight = 15.sp
                         ),

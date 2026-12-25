@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.TrackChanges
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material.icons.filled.MedicalServices
@@ -101,6 +104,7 @@ import com.example.ui.components.AjrakGoldDivider
 import com.example.ui.components.ComingSoonBottomSheet
 import com.example.ui.components.ComingSoonEcosystemSection
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.LtrText
 import com.example.ui.components.SindhLandmarksSilhouette
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
@@ -109,6 +113,8 @@ import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
+import com.example.ui.theme.WrongRed
+import com.example.ui.theme.WrongRedContainer
 import kotlinx.coroutines.delay
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -155,6 +161,8 @@ fun HomeScreen(
     onOpenVeterinary: () -> Unit = {},
     onOpenPricingPlans: () -> Unit = {},
     onOpenAgriculture: () -> Unit = onOpenPricingPlans,
+    onOpenGrammarNotes: () -> Unit = onOpenScienceNotes,
+    onOpenBloodDonation: () -> Unit = {},
     agricultureFeature: PricingFeatureItem? = null,
     novelFeature: PricingFeatureItem? = null,
     isSyncingData: Boolean = false,
@@ -620,7 +628,16 @@ fun HomeScreen(
                     }
                 }
 
-                // 7. Quick-Access 2x2 Cards: Exam Categories, Daily Quiz, Word of the Day, Discover Sindh
+                // 7. SECTION 1 — Quizzes & Tests (ٽيسٽ ۽ کوئز)
+                item {
+                    HomeSectionHeader(
+                        title = if (language == AppLanguage.SINDHI) "ٽيسٽ ۽ کوئز" else "Quizzes & Tests",
+                        subtitle = if (language == AppLanguage.SINDHI) "مشق، ماڪ ٽيسٽ ۽ AI مددگار" else "Practice, Mock Exams & AI Tools",
+                        icon = Icons.Filled.Quiz,
+                        accent = EmeraldPrimary
+                    )
+                }
+
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(
@@ -648,6 +665,115 @@ fun HomeScreen(
                                     .testTag("home_quick_daily_quiz")
                             )
                         }
+                        // Non-overlapping AI Ustad & AI MCQ Generator Row
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Surface(
+                                onClick = onOpenAiTutor,
+                                shape = RoundedCornerShape(16.dp),
+                                color = EmeraldDark,
+                                border = BorderStroke(1.2.dp, GoldAccent),
+                                shadowElevation = 2.dp,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 84.dp)
+                                    .testTag("ai_tutor_fab")
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(Brush.horizontalGradient(listOf(EmeraldDark, EmeraldPrimary)))
+                                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .clip(CircleShape)
+                                            .background(GoldAccent.copy(alpha = 0.22f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            Icons.Filled.AutoAwesome,
+                                            contentDescription = AppText.aiTutorTitle(language),
+                                            tint = GoldBright,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = AppText.aiTutorTitle(language),
+                                            style = MaterialTheme.typography.titleSmall.copy(
+                                                color = Color.White,
+                                                fontWeight = FontWeight.Bold
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = if (language == AppLanguage.SINDHI) "سڌو سوال پڇو" else "Ask & learn",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                color = GoldBright.copy(alpha = 0.92f)
+                                            ),
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+                            }
+                            QuickAccessCard(
+                                title = AppText.aiGeneratorTitle(language),
+                                subtitle = if (language == AppLanguage.SINDHI) "AI نوان MCQs" else "AI MCQs",
+                                icon = Icons.Filled.AutoAwesome,
+                                accent = GoldDeep,
+                                onClick = onOpenAiGenerator,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("home_ai_generator_card")
+                            )
+                        }
+                    }
+                }
+
+                // 8. SECTION 2 — Notes & Library (نوٽس ۽ لائبريري)
+                item {
+                    HomeSectionHeader(
+                        title = if (language == AppLanguage.SINDHI) "نوٽس ۽ لائبريري" else "Notes & Library",
+                        subtitle = if (language == AppLanguage.SINDHI) "سائنس، گريمر ۽ روزاني لفظ" else "Science, Grammar & Daily Reading",
+                        icon = Icons.AutoMirrored.Filled.MenuBook,
+                        accent = GoldDeep
+                    )
+                }
+
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            QuickAccessCard(
+                                title = AppText.scienceNotesTitle(language),
+                                subtitle = "$scienceNotesCount Chapters • 6–10",
+                                icon = Icons.Filled.Science,
+                                accent = EmeraldPrimary,
+                                onClick = onOpenScienceNotes,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("card_science_notes")
+                            )
+                            QuickAccessCard(
+                                title = if (language == AppLanguage.SINDHI) "سنڌي-انگريزي گريمر" else "Grammar Notes",
+                                subtitle = if (language == AppLanguage.SINDHI) "باب 1 ۽ 2 • مڪمل" else "Ch 1 & 2 • Bilingual",
+                                icon = Icons.Filled.Translate,
+                                accent = GoldDeep,
+                                onClick = onOpenGrammarNotes,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("card_grammar_notes")
+                            )
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -667,6 +793,62 @@ fun HomeScreen(
                                     .testTag("home_quick_word_of_day")
                             )
                             QuickAccessCard(
+                                title = if (language == AppLanguage.SINDHI) "ليڪچرز" else "Video Lectures",
+                                subtitle = "$lecturesCount ${if (language == AppLanguage.SINDHI) "وڊيوز" else "Lessons"}",
+                                icon = Icons.Filled.PlayCircleOutline,
+                                accent = EmeraldMid,
+                                onClick = onOpenLectures,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("card_lectures")
+                            )
+                        }
+                    }
+                }
+
+                // 9. SECTION 3 — Islamic Hub, Farming & Explore
+                item {
+                    HomeSectionHeader(
+                        title = if (language == AppLanguage.SINDHI) "خدمتون ۽ اضافي مرڪز" else "Islamic, Farming & Explore",
+                        subtitle = if (language == AppLanguage.SINDHI) "نماز، 10 ڏينهن موسم، مفت زراعت ۽ ڪيريئر" else "Prayer, 10-Day Weather, Free Farming & Career",
+                        icon = Icons.Filled.Explore,
+                        accent = EmeraldMid
+                    )
+                }
+
+                item {
+                    val novelAccess = novelFeature?.access ?: FeatureAccessLevel.LOCKED
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            QuickAccessCard(
+                                title = AppText.islamicWeatherTitle(language),
+                                subtitle = if (language == AppLanguage.SINDHI) "نماز، قرآن، 10-ڏينهن موسم" else "Prayer, Quran & 10-Day",
+                                icon = Icons.Filled.Mosque,
+                                accent = GoldDeep,
+                                onClick = onOpenIslamicWeather,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("card_islamic_weather")
+                            )
+                            QuickAccessCard(
+                                title = if (language == AppLanguage.SINDHI) "زراعت هب" else "Agriculture Hub",
+                                subtitle = if (language == AppLanguage.SINDHI) "مفت • سنڌي رهنمائي" else "FREE • Sindhi Guide",
+                                icon = Icons.Filled.Agriculture,
+                                accent = EmeraldBright,
+                                onClick = onOpenAgriculture,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("card_agriculture_hub")
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            QuickAccessCard(
                                 title = AppText.discoverSindhTitle(language),
                                 subtitle = AppText.discoverSindhSubtitle(language),
                                 icon = Icons.Filled.Explore,
@@ -676,21 +858,21 @@ fun HomeScreen(
                                     .weight(1f)
                                     .testTag("home_quick_discover_sindh")
                             )
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
                             QuickAccessCard(
                                 title = if (language == AppLanguage.SINDHI) "ڪيريئر هب" else "Career Hub",
                                 subtitle = if (language == AppLanguage.SINDHI) "پورٽل ۽ اسڪالرشپ" else "Portals & Tips",
                                 icon = Icons.Filled.Work,
-                                accent = EmeraldBright,
+                                accent = EmeraldMid,
                                 onClick = onOpenCareerHub,
                                 modifier = Modifier
                                     .weight(1f)
                                     .testTag("home_quick_career_hub")
                             )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
                             QuickAccessCard(
                                 title = if (language == AppLanguage.SINDHI) "وٽرنري ۽ پلانز" else "Vet & Plans",
                                 subtitle = if (language == AppLanguage.SINDHI) "جانورن جي ڄاڻ • فيس" else "Livestock & Access",
@@ -701,199 +883,176 @@ fun HomeScreen(
                                     .weight(1f)
                                     .testTag("home_quick_pricing_vet")
                             )
+                            Surface(
+                                onClick = {
+                                    if (novelAccess == FeatureAccessLevel.LOCKED) {
+                                        showNovelLockedDialog = true
+                                    } else {
+                                        onOpenPricingPlans()
+                                    }
+                                },
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 98.dp)
+                                    .testTag("card_novel_reader")
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(38.dp)
+                                            .clip(RoundedCornerShape(10.dp))
+                                            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.14f)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Lock,
+                                            contentDescription = "Locked",
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(10.dp))
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = if (language == AppLanguage.SINDHI) "ناول ريڊر" else "Novel Reader",
+                                            style = MaterialTheme.typography.labelLarge.copy(
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Text(
+                                            text = if (language == AppLanguage.SINDHI) "جلد اچي رهيو آهي • بند" else "Coming Soon • Locked",
+                                            style = MaterialTheme.typography.labelSmall.copy(
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
                         }
-                    }
-                }
-
-                // 8. Compact row for existing dedicated modules (Science Notes & Islamic Corner / Weather)
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        QuickAccessCard(
-                            title = AppText.scienceNotesTitle(language),
-                            subtitle = "$scienceNotesCount Chapters • 6–10",
-                            icon = Icons.Filled.Science,
-                            accent = EmeraldPrimary,
-                            onClick = onOpenScienceNotes,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("card_science_notes")
-                        )
-                        QuickAccessCard(
-                            title = AppText.islamicWeatherTitle(language),
-                            subtitle = if (language == AppLanguage.SINDHI) "نماز، قرآن، حديث، موسم" else "Prayer, Quran & Weather",
-                            icon = Icons.Filled.Mosque,
-                            accent = GoldDeep,
-                            onClick = onOpenIslamicWeather,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("card_islamic_weather")
-                        )
-                    }
-                }
-
-                // 8b. Featured Modules: Agriculture Hub (UPGRADE) & Novel Reader (LOCKED)
-                item {
-                    val agriAccess = agricultureFeature?.access ?: FeatureAccessLevel.UPGRADE
-                    val agriBadge = when (agriAccess) {
-                        FeatureAccessLevel.FREE -> if (language == AppLanguage.SINDHI) "مفت" else "FREE"
-                        FeatureAccessLevel.LOCKED -> if (language == AppLanguage.SINDHI) "بند" else "LOCKED"
-                        FeatureAccessLevel.UPGRADE -> "UPGRADE • ${agricultureFeature?.resolvedPriceText() ?: "$5 / month"}"
-                    }
-                    val novelAccess = novelFeature?.access ?: FeatureAccessLevel.LOCKED
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        QuickAccessCard(
-                            title = if (language == AppLanguage.SINDHI) "زراعت هب" else "Agriculture Hub",
-                            subtitle = agriBadge,
-                            icon = Icons.Filled.Agriculture,
-                            accent = GoldDeep,
-                            onClick = {
-                                if (agriAccess == FeatureAccessLevel.LOCKED) {
-                                    showNovelLockedDialog = true
-                                } else {
-                                    onOpenAgriculture()
-                                }
-                            },
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("card_agriculture_hub")
-                        )
+                        // Unlocked Blood Donation Community Banner Card
                         Surface(
-                            onClick = {
-                                if (novelAccess == FeatureAccessLevel.LOCKED) {
-                                    showNovelLockedDialog = true
-                                } else {
-                                    onOpenPricingPlans()
-                                }
-                            },
-                            shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+                            onClick = onOpenBloodDonation,
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.3.dp, WrongRed.copy(alpha = 0.55f)),
+                            shadowElevation = 2.dp,
                             modifier = Modifier
-                                .weight(1f)
-                                .testTag("card_novel_reader")
+                                .fillMaxWidth()
+                                .testTag("card_blood_donation")
                         ) {
                             Row(
-                                modifier = Modifier.padding(12.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        Brush.horizontalGradient(
+                                            listOf(
+                                                WrongRedContainer.copy(alpha = 0.65f),
+                                                MaterialTheme.colorScheme.surface
+                                            )
+                                        )
+                                    )
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(38.dp)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.14f)),
+                                        .size(46.dp)
+                                        .clip(CircleShape)
+                                        .background(WrongRed),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Filled.Lock,
-                                        contentDescription = "Locked",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(20.dp)
+                                        imageVector = Icons.Filled.VolunteerActivism,
+                                        contentDescription = "Blood Donation",
+                                        tint = Color.White,
+                                        modifier = Modifier.size(24.dp)
                                     )
                                 }
-                                Spacer(modifier = Modifier.width(10.dp))
                                 Column(modifier = Modifier.weight(1f)) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = if (language == AppLanguage.SINDHI) "بلڊ ڊونيشن" else "Blood Donation",
+                                            style = MaterialTheme.typography.titleSmall.copy(
+                                                fontWeight = FontWeight.Bold,
+                                                color = WrongRed
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = EmeraldPrimary.copy(alpha = 0.14f),
+                                            border = BorderStroke(0.6.dp, EmeraldPrimary.copy(alpha = 0.5f))
+                                        ) {
+                                            Text(
+                                                text = if (language == AppLanguage.SINDHI) "مفت • کليل" else "OPEN • FREE",
+                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                    color = EmeraldPrimary,
+                                                    fontWeight = FontWeight.Bold,
+                                                    fontSize = 9.5.sp
+                                                ),
+                                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                            )
+                                        }
+                                    }
+                                    Spacer(modifier = Modifier.height(2.dp))
                                     Text(
-                                        text = if (language == AppLanguage.SINDHI) "ناول ريڊر" else "Novel Reader",
-                                        style = MaterialTheme.typography.labelLarge.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f)
-                                        ),
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                    Text(
-                                        text = if (language == AppLanguage.SINDHI) "جلد اچي رهيو آهي • بند" else "Coming Soon • Locked",
-                                        style = MaterialTheme.typography.labelSmall.copy(
+                                        text = if (language == AppLanguage.SINDHI) {
+                                            "خون عطيو ڪندڙ بڻجو يا ويجهي سول اسپتال مطابق ڊونر ڳوليو"
+                                        } else {
+                                            "Register as a donor or find donors near your Civil Hospital"
+                                        },
+                                        style = MaterialTheme.typography.bodySmall.copy(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         ),
-                                        maxLines = 1,
+                                        maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                 }
-                            }
-                        }
-                    }
-                }
-
-                // 9. Compact AI MCQ Generator shortcut
-                item {
-                    Surface(
-                        onClick = onOpenAiGenerator,
-                        shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.72f)),
-                        color = MaterialTheme.colorScheme.surface,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("home_ai_generator_card")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(CircleShape)
-                                    .background(GoldAccent.copy(alpha = 0.18f)),
-                                contentAlignment = Alignment.Center
-                            ) {
                                 Icon(
-                                    Icons.Filled.AutoAwesome,
-                                    contentDescription = AppText.aiGeneratorTitle(language),
-                                    tint = GoldDeep,
-                                    modifier = Modifier.size(21.dp)
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = "Open Blood Donation",
+                                    tint = WrongRed
                                 )
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = AppText.aiGeneratorTitle(language),
-                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                                )
-                                Text(
-                                    text = "${AppText.aiGeneratorSubtitle(language)} • $lecturesCount Lectures",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                            Icon(
-                                Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
-                            )
                         }
                     }
                 }
 
-                // 10. Coming Soon Future Ecosystem Hub (8 locked services preserved)
+                // 10. Coming Soon Future Ecosystem Hub (Blood Donor unlocked; others remain Coming Soon)
                 item {
                     ComingSoonEcosystemSection(
                         language = language,
                         notifiedIds = notifiedEcosystemIds,
-                        onServiceClick = { selectedComingSoon = it }
+                        unlockedIds = setOf(EcosystemService.BLOOD_DONOR_NETWORK.id),
+                        onServiceClick = { service ->
+                            if (service == EcosystemService.BLOOD_DONOR_NETWORK) {
+                                onOpenBloodDonation()
+                            } else {
+                                selectedComingSoon = service
+                            }
+                        }
                     )
                 }
 
-                item { Spacer(modifier = Modifier.height(74.dp)) }
+                item { Spacer(modifier = Modifier.height(28.dp)) }
             }
         }
-
-        AiTutorFab(
-            label = AppText.aiTutorTitle(language),
-            onClick = onOpenAiTutor,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 16.dp, bottom = 14.dp)
-        )
     }
 
     selectedComingSoon?.let { service ->
@@ -1175,38 +1334,61 @@ private fun CompactGreetingHero(
                         }
                     }
 
-                    // Clickable 3-in-1 Triple Date strip -> Opens Interactive Calendar
-                    Row(
+                    // Prominent Clickable 3-in-1 Triple Date Card -> Opens Interactive Calendar
+                    Surface(
+                        onClick = onDateStripClick,
+                        shape = RoundedCornerShape(14.dp),
+                        color = Color.Black.copy(alpha = 0.30f),
+                        border = BorderStroke(0.9.dp, GoldBright.copy(alpha = 0.5f)),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(Color.Black.copy(alpha = 0.28f))
-                            .clickable(onClick = onDateStripClick)
-                            .padding(horizontal = 10.dp, vertical = 7.dp)
-                            .testTag("home_triple_date_strip"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            .testTag("home_triple_date_strip")
                     ) {
-                        Icon(Icons.Filled.CalendarToday, contentDescription = "Open 3-in-1 Calendar", tint = GoldBright, modifier = Modifier.size(13.dp))
-                        Text(
-                            text = gregorian,
-                            style = MaterialTheme.typography.labelSmall.copy(color = Color.White, fontSize = 10.5.sp),
-                            maxLines = 1
-                        )
-                        Text("•", color = GoldAccent, style = MaterialTheme.typography.labelSmall)
-                        Text(
-                            text = hijri,
-                            style = MaterialTheme.typography.labelSmall.copy(color = GoldBright, fontSize = 10.5.sp),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text("•", color = GoldAccent, style = MaterialTheme.typography.labelSmall)
-                        Text(
-                            text = sindhiDesi,
-                            style = MaterialTheme.typography.labelSmall.copy(color = Color.White, fontSize = 10.5.sp),
-                            maxLines = 1
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 10.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                Icons.Filled.CalendarToday,
+                                contentDescription = "Open 3-in-1 Calendar",
+                                tint = GoldBright,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            LtrText(
+                                text = gregorian,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = Color.White,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 10.5.sp
+                                ),
+                                maxLines = 1
+                            )
+                            Text("•", color = GoldAccent, style = MaterialTheme.typography.labelSmall)
+                            LtrText(
+                                text = hijri,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 10.5.sp
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text("•", color = GoldAccent, style = MaterialTheme.typography.labelSmall)
+                            Text(
+                                text = sindhiDesi,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    color = Color.White,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 10.5.sp
+                                ),
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
@@ -1352,6 +1534,58 @@ private fun CompactStatPill(
 }
 
 @Composable
+private fun HomeSectionHeader(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    accent: Color
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = accent.copy(alpha = 0.08f),
+        border = BorderStroke(0.8.dp, accent.copy(alpha = 0.25f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(accent.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(19.dp))
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun QuickAccessCard(
     title: String,
     subtitle: String,
@@ -1365,15 +1599,15 @@ private fun QuickAccessCard(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.62f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        modifier = modifier.height(98.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = modifier.heightIn(min = 98.dp)
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             AjrakAccentStrip(height = 3.dp)
             Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
@@ -1401,9 +1635,10 @@ private fun QuickAccessCard(
                         text = subtitle,
                         style = MaterialTheme.typography.labelSmall.copy(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 10.5.sp
+                            fontSize = 10.5.sp,
+                            lineHeight = 14.sp
                         ),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                 }

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -58,6 +59,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -1014,6 +1016,7 @@ fun LibraryHubScreen(
     lecturesCount: Int,
     bookmarkedCount: Int,
     onOpenScienceNotes: () -> Unit,
+    onOpenGrammarNotes: () -> Unit = {},
     onOpenLectures: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenIslamicWeather: () -> Unit,
@@ -1025,7 +1028,9 @@ fun LibraryHubScreen(
             .background(MaterialTheme.colorScheme.background)
             .testTag("library_hub_screen")
     ) {
-        EmeraldHeaderBar(title = AppText.navLibrary(language))
+        EmeraldHeaderBar(
+            title = if (language == AppLanguage.SINDHI) "نوٽس ۽ لائبريري" else "Notes & Library"
+        )
 
         LazyColumn(
             modifier = Modifier
@@ -1035,6 +1040,47 @@ fun LibraryHubScreen(
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) "مضمون وار نوٽس" else "Subject-Wise Notes",
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(99.dp),
+                        color = GoldAccent.copy(alpha = 0.16f),
+                        border = BorderStroke(0.8.dp, GoldAccent.copy(alpha = 0.7f))
+                    ) {
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "وڌيڪ مضمون جلد" else "Expandable Hub",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = GoldDeep,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp
+                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+            item {
+                HubListBanner(
+                    title = if (language == AppLanguage.SINDHI) "سنڌي-انگريزي گريمر" else "Sindhi-English Grammar",
+                    subtitle = if (language == AppLanguage.SINDHI) {
+                        "باب 1: ٻولي ۽ گريمر • باب 2: اسم (مڪمل جدولن سان)"
+                    } else {
+                        "Ch 1: Language & Grammar • Ch 2: Noun (Bilingual Tables)"
+                    },
+                    icon = Icons.Filled.Translate,
+                    accent = GoldDeep,
+                    onClick = onOpenGrammarNotes,
+                    testTag = "library_grammar_notes_card"
+                )
+            }
             item {
                 HubListBanner(
                     title = AppText.scienceNotesTitle(language),
@@ -1046,11 +1092,39 @@ fun LibraryHubScreen(
                 )
             }
             item {
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = EmeraldPrimary.copy(alpha = 0.06f),
+                    border = BorderStroke(0.8.dp, EmeraldPrimary.copy(alpha = 0.2f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) {
+                            "ايندڙ نوٽس: گريمر باب 3+ (Pronoun, Verb)، سنڌي ادب، رياضي ۽ جنرل نالج جلد شامل ڪيا ويندا."
+                        } else {
+                            "Upcoming expandable subjects: Grammar Ch 3+ (Pronoun, Verb), Sindhi, Mathematics & General Knowledge."
+                        },
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            lineHeight = 17.sp
+                        ),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)
+                    )
+                }
+            }
+            item {
+                Text(
+                    text = if (language == AppLanguage.SINDHI) "وڌيڪ وسيلا" else "More Resources",
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+            item {
                 HubListBanner(
                     title = AppText.lecturesTitle(language),
                     subtitle = "${AppText.lecturesSubtitle(language)} • $lecturesCount",
                     icon = Icons.Filled.PlayCircleOutline,
-                    accent = EmeraldBright,
+                    accent = EmeraldMid,
                     onClick = onOpenLectures,
                     testTag = "library_lectures_card"
                 )
@@ -1108,7 +1182,7 @@ private fun CompactQuickBanner(
             width = if (isHighlight) 1.2.dp else 1.dp,
             color = if (isHighlight) GoldAccent else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
         ),
-        modifier = modifier
+        modifier = modifier.heightIn(min = 76.dp)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
@@ -1117,7 +1191,7 @@ private fun CompactQuickBanner(
         ) {
             Box(
                 modifier = Modifier
-                    .size(36.dp)
+                    .size(38.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(if (isHighlight) GoldAccent.copy(alpha = 0.24f) else accent.copy(alpha = 0.14f)),
                 contentAlignment = Alignment.Center
@@ -1129,22 +1203,24 @@ private fun CompactQuickBanner(
                     modifier = Modifier.size(20.dp)
                 )
             }
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelLarge.copy(
                         color = if (isHighlight) GoldBright else MaterialTheme.colorScheme.onSurface,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        lineHeight = 18.sp
                     ),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = if (isHighlight) Color.White.copy(alpha = 0.85f) else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = if (isHighlight) Color.White.copy(alpha = 0.88f) else MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 14.sp
                     ),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
@@ -1174,44 +1250,50 @@ private fun HubActionTile(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = modifier
-            .height(106.dp)
+            .heightIn(min = 128.dp)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
             }
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxWidth()) {
             AjrakAccentStrip(height = 3.dp)
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(10.dp),
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(11.dp))
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(accent.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(icon, contentDescription = title, tint = accent, modifier = Modifier.size(22.dp))
                 }
-                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    maxLines = 1,
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        lineHeight = 18.sp
+                    ),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 15.sp
                     ),
-                    maxLines = 1,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }

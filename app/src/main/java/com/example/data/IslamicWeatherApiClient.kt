@@ -9,6 +9,29 @@ import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
+data class WeatherDailyForecast(
+    val dateIso: String,
+    val weatherCode: Int,
+    val tempMaxC: Double,
+    val tempMinC: Double,
+    val precipitationProbMax: Int = 0,
+    val windSpeedMaxKmh: Double = 0.0,
+    val humidityMaxPercent: Int = 0
+) {
+    fun conditionLabel(lang: AppLanguage): String = weatherCodeLabel(weatherCode, lang)
+}
+
+fun weatherCodeLabel(code: Int, lang: AppLanguage): String = when (code) {
+    0 -> if (lang == AppLanguage.SINDHI) "صاف آسمان" else "Clear Sky"
+    1, 2 -> if (lang == AppLanguage.SINDHI) "ٿورا ڪڪر" else "Partly Cloudy"
+    3 -> if (lang == AppLanguage.SINDHI) "ڪڪر" else "Overcast"
+    45, 48 -> if (lang == AppLanguage.SINDHI) "ڌنڌ" else "Foggy"
+    51, 53, 55, 61, 63, 65 -> if (lang == AppLanguage.SINDHI) "برسات" else "Rain"
+    80, 81, 82 -> if (lang == AppLanguage.SINDHI) "تيز وسڪارو" else "Showers"
+    95, 96, 99 -> if (lang == AppLanguage.SINDHI) "گجگوڙ سان برسات" else "Thunderstorm"
+    else -> if (lang == AppLanguage.SINDHI) "گرم ۽ خشڪ" else "Clear / Warm"
+}
+
 data class WeatherData(
     val cityName: String,
     val temperatureC: Double,
@@ -18,18 +41,10 @@ data class WeatherData(
     val isDayTime: Boolean,
     val tempMaxC: Double? = null,
     val tempMinC: Double? = null,
-    val isOfflineFallback: Boolean = false
+    val isOfflineFallback: Boolean = false,
+    val dailyForecast: List<WeatherDailyForecast> = emptyList()
 ) {
-    fun conditionLabel(lang: AppLanguage): String = when (weatherCode) {
-        0 -> if (lang == AppLanguage.SINDHI) "صاف آسمان" else "Clear Sky"
-        1, 2 -> if (lang == AppLanguage.SINDHI) "ٿورا ڪڪر" else "Partly Cloudy"
-        3 -> if (lang == AppLanguage.SINDHI) "ڪڪر" else "Overcast"
-        45, 48 -> if (lang == AppLanguage.SINDHI) "ڌنڌ" else "Foggy"
-        51, 53, 55, 61, 63, 65 -> if (lang == AppLanguage.SINDHI) "برسات" else "Rain"
-        80, 81, 82 -> if (lang == AppLanguage.SINDHI) "تيز وسڪارو" else "Showers"
-        95, 96, 99 -> if (lang == AppLanguage.SINDHI) "گجگوڙ سان برسات" else "Thunderstorm"
-        else -> if (lang == AppLanguage.SINDHI) "گرم ۽ خشڪ" else "Clear / Warm"
-    }
+    fun conditionLabel(lang: AppLanguage): String = weatherCodeLabel(weatherCode, lang)
 }
 
 data class PrayerTimingsData(
@@ -73,29 +88,80 @@ class IslamicWeatherApiClient {
         runCatching {
             val url = "https://api.open-meteo.com/v1/forecast" +
                 "?latitude=$lat&longitude=$lon" +
-                "&current_weather=true" +
-                "&daily=temperature_2m_max,temperature_2m_min" +
+                "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
+                "&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,relative_humidity_2m_max" +
+                "&forecast_days=10" +
                 "&timezone=auto"
             val request = Request.Builder().url(url).get().build()
             client.newCall(request).execute().use { resp ->
                 if (!resp.isSuccessful) error("Weather HTTP ${resp.code}")
                 val root = JSONObject(resp.body?.string().orEmpty())
-                val current = root.getJSONObject("current_weather")
+                val current = root.optJSONObject("current")
+                val currentLegacy = root.optJSONObject("current_weather")
                 val daily = root.optJSONObject("daily")
+                val timeArr = daily?.optJSONArray("time")
+                val codeArr = daily?.optJSONArray("weathercode")
                 val maxArr = daily?.optJSONArray("temperature_2m_max")
                 val minArr = daily?.optJSONArray("temperature_2m_min")
-                val maxT = if (maxArr != null && maxArr.length() > 0 && !maxArr.isNull(0)) maxArr.optDouble(0) else null
-                val minT = if (minArr != null && minArr.length() > 0 && !minArr.isNull(0)) minArr.optDouble(0) else null
+                val rainArr = daily?.optJSONArray("precipitation_probability_max")
+                val windArr = daily?.optJSONArray("wind_speed_10m_max")
+                val humArr = daily?.optJSONArray("relative_humidity_2m_max")
+
+                val forecastList = buildList {
+                    val count = timeArr?.length() ?: 0
+                    for (i in 0 until count) {
+                        val dateIso = timeArr?.optString(i).orEmpty()
+                        if (dateIso.isBlank()) continue
+                        add(
+                            WeatherDailyForecast(
+                                dateIso = dateIso,
+                                weatherCode = if (codeArr != null && i < codeArr.length() && !codeArr.isNull(i)) codeArr.optInt(i, 0) else 0,
+                                tempMaxC = if (maxArr != null && i < maxArr.length() && !maxArr.isNull(i)) maxArr.optDouble(i, 0.0) else 0.0,
+                                tempMinC = if (minArr != null && i < minArr.length() && !minArr.isNull(i)) minArr.optDouble(i, 0.0) else 0.0,
+                                precipitationProbMax = if (rainArr != null && i < rainArr.length() && !rainArr.isNull(i)) rainArr.optInt(i, 0) else 0,
+                                windSpeedMaxKmh = if (windArr != null && i < windArr.length() && !windArr.isNull(i)) windArr.optDouble(i, 0.0) else 0.0,
+                                humidityMaxPercent = if (humArr != null && i < humArr.length() && !humArr.isNull(i)) humArr.optInt(i, 0) else 0
+                            )
+                        )
+                    }
+                }
+
+                val maxT = forecastList.firstOrNull()?.tempMaxC
+                val minT = forecastList.firstOrNull()?.tempMinC
+                val curTemp = when {
+                    current != null -> current.optDouble("temperature_2m", 0.0)
+                    currentLegacy != null -> currentLegacy.optDouble("temperature", 0.0)
+                    else -> maxT ?: 28.0
+                }
+                val curHum = current?.optInt("relative_humidity_2m", 0)
+                    ?: forecastList.firstOrNull()?.humidityMaxPercent ?: 0
+                val curWind = when {
+                    current != null -> current.optDouble("wind_speed_10m", 0.0)
+                    currentLegacy != null -> currentLegacy.optDouble("windspeed", 0.0)
+                    else -> 0.0
+                }
+                val curCode = when {
+                    current != null -> current.optInt("weather_code", 0)
+                    currentLegacy != null -> currentLegacy.optInt("weathercode", 0)
+                    else -> 0
+                }
+                val curIsDay = when {
+                    current != null -> current.optInt("is_day", 1) == 1
+                    currentLegacy != null -> currentLegacy.optInt("is_day", 1) == 1
+                    else -> true
+                }
+
                 WeatherData(
                     cityName = placeLabel,
-                    temperatureC = current.optDouble("temperature", 0.0),
-                    humidityPercent = 0,
-                    windSpeedKmh = current.optDouble("windspeed", 0.0),
-                    weatherCode = current.optInt("weathercode", 0),
-                    isDayTime = current.optInt("is_day", 1) == 1,
+                    temperatureC = curTemp,
+                    humidityPercent = curHum,
+                    windSpeedKmh = curWind,
+                    weatherCode = curCode,
+                    isDayTime = curIsDay,
                     tempMaxC = maxT,
                     tempMinC = minT,
-                    isOfflineFallback = false
+                    isOfflineFallback = false,
+                    dailyForecast = forecastList
                 )
             }
         }

@@ -34,6 +34,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.data.AppLanguage
 import com.example.data.AssetContentLoader
+import com.example.data.BloodDonorRepository
 import com.example.data.QuizMode
 import com.example.ui.AppViewModel
 import com.example.ui.components.NavRoutes
@@ -45,9 +46,11 @@ import com.example.ui.screens.AgricultureHubScreen
 import com.example.ui.screens.AiMcqGeneratorDialog
 import com.example.ui.screens.AiTutorScreen
 import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.BloodDonationScreen
 import com.example.ui.screens.BookmarksScreen
 import com.example.ui.screens.CalendarScreen
 import com.example.ui.screens.DiscoverCareerScreen
+import com.example.ui.screens.GrammarNotesScreen
 import com.example.ui.screens.HistoryScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.IslamicWeatherScreen
@@ -122,6 +125,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var dismissUpdateDialog by remember { mutableStateOf(false) }
     var guestPromptMessage by remember { mutableStateOf<String?>(null) }
     var activePaymentFeature by remember { mutableStateOf<PricingFeatureItem?>(null) }
+    val bloodDonorRepository = remember(context) { BloodDonorRepository(context) }
+    val bloodDonors by bloodDonorRepository.donors.collectAsStateWithLifecycle()
     val isGuestUser = currentUser?.isGuest == true
 
     val requireSignedIn: (String, () -> Unit) -> Unit = { message, action ->
@@ -360,6 +365,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenVeterinary = { navController.navigate(NavRoutes.VETERINARY_INFO) },
                             onOpenPricingPlans = { navController.navigate(NavRoutes.PRICING_PLANS) },
                             onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
+                            onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
+                            onOpenBloodDonation = { navController.navigate(NavRoutes.BLOOD_DONATION) },
                             agricultureFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "agriculture_hub" },
                             novelFeature = pricingCatalogState.bundle.features.firstOrNull { it.id == "novel_reader" },
                             isSyncingData = quizzesCatalogState.isSyncing,
@@ -448,6 +455,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             lecturesCount = allLectures.size,
                             bookmarkedCount = bookmarkedQuestions.size,
                             onOpenScienceNotes = { navController.navigate(NavRoutes.SCIENCE_NOTES) },
+                            onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
                             onOpenLectures = { navController.navigate(NavRoutes.LECTURES) },
                             onOpenBookmarks = { navController.navigate(NavRoutes.BOOKMARKS) },
                             onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
@@ -622,17 +630,42 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             language = preferences.language,
                             feature = agriFeature,
                             onBack = { navController.popBackStack() },
-                            onUpgradeClick = {
-                                if (isGuestUser) {
-                                    guestPromptMessage = if (preferences.language == AppLanguage.SINDHI) {
-                                        "زراعت هب اپ گريڊ ڪرڻ لاءِ پهرين مفت اڪائونٽ لاگ ان ڪريو."
+                            onUpgradeClick = {}
+                        )
+                    }
+
+                    composable(NavRoutes.GRAMMAR_NOTES) {
+                        GrammarNotesScreen(
+                            language = preferences.language,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.BLOOD_DONATION) {
+                        BloodDonationScreen(
+                            language = preferences.language,
+                            donors = bloodDonors,
+                            onRegisterDonor = { donor ->
+                                bloodDonorRepository.addDonor(donor)
+                                viewModel.showToast(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "بلڊ ڊونر پروفائيل محفوظ ٿي ويو!"
                                     } else {
-                                        "Please sign in or create a free account before submitting upgrade payment."
+                                        "Blood donor profile saved!"
                                     }
-                                } else {
-                                    activePaymentFeature = agriFeature
-                                }
-                            }
+                                )
+                            },
+                            onDeleteDonor = { id ->
+                                bloodDonorRepository.deleteDonor(id)
+                                viewModel.showToast(
+                                    if (preferences.language == AppLanguage.SINDHI) {
+                                        "ڊونر پروفائيل هٽايو ويو."
+                                    } else {
+                                        "Donor profile removed."
+                                    }
+                                )
+                            },
+                            onBack = { navController.popBackStack() }
                         )
                     }
 

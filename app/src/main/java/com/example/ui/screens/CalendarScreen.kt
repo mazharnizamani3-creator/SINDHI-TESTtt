@@ -59,6 +59,7 @@ import com.example.data.CalendarEventItem
 import com.example.data.SindhiDateHelper
 import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.LtrText
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldMid
@@ -188,6 +189,7 @@ fun CalendarScreen(
                                     label = if (language == AppLanguage.SINDHI) "انگريزي" else "Gregorian",
                                     value = todayTriple.gregorian,
                                     accent = Color.White,
+                                    forceLtr = true,
                                     modifier = Modifier.weight(1f)
                                 )
                                 TripleDateTile(
@@ -198,6 +200,7 @@ fun CalendarScreen(
                                         todayTriple.hijri
                                     },
                                     accent = GoldBright,
+                                    forceLtr = language != AppLanguage.SINDHI,
                                     modifier = Modifier.weight(1f)
                                 )
                                 TripleDateTile(
@@ -284,7 +287,7 @@ fun CalendarScreen(
                                 )
                             }
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(
+                                LtrText(
                                     text = SindhiDateHelper.gregorianMonthLabel(displayYear, displayMonth),
                                     style = MaterialTheme.typography.titleMedium.copy(
                                         fontWeight = FontWeight.Bold,
@@ -412,11 +415,11 @@ fun CalendarScreen(
                                 )
                             }
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(
+                                LtrText(
                                     text = "${activeCell.gregorianDay} ${SindhiDateHelper.gregorianMonthLabel(activeCell.gregorianYear, activeCell.gregorianMonth)}",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                                 )
-                                Text(
+                                LtrText(
                                     text = "${activeCell.hijriDay} ${if (language == AppLanguage.SINDHI) activeCell.hijriMonthNameSd else activeCell.hijriMonthNameEn} ${activeCell.hijriYear} AH",
                                     style = MaterialTheme.typography.bodySmall.copy(
                                         color = GoldDeep,
@@ -515,12 +518,13 @@ private fun TripleDateTile(
     label: String,
     value: String,
     accent: Color,
+    forceLtr: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = Color.Black.copy(alpha = 0.25f),
-        border = BorderStroke(0.6.dp, GoldAccent.copy(alpha = 0.35f)),
+        border = BorderStroke(0.6.dp, GoldAccent.copy(alpha = 0.4f)),
         modifier = modifier
     ) {
         Column(
@@ -530,23 +534,37 @@ private fun TripleDateTile(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = Color.White.copy(alpha = 0.72f),
+                    color = Color.White.copy(alpha = 0.78f),
                     fontSize = 10.sp
                 ),
                 maxLines = 1
             )
             Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = value,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = accent,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
-            )
+            if (forceLtr) {
+                LtrText(
+                    text = value,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = accent,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
+                )
+            } else {
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = accent,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 11.sp
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

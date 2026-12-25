@@ -2,31 +2,32 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Sindh Test Preparation — Emerald (#064E3B), White & Royal Gold Palette
+// Sindh Test Preparation — Emerald (#064E3B / #0F766E), Warm White & Royal Amber Gold Palette
 val EmeraldPrimary = Color(0xFF064E3B)
-val EmeraldDark = Color(0xFF043427)
-val EmeraldMid = Color(0xFF0A6B51)
+val EmeraldDark = Color(0xFF033125)
+val EmeraldMid = Color(0xFF0F766E)
 val EmeraldBright = Color(0xFF10B981)
 val EmeraldLightContainer = Color(0xFFD1FAE5)
 val EmeraldSoftSurface = Color(0xFFECFDF5)
 
-val GoldAccent = Color(0xFFD4AF37)
-val GoldBright = Color(0xFFF5D76E)
-val GoldDeep = Color(0xFFB38B1D)
+val GoldAccent = Color(0xFFF59E0B)
+val GoldAmber = Color(0xFFD97706)
+val GoldBright = Color(0xFFFCD34D)
+val GoldDeep = Color(0xFFB45309)
 
-val ExplanationYellow = Color(0xFFFFF8DC)
-val ExplanationBorder = Color(0xFFE7CA6A)
-val ExplanationTextDark = Color(0xFF473706)
+val ExplanationYellow = Color(0xFFFFFBEB)
+val ExplanationBorder = Color(0xFFFCD34D)
+val ExplanationTextDark = Color(0xFF451A03)
 
 val WrongRed = Color(0xFFC62828)
 val WrongRedContainer = Color(0xFFFDEAEA)
 
-val LightBackground = Color(0xFFF6F9F7)
+val LightBackground = Color(0xFFF4F7F5)
 val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFECF2EF)
-val LightOutline = Color(0xFFD2E0DA)
+val LightSurfaceVariant = Color(0xFFEAF0EC)
+val LightOutline = Color(0xFFCFDCD5)
 val LightTextPrimary = Color(0xFF0A1F19)
-val LightTextSecondary = Color(0xFF4B635B)
+val LightTextSecondary = Color(0xFF476057)
 
 // Dark mode palette (cohesive deep emerald dark theme)
 val DarkBackground = Color(0xFF071A14)

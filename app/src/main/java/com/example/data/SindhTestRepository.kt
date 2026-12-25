@@ -594,6 +594,27 @@ class SindhTestRepository(
             val file = cachedWeatherFile()
             if (!file.exists() || file.length() < 5L) return@runCatching null
             val o = org.json.JSONObject(file.readText())
+            val forecastArr = o.optJSONArray("dailyForecast")
+            val dailyList = buildList {
+                if (forecastArr != null) {
+                    for (i in 0 until forecastArr.length()) {
+                        val f = forecastArr.optJSONObject(i) ?: continue
+                        val dateIso = f.optString("dateIso")
+                        if (dateIso.isBlank()) continue
+                        add(
+                            WeatherDailyForecast(
+                                dateIso = dateIso,
+                                weatherCode = f.optInt("weatherCode", 0),
+                                tempMaxC = f.optDouble("tempMaxC", 0.0),
+                                tempMinC = f.optDouble("tempMinC", 0.0),
+                                precipitationProbMax = f.optInt("precipitationProbMax", 0),
+                                windSpeedMaxKmh = f.optDouble("windSpeedMaxKmh", 0.0),
+                                humidityMaxPercent = f.optInt("humidityMaxPercent", 0)
+                            )
+                        )
+                    }
+                }
+            }
             WeatherData(
                 cityName = o.optString("cityName"),
                 temperatureC = o.optDouble("temperatureC", 28.0),
@@ -603,13 +624,27 @@ class SindhTestRepository(
                 isDayTime = o.optBoolean("isDayTime", true),
                 tempMaxC = if (o.has("tempMaxC") && !o.isNull("tempMaxC")) o.optDouble("tempMaxC") else null,
                 tempMinC = if (o.has("tempMinC") && !o.isNull("tempMinC")) o.optDouble("tempMinC") else null,
-                isOfflineFallback = true
+                isOfflineFallback = true,
+                dailyForecast = dailyList
             )
         }.getOrNull()
     }
 
     suspend fun saveCachedWeather(w: WeatherData) = withContext(Dispatchers.IO) {
         runCatching {
+            val forecastArr = org.json.JSONArray()
+            w.dailyForecast.forEach { d ->
+                forecastArr.put(
+                    org.json.JSONObject()
+                        .put("dateIso", d.dateIso)
+                        .put("weatherCode", d.weatherCode)
+                        .put("tempMaxC", d.tempMaxC)
+                        .put("tempMinC", d.tempMinC)
+                        .put("precipitationProbMax", d.precipitationProbMax)
+                        .put("windSpeedMaxKmh", d.windSpeedMaxKmh)
+                        .put("humidityMaxPercent", d.humidityMaxPercent)
+                )
+            }
             val obj = org.json.JSONObject()
                 .put("cityName", w.cityName)
                 .put("temperatureC", w.temperatureC)
@@ -619,6 +654,7 @@ class SindhTestRepository(
                 .put("isDayTime", w.isDayTime)
                 .put("tempMaxC", w.tempMaxC ?: org.json.JSONObject.NULL)
                 .put("tempMinC", w.tempMinC ?: org.json.JSONObject.NULL)
+                .put("dailyForecast", forecastArr)
             cachedWeatherFile().writeText(obj.toString())
         }
     }

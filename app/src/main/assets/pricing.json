@@ -13,12 +13,12 @@
   "features": [
     {
       "id": "agriculture_hub",
-      "badge": "UPGRADE",
-      "status": "UPGRADE",
-      "access": "upgrade",
-      "pricePkr": 1400,
-      "priceText": "$5 / month",
-      "durationLabel": "Monthly",
+      "badge": "FREE",
+      "status": "FREE",
+      "access": "free",
+      "pricePkr": 0,
+      "priceText": "مفت / Free",
+      "durationLabel": "Free Access",
       "titleSd": "زراعت هب (فصلن جي معلومات)",
       "titleEn": "Agriculture Hub (Sindh Farming)",
       "descriptionSd": "سنڌ جا فصل، آبپاشي، ڀاڻن جو استعمال، ڪيڙن جو تدارڪ، زرعي گائيڊز ۽ امتحاني MCQs.",

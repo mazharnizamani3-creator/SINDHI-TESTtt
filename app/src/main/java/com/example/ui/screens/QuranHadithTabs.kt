@@ -73,6 +73,7 @@ import com.example.data.SurahBookmark
 import com.example.data.SurahMeta
 import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.AjrakGoldDivider
+import com.example.ui.components.LtrText
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
@@ -142,7 +143,7 @@ fun HolyQuranTab(language: AppLanguage) {
                         text = "${surah.number}. ${surah.arabicName} • ${surah.englishName}",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold, color = EmeraldDark)
                     )
-                    Text(
+                    LtrText(
                         text = "${surah.ayahCount} Ayahs • ${surah.revelationType}",
                         style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
@@ -335,7 +336,7 @@ fun HolyQuranTab(language: AppLanguage) {
                             text = if (language == AppLanguage.SINDHI) "آخري پڙهيل نشاني (Bookmark)" else "Last Read Bookmark",
                             style = MaterialTheme.typography.labelSmall.copy(color = GoldBright, fontWeight = FontWeight.Bold)
                         )
-                        Text(
+                        LtrText(
                             text = "Surah ${bookmark.surahNameEn} • Ayah ${bookmark.ayahNumber}",
                             style = MaterialTheme.typography.titleSmall.copy(color = Color.White, fontWeight = FontWeight.Bold)
                         )
@@ -367,7 +368,8 @@ fun HolyQuranTab(language: AppLanguage) {
                 items(filteredSurahs, key = { it.number }) { surah ->
                     Card(
                         onClick = { activeSurah = surah },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.5.dp),
                         border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                         modifier = Modifier
@@ -463,7 +465,8 @@ fun DailyHadithTab(
         items(itemsList, key = { it.id }) { hadith ->
             Surface(
                 shape = RoundedCornerShape(20.dp),
-                border = BorderStroke(1.3.dp, GoldAccent),
+                shadowElevation = 2.5.dp,
+                border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.85f)),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -529,7 +532,7 @@ fun DailyHadithTab(
                                 shape = RoundedCornerShape(8.dp),
                                 color = EmeraldPrimary.copy(alpha = 0.1f)
                             ) {
-                                Text(
+                                LtrText(
                                     text = hadith.reference,
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         color = EmeraldPrimary,

@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Thunderstorm
 import androidx.compose.material.icons.filled.Umbrella
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.Card
@@ -101,6 +102,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -111,11 +113,14 @@ import com.example.data.PrayerTimingsData
 import com.example.data.SindhCity
 import com.example.data.SindhQuickLocations
 import com.example.data.SindhiDateHelper
+import com.example.data.WeatherDailyForecast
 import com.example.notifications.PrayerNotificationPrefs
 import com.example.notifications.PrayerScheduler
 import com.example.ui.AppText
 import com.example.ui.IslamicWeatherUiState
+import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.LtrText
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldMid
@@ -124,6 +129,7 @@ import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
 import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.PI
@@ -453,15 +459,16 @@ fun IslamicWeatherScreen(
 
             // Dynamic Day/Night + Live Weather Card
             val heroGradient = if (isDayTime) {
-                listOf(Color(0xFF0B5D32), Color(0xFF1B8A50), Color(0xFF39A96B))
+                listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)
             } else {
-                listOf(Color(0xFF081421), Color(0xFF0E2936), Color(0xFF103F3A))
+                listOf(Color(0xFF06151F), Color(0xFF0C2A35), Color(0xFF0F403A))
             }
 
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = Color.Transparent,
-                border = BorderStroke(1.4.dp, if (isDayTime) GoldAccent else Color(0xFF4CA88F)),
+                shadowElevation = 4.dp,
+                border = BorderStroke(1.3.dp, if (isDayTime) GoldAccent.copy(alpha = 0.85f) else Color(0xFF4CA88F)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
@@ -469,7 +476,7 @@ fun IslamicWeatherScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .background(Brush.horizontalGradient(heroGradient))
+                        .background(Brush.linearGradient(heroGradient))
                         .padding(18.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -483,7 +490,7 @@ fun IslamicWeatherScreen(
                                     imageVector = if (isDayTime) Icons.Filled.WbSunny else Icons.Filled.NightsStay,
                                     contentDescription = null,
                                     tint = if (isDayTime) GoldBright else Color(0xFFBFE9FF),
-                                    modifier = Modifier.size(22.dp)
+                                    modifier = Modifier.size(20.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
@@ -496,7 +503,9 @@ fun IslamicWeatherScreen(
                             }
                             Text(
                                 text = selectedLocation.displayName(language),
-                                style = MaterialTheme.typography.labelLarge.copy(color = Color.White.copy(alpha = 0.9f))
+                                style = MaterialTheme.typography.labelLarge.copy(color = Color.White.copy(alpha = 0.92f)),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
 
@@ -517,7 +526,7 @@ fun IslamicWeatherScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column {
-                                    Text(
+                                    LtrText(
                                         text = "${w?.temperatureC?.toInt() ?: 29}°C",
                                         style = MaterialTheme.typography.displayMedium.copy(
                                             color = Color.White,
@@ -527,7 +536,8 @@ fun IslamicWeatherScreen(
                                     Text(
                                         text = w?.conditionLabel(language) ?: "Clear",
                                         style = MaterialTheme.typography.titleSmall.copy(
-                                            color = GoldBright
+                                            color = GoldBright,
+                                            fontWeight = FontWeight.SemiBold
                                         )
                                     )
                                 }
@@ -541,24 +551,26 @@ fun IslamicWeatherScreen(
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
                                 if (w?.tempMaxC != null && w.tempMinC != null) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(Icons.Filled.WbSunny, contentDescription = null, tint = GoldBright, modifier = Modifier.size(16.dp))
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text(
-                                            text = "H: ${w.tempMaxC.toInt()}° / L: ${w.tempMinC.toInt()}°",
-                                            style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.92f))
-                                        )
-                                    }
+                                    WeatherHeroMetric(
+                                        icon = Icons.Filled.WbSunny,
+                                        text = "H: ${w.tempMaxC.toInt()}° / L: ${w.tempMinC.toInt()}°",
+                                        tint = GoldBright
+                                    )
                                 }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(Icons.Filled.Air, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = "${w?.windSpeedKmh?.toInt() ?: 0} km/h Wind",
-                                        style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = 0.9f))
+                                WeatherHeroMetric(
+                                    icon = Icons.Filled.Air,
+                                    text = "Wind: ${w?.windSpeedKmh?.toInt() ?: 0} km/h",
+                                    tint = Color.White
+                                )
+                                if ((w?.humidityPercent ?: 0) > 0) {
+                                    WeatherHeroMetric(
+                                        icon = Icons.Filled.WaterDrop,
+                                        text = "${w?.humidityPercent ?: 0}%",
+                                        tint = Color(0xFF93E5F9)
                                     )
                                 }
                             }
@@ -567,132 +579,180 @@ fun IslamicWeatherScreen(
                 }
             }
 
+            // 10-Day Weather Forecast & Crop Temperature Alert Section
+            val forecastDays = state.weather?.dailyForecast.orEmpty()
+            if (forecastDays.isNotEmpty()) {
+                TenDayForecastSection(
+                    language = language,
+                    forecast = forecastDays
+                )
+            }
+
             // Triple Date Display Card
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .testTag("triple_date_card")
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = if (language == AppLanguage.SINDHI) "ٽي تاريخون (Triple Date)" else "Today's Dates",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    AjrakAccentStrip(height = 3.dp, backgroundColor = EmeraldDark, goldColor = GoldBright)
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        DatePill(
-                            label = if (language == AppLanguage.SINDHI) "انگريزي" else "Gregorian",
-                            value = tripleDate.gregorian,
-                            modifier = Modifier.weight(1f)
-                        )
-                        DatePill(
-                            label = if (language == AppLanguage.SINDHI) "هجري" else "Hijri",
-                            value = tripleDate.hijri,
-                            modifier = Modifier.weight(1f)
-                        )
-                        DatePill(
-                            label = if (language == AppLanguage.SINDHI) "ديسي مهينو" else "Sindhi Desi",
-                            value = "${tripleDate.sindhiDesiDay} ${tripleDate.sindhiDesiMonth}",
-                            modifier = Modifier.weight(1f)
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.CalendarMonth, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (language == AppLanguage.SINDHI) "اڄ جي ٽي تاريخون" else "Today's Dates",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                            )
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            DatePill(
+                                label = if (language == AppLanguage.SINDHI) "انگريزي" else "Gregorian",
+                                value = tripleDate.gregorian,
+                                forceLtr = true,
+                                modifier = Modifier.weight(1f)
+                            )
+                            DatePill(
+                                label = if (language == AppLanguage.SINDHI) "هجري" else "Hijri",
+                                value = tripleDate.hijri,
+                                forceLtr = true,
+                                modifier = Modifier.weight(1f)
+                            )
+                            DatePill(
+                                label = if (language == AppLanguage.SINDHI) "ديسي مهينو" else "Sindhi Desi",
+                                value = "${tripleDate.sindhiDesiDay} ${tripleDate.sindhiDesiMonth}",
+                                forceLtr = false,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
                     }
                 }
             }
 
-            // Prayer Timings + Live Countdown Card
+            // Prayer Timings + Live Countdown Card (Editorial Serenity)
             Card(
-                shape = RoundedCornerShape(18.dp),
+                shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)),
+                border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.55f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
                     .testTag("prayer_timings_card")
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Brush.horizontalGradient(listOf(EmeraldDark, EmeraldPrimary, EmeraldMid)))
+                            .padding(horizontal = 16.dp, vertical = 14.dp)
                     ) {
-                        Text(
-                            text = AppText.prayerTimesTitle(language),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
-                        )
-                        if (nextPrayerInfo != null) {
-                            Surface(
-                                shape = RoundedCornerShape(12.dp),
-                                color = EmeraldPrimary.copy(alpha = 0.14f)
-                            ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
                                 Text(
-                                    text = "${nextPrayerInfo.first}: ${nextPrayerInfo.second}",
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        color = MaterialTheme.colorScheme.primary,
+                                    text = AppText.prayerTimesTitle(language),
+                                    style = MaterialTheme.typography.titleMedium.copy(
+                                        color = Color.White,
                                         fontWeight = FontWeight.Bold
-                                    ),
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
                                 )
+                                Text(
+                                    text = selectedLocation.displayName(language),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        color = GoldBright.copy(alpha = 0.9f)
+                                    )
+                                )
+                            }
+                            if (nextPrayerInfo != null) {
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = Color.Black.copy(alpha = 0.25f),
+                                    border = BorderStroke(0.9.dp, GoldBright.copy(alpha = 0.7f))
+                                ) {
+                                    LtrText(
+                                        text = "${nextPrayerInfo.first} • ${nextPrayerInfo.second}",
+                                        style = MaterialTheme.typography.labelMedium.copy(
+                                            color = GoldBright,
+                                            fontWeight = FontWeight.Bold
+                                        ),
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                    )
+                                }
                             }
                         }
                     }
 
-                    val p = state.prayers
-                    val rows = listOf(
-                        Triple("Fajr", "فجر", p?.fajr ?: "--:--"),
-                        Triple("Sunrise", "سج اڀرڻ", p?.sunrise ?: "--:--"),
-                        Triple("Dhuhr", "ظهر", p?.dhuhr ?: "--:--"),
-                        Triple("Asr", "عصر", p?.asr ?: "--:--"),
-                        Triple("Maghrib", "مغرب", p?.maghrib ?: "--:--"),
-                        Triple("Isha", "عشاء", p?.isha ?: "--:--")
-                    )
-                    rows.forEachIndexed { idx, (en, sd, timeStr) ->
-                        val isNext = nextPrayerInfo?.first == en
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    if (isNext) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
-                                    else Color.Transparent
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        val p = state.prayers
+                        val rows = listOf(
+                            Triple("Fajr", "فجر", p?.fajr ?: "--:--"),
+                            Triple("Sunrise", "سج اڀرڻ", p?.sunrise ?: "--:--"),
+                            Triple("Dhuhr", "ظهر", p?.dhuhr ?: "--:--"),
+                            Triple("Asr", "عصر", p?.asr ?: "--:--"),
+                            Triple("Maghrib", "مغرب", p?.maghrib ?: "--:--"),
+                            Triple("Isha", "عشاء", p?.isha ?: "--:--")
+                        )
+                        rows.forEachIndexed { idx, (en, sd, timeStr) ->
+                            val isNext = nextPrayerInfo?.first == en
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(
+                                        if (isNext) EmeraldPrimary.copy(alpha = 0.11f)
+                                        else Color.Transparent
+                                    )
+                                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (isNext) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(8.dp)
+                                                .clip(CircleShape)
+                                                .background(GoldAccent)
+                                        )
+                                    }
+                                    Text(
+                                        text = if (language == AppLanguage.SINDHI) "$sd ($en)" else en,
+                                        style = MaterialTheme.typography.bodyMedium.copy(
+                                            fontWeight = if (isNext) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (isNext) EmeraldPrimary else MaterialTheme.colorScheme.onSurface
+                                        )
+                                    )
+                                }
+                                LtrText(
+                                    text = timeStr,
+                                    style = MaterialTheme.typography.titleSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (isNext) EmeraldPrimary else MaterialTheme.colorScheme.onSurface
+                                    )
                                 )
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = if (language == AppLanguage.SINDHI) "$sd ($en)" else en,
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    fontWeight = if (isNext) FontWeight.Bold else FontWeight.Medium
-                                )
-                            )
-                            Text(
-                                text = timeStr,
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isNext) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
-                                )
-                            )
+                            }
+                            if (idx < rows.lastIndex) {
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                            }
                         }
-                        if (idx < rows.lastIndex) {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                        }
-                    }
                     HorizontalDivider(color = GoldAccent.copy(alpha = 0.45f), modifier = Modifier.padding(vertical = 4.dp))
 
                     // Master Prayer Notification Toggle + 5 Per-Prayer Switches
@@ -762,6 +822,7 @@ fun IslamicWeatherScreen(
                             }
                         }
                     }
+                    }
                 }
             }
 
@@ -778,7 +839,315 @@ fun IslamicWeatherScreen(
 }
 
 @Composable
-private fun DatePill(label: String, value: String, modifier: Modifier = Modifier) {
+private fun WeatherHeroMetric(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+    tint: Color
+) {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = Color.Black.copy(alpha = 0.22f)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(14.dp))
+            LtrText(
+                text = text,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = Color.White,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 10.5.sp
+                ),
+                maxLines = 1
+            )
+        }
+    }
+}
+
+@Composable
+private fun TenDayForecastSection(
+    language: AppLanguage,
+    forecast: List<WeatherDailyForecast>
+) {
+    val firstDay = forecast.firstOrNull()
+    val frostDays = forecast.count { it.tempMinC <= 5.0 }
+    val coolDays = forecast.count { it.tempMinC in 5.1..10.0 }
+    val heatDays = forecast.count { it.tempMaxC >= 38.0 }
+
+    Card(
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .testTag("ten_day_forecast_card")
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(Icons.Filled.WbSunny, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(19.dp))
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) "10 ڏينهن جي موسمي اڳڪٿي" else "10-Day Forecast",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                    )
+                }
+                if (firstDay != null) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = EmeraldPrimary.copy(alpha = 0.1f)
+                    ) {
+                        Text(
+                            text = if (language == AppLanguage.SINDHI) "${forecast.size} ڏينهن" else "${forecast.size} Days",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = EmeraldPrimary,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                }
+            }
+
+            // Crop Temperature Threshold Summary Banner
+            val alertBg = when {
+                frostDays > 0 || heatDays > 0 -> Color(0xFFFEF2F2)
+                coolDays > 0 -> Color(0xFFFFFBEB)
+                else -> Color(0xFFECFDF5)
+            }
+            val alertBorder = when {
+                frostDays > 0 || heatDays > 0 -> Color(0xFFDC2626).copy(alpha = 0.45f)
+                coolDays > 0 -> GoldAccent.copy(alpha = 0.7f)
+                else -> EmeraldBright.copy(alpha = 0.5f)
+            }
+            val alertFg = when {
+                frostDays > 0 || heatDays > 0 -> Color(0xFF991B1B)
+                coolDays > 0 -> GoldDeep
+                else -> EmeraldPrimary
+            }
+            val alertMsg = when {
+                frostDays > 0 -> if (language == AppLanguage.SINDHI) {
+                    "فصلن لاءِ شديد ٿڌ/پالي جو الرٽ: $frostDays ڏينهن ۾ گرمي پد 5°C کان هيٺ وڃڻ جو امڪان آهي. اڳواٽ دونهون ۽ هلڪي آبپاشي ڪريو."
+                } else {
+                    "Crop Cold Alert: Min temp ≤ 5°C on $frostDays day(s). Use evening smoke/smudging & light irrigation to protect Okra, Melon & Wheat."
+                }
+                heatDays > 0 -> if (language == AppLanguage.SINDHI) {
+                    "گرم هوا جو الرٽ: $heatDays ڏينهن ۾ گرمي پد 38°C کان مٿي. شام جو هلڪي آبپاشي ڪريو."
+                } else {
+                    "Crop Heat Alert: Max temp ≥ 38°C on $heatDays day(s). Prefer evening light irrigation."
+                }
+                coolDays > 0 -> if (language == AppLanguage.SINDHI) {
+                    "معتدل ٿڌ احتياط: $coolDays ڏينهن ۾ رات جو گرمي پد 6°C–10°C تائين. ڀينڊي ۽ گدري جي فصلن جو خيال رکو."
+                } else {
+                    "Cool Night Watch: $coolDays day(s) drop to 6–10°C. Monitor sensitive Okra & Melon plots."
+                }
+                else -> if (language == AppLanguage.SINDHI) {
+                    "فصلن لاءِ موسمي حالت مناسب آهي (11°C – 35°C)."
+                } else {
+                    "Optimal temperature band for Sindh crops (11°C – 35°C)."
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = alertBg,
+                border = BorderStroke(0.9.dp, alertBorder),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(Icons.Filled.WarningAmber, contentDescription = null, tint = alertFg, modifier = Modifier.size(18.dp))
+                    Text(
+                        text = alertMsg,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = alertFg,
+                            fontWeight = FontWeight.SemiBold,
+                            lineHeight = 16.sp
+                        )
+                    )
+                }
+            }
+
+            // Daily Forecast Rows
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                forecast.forEachIndexed { index, day ->
+                    ForecastDayRow(day = day, isToday = index == 0, language = language)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ForecastDayRow(
+    day: WeatherDailyForecast,
+    isToday: Boolean,
+    language: AppLanguage
+) {
+    val label = remember(day.dateIso, isToday, language) {
+        if (isToday) {
+            if (language == AppLanguage.SINDHI) "اڄ" else "Today"
+        } else {
+            formatForecastDay(day.dateIso)
+        }
+    }
+    val (cropTag, cropBg, cropFg) = when {
+        day.tempMinC <= 5.0 -> Triple(
+            if (language == AppLanguage.SINDHI) "پالو!" else "Frost!",
+            Color(0xFFFEE2E2),
+            Color(0xFFB91C1C)
+        )
+        day.tempMaxC >= 38.0 -> Triple(
+            if (language == AppLanguage.SINDHI) "تيز گرمي" else "Heat!",
+            Color(0xFFFFEDD5),
+            Color(0xFFC2410C)
+        )
+        day.precipitationProbMax >= 60 -> Triple(
+            if (language == AppLanguage.SINDHI) "برسات" else "Rain",
+            Color(0xFFE0F2FE),
+            Color(0xFF0369A1)
+        )
+        day.tempMinC <= 10.0 -> Triple(
+            if (language == AppLanguage.SINDHI) "ٿڌ" else "Cool",
+            Color(0xFFFEF3C7),
+            GoldDeep
+        )
+        else -> Triple(
+            if (language == AppLanguage.SINDHI) "مناسب" else "OK",
+            Color(0xFFECFDF5),
+            EmeraldPrimary
+        )
+    }
+
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = if (isToday) EmeraldPrimary.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.36f),
+        border = if (isToday) BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.4f)) else null,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = weatherConditionIcon(day.weatherCode, isDay = true),
+                        contentDescription = day.conditionLabel(language),
+                        tint = if (day.weatherCode in listOf(51, 53, 55, 61, 63, 65, 80, 81, 82)) Color(0xFF0284C7) else GoldDeep,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Column {
+                        LtrText(
+                            text = label,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            ),
+                            maxLines = 1
+                        )
+                        Text(
+                            text = day.conditionLabel(language),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 10.sp
+                            ),
+                            maxLines = 1
+                        )
+                    }
+                }
+                Surface(shape = RoundedCornerShape(8.dp), color = cropBg) {
+                    Text(
+                        text = cropTag,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = cropFg,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp
+                        ),
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                LtrText(
+                    text = "${day.tempMinC.toInt()}° / ${day.tempMaxC.toInt()}°",
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = EmeraldPrimary
+                    )
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Icon(Icons.Filled.Air, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(12.dp))
+                    LtrText(
+                        text = "${day.windSpeedMaxKmh.toInt()} km/h",
+                        style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Icon(Icons.Filled.WaterDrop, contentDescription = null, tint = Color(0xFF0284C7), modifier = Modifier.size(12.dp))
+                    LtrText(
+                        text = "${day.humidityMaxPercent}%",
+                        style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                    )
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Icon(Icons.Filled.Umbrella, contentDescription = null, tint = EmeraldMid, modifier = Modifier.size(12.dp))
+                    LtrText(
+                        text = "${day.precipitationProbMax}%",
+                        style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun formatForecastDay(dateIso: String): String {
+    return runCatching {
+        val inFmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val outFmt = SimpleDateFormat("EEE, dd MMM", Locale.US)
+        val date = inFmt.parse(dateIso)
+        if (date != null) outFmt.format(date) else dateIso
+    }.getOrDefault(dateIso)
+}
+
+@Composable
+private fun DatePill(
+    label: String,
+    value: String,
+    forceLtr: Boolean = false,
+    modifier: Modifier = Modifier
+) {
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
@@ -797,15 +1166,27 @@ private fun DatePill(label: String, value: String, modifier: Modifier = Modifier
                 maxLines = 1
             )
             Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = value,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontSize = 11.sp
-                ),
-                textAlign = TextAlign.Center,
-                maxLines = 2
-            )
+            if (forceLtr) {
+                LtrText(
+                    text = value,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 11.sp
+                    ),
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
+                )
+            } else {
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 11.sp
+                    ),
+                    textAlign = TextAlign.Center,
+                    maxLines = 2
+                )
+            }
         }
     }
 }
