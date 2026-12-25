@@ -636,8 +636,123 @@
       {"question": "What is the literal meaning of 'Zakat'?", "options": ["Prayer", "Purification and Growth", "Charity only", "Fasting"], "correctIndex": 1, "explanation": "Zakat means to purify and grow."},
       {"question": "What is the literal meaning of 'Sawm'?", "options": ["To pray", "To abstain/stop", "To travel", "To give"], "correctIndex": 1, "explanation": "Sawm literally means to refrain or abstain."}
     ]
+  },
+    {
+    "id": "pst_mock_easy",
+    "title": "PST Mock Test 1 — Easy Level (Starter Pack)",
+    "category": "PST",
+    "subject": "Mock Test",
+    "difficulty": "Easy",
+    "badge": "LIVE",
+    "timePerQuestionSeconds": 25,
+    "questions": [
+      {"question": "[English] Choose the opposite of 'Happy':", "options": ["Joyful", "Sad", "Glad", "Bright"], "correctIndex": 1, "explanation": "Sad is the antonym of happy."},
+      {"question": "[English] What is the plural of 'Book'?", "options": ["Bookes", "Books", "Bookies", "Book"], "correctIndex": 1, "explanation": "Regular plural adds -s: Books."},
+      {"question": "[English] Choose the correct article: 'He ate ____ orange.'", "options": ["a", "an", "the", "no article"], "correctIndex": 1, "explanation": "'Orange' starts with a vowel sound, so 'an'."},
+      {"question": "[English] Which word is a verb?", "options": ["Chair", "Jump", "Green", "Slowly"], "correctIndex": 1, "explanation": "'Jump' is an action word (verb)."},
+      {"question": "[English] What is the past tense of 'Play'?", "options": ["Plays", "Playing", "Played", "Play"], "correctIndex": 2, "explanation": "Regular verb past tense adds -ed: Played."},
+      {"question": "[Sindhi] لفظ 'ڏينهن' جو ضد ڇا آهي؟", "options": ["صبح", "شام", "رات", "منجهند"], "correctIndex": 2, "explanation": "ڏينهن جو ضد رات آهي."},
+      {"question": "[Sindhi] لفظ 'گهر' جو جمع ڇا ٿيندو؟", "options": ["گهرَ", "گهرون", "گهرڙا", "گهري"], "correctIndex": 0, "explanation": "گهر جو جمع گهرَ آهي."},
+      {"question": "[Sindhi] سنڌي الف ب ۾ ڪل ڪيترا اکر آهن؟", "options": ["48", "50", "52", "54"], "correctIndex": 2, "explanation": "سنڌي الف ب ۾ 52 اکر آهن."},
+      {"question": "[Sindhi] 'سائو' گرامر جي لحاظ کان ڇا آهي؟", "options": ["اسم", "ضمير", "صفت", "فعل"], "correctIndex": 2, "explanation": "رنگ ظاهر ڪندڙ لفظ صفت آهي."},
+      {"question": "[Sindhi] سنڌ جي راڄڌاني ڪهڙي آهي؟", "options": ["حيدرآباد", "سکر", "ڪراچي", "لاڙڪاڻو"], "correctIndex": 2, "explanation": "سنڌ جي راڄڌاني ڪراچي آهي."},
+      {"question": "[Math] What is 15 + 25?", "options": ["30", "35", "40", "45"], "correctIndex": 2, "explanation": "15 + 25 = 40."},
+      {"question": "[Math] What is 100 - 37?", "options": ["53", "63", "67", "73"], "correctIndex": 1, "explanation": "100 - 37 = 63."},
+      {"question": "[Math] What is 9 × 8?", "options": ["64", "72", "81", "68"], "correctIndex": 1, "explanation": "9 multiplied by 8 equals 72."},
+      {"question": "[Math] What is 56 ÷ 7?", "options": ["6", "7", "8", "9"], "correctIndex": 2, "explanation": "56 divided by 7 equals 8."},
+      {"question": "[Math] How many sides does a triangle have?", "options": ["2", "3", "4", "5"], "correctIndex": 1, "explanation": "A triangle has 3 sides."},
+      {"question": "[Science] Which organ helps us breathe?", "options": ["Heart", "Lungs", "Stomach", "Kidney"], "correctIndex": 1, "explanation": "Lungs are the main respiratory organs."},
+      {"question": "[Science] Which sense organ is used to hear?", "options": ["Eyes", "Nose", "Ears", "Skin"], "correctIndex": 2, "explanation": "Ears detect sound waves."},
+      {"question": "[Science] What do plants need to make food?", "options": ["Sunlight", "Plastic", "Glass", "Sand"], "correctIndex": 0, "explanation": "Sunlight is essential for photosynthesis."},
+      {"question": "[Science] Which animal is known as the 'King of the Jungle'?", "options": ["Tiger", "Lion", "Elephant", "Bear"], "correctIndex": 1, "explanation": "The lion is traditionally called the King of the Jungle."},
+      {"question": "[Science] Water freezes into ice at:", "options": ["0°C", "50°C", "100°C", "10°C"], "correctIndex": 0, "explanation": "The freezing point of water is 0°C."},
+      {"question": "[GK] How many provinces are there in Pakistan?", "options": ["3", "4", "5", "6"], "correctIndex": 1, "explanation": "Pakistan has 4 provinces: Sindh, Punjab, Balochistan, and KP."},
+      {"question": "[GK] What is the national language of Pakistan?", "options": ["English", "Sindhi", "Urdu", "Punjabi"], "correctIndex": 2, "explanation": "Urdu is the national language of Pakistan."},
+      {"question": "[GK] What is the national game of Pakistan?", "options": ["Cricket", "Hockey", "Football", "Squash"], "correctIndex": 1, "explanation": "Field hockey is the national game of Pakistan."},
+      {"question": "[Islamiyat] How many daily Fard prayers are there in Islam?", "options": ["3", "4", "5", "6"], "correctIndex": 2, "explanation": "Fajr, Zuhr, Asr, Maghrib, and Isha."},
+      {"question": "[Islamiyat] Which is the holy book of Muslims?", "options": ["Torah", "Zabur", "Injil", "Quran"], "correctIndex": 3, "explanation": "The Holy Quran is the sacred book of Islam."}
+    ]
+  },
+    {
+    "id": "pst_mock_medium",
+    "title": "PST Mock Test 2 — Medium Level (STS/IBA Standard)",
+    "category": "PST",
+    "subject": "Mock Test",
+    "difficulty": "Medium",
+    "badge": "LIVE",
+    "timePerQuestionSeconds": 30,
+    "questions": [
+      {"question": "[English] Choose the correct preposition: 'He is good ____ Mathematics.'", "options": ["in", "at", "on", "with"], "correctIndex": 1, "explanation": "The correct preposition with 'good' for a skill or subject is 'at'."},
+      {"question": "[English] Identify the passive voice: 'She sang a song.'", "options": ["A song is sung by her.", "A song was sung by her.", "A song has been sung by her.", "She sings a song."], "correctIndex": 1, "explanation": "Past simple passive uses was/were + V3."},
+      {"question": "[English] Choose the synonym of 'Diligent':", "options": ["Lazy", "Hardworking", "Careless", "Weak"], "correctIndex": 1, "explanation": "Diligent means showing steady, earnest effort (hardworking)."},
+      {"question": "[English] Choose the antonym of 'Expand':", "options": ["Grow", "Contract", "Increase", "Enlarge"], "correctIndex": 1, "explanation": "Contract (shrink) is the opposite of expand."},
+      {"question": "[English] Neither Ali nor his friends ____ present today.", "options": ["is", "are", "was", "has"], "correctIndex": 1, "explanation": "With 'neither...nor', the verb agrees with the nearest subject ('friends' → 'are')."},
+      {"question": "[Sindhi] لفظ 'عالم' جو جمع ڇا ٿيندو؟", "options": ["عالمون", "علماءِ / عالمَ", "عالمن", "عالمي"], "correctIndex": 1, "explanation": "عربي قاعدي موجب 'عالم' جو جمع 'علماءُ' آهي (سنڌيءَ ۾ 'عالمَ' پڻ)."},
+      {"question": "[Sindhi] 'جيڪو محنت ڪندو، سو ڪامياب ٿيندو' ۾ 'جيڪو' ڇا آهي؟", "options": ["ضمير شخصي", "ضمير موصول", "ضمير اشارو", "ضمير استفهام"], "correctIndex": 1, "explanation": "جيڪو، جنهن ۽ جيڪي ضمير موصول آهن."},
+      {"question": "[Sindhi] سچل سرمست جو مزار ڪٿي واقع آهي؟", "options": ["ڀٽ شاهه", "درازا شريف", "هالا", "سيوهڻ"], "correctIndex": 1, "explanation": "سچل سرمست جو مزار درازا شريف، ضلعي خيرپور ۾ آهي."},
+      {"question": "[Sindhi] 'چمڪندڙ تارو' ۾ 'چمڪندڙ' گرامر جي لحاظ کان ڇا آهي؟", "options": ["اسم فاعل", "اسم مفعول", "صفت", "فعل"], "correctIndex": 2, "explanation": "'چمڪندڙ' اسم 'تارو' جي صفت بيان ڪري ٿو."},
+      {"question": "[Sindhi] سنڌيءَ جو مشهور محاورو 'نڪ رکڻ' جي معنيٰ ڇا آهي؟", "options": ["ناراض ٿيڻ", "عزت بچائڻ", "شرمندو ٿيڻ", "ڀڄي وڃڻ"], "correctIndex": 1, "explanation": "'نڪ رکڻ' جو مطلب عزت يا آبرو بچائڻ آهي."},
+      {"question": "[Math] If 15% of a number is 45, what is the number?", "options": ["200", "250", "300", "350"], "correctIndex": 2, "explanation": "0.15 × x = 45 → x = 45 ÷ 0.15 = 300."},
+      {"question": "[Math] What is the average of 12, 18, 24, and 26?", "options": ["18", "20", "22", "24"], "correctIndex": 1, "explanation": "Sum = 80; Average = 80 ÷ 4 = 20."},
+      {"question": "[Math] A train travels 240 km in 4 hours. What is its speed in km/h?", "options": ["50 km/h", "60 km/h", "65 km/h", "70 km/h"], "correctIndex": 1, "explanation": "Speed = Distance ÷ Time = 240 ÷ 4 = 60 km/h."},
+      {"question": "[Math] Solve for x: 3x - 5 = 16.", "options": ["5", "6", "7", "8"], "correctIndex": 2, "explanation": "3x = 21 → x = 7."},
+      {"question": "[Math] What is the LCM of 12, 15, and 20?", "options": ["30", "45", "60", "120"], "correctIndex": 2, "explanation": "60 is the smallest number divisible by 12, 15, and 20."},
+      {"question": "[Science] Which gas is responsible for the Greenhouse Effect the most?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "correctIndex": 2, "explanation": "CO₂ is the primary human-emitted greenhouse gas."},
+      {"question": "[Science] Deficiency of Vitamin C causes which disease?", "options": ["Rickets", "Scurvy", "Night blindness", "Beriberi"], "correctIndex": 1, "explanation": "Vitamin C deficiency leads to scurvy."},
+      {"question": "[Science] Which blood group is known as the 'Universal Donor'?", "options": ["A", "B", "AB", "O-negative"], "correctIndex": 3, "explanation": "O-negative red blood cells can be donated to any blood type."},
+      {"question": "[Science] What is the speed of light in vacuum approximately?", "options": ["3 × 10⁶ m/s", "3 × 10⁷ m/s", "3 × 10⁸ m/s", "3 × 10⁵ m/s"], "correctIndex": 2, "explanation": "Light travels at approximately 300,000 km/s (3 × 10⁸ m/s)."},
+      {"question": "[Science] Which part of the brain controls balance and coordination?", "options": ["Cerebrum", "Cerebellum", "Medulla", "Thalamus"], "correctIndex": 1, "explanation": "The cerebellum regulates balance and voluntary movement coordination."},
+      {"question": "[GK] What is the length of the Pakistan-Afghanistan border (Durand Line)?", "options": ["2252 km", "2611 km", "2912 km", "3100 km"], "correctIndex": 1, "explanation": "The Durand Line is approximately 2,611–2,640 km long."},
+      {"question": "[GK] Which barrage in Sindh is the oldest barrage of Pakistan?", "options": ["Kotri Barrage", "Sukkur Barrage", "Guddu Barrage", "Taunsa Barrage"], "correctIndex": 1, "explanation": "Sukkur Barrage (Lloyd Barrage) opened in 1932."},
+      {"question": "[GK] In which year did Pakistan win its first Cricket World Cup?", "options": ["1987", "1992", "1996", "1999"], "correctIndex": 1, "explanation": "Pakistan won the Cricket World Cup in 1992 under Imran Khan."},
+      {"question": "[Islamiyat] In which Hijri year was the Battle of Uhud fought?", "options": ["2 AH", "3 AH", "4 AH", "5 AH"], "correctIndex": 1, "explanation": "Ghazwa-e-Uhud took place in Shawwal, 3 AH."},
+      {"question": "[Islamiyat] Which Surah is known as the 'Heart of the Quran'?", "options": ["Surah Ar-Rahman", "Surah Yaseen", "Surah Al-Mulk", "Surah Al-Kahf"], "correctIndex": 1, "explanation": "Surah Yaseen is titled the Heart of the Quran."}
+    ]
+  },
+    {
+    "id": "pst_mock_hard",
+    "title": "PST Mock Test 3 — Hard Level (Topper Practice)",
+    "category": "PST",
+    "subject": "Mock Test",
+    "difficulty": "Hard",
+    "badge": "LIVE",
+    "timePerQuestionSeconds": 35,
+    "questions": [
+      {"question": "[English] Choose the correct indirect speech: He said, 'I am writing a letter.'", "options": ["He said that he is writing a letter.", "He said that he was writing a letter.", "He said that I was writing a letter.", "He told that he wrote a letter."], "correctIndex": 1, "explanation": "Present continuous ('am writing') changes to past continuous ('was writing') in indirect speech."},
+      {"question": "[English] Identify the figure of speech: 'Time is a thief.'", "options": ["Simile", "Metaphor", "Personification", "Alliteration"], "correctIndex": 1, "explanation": "A direct comparison without 'like' or 'as' is a metaphor."},
+      {"question": "[English] Choose the synonym of 'Ephemeral':", "options": ["Permanent", "Short-lived", "Ancient", "Harmful"], "correctIndex": 1, "explanation": "Ephemeral means lasting for a very short time."},
+      {"question": "[English] Hardly had he reached the station ____ the train left.", "options": ["than", "when", "then", "while"], "correctIndex": 1, "explanation": "The correlative conjunction paired with 'Hardly/Scarcely' is 'when'."},
+      {"question": "[English] Choose the correctly spelled word:", "options": ["Accomodate", "Accommodate", "Acommodate", "Acomodate"], "correctIndex": 1, "explanation": "'Accommodate' has double 'c' and double 'm'."},
+      {"question": "[Sindhi] لفظ 'منشوري' يا 'نثري' ادب ۾ 'افسانو' ڇا آهي؟", "options": ["ڊگهو ناول", "مختصر ڪهاڻي", "شاعريءَ جو قسم", "خط"], "correctIndex": 1, "explanation": "افسانو هڪ مختصر نثري ڪهاڻي هوندو آهي."},
+      {"question": "[Sindhi] 'شاهه جو رسالو' پهريون ڀيرو ڪنهن ڇپرايو؟", "options": ["مرزا قليچ بيگ", "ڊاڪٽر ارنيسٽ ٽرمپ", "ڊاڪٽر نبي بخش بلوچ", "علامه آءِ آءِ قاضي"], "correctIndex": 1, "explanation": "شاهه جو رسالو پهريون ڀيرو 1866ع ۾ ڊاڪٽر ارنيسٽ ٽرمپ ليپزگ (جرمني) مان ڇپرايو."},
+      {"question": "[Sindhi] گرامر جي لحاظ کان 'اهو ڇوڪرو جيڪو آيو هو، منهنجو ڀاءُ آهي' ۾ 'جيڪو' ڪهڙو لفظ آهي؟", "options": ["ضمير اشارو", "ضمير موصول", "حرف جر", "اسم فاعل"], "correctIndex": 1, "explanation": "'جيڪو' ٻن جملن کي ملائي ٿو، تنهنڪري ضمير موصول آهي."},
+      {"question": "[Sindhi] سنڌي پهاڪي 'اُٺَ جي منهن ۾ جيرو' جو صحيح مطلب ڇا آهي؟", "options": ["وڏي ڳالهه", "گهڻي ضرورت لاءِ تمام ٿوري شيءِ", "سٺي مهماني", "محنت جو ڦل"], "correctIndex": 1, "explanation": "وڏي ضرورت جي مقابلي ۾ تمام ٿوري شيءِ ملڻ."},
+      {"question": "[Sindhi] 'مخفف' جي معنيٰ ڇا آهي؟", "options": ["وڌايل لفظ", "مختصر ڪيل صورت", "هم معنيٰ لفظ", "ضد لفظ"], "correctIndex": 1, "explanation": "مخفف (Abbreviation) جو مطلب مختصر ڪيل صورت آهي."},
+      {"question": "[Math] If A can complete a work in 10 days and B in 15 days, how many days will they take working together?", "options": ["5 days", "6 days", "7.5 days", "8 days"], "correctIndex": 1, "explanation": "1/10 + 1/15 = (3+2)/30 = 5/30 = 1/6 → 6 days."},
+      {"question": "[Math] The ratio of ages of Ali and Ahmed is 3 : 5. If the sum of their ages is 40, what is Ahmed's age?", "options": ["15 years", "20 years", "25 years", "30 years"], "correctIndex": 2, "explanation": "Sum of ratio = 8. Ahmed's age = (5/8) × 40 = 25 years."},
+      {"question": "[Math] A shopkeeper sells an item for Rs. 1150 at a profit of 15%. What was its cost price?", "options": ["Rs. 950", "Rs. 1000", "Rs. 1050", "Rs. 1100"], "correctIndex": 1, "explanation": "CP = (SP × 100) / (100 + Profit%) = (1150 × 100) / 115 = Rs. 1000."},
+      {"question": "[Math] If 2^(x+1) = 16, what is the value of x?", "options": ["2", "3", "4", "5"], "correctIndex": 1, "explanation": "16 = 2⁴, so x + 1 = 4 → x = 3."},
+      {"question": "[Math] The perimeter of a circle is 44 cm. What is its area? (π = 22/7)", "options": ["88 cm²", "132 cm²", "154 cm²", "308 cm²"], "correctIndex": 2, "explanation": "2πr = 44 → r = 7 cm. Area = πr² = (22/7) × 7 × 7 = 154 cm²."},
+      {"question": "[Science] Which hormone regulates the blood sugar level in the human body?", "options": ["Thyroxine", "Insulin", "Adrenaline", "Estrogen"], "correctIndex": 1, "explanation": "Insulin, secreted by the pancreas, lowers and regulates blood glucose."},
+      {"question": "[Science] Which element has the highest electrical conductivity at room temperature?", "options": ["Copper", "Gold", "Silver", "Aluminum"], "correctIndex": 2, "explanation": "Silver is the best electrical conductor among all metals."},
+      {"question": "[Science] What is the pH value of a neutral solution at 25°C?", "options": ["0", "5", "7", "14"], "correctIndex": 2, "explanation": "A pH of 7 is neutral (pure water)."},
+      {"question": "[Science] Which layer of the atmosphere contains the ozone layer?", "options": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "correctIndex": 1, "explanation": "The ozone layer is located in the stratosphere and absorbs UV radiation."},
+      {"question": "[Science] Newton's First Law of Motion is also known as the:", "options": ["Law of Acceleration", "Law of Inertia", "Law of Action-Reaction", "Law of Gravitation"], "correctIndex": 1, "explanation": "Newton's 1st law defines inertia."},
+      {"question": "[GK] In which year was the Indus Waters Treaty signed between Pakistan and India?", "options": ["1958", "1960", "1962", "1965"], "correctIndex": 1, "explanation": "The Indus Waters Treaty was signed on 19 September 1960, brokered by the World Bank."},
+      {"question": "[GK] Who was the first female Prime Minister of Pakistan?", "options": ["Fatima Jinnah", "Benazir Bhutto", "Hina Rabbani Khar", "Begum Rana Liaquat Ali"], "correctIndex": 1, "explanation": "Benazir Bhutto became PM in 1988."},
+      {"question": "[GK] What is the deepest point in the world's oceans?", "options": ["Java Trench", "Mariana Trench", "Puerto Rico Trench", "Tonga Trench"], "correctIndex": 1, "explanation": "The Challenger Deep in the Mariana Trench (Pacific Ocean)."},
+      {"question": "[Islamiyat] Which Surah of the Holy Quran contains 'Bismillah' twice?", "options": ["Surah At-Taubah", "Surah An-Naml", "Surah Al-Baqarah", "Surah Yaseen"], "correctIndex": 1, "explanation": "Surah An-Naml has Bismillah at the start and in verse 30."},
+      {"question": "[Islamiyat] In which Hijri year was the Treaty of Hudaybiyyah signed?", "options": ["5 AH", "6 AH", "7 AH", "8 AH"], "correctIndex": 1, "explanation": "Sulh-e-Hudaybiyyah was signed in 6 AH."}
+    ]
   }
 ]
+
+
+  
+
+
+
+
 
 
 
