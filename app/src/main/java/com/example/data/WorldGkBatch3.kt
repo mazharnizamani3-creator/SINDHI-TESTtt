@@ -185,5 +185,8 @@ object WorldGkBatch3 {
         gk(1452, "The study of birds is called:", "Entomology", "Ornithology", "Zoology", "Botany", 1, "Ornithology"),
         gk(1453, "Which is the smallest bird in the world?", "Sparrow", "Bee hummingbird", "Finch", "Wren", 1, "Bee hummingbird"),
         gk(1454, "Who wrote 'War and Peace'?", "Dostoevsky", "Leo Tolstoy", "Charles Dickens", "Victor Hugo", 1, "Leo Tolstoy"),
-        gk(1455, "Which is the largest city of Turkey?", "Ankara", "Istanbul", "Izmir", "Antalya", 1, "Istanbul")
+                gk(1455, "Which is the largest city of Turkey?", "Ankara", "Istanbul", "Izmir", "Antalya", 1, "Istanbul")
+    )
+}
+
         
