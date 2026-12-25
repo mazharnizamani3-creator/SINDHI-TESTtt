@@ -957,5 +957,6 @@ object QuestionBank {
             isPastPaper = true,
             pastPaperYear = 2021
         )
-    )
+      ) + WorldGkBatch.questions
+  
 }
