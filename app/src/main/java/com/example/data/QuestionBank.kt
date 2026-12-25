@@ -957,6 +957,7 @@ object QuestionBank {
             isPastPaper = true,
             pastPaperYear = 2021
         )
-      ) + WorldGkBatch.questions
+          ) + WorldGkBatch.questions + WorldGkBatch2.questions + WorldGkBatch3.questions + WorldGkBatch4.questions
+    
   
 }
