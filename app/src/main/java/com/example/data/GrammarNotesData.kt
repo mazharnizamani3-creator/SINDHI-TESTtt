@@ -385,6 +385,178 @@ object GrammarNotesRepository {
                     )
                 )
             )
+        ),
+                
+        // ============================================================
+        // CHAPTER 3 — PRONOUN (Glitter Gold English Grammar, pp. 57–89)
+        // ============================================================
+        GrammarChapter(
+            number = 3,
+            titleEn = "The Pronoun",
+            titleSd = "ضمير (Pronoun)",
+            subtitleEn = "Definition, 12 Kinds, Personal Pronoun Uses, Key Differences & Placement Rules",
+            subtitleSd = "ضمير جي تعريف، 12 قسم، ضمير خالص جا خاص استعمال، اهم فرق ۽ ترتيب جا اصول",
+            topics = listOf(
+                GrammarTopic(
+                    id = "ch3_definition",
+                    titleEn = "1. Definition of Pronoun",
+                    titleSd = "ضمير جي تعريف",
+                    definitionEn = "Pronoun is used in place of a noun. (Pro = Instead of, Noun = Name). It prevents the repetition of a noun.",
+                    definitionSd = "اسم جي جاءِ تي ڪم ايندڙ لفظ کي ضمير (Pronoun) چئبو آهي.",
+                    examples = listOf(
+                        "Ali is my son. He is a very good boy. — علي منهنجو پٽ آهي. هو ڏاڍو سٺو ڇوڪر آهي."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_kinds_overview",
+                    titleEn = "2. Kinds of Pronoun (12)",
+                    titleSd = "ضمير جا 12 قسم",
+                    definitionEn = "Pronouns are divided into 12 kinds according to their function in a sentence.",
+                    definitionSd = "جملي ۾ استعمال موجب ضمير جا هيٺيان قسم آهن:",
+                    table = GrammarTable(
+                        headers = listOf("#", "English", "Sindhi (سنڌي)"),
+                        rows = listOf(
+                            listOf("1", "Personal Pronoun", "ضمير خالص"),
+                            listOf("2", "Demonstrative Pronoun", "ضمير اشارو"),
+                            listOf("3", "Interrogative Pronoun", "ضمير استفهام"),
+                            listOf("4", "Indefinite Pronoun", "ضمير مبهم"),
+                            listOf("5", "Relative Pronoun", "ضمير موصول"),
+                            listOf("6", "Compound Relative Pronoun", "ضمير موصول مرڪب"),
+                            listOf("7", "Distributive Pronoun", "ضمير تقسيم"),
+                            listOf("8", "Reflexive Pronoun", "ضمير مشترك"),
+                            listOf("9", "Emphatic Pronoun", "ضمير تاڪيدي"),
+                            listOf("10", "Reciprocal Pronoun", "ضمير باهمي"),
+                            listOf("11", "Generic Pronoun", "ضمير جنسي"),
+                            listOf("12", "Conjunctive Pronoun", "ضمير عطفي")
+                        )
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_personal",
+                    titleEn = "3. Personal Pronoun",
+                    titleSd = "ضمير خالص",
+                    definitionEn = "Pronouns which stand for persons. Total 7: I, we, you, he, she, it, they.",
+                    definitionSd = "اهڙا ضمير جيڪي اسم جي جاءِ تي ڪم اچن. ڪل ست آهن: I, we, you, he, she, it, they.",
+                    table = GrammarTable(
+                        headers = listOf("Person", "Sindhi", "Pronouns & Meaning"),
+                        rows = listOf(
+                            listOf("1st Person (Speaking)", "ضمير متڪلم", "I (مان - Singular), We (اسين - Plural)"),
+                            listOf("2nd Person (Spoken to)", "ضمير حاضر", "You (تون/توهان - Singular & Plural)"),
+                            listOf("3rd Person (Spoken of)", "ضمير غائب", "He (هو), She (هوءَ), It (اهو), They (اهي)")
+                        )
+                    ),
+                    examples = listOf(
+                        "I work / We dance — مان ڪم ڪيان ٿو / اسين نچون ٿا.",
+                        "You are good — تون سٺو آهين / توهان سٺا آهيو."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_demonstrative_interrogative",
+                    titleEn = "4. Demonstrative & Interrogative Pronouns",
+                    titleSd = "ضمير اشارو ۽ ضمير استفهام",
+                    definitionEn = "Demonstrative points to a noun (this, that, these, those). Interrogative asks a question (who, whom, which, whose, what).",
+                    definitionSd = "ضمير اشارو ڪنهن اسم طرف اشارو ڪري ٿو، ۽ ضمير استفهام سوال پڇڻ جي ڪم اچي ٿو.",
+                    bullets = listOf(
+                        GrammarBullet("Demonstrative", "ضمير اشارو", "This (near singular), That (far singular), These (near plural), Those (far plural).", "This ويجهي واحد، That پري واحد، These ويجهي جمع ۽ Those پري جمع لاءِ."),
+                        GrammarBullet("Interrogative", "ضمير استفهام", "Who, Whom, Which, Whose, What.", "سوال پڇڻ لاءِ استعمال ٿيندا آهن.")
+                    ),
+                    examples = listOf(
+                        "This is a book. / That is your camera.",
+                        "These are my dreams. / Those are my issues.",
+                        "Who are you? / Whose is this book? / Which was your idea?"
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_indefinite_relative",
+                    titleEn = "5. Indefinite, Relative & Compound Relative",
+                    titleSd = "ضمير مبهم، موصول ۽ مرڪب موصول",
+                    definitionEn = "Indefinite refers generally (somebody, some, anybody, no one). Relative connects to a noun mentioned before (who, whom, which, that). Compound Relative adds -ever / -soever (whoever, whatever, whichever).",
+                    definitionSd = "ضمير مبهم عام حوالو ڏئي ٿو. ضمير موصول ٻن جملن کي پاڻ ۾ ملائي ٿو. مرڪب موصول ever/soever لڳائڻ سان ٺهي ٿو.",
+                    examples = listOf(
+                        "Somebody has stolen her heart. — ڪنهن ماڻهو هن جي دل چورائي ورتي آهي.",
+                        "This is the man who saved my life. — هي اهو ئي شخص آهي جنهن منهنجي زندگي بچائي.",
+                        "Whatever he says is true. — جيڪو ڪجهه هي چوي ٿو سچ آهي.",
+                        "Whoever inflates is beaten. — جيڪو سيٽبو سو سٽبو."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_distributive_reciprocal",
+                    titleEn = "6. Distributive & Reciprocal Pronouns",
+                    titleSd = "ضمير تقسيم ۽ ضمير باهمي",
+                    definitionEn = "Distributive treats persons/things individually (each, either, neither) and ALWAYS takes a SINGULAR verb. Reciprocal shows mutuality: 'Each other' (two) and 'One another' (more than two).",
+                    definitionSd = "ضمير تقسيم فردن کي الگ الگ ليکي ٿو ۽ هميشه واحد فعل کڻندو آهي. ضمير باهمي پاڻ ۾ لاڳاپي کي ظاهر ڪري ٿو.",
+                    examples = listOf(
+                        "Either of these boys is lying. (Singular verb 'is')",
+                        "Neither of the professors was in the auditorium. (Singular verb 'was')",
+                        "Two girls are fighting with each other. — ٻه ڇوڪريون پاڻ ۾ وڙهي رهيون آهن.",
+                        "All Muslims are brethren with one another. — سڀ مسلمان پاڻ ۾ ڀائر آهن."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_reflexive_emphatic",
+                    titleEn = "7. Reflexive & Emphatic Pronouns",
+                    titleSd = "ضمير مشترك ۽ ضمير تاڪيدي",
+                    definitionEn = "Formed with -self / -selves (myself, yourself/selves, himself, herself, itself, themselves). Reflexive is the object of the verb; Emphatic sits right after the subject for emphasis.",
+                    definitionSd = "ضمير مشترك ۾ فاعل پاڻ مفعول طور ڪم اچي ٿو، جڏهن ته ضمير تاڪيدي زور/تاڪيد لاءِ فاعل سان گڏ اچي ٿو.",
+                    notes = listOf(
+                        GrammarBullet("Important Rule", "اهم اصول", "Never start a sentence with an Emphatic Pronoun: 'Myself I did it' (Wrong) → 'I myself did it' (Correct).", "ضمير تاڪيدي جملي جي شروعات ۾ نه رکجي.")
+                    ),
+                    examples = listOf(
+                        "Man loves himself. / Zeenat cooks herself. (Reflexive)",
+                        "I myself have done it. / He himself had stolen my locket. (Emphatic)"
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_generic_conjunctive",
+                    titleEn = "8. Generic & Conjunctive Pronouns",
+                    titleSd = "ضمير جنسي ۽ ضمير عطفي",
+                    definitionEn = "Generic refers to a whole class of entities rather than one member. Conjunctive joins two sentences together like a conjunction (who, which).",
+                    definitionSd = "ضمير جنسي پوري جنس/نسل لاءِ ڪم اچي ٿو، ۽ ضمير عطفي ٻن جملن کي پاڻ ۾ ڳنڍي ٿو.",
+                    examples = listOf(
+                        "Leopards are dangerous animals. (all leopards)",
+                        "This is the man who broke my watch. — هي اهو ماڻهو آهي جنهن منهنجي گهڙي ڀڳي."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_special_uses",
+                    titleEn = "9. Points to Ponder: Uses of I, You, He, She, It, One",
+                    titleSd = "ضميرن جا خاص استعمال",
+                    definitionEn = "Special grammar rules for Personal and Indefinite pronouns from Glitter Gold English Grammar.",
+                    definitionSd = "انگريزي گريمر موجب خاص ضميرن جا اهم استعمال:",
+                    bullets = listOf(
+                        GrammarBullet("I & You", "I ۽ You", "'I' is always Capital. 'You' takes a plural verb. (Poetry uses thee/thy).", "I هميشه Capital لکبو ۽ You سان جمع فعل لڳندو."),
+                        GrammarBullet("He", "He جو استعمال", "Masculine gender, Allah, death/strength, news agencies (e.g., BBC), or unknown gender.", "مرد، الله تعاليٰ، طاقت وارين شين ۽ خبر رسان ادارن لاءِ."),
+                        GrammarBullet("She", "She جو استعمال", "Feminine gender, moon/beauty, nations/countries, trains/ships/cars, languages, courts, political parties.", "عورت، خوبصورتي، ملڪن، ٽرين/جهاز/گاڏي، ٻولين ۽ ڪورٽ لاءِ."),
+                        GrammarBullet("It", "It جو استعمال", "Lifeless things, time, distance, weather, introductory subject, artificial passive object, emphasis, babies of unknown sex, animals/birds.", "بي جان شين، وقت، مفاصلي، موسم، تعارفي فاعل ۽ تاڪيد لاءِ."),
+                        GrammarBullet("One", "One جو استعمال", "Always takes 'one's' (NOT his/their). 'One of' takes a PLURAL noun.", "One سان هميشه one's لڳندو آهي. 'One of' سان اسم جمع ايندو.")
+                    ),
+                    examples = listOf(
+                        "It is 12 o'clock. / It is 200 km away from here.",
+                        "One should do one's duty. (NOT his/their duty)",
+                        "This academy is one of the best academies in the country."
+                    )
+                ),
+                GrammarTopic(
+                    id = "ch3_key_rules",
+                    titleEn = "10. Key Differences & Placement of Pronouns",
+                    titleSd = "اهم فرق ۽ ضميرن جي ترتيب",
+                    definitionEn = "Essential exam rules for competitive tests.",
+                    definitionSd = "امتحانن لاءِ ضميرن جا انتهائي اهم اصول:",
+                    bullets = listOf(
+                        GrammarBullet("What vs Which", "What ۽ Which", "'What' is general (number unknown). 'Which' is for selection (number limited).", "What عام معنيٰ لاءِ، Which محدود چونڊ لاءِ."),
+                        GrammarBullet("Superlative + That", "Superlative سان That", "Use 'that' (not who/which) after superlative degrees or person + animal/thing.", "Superlative Degree يا انسان+جانور گڏ هجن ته 'that' لڳايو."),
+                        GrammarBullet("Placement (Good)", "سٺي ڪم ۾ ترتيب", "Order: 2nd, 3rd, 1st → You, he and I went together.", "سٺي ڪم لاءِ ترتيب: You, he and I."),
+                        GrammarBullet("Placement (Fault)", "ڏوهه/غلطي ۾ ترتيب", "Order: 1st, 3rd, 2nd → I, he and you committed a robbery.", "ڏوهه يا غلطي جي صورت ۾ ترتيب: I, he and you."),
+                        GrammarBullet("No-one", "No-one جو اصول", "Never use 'of' after 'no-one'.", "No-one سان 'of' نه لڳندو آهي.")
+                    ),
+                    examples = listOf(
+                        "Neither of my friends is true. (Correct) / are true (Incorrect)",
+                        "Shakespeare is the most outstanding poet that ever lived.",
+                        "Mr Bean and his doll that came on the stage..."
+                    )
+                )
+            )
         )
+        
     )
 }
