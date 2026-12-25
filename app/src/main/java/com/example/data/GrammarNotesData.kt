@@ -556,7 +556,10 @@ object GrammarNotesRepository {
                     )
                 )
             )
-        )
-        
+        ),
+             GrammarVerbChapter.chapter
+
     )
 }
+     
+
