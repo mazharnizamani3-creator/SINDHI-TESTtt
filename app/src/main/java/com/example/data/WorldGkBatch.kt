@@ -187,5 +187,8 @@ object WorldGkBatch {
         gk(1154, "Who founded the People's Republic of China?", "Sun Yat-sen", "Mao Zedong", "Deng Xiaoping", "Xi Jinping", 1, "Mao Zedong"),
         gk(1155, "Lumbini, the birthplace of Buddha, is in:", "India", "Nepal", "Bhutan", "Sri Lanka", 1, "Nepal"),
         gk(1156, "Who wrote the play Hamlet?", "Charles Dickens", "William Shakespeare", "John Milton", "George Orwell", 1, "William Shakespeare"),
-        gk(1157, "Who wrote 'Oliver Twist'?", "Shakespeare", "Charles Dickens", "Leo Tolstoy", "Jane Austen", 1, "Charles Dickens"),
-        gk(11
+        gk(1157, "Who wrote 'Oliver Twist'?", "Shakespeare", "Charles Dickens", "Leo Tolstoy", "Jane Austen", 1, "Charles Dickens")
+            )
+}
+
+        
