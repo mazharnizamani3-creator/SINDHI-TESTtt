@@ -55,6 +55,7 @@ import com.example.data.AppLanguage
 import com.example.data.AssetContentLoader
 import com.example.data.BloodDonorRepository
 import com.example.data.QuizMode
+import com.example.data.SubjectMcqsBankLoader
 import com.example.ui.AppViewModel
 import com.example.ui.components.NavRoutes
 import com.example.ui.components.SindhBottomNavBar
@@ -103,8 +104,11 @@ import com.example.data.GrammarNotesRepository
 import com.example.data.LocationStorage
 import com.example.data.MockScheduleDoc
 import com.example.data.OpportunityCatalog
+import com.example.data.ScheduledMockItem
+import com.example.data.ScheduledMockStorage
 import com.example.data.SindhCropCatalog
 import com.example.data.SmartSindhFirestoreRepository
+import com.example.data.UserProfileStorage
 import com.example.data.WeatherAlertEngine
 import com.example.data.attemptAutoGoogleSignIn
 import com.example.data.performGoogleSignOut
@@ -119,6 +123,7 @@ import com.example.ui.screens.FolkMusicScreen
 import com.example.ui.screens.JobsScholarshipsScreen
 import com.example.ui.screens.MandatoryLocationSetupDialog
 import com.example.ui.screens.OtaqStoriesScreen
+import com.example.ui.screens.PastPapersScreen
 import com.example.ui.screens.SindhHeritageScreen
 import com.example.ui.screens.SmartSindhAdminScreen
 import com.example.ui.screens.WeatherPrecautionsSheet
@@ -198,6 +203,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val allAttempts by viewModel.allAttempts.collectAsStateWithLifecycle()
     val bookmarkedQuestions by viewModel.bookmarkedQuestions.collectAsStateWithLifecycle()
     val allQuestions by viewModel.allQuestions.collectAsStateWithLifecycle()
+    val assetBankQuestions by viewModel.assetBankQuestions.collectAsStateWithLifecycle()
     val allLectures by viewModel.allLectures.collectAsStateWithLifecycle()
     val allScienceNotes by viewModel.allScienceNotes.collectAsStateWithLifecycle()
     val allTextbooks by viewModel.allTextbooks.collectAsStateWithLifecycle()
@@ -230,6 +236,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var dismissUpdateDialog by remember { mutableStateOf(false) }
     var guestPromptMessage by remember { mutableStateOf<String?>(null) }
     var jobsInitialTab by remember { mutableIntStateOf(0) }
+    var savedProfile by remember { mutableStateOf(UserProfileStorage.loadProfile(context)) }
+    var scheduledMocks by remember { mutableStateOf(ScheduledMockStorage.loadAll(context)) }
+    LaunchedEffect(Unit) {
+        ScheduledMockStorage.fetchFromFirestoreSafe(context) { fetched ->
+            scheduledMocks = fetched
+        }
+    }
     val bloodDonorRepository = remember(context) { BloodDonorRepository(context) }
     val bloodDonors by bloodDonorRepository.donors.collectAsStateWithLifecycle()
     val gitHubSyncRepo = remember(context) { GitHubContentSyncRepository(context) }
@@ -448,15 +461,17 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes, mergedRemoteMcqs) {
+    val questionCountsBySubject = remember(
+        allQuestions,
+        assetBankQuestions,
+        quizzesCatalogState.bundle.quizzes,
+        mergedRemoteMcqs
+    ) {
         val fromQuizzes = quizzesCatalogState.bundle.quizzes.flatMap { it.questions }
         val extraRoom = allQuestions.filter { it.id !in 1..48 }
-        val seen = mutableSetOf<String>()
-        (mergedRemoteMcqs + fromQuizzes + extraRoom)
-            .filter { q ->
-                val key = q.questionEn.ifBlank { q.questionSd }.trim().lowercase()
-                key.isNotBlank() && seen.add(key)
-            }
+        SubjectMcqsBankLoader.deduplicate(
+            mergedRemoteMcqs + fromQuizzes + extraRoom + assetBankQuestions
+        )
             .groupingBy { it.subjectId }
             .eachCount()
     }
@@ -573,12 +588,20 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             feedback = authFeedback,
                             onGoogleAuthSuccess = { user ->
                                 firebaseUser = user
+                                val gName = user.displayName?.takeIf { it.isNotBlank() }
+                                    ?: user.email?.substringBefore("@").orEmpty()
+                                UserProfileStorage.saveProfile(context, gName, user.email.orEmpty())
+                                savedProfile = UserProfileStorage.loadProfile(context)
                                 navController.navigate(NavRoutes.HOME) {
                                     popUpTo(NavRoutes.AUTH) { inclusive = true }
                                 }
                             },
                             onLogin = { id, pass ->
                                 viewModel.login(id, pass) {
+                                    val fallbackName = savedProfile?.fullName?.takeIf { it.isNotBlank() }
+                                        ?: id.trim().substringBefore("@")
+                                    UserProfileStorage.saveProfile(context, fallbackName, id.trim())
+                                    savedProfile = UserProfileStorage.loadProfile(context)
                                     navController.navigate(NavRoutes.HOME) {
                                         popUpTo(NavRoutes.AUTH) { inclusive = true }
                                     }
@@ -587,60 +610,59 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onRegister = { name, id, pass ->
                                 val cleanEmail = id.trim()
                                 val cleanName = name.trim().ifBlank { cleanEmail.substringBefore("@") }
-                                if (FirebaseApp.getApps(context.applicationContext).isEmpty()) {
-                                    Toast.makeText(
-                                        context,
-                                        "Firebase is not configured",
-                                        Toast.LENGTH_LONG
-                                    ).show()
+                                val auth = if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) {
+                                    safeGetFirebaseAuth(context)
+                                } else null
+                                if (auth == null) {
+                                    // Smooth local account registration when Firebase is not active in this build
+                                    UserProfileStorage.saveProfile(context, cleanName, cleanEmail)
+                                    savedProfile = UserProfileStorage.loadProfile(context)
+                                    viewModel.register(cleanName, cleanEmail, pass) {
+                                        navController.navigate(NavRoutes.HOME) {
+                                            popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                        }
+                                    }
                                 } else {
-                                    val auth = safeGetFirebaseAuth(context)
-                                    if (auth == null) {
-                                        Toast.makeText(
-                                            context,
-                                            "Firebase is not configured",
-                                            Toast.LENGTH_LONG
-                                        ).show()
-                                    } else {
-                                        try {
-                                            auth.createUserWithEmailAndPassword(cleanEmail, pass)
-                                                .addOnSuccessListener { result ->
-                                                    val user = result.user
-                                                    if (user != null) {
-                                                        try {
-                                                            val profileUpdates = UserProfileChangeRequest.Builder()
-                                                                .setDisplayName(cleanName)
-                                                                .build()
-                                                            user.updateProfile(profileUpdates)
-                                                        } catch (_: Exception) { }
-                                                        try {
-                                                            user.sendEmailVerification()
-                                                        } catch (_: Exception) { }
-                                                        firebaseUser = user
-                                                        Toast.makeText(
-                                                            context,
-                                                            "Verification email sent to $cleanEmail — please check your inbox.",
-                                                            Toast.LENGTH_LONG
-                                                        ).show()
-                                                        navController.navigate(NavRoutes.HOME) {
-                                                            popUpTo(NavRoutes.AUTH) { inclusive = true }
-                                                        }
-                                                    }
-                                                }
-                                                .addOnFailureListener { e ->
+                                    try {
+                                        auth.createUserWithEmailAndPassword(cleanEmail, pass)
+                                            .addOnSuccessListener { result ->
+                                                val user = result.user
+                                                if (user != null) {
+                                                    try {
+                                                        val profileUpdates = UserProfileChangeRequest.Builder()
+                                                            .setDisplayName(cleanName)
+                                                            .build()
+                                                        user.updateProfile(profileUpdates)
+                                                    } catch (_: Exception) { }
+                                                    try {
+                                                        user.sendEmailVerification()
+                                                    } catch (_: Exception) { }
+                                                    firebaseUser = user
+                                                    UserProfileStorage.saveProfile(context, cleanName, cleanEmail)
+                                                    savedProfile = UserProfileStorage.loadProfile(context)
                                                     Toast.makeText(
                                                         context,
-                                                        e.localizedMessage ?: "Sign up failed. Please try again.",
+                                                        "Verification email sent to $cleanEmail — please check your inbox.",
                                                         Toast.LENGTH_LONG
                                                     ).show()
+                                                    navController.navigate(NavRoutes.HOME) {
+                                                        popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                                    }
                                                 }
-                                        } catch (e: Exception) {
-                                            Toast.makeText(
-                                                context,
-                                                e.localizedMessage ?: "Unable to create account right now.",
-                                                Toast.LENGTH_LONG
-                                            ).show()
-                                        }
+                                                }
+                                            .addOnFailureListener { e ->
+                                                Toast.makeText(
+                                                    context,
+                                                    e.localizedMessage ?: "Sign up failed. Please try again.",
+                                                    Toast.LENGTH_LONG
+                                                ).show()
+                                            }
+                                    } catch (e: Exception) {
+                                        Toast.makeText(
+                                            context,
+                                            e.localizedMessage ?: "Unable to create account right now.",
+                                            Toast.LENGTH_LONG
+                                        ).show()
                                     }
                                 }
                             },
@@ -714,9 +736,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             mockSchedule = mockSchedule,
                             islamicWeatherState = islamicWeatherState,
                             selectedLocation = selectedLocation,
-                            isAdminUser = isCloudAdmin,
-                            userName = firebaseUser?.displayName ?: currentUser?.name,
-                            isGuest = firebaseUser == null && isGuestUser,
+                            isAdminUser = isCloudAdmin || isAdminUnlocked,
+                            userName = firebaseUser?.displayName?.takeIf { it.isNotBlank() }
+                                ?: savedProfile?.fullName?.takeIf { it.isNotBlank() }
+                                ?: currentUser?.name?.takeIf { it.isNotBlank() && !it.equals("Guest", ignoreCase = true) },
+                            isGuest = false,
                             grammarChaptersCount = mergedGrammarChapters.size,
                             totalMcqsCount = allQuestions.size + mergedRemoteMcqs.size,
                             activeWeatherAlert = activeWeatherAlert,
@@ -756,9 +780,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onOpenPastPapers = {
-                                viewModel.startModeQuiz(QuizMode.PAST_PAPERS) {
-                                    navController.navigate(NavRoutes.PRACTICE)
-                                }
+                                navController.navigate(NavRoutes.PAST_PAPERS)
                             },
                             onOpenTestsHub = { navigateTopLevel(NavRoutes.TESTS) },
                             onOpenJobsScholarships = { tab ->
@@ -800,6 +822,20 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             language = preferences.language,
                             pastPapersCount = viewModel.pastPapers.size,
                             catalogState = testsCatalogState,
+                            scheduledMocks = scheduledMocks,
+                            onJoinScheduledMock = { mockItem ->
+                                val perQ = ((mockItem.durationMinutes * 60) / mockItem.questionCount.coerceAtLeast(1))
+                                    .coerceIn(15, 90)
+                                viewModel.startScheduledMockTest100(
+                                    extraCloudQuestions = mergedRemoteMcqs,
+                                    totalTarget = mockItem.questionCount,
+                                    perQuestionSec = perQ,
+                                    titleSd = mockItem.title,
+                                    titleEn = mockItem.title
+                                ) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
                             onRefreshCatalog = { viewModel.refreshTestsCatalog(showToastOnDone = true) },
                             onOpenTestDetail = { testItem ->
                                 viewModel.selectExamTest(testItem)
@@ -822,9 +858,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onOpenPastPapers = {
-                                viewModel.startModeQuiz(QuizMode.PAST_PAPERS) {
-                                    navController.navigate(NavRoutes.PRACTICE)
-                                }
+                                navController.navigate(NavRoutes.PAST_PAPERS)
                             },
                             onOpenAiGenerator = {
                                 viewModel.clearAiGeneratorError()
@@ -1153,10 +1187,31 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                         )
                     }
 
+                    composable(NavRoutes.PAST_PAPERS) {
+                        PastPapersScreen(
+                            language = preferences.language,
+                            onBack = { navController.popBackStack() },
+                            onStartPaperQuiz = { titleEn, titleSd, qs ->
+                                viewModel.startCustomQuestionsQuiz(
+                                    titleEn = titleEn,
+                                    titleSd = titleSd,
+                                    questions = qs,
+                                    durationPerQuestionSec = 30,
+                                    mode = QuizMode.PAST_PAPERS
+                                ) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onShowToast = { msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            }
+                        )
+                    }
+
                     composable(NavRoutes.ADMIN_DASHBOARD) {
                         SmartSindhAdminScreen(
                             language = preferences.language,
-                            isAdminSignedIn = isCloudAdmin,
+                            isAdminSignedIn = isCloudAdmin || isAdminUnlocked,
                             signedInEmail = firebaseUser?.email,
                             statusMessage = cloudStatusMessage,
                             geminiApiKey = preferences.geminiApiKey,
@@ -1170,6 +1225,14 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             notices = liveNotices,
                             opportunities = liveOpportunities,
                             heritageItems = liveHeritageItems,
+                            scheduledMocks = scheduledMocks,
+                            onSaveScheduledMock = { item ->
+                                scheduledMocks = ScheduledMockStorage.saveItem(context, item)
+                                Toast.makeText(context, "Scheduled mock test saved", Toast.LENGTH_SHORT).show()
+                            },
+                            onDeleteScheduledMock = { id ->
+                                scheduledMocks = ScheduledMockStorage.deleteItem(context, id)
+                            },
                             onBack = {
                                 isAdminUnlocked = false
                                 navController.popBackStack()
@@ -1388,7 +1451,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
-                            onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
+                            onOpenAdmin = {
+                                if (isCloudAdmin || isAdminUnlocked) {
+                                    navController.navigate(NavRoutes.ADMIN_DASHBOARD)
+                                } else {
+                                    showAdminPinDialog = true
+                                }
+                            },
                             onStartDailyChallenge = {
                                 viewModel.startModeQuiz(QuizMode.MCQS_PRACTICE) {
                                     navController.navigate(NavRoutes.PRACTICE)
@@ -1441,7 +1510,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 GeminiKeyStorage.saveApiKey(context, key)
                                 viewModel.saveGeminiApiKey(key)
                             },
-                            isAdminUser = isCloudAdmin,
+                            isAdminUser = isCloudAdmin || isAdminUnlocked,
                             onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
                             onChangePassword = { curr, newP, cb ->
                                 viewModel.changePassword(curr, newP) { ok, msg ->
@@ -1451,6 +1520,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             },
                             onLogout = {
                                 isAdminUnlocked = false
+                                UserProfileStorage.clear(context)
+                                savedProfile = null
                                 performGoogleSignOut(
                                     credentialManager = safeCreateCredentialManager(context),
                                     scope = coroutineScope,

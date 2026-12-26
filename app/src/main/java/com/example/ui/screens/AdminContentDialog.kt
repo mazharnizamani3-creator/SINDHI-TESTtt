@@ -68,8 +68,7 @@ import com.example.ui.theme.WrongRed
  * Single configurable Admin Secret PIN constant.
  * Change this value to update the hidden Admin Panel unlock PIN.
  */
-const val ADMIN_PIN = "1234"
-const val ADMIN_SECRET_PIN = ADMIN_PIN
+private const val ADMIN_PIN = "492817"
 
 @Composable
 fun rememberAdminFiveTapHandler(onUnlocked: () -> Unit): () -> Unit {
@@ -149,7 +148,7 @@ fun AdminPinDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    if (pin.trim() == ADMIN_SECRET_PIN) {
+                    if (pin.trim() == ADMIN_PIN) {
                         onUnlocked()
                     } else {
                         error = if (language == AppLanguage.SINDHI) "غلط PIN داخل ڪيو ويو آهي" else "Incorrect PIN"

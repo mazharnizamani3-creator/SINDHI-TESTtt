@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "gk_001",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Afghanistan is:",
+    "options": [
+      "Kuala Lumpur",
+      "Kabul",
+      "Kampala",
+      "Zagreb"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_002",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kabul is the capital of:",
+    "options": [
+      "Iceland",
+      "Malaysia",
+      "Afghanistan",
+      "Switzerland"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_003",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Albania is:",
+    "options": [
+      "Tallinn",
+      "Abuja",
+      "Tirana",
+      "Wellington"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_004",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tirana is the capital of:",
+    "options": [
+      "Peru",
+      "Oman",
+      "Albania",
+      "Cyprus"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_005",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Algeria is:",
+    "options": [
+      "Warsaw",
+      "Kabul",
+      "Paris",
+      "Algiers"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_006",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Algiers is the capital of:",
+    "options": [
+      "Kyrgyzstan",
+      "Albania",
+      "Algeria",
+      "Slovakia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_007",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Angola is:",
+    "options": [
+      "Manama",
+      "Luanda",
+      "Malé",
+      "Santiago"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_008",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Luanda is the capital of:",
+    "options": [
+      "Finland",
+      "Angola",
+      "Vietnam",
+      "Uganda"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_009",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Argentina is:",
+    "options": [
+      "Tashkent",
+      "Buenos Aires",
+      "Mexico City",
+      "Canberra"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_010",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Buenos Aires is the capital of:",
+    "options": [
+      "Spain",
+      "Argentina",
+      "Zimbabwe",
+      "Lithuania"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_011",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Armenia is:",
+    "options": [
+      "Yerevan",
+      "Buenos Aires",
+      "Ulaanbaatar",
+      "Tokyo"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_012",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Yerevan is the capital of:",
+    "options": [
+      "Norway",
+      "Qatar",
+      "Armenia",
+      "Uganda"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_013",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Australia is:",
+    "options": [
+      "Dushanbe",
+      "Bishkek",
+      "Bandar Seri Begawan",
+      "Canberra"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_014",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Canberra is the capital of:2",
+    "options": [
+      "Uzbekistan",
+      "Australia",
+      "Algeria",
+      "China"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_015",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Austria is:",
+    "options": [
+      "Algiers",
+      "Sofia",
+      "Brussels",
+      "Vienna"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_016",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Vienna is the capital of:",
+    "options": [
+      "Austria",
+      "Nepal",
+      "Colombia",
+      "Romania"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_017",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Azerbaijan is:",
+    "options": [
+      "Amman",
+      "Montevideo",
+      "Baku",
+      "Tripoli"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_018",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Baku is the capital of:",
+    "options": [
+      "Azerbaijan",
+      "North Korea",
+      "Cyprus",
+      "China"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_019",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Bahrain is:",
+    "options": [
+      "Wellington",
+      "Manama",
+      "Buenos Aires",
+      "Tunis"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_020",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Manama is the capital of:",
+    "options": [
+      "Bahrain",
+      "Ecuador",
+      "Bangladesh",
+      "France"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_021",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Bangladesh is:",
+    "options": [
+      "Ankara",
+      "Bangkok",
+      "Cairo",
+      "Dhaka"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_022",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Dhaka is the capital of:",
+    "options": [
+      "Yemen",
+      "Slovakia",
+      "Vietnam",
+      "Bangladesh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_023",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Belarus is:",
+    "options": [
+      "Minsk",
+      "Montevideo",
+      "Manama",
+      "Sofia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_024",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Minsk is the capital of:",
+    "options": [
+      "Belarus",
+      "New Zealand",
+      "Russia",
+      "Latvia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_025",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Belgium is:",
+    "options": [
+      "Amman",
+      "Quito",
+      "Santiago",
+      "Brussels"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_026",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Brussels is the capital of:",
+    "options": [
+      "Portugal",
+      "Belgium",
+      "India",
+      "Lithuania"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_027",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Bhutan is:",
+    "options": [
+      "Muscat",
+      "Rabat",
+      "Kuwait City",
+      "Thimphu"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_028",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Thimphu is the capital of:",
+    "options": [
+      "Bhutan",
+      "Latvia",
+      "North Korea",
+      "Ireland"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_029",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Brazil is:",
+    "options": [
+      "Riga",
+      "Athens",
+      "Luanda",
+      "Brasília"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_030",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Brasília is the capital of:",
+    "options": [
+      "Brazil",
+      "Colombia",
+      "Belarus",
+      "United Kingdom"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_031",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Brunei is:",
+    "options": [
+      "London",
+      "Oslo",
+      "Kabul",
+      "Bandar Seri Begawan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_032",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bandar Seri Begawan is the capital of:",
+    "options": [
+      "North Korea",
+      "Azerbaijan",
+      "Romania",
+      "Brunei"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_033",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Bulgaria is:",
+    "options": [
+      "Caracas",
+      "Mogadishu",
+      "Sofia",
+      "Manila"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_034",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Sofia is the capital of:",
+    "options": [
+      "South Korea",
+      "Bulgaria",
+      "Serbia",
+      "Ethiopia"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_035",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Cambodia is:",
+    "options": [
+      "Moscow",
+      "Khartoum",
+      "Dublin",
+      "Phnom Penh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_036",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Phnom Penh is the capital of:",
+    "options": [
+      "Tunisia",
+      "Brazil",
+      "Cyprus",
+      "Cambodia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_037",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Canada is:",
+    "options": [
+      "Zagreb",
+      "Ottawa",
+      "Stockholm",
+      "Astana"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_038",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Ottawa is the capital of:",
+    "options": [
+      "Canada",
+      "Kazakhstan",
+      "Yemen",
+      "Japan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_039",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Chile is:",
+    "options": [
+      "Tbilisi",
+      "Baghdad",
+      "Santiago",
+      "Mogadishu"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_040",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Santiago is the capital of:",
+    "options": [
+      "Azerbaijan",
+      "Bhutan",
+      "Croatia",
+      "Chile"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_041",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of China is:",
+    "options": [
+      "Malé",
+      "Bishkek",
+      "Beijing",
+      "Havana"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_042",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Beijing is the capital of:",
+    "options": [
+      "Turkmenistan",
+      "Argentina",
+      "Colombia",
+      "China"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_043",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Colombia is:",
+    "options": [
+      "Bogotá",
+      "Manila",
+      "Ankara",
+      "Bangkok"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_044",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bogotá is the capital of:",
+    "options": [
+      "China",
+      "France",
+      "Lithuania",
+      "Colombia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_045",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Croatia is:",
+    "options": [
+      "Zagreb",
+      "Ljubljana",
+      "Tashkent",
+      "Tirana"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_046",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Zagreb is the capital of:",
+    "options": [
+      "North Korea",
+      "Oman",
+      "Kazakhstan",
+      "Croatia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_047",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Cuba is:",
+    "options": [
+      "Tunis",
+      "Vientiane",
+      "Tbilisi",
+      "Havana"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_048",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Havana is the capital of:",
+    "options": [
+      "Cuba",
+      "Georgia",
+      "China",
+      "Russia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_049",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Cyprus is:",
+    "options": [
+      "Vilnius",
+      "Ulaanbaatar",
+      "Baku",
+      "Nicosia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_050",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Nicosia is the capital of:",
+    "options": [
+      "Uzbekistan",
+      "Cyprus",
+      "Nigeria",
+      "Austria"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_051",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Denmark is:",
+    "options": [
+      "Canberra",
+      "Accra",
+      "Reykjavik",
+      "Copenhagen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_052",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Copenhagen is the capital of:",
+    "options": [
+      "Denmark",
+      "India",
+      "Thailand",
+      "Argentina"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_053",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Ecuador is:",
+    "options": [
+      "Tbilisi",
+      "Bogotá",
+      "Kuala Lumpur",
+      "Quito"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_054",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Quito is the capital of:",
+    "options": [
+      "Ecuador",
+      "Azerbaijan",
+      "Jordan",
+      "Lebanon"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_055",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Egypt is:",
+    "options": [
+      "Damascus",
+      "Santiago",
+      "Ottawa",
+      "Cairo"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_056",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Cairo is the capital of:",
+    "options": [
+      "Nigeria",
+      "Egypt",
+      "Venezuela",
+      "Uruguay"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_057",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Estonia is:",
+    "options": [
+      "Berlin",
+      "Tallinn",
+      "Canberra",
+      "Phnom Penh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_058",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tallinn is the capital of:",
+    "options": [
+      "Poland",
+      "Estonia",
+      "Uruguay",
+      "Tajikistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_059",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Ethiopia is:",
+    "options": [
+      "Cairo",
+      "Luanda",
+      "Addis Ababa",
+      "Abuja"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_060",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Addis Ababa is the capital of:",
+    "options": [
+      "Ethiopia",
+      "Chile",
+      "Kyrgyzstan",
+      "Kuwait"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_061",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Finland is:",
+    "options": [
+      "Malé",
+      "Harare",
+      "Mogadishu",
+      "Helsinki"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_062",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Helsinki is the capital of:",
+    "options": [
+      "Nigeria",
+      "Slovakia",
+      "Finland",
+      "North Korea"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_063",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of France is:",
+    "options": [
+      "Lisbon",
+      "Baghdad",
+      "Paris",
+      "Phnom Penh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_064",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Paris is the capital of:",
+    "options": [
+      "Cambodia",
+      "Hungary",
+      "Slovenia",
+      "France"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_065",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Georgia is:",
+    "options": [
+      "Harare",
+      "Tirana",
+      "Tbilisi",
+      "Washington, D.C."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_066",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tbilisi is the capital of:",
+    "options": [
+      "Bulgaria",
+      "Laos",
+      "Georgia",
+      "Turkmenistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_067",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Germany is:",
+    "options": [
+      "Accra",
+      "London",
+      "Berlin",
+      "Luanda"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_068",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Berlin is the capital of:",
+    "options": [
+      "Syria",
+      "Slovenia",
+      "Germany",
+      "Italy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_069",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Ghana is:",
+    "options": [
+      "Bratislava",
+      "Accra",
+      "Kuala Lumpur",
+      "Paris"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_070",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Accra is the capital of:",
+    "options": [
+      "Ghana",
+      "Georgia",
+      "Turkmenistan",
+      "Libya"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_071",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Greece is:",
+    "options": [
+      "Ottawa",
+      "Hanoi",
+      "Phnom Penh",
+      "Athens"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_072",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Athens is the capital of:",
+    "options": [
+      "Cuba",
+      "Belgium",
+      "Greece",
+      "Lebanon"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_073",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Hungary is:",
+    "options": [
+      "Budapest",
+      "Luanda",
+      "Damascus",
+      "Rabat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_074",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Budapest is the capital of:",
+    "options": [
+      "Brunei",
+      "Hungary",
+      "Bahrain",
+      "Canada"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_075",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Iceland is:",
+    "options": [
+      "Sofia",
+      "Budapest",
+      "Dushanbe",
+      "Reykjavik"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_076",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Reykjavik is the capital of:",
+    "options": [
+      "Iceland",
+      "Iran",
+      "Italy",
+      "Portugal"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_077",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of India is:",
+    "options": [
+      "Tallinn",
+      "Beirut",
+      "Oslo",
+      "New Delhi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_078",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "New Delhi is the capital of:",
+    "options": [
+      "Colombia",
+      "Cuba",
+      "Sudan",
+      "India"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_079",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Iran is:",
+    "options": [
+      "Copenhagen",
+      "Tehran",
+      "Vientiane",
+      "Havana"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_080",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tehran is the capital of:",
+    "options": [
+      "United Arab Emirates",
+      "Venezuela",
+      "Romania",
+      "Iran"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_081",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Iraq is:",
+    "options": [
+      "Seoul",
+      "Hanoi",
+      "Baghdad",
+      "Yerevan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_082",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Baghdad is the capital of:",
+    "options": [
+      "Venezuela",
+      "United Arab Emirates",
+      "Oman",
+      "Iraq"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_083",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Ireland is:",
+    "options": [
+      "Tirana",
+      "Vienna",
+      "Riga",
+      "Dublin"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_084",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Dublin is the capital of:",
+    "options": [
+      "Azerbaijan",
+      "Netherlands",
+      "Ireland",
+      "Lebanon"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_085",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Italy is:",
+    "options": [
+      "Riyadh",
+      "Sana'a",
+      "Rome",
+      "Zagreb"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_086",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Rome is the capital of:",
+    "options": [
+      "Ethiopia",
+      "United Kingdom",
+      "Georgia",
+      "Italy"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_087",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Japan is:",
+    "options": [
+      "Seoul",
+      "Tokyo",
+      "Baghdad",
+      "Kyiv"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_088",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tokyo is the capital of:",
+    "options": [
+      "Venezuela",
+      "France",
+      "Japan",
+      "Armenia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_089",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Jordan is:",
+    "options": [
+      "Tehran",
+      "Santiago",
+      "Amman",
+      "Riga"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_090",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Amman is the capital of:",
+    "options": [
+      "Oman",
+      "Jordan",
+      "United States",
+      "Iceland"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_091",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Kazakhstan is:",
+    "options": [
+      "Astana",
+      "Bucharest",
+      "Pyongyang",
+      "Belgrade"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_092",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Astana is the capital of:",
+    "options": [
+      "Belgium",
+      "Somalia",
+      "Qatar",
+      "Kazakhstan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_093",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Kenya is:",
+    "options": [
+      "Lima",
+      "Nairobi",
+      "Mogadishu",
+      "Vienna"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_094",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Nairobi is the capital of:",
+    "options": [
+      "Ireland",
+      "Uzbekistan",
+      "Kenya",
+      "Philippines"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_095",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Kuwait is:",
+    "options": [
+      "Kuwait City",
+      "Reykjavik",
+      "Kyiv",
+      "Tehran"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_096",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kuwait City is the capital of:",
+    "options": [
+      "Kuwait",
+      "Yemen",
+      "Poland",
+      "Sudan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_097",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Kyrgyzstan is:",
+    "options": [
+      "Nicosia",
+      "Baku",
+      "Bishkek",
+      "Moscow"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_098",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bishkek is the capital of:",
+    "options": [
+      "Spain",
+      "Denmark",
+      "Ireland",
+      "Kyrgyzstan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_099",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Laos is:",
+    "options": [
+      "Astana",
+      "Vientiane",
+      "Baku",
+      "Baghdad"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_100",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Vientiane is the capital of:",
+    "options": [
+      "Bhutan",
+      "Malaysia",
+      "Laos",
+      "Thailand"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_101",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Latvia is:",
+    "options": [
+      "Riga",
+      "Manama",
+      "Stockholm",
+      "Dushanbe"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_102",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Riga is the capital of:",
+    "options": [
+      "Oman",
+      "Latvia",
+      "Yemen",
+      "Morocco"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_103",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Lebanon is:",
+    "options": [
+      "Beirut",
+      "Ashgabat",
+      "Algiers",
+      "Khartoum"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_104",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Beirut is the capital of:",
+    "options": [
+      "Lebanon",
+      "Syria",
+      "Mongolia",
+      "United Arab Emirates"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_105",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Libya is:",
+    "options": [
+      "Manila",
+      "Lima",
+      "Wellington",
+      "Tripoli"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_106",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tripoli is the capital of:",
+    "options": [
+      "Libya",
+      "Lebanon",
+      "Laos",
+      "Bahrain"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_107",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Lithuania is:",
+    "options": [
+      "Canberra",
+      "Tallinn",
+      "Luanda",
+      "Vilnius"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_108",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Malaysia is:",
+    "options": [
+      "Abu Dhabi",
+      "Athens",
+      "Paris",
+      "Kuala Lumpur"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_109",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kuala Lumpur is the capital of:",
+    "options": [
+      "United States",
+      "Slovenia",
+      "Lebanon",
+      "Malaysia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_110",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Maldives is:",
+    "options": [
+      "Malé",
+      "Kuala Lumpur",
+      "Kathmandu",
+      "Helsinki"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_111",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Malé is the capital of:",
+    "options": [
+      "Lebanon",
+      "Laos",
+      "Maldives",
+      "Ireland"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_112",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Mexico is:",
+    "options": [
+      "Pyongyang",
+      "Addis Ababa",
+      "Stockholm",
+      "Mexico City"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_113",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Mexico City is the capital of:",
+    "options": [
+      "Tajikistan",
+      "Bangladesh",
+      "Argentina",
+      "Mexico"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_114",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Mongolia is:",
+    "options": [
+      "Pyongyang",
+      "Zagreb",
+      "Abuja",
+      "Ulaanbaatar"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_115",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Ulaanbaatar is the capital of:",
+    "options": [
+      "Mongolia",
+      "South Korea",
+      "Kuwait",
+      "United Kingdom"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_116",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Morocco is:",
+    "options": [
+      "Ulaanbaatar",
+      "Rabat",
+      "Cairo",
+      "Stockholm"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_117",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Rabat is the capital of:",
+    "options": [
+      "Sudan",
+      "Morocco",
+      "Yemen",
+      "Sweden"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_118",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Nepal is:",
+    "options": [
+      "Seoul",
+      "Kathmandu",
+      "Montevideo",
+      "Tunis"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_119",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kathmandu is the capital of:",
+    "options": [
+      "Nepal",
+      "Turkmenistan",
+      "Germany",
+      "Ukraine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_120",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Netherlands is:",
+    "options": [
+      "Oslo",
+      "Abuja",
+      "Amsterdam",
+      "Paris"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_121",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Amsterdam is the capital of:",
+    "options": [
+      "Laos",
+      "Spain",
+      "Iran",
+      "Netherlands"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_122",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of New Zealand is:",
+    "options": [
+      "Warsaw",
+      "Bishkek",
+      "Wellington",
+      "London"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_123",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Wellington is the capital of:",
+    "options": [
+      "Afghanistan",
+      "China",
+      "New Zealand",
+      "Iraq"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_124",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Nigeria is:",
+    "options": [
+      "Abuja",
+      "Copenhagen",
+      "Riga",
+      "Tehran"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_125",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Abuja is the capital of:",
+    "options": [
+      "Belarus",
+      "Canada",
+      "Nigeria",
+      "United Kingdom"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_126",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of North Korea is:",
+    "options": [
+      "Zagreb",
+      "Pyongyang",
+      "Bucharest",
+      "Dhaka"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_127",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Pyongyang is the capital of:",
+    "options": [
+      "Philippines",
+      "Sudan",
+      "India",
+      "North Korea"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_128",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Norway is:",
+    "options": [
+      "Caracas",
+      "Bishkek",
+      "Kathmandu",
+      "Oslo"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_129",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Oslo is the capital of:",
+    "options": [
+      "Bhutan",
+      "Colombia",
+      "Norway",
+      "United Arab Emirates"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_130",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Oman is:",
+    "options": [
+      "Quito",
+      "Malé",
+      "Muscat",
+      "Ankara"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_131",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Muscat is the capital of:",
+    "options": [
+      "Kuwait",
+      "Syria",
+      "Italy",
+      "Oman"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_132",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Peru is:",
+    "options": [
+      "Bratislava",
+      "Ashgabat",
+      "Nicosia",
+      "Lima"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_133",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Lima is the capital of:",
+    "options": [
+      "Angola",
+      "Germany",
+      "Bangladesh",
+      "Peru"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_134",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Philippines is:",
+    "options": [
+      "Manila",
+      "Dublin",
+      "Tbilisi",
+      "Muscat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_135",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Manila is the capital of:",
+    "options": [
+      "Norway",
+      "Turkmenistan",
+      "Philippines",
+      "Chile"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_136",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Poland is:",
+    "options": [
+      "Mogadishu",
+      "Copenhagen",
+      "Helsinki",
+      "Warsaw"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_137",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Warsaw is the capital of:",
+    "options": [
+      "Poland",
+      "United Kingdom",
+      "Uganda",
+      "Greece"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_138",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Portugal is:",
+    "options": [
+      "Bishkek",
+      "Lisbon",
+      "Beijing",
+      "Riga"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_139",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Lisbon is the capital of:",
+    "options": [
+      "Portugal",
+      "Nepal",
+      "Maldives",
+      "Lebanon"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_140",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Qatar is:",
+    "options": [
+      "Doha",
+      "Rabat",
+      "Tunis",
+      "Madrid"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_141",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Doha is the capital of:",
+    "options": [
+      "Qatar",
+      "Greece",
+      "Croatia",
+      "Tunisia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_142",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Romania is:",
+    "options": [
+      "Tunis",
+      "Vientiane",
+      "Khartoum",
+      "Bucharest"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_143",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Russia is:",
+    "options": [
+      "Cairo",
+      "Moscow",
+      "Amman",
+      "Buenos Aires"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_144",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Moscow is the capital of:",
+    "options": [
+      "Kuwait",
+      "Russia",
+      "Sweden",
+      "United Arab Emirates"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_145",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Saudi Arabia is:",
+    "options": [
+      "Manama",
+      "Riyadh",
+      "Algiers",
+      "Oslo"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_146",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Riyadh is the capital of:",
+    "options": [
+      "Latvia",
+      "Slovakia",
+      "Armenia",
+      "Saudi Arabia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_147",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Serbia is:",
+    "options": [
+      "Belgrade",
+      "Kyiv",
+      "Mexico City",
+      "Seoul"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_148",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Belgrade is the capital of:",
+    "options": [
+      "Serbia",
+      "Finland",
+      "Mongolia",
+      "Afghanistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_149",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Slovakia is:",
+    "options": [
+      "Lisbon",
+      "Ottawa",
+      "Brussels",
+      "Bratislava"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_150",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bratislava is the capital of:",
+    "options": [
+      "Cyprus",
+      "Slovakia",
+      "Morocco",
+      "Iran"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_151",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Slovenia is:",
+    "options": [
+      "Kuwait City",
+      "Kabul",
+      "Ljubljana",
+      "Bogotá"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_152",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Somalia is:",
+    "options": [
+      "Mogadishu",
+      "Canberra",
+      "Manila",
+      "Tehran"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_153",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Mogadishu is the capital of:",
+    "options": [
+      "Lithuania",
+      "Cyprus",
+      "Somalia",
+      "Lebanon"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_154",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of South Korea is:",
+    "options": [
+      "Paris",
+      "Doha",
+      "Tallinn",
+      "Seoul"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_155",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Seoul is the capital of:",
+    "options": [
+      "Nepal",
+      "Saudi Arabia",
+      "South Korea",
+      "Serbia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_156",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Spain is:",
+    "options": [
+      "Madrid",
+      "Bangkok",
+      "Belgrade",
+      "Algiers"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_157",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Madrid is the capital of:",
+    "options": [
+      "Bahrain",
+      "Bangladesh",
+      "Maldives",
+      "Spain"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_158",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Sudan is:",
+    "options": [
+      "Bangkok",
+      "Sana'a",
+      "Khartoum",
+      "Caracas"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_159",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Khartoum is the capital of:",
+    "options": [
+      "Sudan",
+      "Chile",
+      "Austria",
+      "Cyprus"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_160",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Sweden is:",
+    "options": [
+      "Manila",
+      "Pyongyang",
+      "Mogadishu",
+      "Stockholm"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_161",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Stockholm is the capital of:",
+    "options": [
+      "Sweden",
+      "Poland",
+      "Nigeria",
+      "Spain"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_162",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Switzerland is:",
+    "options": [
+      "Ankara",
+      "Amsterdam",
+      "Tokyo",
+      "Bern"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_163",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bern is the capital of:",
+    "options": [
+      "Kazakhstan",
+      "Switzerland",
+      "Ghana",
+      "Chile"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_164",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Syria is:",
+    "options": [
+      "Stockholm",
+      "Damascus",
+      "Budapest",
+      "New Delhi"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_165",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Damascus is the capital of:",
+    "options": [
+      "Sudan",
+      "Bahrain",
+      "Syria",
+      "Albania"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_166",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Tajikistan is:",
+    "options": [
+      "Tunis",
+      "Dushanbe",
+      "Baku",
+      "Havana"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_167",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Dushanbe is the capital of:",
+    "options": [
+      "Oman",
+      "Belgium",
+      "Tajikistan",
+      "Turkey"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_168",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Thailand is:",
+    "options": [
+      "Nairobi",
+      "Accra",
+      "Nicosia",
+      "Bangkok"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_169",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bangkok is the capital of:",
+    "options": [
+      "Austria",
+      "China",
+      "Kazakhstan",
+      "Thailand"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_170",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Tunisia is:",
+    "options": [
+      "Pyongyang",
+      "Buenos Aires",
+      "Belgrade",
+      "Tunis"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_171",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tunis is the capital of:",
+    "options": [
+      "Turkmenistan",
+      "Syria",
+      "Tunisia",
+      "Greece"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_172",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Turkey is:",
+    "options": [
+      "Ankara",
+      "Beijing",
+      "Buenos Aires",
+      "Beirut"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_173",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Ankara is the capital of:",
+    "options": [
+      "Bhutan",
+      "Kazakhstan",
+      "Turkey",
+      "Ethiopia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_174",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Turkmenistan is:",
+    "options": [
+      "Warsaw",
+      "Tripoli",
+      "Tbilisi",
+      "Ashgabat"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_175",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Ashgabat is the capital of:",
+    "options": [
+      "Cyprus",
+      "Uganda",
+      "Denmark",
+      "Turkmenistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_176",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Uganda is:",
+    "options": [
+      "Montevideo",
+      "Kampala",
+      "Manila",
+      "Kuala Lumpur"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_177",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kampala is the capital of:",
+    "options": [
+      "Bangladesh",
+      "Uganda",
+      "Ireland",
+      "Estonia"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_178",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Ukraine is:",
+    "options": [
+      "Oslo",
+      "Yerevan",
+      "Cairo",
+      "Kyiv"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_179",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kyiv is the capital of:",
+    "options": [
+      "Kazakhstan",
+      "Uruguay",
+      "Ukraine",
+      "Somalia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_180",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of United Arab Emirates is:",
+    "options": [
+      "Stockholm",
+      "Abu Dhabi",
+      "Warsaw",
+      "Khartoum"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_181",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Abu Dhabi is the capital of:",
+    "options": [
+      "United Arab Emirates",
+      "Algeria",
+      "Croatia",
+      "Switzerland"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_182",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of United Kingdom is:",
+    "options": [
+      "Kyiv",
+      "London",
+      "Kuwait City",
+      "Pyongyang"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_183",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of United States is:",
+    "options": [
+      "Algiers",
+      "Athens",
+      "Tunis",
+      "Washington, D.C."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_184",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Washington, D.C. is the capital of:",
+    "options": [
+      "Turkey",
+      "Austria",
+      "United States",
+      "Egypt"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_185",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Uruguay is:",
+    "options": [
+      "Warsaw",
+      "Montevideo",
+      "Seoul",
+      "Bern"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_186",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Uzbekistan is:",
+    "options": [
+      "Kathmandu",
+      "Tashkent",
+      "Vientiane",
+      "Quito"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_187",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Tashkent is the capital of:",
+    "options": [
+      "Uganda",
+      "Kenya",
+      "Albania",
+      "Uzbekistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_188",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Venezuela is:",
+    "options": [
+      "Astana",
+      "Seoul",
+      "Caracas",
+      "Zagreb"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_189",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Caracas is the capital of:",
+    "options": [
+      "Germany",
+      "Angola",
+      "Venezuela",
+      "Somalia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_190",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Vietnam is:",
+    "options": [
+      "Hanoi",
+      "Bern",
+      "Bishkek",
+      "Caracas"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_191",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Hanoi is the capital of:",
+    "options": [
+      "Uzbekistan",
+      "Cuba",
+      "China",
+      "Vietnam"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_192",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Yemen is:",
+    "options": [
+      "Warsaw",
+      "Tripoli",
+      "Oslo",
+      "Sana'a"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_193",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Zimbabwe is:",
+    "options": [
+      "Harare",
+      "Bucharest",
+      "Ulaanbaatar",
+      "Budapest"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_194",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Harare is the capital of:",
+    "options": [
+      "Kenya",
+      "Yemen",
+      "Uruguay",
+      "Zimbabwe"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_195",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Bosnia and Herzegovina is:",
+    "options": [
+      "Kigali",
+      "Valletta",
+      "Sarajevo",
+      "Panama City"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_196",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Sarajevo is the capital of:",
+    "options": [
+      "Paraguay",
+      "Bosnia and Herzegovina",
+      "Panama",
+      "Senegal"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_197",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Rwanda is:",
+    "options": [
+      "N'Djamena",
+      "Kigali",
+      "Asunción",
+      "Skopje"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_198",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kigali is the capital of:",
+    "options": [
+      "North Macedonia",
+      "Fiji",
+      "Rwanda",
+      "Jamaica"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_199",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Senegal is:",
+    "options": [
+      "Niamey",
+      "Lusaka",
+      "Dakar",
+      "Maputo"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_200",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Dakar is the capital of:",
+    "options": [
+      "Mali",
+      "Senegal",
+      "Mozambique",
+      "Rwanda"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_201",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Zambia is:",
+    "options": [
+      "Lusaka",
+      "Skopje",
+      "Antananarivo",
+      "Asunción"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_202",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Lusaka is the capital of:",
+    "options": [
+      "Rwanda",
+      "Zambia",
+      "Moldova",
+      "Panama"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_203",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Jamaica is:",
+    "options": [
+      "Antananarivo",
+      "Kingston",
+      "Niamey",
+      "Sarajevo"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_204",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Kingston is the capital of:",
+    "options": [
+      "Bosnia and Herzegovina",
+      "Jamaica",
+      "Namibia",
+      "Fiji"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_205",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Fiji is:",
+    "options": [
+      "Suva",
+      "Panama City",
+      "Antananarivo",
+      "Skopje"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_206",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Suva is the capital of:",
+    "options": [
+      "Fiji",
+      "Mozambique",
+      "Senegal",
+      "Chad"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_207",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Panama is:",
+    "options": [
+      "Niamey",
+      "Kingston",
+      "Panama City",
+      "Kigali"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_208",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Panama City is the capital of:",
+    "options": [
+      "Chad",
+      "Senegal",
+      "Panama",
+      "Malta"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_209",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Paraguay is:",
+    "options": [
+      "Kingston",
+      "N'Djamena",
+      "Asunción",
+      "Kigali"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_210",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Asunción is the capital of:",
+    "options": [
+      "Fiji",
+      "Paraguay",
+      "Rwanda",
+      "Montenegro"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_211",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Mali is:",
+    "options": [
+      "Suva",
+      "Panama City",
+      "Bamako",
+      "Niamey"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_212",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Bamako is the capital of:",
+    "options": [
+      "Namibia",
+      "North Macedonia",
+      "Paraguay",
+      "Mali"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_213",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Niger is:",
+    "options": [
+      "Dakar",
+      "Sarajevo",
+      "Kingston",
+      "Niamey"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_214",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Niamey is the capital of:",
+    "options": [
+      "North Macedonia",
+      "Senegal",
+      "Niger",
+      "Montenegro"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_215",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Chad is:",
+    "options": [
+      "Chișinău",
+      "N'Djamena",
+      "Windhoek",
+      "Panama City"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_216",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "N'Djamena is the capital of:",
+    "options": [
+      "North Macedonia",
+      "Chad",
+      "Madagascar",
+      "Namibia"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_217",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Malta is:",
+    "options": [
+      "Asunción",
+      "Valletta",
+      "Dakar",
+      "Bamako"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_218",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Valletta is the capital of:",
+    "options": [
+      "Malta",
+      "Chad",
+      "Mali",
+      "Paraguay"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_219",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Moldova is:",
+    "options": [
+      "Sarajevo",
+      "Chișinău",
+      "N'Djamena",
+      "Panama City"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_220",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Chișinău is the capital of:",
+    "options": [
+      "Fiji",
+      "Moldova",
+      "Malta",
+      "Madagascar"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_221",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of North Macedonia is:",
+    "options": [
+      "Chișinău",
+      "Suva",
+      "Skopje",
+      "Sarajevo"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_222",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Skopje is the capital of:",
+    "options": [
+      "Paraguay",
+      "Namibia",
+      "North Macedonia",
+      "Bosnia and Herzegovina"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_223",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Montenegro is:",
+    "options": [
+      "Bamako",
+      "Podgorica",
+      "Dakar",
+      "Antananarivo"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_224",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Podgorica is the capital of:",
+    "options": [
+      "Fiji",
+      "North Macedonia",
+      "Mali",
+      "Montenegro"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_225",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Mozambique is:",
+    "options": [
+      "Kigali",
+      "Maputo",
+      "N'Djamena",
+      "Kingston"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_226",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Maputo is the capital of:",
+    "options": [
+      "Mozambique",
+      "Madagascar",
+      "Paraguay",
+      "Montenegro"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_227",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Madagascar is:",
+    "options": [
+      "Suva",
+      "Panama City",
+      "Windhoek",
+      "Antananarivo"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_228",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Antananarivo is the capital of:",
+    "options": [
+      "Chad",
+      "Madagascar",
+      "Bosnia and Herzegovina",
+      "Mozambique"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_229",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "The capital of Namibia is:",
+    "options": [
+      "Windhoek",
+      "N'Djamena",
+      "Antananarivo",
+      "Kingston"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_230",
+    "subject": "General Knowledge",
+    "topic": "Countries and capitals",
+    "question": "Windhoek is the capital of:",
+    "options": [
+      "Panama",
+      "Malta",
+      "Namibia",
+      "Niger"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_231",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Japan is:",
+    "options": [
+      "Saudi riyal",
+      "Rupiah",
+      "Yen",
+      "Nepalese rupee"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_232",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Yen is the currency of:",
+    "options": [
+      "Switzerland",
+      "Armenia",
+      "Poland",
+      "Japan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_233",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of China is:",
+    "options": [
+      "Iraqi dinar",
+      "Forint",
+      "Birr",
+      "Yuan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_234",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Yuan is the currency of:",
+    "options": [
+      "China",
+      "India",
+      "Ukraine",
+      "Turkey"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_235",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of India is:",
+    "options": [
+      "Yuan",
+      "Rufiyaa",
+      "Lari",
+      "Indian rupee"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_236",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Indian rupee is the currency of:",
+    "options": [
+      "United Arab Emirates",
+      "Thailand",
+      "India",
+      "Iraq"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_237",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Bangladesh is:",
+    "options": [
+      "Cedi",
+      "Baht",
+      "Birr",
+      "Taka"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_238",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Taka is the currency of:",
+    "options": [
+      "Bangladesh",
+      "Hungary",
+      "Nigeria",
+      "Brazil"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_239",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Afghanistan is:",
+    "options": [
+      "Kuwaiti dinar",
+      "Rupiah",
+      "Afghani",
+      "Pound sterling"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_240",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Afghani is the currency of:",
+    "options": [
+      "Maldives",
+      "Azerbaijan",
+      "Afghanistan",
+      "Iraq"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_241",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Iran is:",
+    "options": [
+      "Kip",
+      "Iranian rial",
+      "Kyat",
+      "Somoni"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_242",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Iranian rial is the currency of:",
+    "options": [
+      "Iran",
+      "Thailand",
+      "South Korea",
+      "Tajikistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_243",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Saudi Arabia is:",
+    "options": [
+      "Rufiyaa",
+      "Dong",
+      "Saudi riyal",
+      "Swiss franc"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_244",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Saudi riyal is the currency of:",
+    "options": [
+      "Saudi Arabia",
+      "Myanmar",
+      "Malaysia",
+      "Kazakhstan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_245",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of United Arab Emirates is:",
+    "options": [
+      "Indian rupee",
+      "Tugrik",
+      "Dong",
+      "UAE dirham"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_246",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The UAE dirham is the currency of:",
+    "options": [
+      "Laos",
+      "Thailand",
+      "United Arab Emirates",
+      "Ethiopia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_247",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Kuwait is:",
+    "options": [
+      "Norwegian krone",
+      "Kuwaiti dinar",
+      "Lari",
+      "Indian rupee"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_248",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Kuwaiti dinar is the currency of:",
+    "options": [
+      "Kuwait",
+      "Mexico",
+      "Cambodia",
+      "Turkey"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_249",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Turkey is:",
+    "options": [
+      "Tenge",
+      "Pound sterling",
+      "Ringgit",
+      "Lira"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_250",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Lira is the currency of:",
+    "options": [
+      "Turkey",
+      "Nepal",
+      "Russia",
+      "India"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_251",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Russia is:",
+    "options": [
+      "Lari",
+      "Yen",
+      "Ruble",
+      "Iraqi dinar"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_252",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Ruble is the currency of:",
+    "options": [
+      "Laos",
+      "Russia",
+      "Brazil",
+      "Ukraine"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_253",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of United Kingdom is:",
+    "options": [
+      "Ringgit",
+      "Pound sterling",
+      "Kyat",
+      "Won"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_254",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Pound sterling is the currency of:",
+    "options": [
+      "Peru",
+      "United Kingdom",
+      "Mongolia",
+      "France"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_255",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Switzerland is:",
+    "options": [
+      "Taka",
+      "Qatari riyal",
+      "Yuan",
+      "Swiss franc"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_256",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Swiss franc is the currency of:",
+    "options": [
+      "Hungary",
+      "Switzerland",
+      "Myanmar",
+      "Kuwait"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_257",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of South Korea is:",
+    "options": [
+      "Kip",
+      "Zloty",
+      "Norwegian krone",
+      "Won"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_258",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Won is the currency of:",
+    "options": [
+      "Kazakhstan",
+      "Uzbekistan",
+      "South Korea",
+      "Ukraine"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_259",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Thailand is:",
+    "options": [
+      "Dram",
+      "Riel",
+      "Euro",
+      "Baht"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_260",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Baht is the currency of:",
+    "options": [
+      "Thailand",
+      "Vietnam",
+      "Afghanistan",
+      "Oman"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_261",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Malaysia is:",
+    "options": [
+      "Forint",
+      "Ringgit",
+      "Saudi riyal",
+      "Somoni"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_262",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Ringgit is the currency of:",
+    "options": [
+      "Laos",
+      "France",
+      "Malaysia",
+      "Vietnam"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_263",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Indonesia is:",
+    "options": [
+      "UAE dirham",
+      "Swiss franc",
+      "Rupiah",
+      "Dram"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_264",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Rupiah is the currency of:",
+    "options": [
+      "Indonesia",
+      "Norway",
+      "Afghanistan",
+      "Mexico"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_265",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Vietnam is:",
+    "options": [
+      "Uzbek som",
+      "Dong",
+      "Kuwaiti dinar",
+      "Ringgit"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_266",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Dong is the currency of:",
+    "options": [
+      "Turkey",
+      "Saudi Arabia",
+      "Vietnam",
+      "Indonesia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_267",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of South Africa is:",
+    "options": [
+      "Rand",
+      "Real",
+      "Manat",
+      "Qatari riyal"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_268",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Rand is the currency of:",
+    "options": [
+      "Nigeria",
+      "Tajikistan",
+      "South Africa",
+      "South Korea"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_269",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Brazil is:",
+    "options": [
+      "Real",
+      "Won",
+      "Kuwaiti dinar",
+      "Kyat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_270",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Real is the currency of:",
+    "options": [
+      "Germany",
+      "South Korea",
+      "Myanmar",
+      "Brazil"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_271",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Mexico is:",
+    "options": [
+      "Indian rupee",
+      "Mexican peso",
+      "Norwegian krone",
+      "Qatari riyal"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_272",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Mexican peso is the currency of:",
+    "options": [
+      "Mexico",
+      "Tajikistan",
+      "Ghana",
+      "Hungary"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_273",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Sweden is:",
+    "options": [
+      "Swiss franc",
+      "Lira",
+      "Swedish krona",
+      "Yen"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_274",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Swedish krona is the currency of:",
+    "options": [
+      "Indonesia",
+      "Sweden",
+      "South Africa",
+      "Bangladesh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_275",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Norway is:",
+    "options": [
+      "Taka",
+      "Norwegian krone",
+      "Omani rial",
+      "Ngultrum"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_276",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Norwegian krone is the currency of:",
+    "options": [
+      "Armenia",
+      "Norway",
+      "Tajikistan",
+      "United Arab Emirates"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_277",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Poland is:",
+    "options": [
+      "Yuan",
+      "Naira",
+      "Zloty",
+      "Baht"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_278",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Zloty is the currency of:",
+    "options": [
+      "Germany",
+      "Cambodia",
+      "Armenia",
+      "Poland"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_279",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Hungary is:",
+    "options": [
+      "Kyat",
+      "Forint",
+      "Naira",
+      "Birr"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_280",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Forint is the currency of:",
+    "options": [
+      "Poland",
+      "Maldives",
+      "Peru",
+      "Hungary"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_281",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Kazakhstan is:",
+    "options": [
+      "Zloty",
+      "Uzbek som",
+      "Tenge",
+      "Yuan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_282",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Tenge is the currency of:",
+    "options": [
+      "Kazakhstan",
+      "Turkey",
+      "Nepal",
+      "Norway"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_283",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Nepal is:",
+    "options": [
+      "Riel",
+      "Nepalese rupee",
+      "Somoni",
+      "Uzbek som"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_284",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Nepalese rupee is the currency of:",
+    "options": [
+      "France",
+      "Laos",
+      "Nigeria",
+      "Nepal"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_285",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Bhutan is:",
+    "options": [
+      "Lari",
+      "Riel",
+      "Ngultrum",
+      "Baht"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_286",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Ngultrum is the currency of:",
+    "options": [
+      "China",
+      "Bhutan",
+      "Thailand",
+      "Tajikistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_287",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Maldives is:",
+    "options": [
+      "Lari",
+      "Rufiyaa",
+      "Baht",
+      "Kip"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_288",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Rufiyaa is the currency of:",
+    "options": [
+      "Georgia",
+      "Norway",
+      "Iran",
+      "Maldives"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_289",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Cambodia is:",
+    "options": [
+      "Riel",
+      "Lira",
+      "Ruble",
+      "Kyat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_290",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Riel is the currency of:",
+    "options": [
+      "Japan",
+      "Mexico",
+      "Cambodia",
+      "Vietnam"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_291",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Laos is:",
+    "options": [
+      "Swedish krona",
+      "Kip",
+      "Omani rial",
+      "Real"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_292",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Kip is the currency of:",
+    "options": [
+      "Laos",
+      "Bangladesh",
+      "Cambodia",
+      "South Korea"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_293",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Mongolia is:",
+    "options": [
+      "Lira",
+      "Pound sterling",
+      "Tugrik",
+      "Swiss franc"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_294",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Tugrik is the currency of:",
+    "options": [
+      "Russia",
+      "Mongolia",
+      "Japan",
+      "Azerbaijan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_295",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Myanmar is:",
+    "options": [
+      "Sol",
+      "Baht",
+      "Lira",
+      "Kyat"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_296",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Kyat is the currency of:",
+    "options": [
+      "Russia",
+      "United Arab Emirates",
+      "Myanmar",
+      "Ethiopia"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_297",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Nigeria is:",
+    "options": [
+      "UAE dirham",
+      "Uzbek som",
+      "Naira",
+      "Somoni"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_298",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Naira is the currency of:",
+    "options": [
+      "Nigeria",
+      "South Korea",
+      "Kazakhstan",
+      "United Arab Emirates"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_299",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Ghana is:",
+    "options": [
+      "Birr",
+      "Won",
+      "Omani rial",
+      "Cedi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_300",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Cedi is the currency of:",
+    "options": [
+      "Ghana",
+      "Malaysia",
+      "China",
+      "Iran"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_301",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Ethiopia is:",
+    "options": [
+      "Dram",
+      "Birr",
+      "Baht",
+      "Hryvnia"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_302",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Birr is the currency of:",
+    "options": [
+      "Saudi Arabia",
+      "South Korea",
+      "Malaysia",
+      "Ethiopia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_303",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Peru is:",
+    "options": [
+      "Hryvnia",
+      "Naira",
+      "Sol",
+      "Ngultrum"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_304",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Sol is the currency of:",
+    "options": [
+      "Oman",
+      "Peru",
+      "Iraq",
+      "Japan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_305",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Ukraine is:",
+    "options": [
+      "Tenge",
+      "Real",
+      "Mexican peso",
+      "Hryvnia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_306",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Hryvnia is the currency of:",
+    "options": [
+      "Qatar",
+      "Nepal",
+      "Ukraine",
+      "Norway"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_307",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Georgia is:",
+    "options": [
+      "Tugrik",
+      "Lari",
+      "Indian rupee",
+      "Sol"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_308",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Lari is the currency of:",
+    "options": [
+      "Ukraine",
+      "Georgia",
+      "India",
+      "Kazakhstan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_309",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Armenia is:",
+    "options": [
+      "Dram",
+      "Kip",
+      "Indian rupee",
+      "Pound sterling"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_310",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Dram is the currency of:",
+    "options": [
+      "Armenia",
+      "Indonesia",
+      "Iran",
+      "Uzbekistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_311",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Azerbaijan is:",
+    "options": [
+      "Kip",
+      "Rupiah",
+      "Manat",
+      "Naira"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_312",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Manat is the currency of:",
+    "options": [
+      "Azerbaijan",
+      "South Africa",
+      "Sweden",
+      "Russia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_313",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Uzbekistan is:",
+    "options": [
+      "Iraqi dinar",
+      "Zloty",
+      "Tugrik",
+      "Uzbek som"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_314",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Uzbek som is the currency of:",
+    "options": [
+      "Indonesia",
+      "Hungary",
+      "Uzbekistan",
+      "Tajikistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_315",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Tajikistan is:",
+    "options": [
+      "UAE dirham",
+      "Taka",
+      "Rand",
+      "Somoni"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_316",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Somoni is the currency of:",
+    "options": [
+      "South Africa",
+      "Iran",
+      "Ukraine",
+      "Tajikistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_317",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Iraq is:",
+    "options": [
+      "Tugrik",
+      "Kuwaiti dinar",
+      "Iraqi dinar",
+      "Mexican peso"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_318",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Iraqi dinar is the currency of:",
+    "options": [
+      "Iraq",
+      "France",
+      "Brazil",
+      "Turkey"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_319",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Qatar is:",
+    "options": [
+      "UAE dirham",
+      "Real",
+      "Forint",
+      "Qatari riyal"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_320",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Qatari riyal is the currency of:",
+    "options": [
+      "Tajikistan",
+      "Qatar",
+      "Iraq",
+      "Vietnam"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_321",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Oman is:",
+    "options": [
+      "Baht",
+      "Taka",
+      "Rufiyaa",
+      "Omani rial"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_322",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The Omani rial is the currency of:",
+    "options": [
+      "Myanmar",
+      "Poland",
+      "Bhutan",
+      "Oman"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_323",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of Germany is:",
+    "options": [
+      "Manat",
+      "Qatari riyal",
+      "Euro",
+      "Saudi riyal"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_324",
+    "subject": "General Knowledge",
+    "topic": "Currencies",
+    "question": "The currency of France is:",
+    "options": [
+      "Kip",
+      "Won",
+      "Birr",
+      "Euro"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_325",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the telephone?",
+    "options": [
+      "Johannes Gutenberg",
+      "Banting and Best",
+      "Evangelista Torricelli",
+      "Alexander Graham Bell"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_326",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Alexander Graham Bell is best known for the:",
+    "options": [
+      "aeroplane",
+      "law of gravitation",
+      "theory of natural selection",
+      "telephone"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_327",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the phonograph?",
+    "options": [
+      "Thomas Edison",
+      "Walter Hunt",
+      "James Chadwick",
+      "Louis Pasteur"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_328",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Thomas Edison is best known for the:",
+    "options": [
+      "phonograph",
+      "mechanical computer (Analytical Engine)",
+      "X-rays",
+      "World Wide Web"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_329",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the aeroplane?",
+    "options": [
+      "Charles Babbage",
+      "Jonas Salk",
+      "Alexander Graham Bell",
+      "Wright brothers"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_330",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Wright brothers is best known for the:",
+    "options": [
+      "laws of heredity",
+      "aeroplane",
+      "law of gravitation",
+      "X-rays"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_331",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the penicillin?",
+    "options": [
+      "Alexander Fleming",
+      "Thomas Edison",
+      "Isaac Newton",
+      "Wilhelm Röntgen"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_332",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Alexander Fleming is best known for the:",
+    "options": [
+      "ballpoint pen",
+      "World Wide Web",
+      "penicillin",
+      "telephone"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_333",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the dynamite?",
+    "options": [
+      "Jonas Salk",
+      "Albert Einstein",
+      "Alfred Nobel",
+      "René Laennec"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_334",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Alfred Nobel is best known for the:",
+    "options": [
+      "circulation of blood",
+      "ballpoint pen",
+      "dynamite",
+      "safety pin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_335",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the radium?",
+    "options": [
+      "Albert Einstein",
+      "Marie and Pierre Curie",
+      "Evangelista Torricelli",
+      "Johannes Gutenberg"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_336",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Marie and Pierre Curie is best known for the:",
+    "options": [
+      "laws of heredity",
+      "improved steam engine with separate condenser",
+      "ballpoint pen",
+      "radium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_337",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the X-rays?",
+    "options": [
+      "Edward Jenner",
+      "Wilhelm Röntgen",
+      "Daniel Fahrenheit",
+      "Isaac Newton"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_338",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Wilhelm Röntgen is best known for the:",
+    "options": [
+      "neutron",
+      "X-rays",
+      "insulin",
+      "diesel engine"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_339",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the law of gravitation?",
+    "options": [
+      "Johannes Gutenberg",
+      "Daniel Fahrenheit",
+      "Isaac Newton",
+      "Marie and Pierre Curie"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_340",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Isaac Newton is best known for the:",
+    "options": [
+      "theory of natural selection",
+      "law of gravitation",
+      "World Wide Web",
+      "dynamite"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_341",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the theory of relativity?",
+    "options": [
+      "Johannes Gutenberg",
+      "Banting and Best",
+      "Albert Einstein",
+      "László Bíró"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_342",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Albert Einstein is best known for the:",
+    "options": [
+      "rabies vaccine",
+      "safety pin",
+      "dynamite",
+      "theory of relativity"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_343",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the smallpox vaccine?",
+    "options": [
+      "Edward Jenner",
+      "René Laennec",
+      "Jonas Salk",
+      "Daniel Fahrenheit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_344",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Edward Jenner is best known for the:",
+    "options": [
+      "aeroplane",
+      "stethoscope",
+      "barometer",
+      "smallpox vaccine"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_345",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the rabies vaccine?",
+    "options": [
+      "Louis Pasteur",
+      "Thomas Edison",
+      "Isaac Newton",
+      "Banting and Best"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_346",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Louis Pasteur is best known for the:",
+    "options": [
+      "World Wide Web",
+      "barometer",
+      "smallpox vaccine",
+      "rabies vaccine"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_347",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the World Wide Web?",
+    "options": [
+      "James Watt",
+      "Dmitri Mendeleev",
+      "Rudolf Diesel",
+      "Tim Berners-Lee"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_348",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Tim Berners-Lee is best known for the:",
+    "options": [
+      "World Wide Web",
+      "radium",
+      "barometer",
+      "dynamo"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_349",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the printing press with movable type in Europe?",
+    "options": [
+      "Walter Hunt",
+      "Alexander Graham Bell",
+      "Johannes Gutenberg",
+      "James Watt"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_350",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Johannes Gutenberg is best known for the:",
+    "options": [
+      "X-rays",
+      "electron",
+      "printing press with movable type in Europe",
+      "theory of relativity"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_351",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the improved steam engine with separate condenser?",
+    "options": [
+      "James Chadwick",
+      "James Watt",
+      "Jonas Salk",
+      "Michael Faraday"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_352",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "James Watt is best known for the:",
+    "options": [
+      "dynamo",
+      "barometer",
+      "improved steam engine with separate condenser",
+      "law of gravitation"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_353",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the mechanical computer (Analytical Engine)?",
+    "options": [
+      "Charles Babbage",
+      "Alexander Fleming",
+      "László Bíró",
+      "Alexander Graham Bell"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_354",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Charles Babbage is best known for the:",
+    "options": [
+      "insulin",
+      "X-rays",
+      "mechanical computer (Analytical Engine)",
+      "diesel engine"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_355",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the circulation of blood?",
+    "options": [
+      "Wilhelm Röntgen",
+      "Charles Darwin",
+      "William Harvey",
+      "Johannes Gutenberg"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_356",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "William Harvey is best known for the:",
+    "options": [
+      "mercury thermometer",
+      "circulation of blood",
+      "stethoscope",
+      "safety pin"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_357",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the theory of natural selection?",
+    "options": [
+      "Gregor Mendel",
+      "Wilhelm Röntgen",
+      "Charles Darwin",
+      "Marie and Pierre Curie"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_358",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Charles Darwin is best known for the:",
+    "options": [
+      "insulin",
+      "theory of natural selection",
+      "safety pin",
+      "improved steam engine with separate condenser"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_359",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the laws of heredity?",
+    "options": [
+      "Edward Jenner",
+      "René Laennec",
+      "Gregor Mendel",
+      "Johannes Gutenberg"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_360",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Gregor Mendel is best known for the:",
+    "options": [
+      "laws of heredity",
+      "polio injection vaccine",
+      "dynamite",
+      "theory of natural selection"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_361",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the periodic table of 1869?",
+    "options": [
+      "Alfred Nobel",
+      "Johannes Gutenberg",
+      "Thomas Edison",
+      "Dmitri Mendeleev"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_362",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Dmitri Mendeleev is best known for the:",
+    "options": [
+      "mercury thermometer",
+      "telephone",
+      "polio injection vaccine",
+      "periodic table of 1869"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_363",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the electron?",
+    "options": [
+      "Wright brothers",
+      "J.J. Thomson",
+      "Charles Babbage",
+      "Marie and Pierre Curie"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_364",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "J.J. Thomson is best known for the:",
+    "options": [
+      "polio injection vaccine",
+      "circulation of blood",
+      "penicillin",
+      "electron"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_365",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the neutron?",
+    "options": [
+      "Wright brothers",
+      "James Chadwick",
+      "Thomas Edison",
+      "Walter Hunt"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_366",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "James Chadwick is best known for the:",
+    "options": [
+      "neutron",
+      "rabies vaccine",
+      "penicillin",
+      "radium"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_367",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the safety pin?",
+    "options": [
+      "Dmitri Mendeleev",
+      "Charles Darwin",
+      "Edward Jenner",
+      "Walter Hunt"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_368",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Walter Hunt is best known for the:",
+    "options": [
+      "safety pin",
+      "ballpoint pen",
+      "neutron",
+      "mechanical computer (Analytical Engine)"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_369",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the stethoscope?",
+    "options": [
+      "James Watt",
+      "Edward Jenner",
+      "Daniel Fahrenheit",
+      "René Laennec"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_370",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "René Laennec is best known for the:",
+    "options": [
+      "stethoscope",
+      "barometer",
+      "polio injection vaccine",
+      "printing press with movable type in Europe"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_371",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the mercury thermometer?",
+    "options": [
+      "Alexander Fleming",
+      "Daniel Fahrenheit",
+      "Albert Einstein",
+      "Gregor Mendel"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_372",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Daniel Fahrenheit is best known for the:",
+    "options": [
+      "mercury thermometer",
+      "stethoscope",
+      "World Wide Web",
+      "telephone"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_373",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the barometer?",
+    "options": [
+      "Rudolf Diesel",
+      "Michael Faraday",
+      "Evangelista Torricelli",
+      "James Watt"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_374",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Evangelista Torricelli is best known for the:",
+    "options": [
+      "barometer",
+      "insulin",
+      "theory of relativity",
+      "mechanical computer (Analytical Engine)"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_375",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the polio injection vaccine?",
+    "options": [
+      "Jonas Salk",
+      "James Chadwick",
+      "Banting and Best",
+      "Louis Pasteur"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_376",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the dynamo?",
+    "options": [
+      "Charles Darwin",
+      "Tim Berners-Lee",
+      "Michael Faraday",
+      "Alfred Nobel"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_377",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Michael Faraday is best known for the:",
+    "options": [
+      "World Wide Web",
+      "neutron",
+      "X-rays",
+      "dynamo"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_378",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the diesel engine?",
+    "options": [
+      "Rudolf Diesel",
+      "Marie and Pierre Curie",
+      "James Chadwick",
+      "Michael Faraday"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_379",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Rudolf Diesel is best known for the:",
+    "options": [
+      "diesel engine",
+      "theory of relativity",
+      "aeroplane",
+      "polio injection vaccine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_380",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the ballpoint pen?",
+    "options": [
+      "László Bíró",
+      "Alexander Graham Bell",
+      "Marie and Pierre Curie",
+      "Jonas Salk"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_381",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "László Bíró is best known for the:",
+    "options": [
+      "rabies vaccine",
+      "phonograph",
+      "radium",
+      "ballpoint pen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_382",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Who invented or discovered the insulin?",
+    "options": [
+      "Banting and Best",
+      "René Laennec",
+      "Tim Berners-Lee",
+      "Jonas Salk"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_383",
+    "subject": "General Knowledge",
+    "topic": "Inventions and discoveries",
+    "question": "Banting and Best is best known for the:",
+    "options": [
+      "insulin",
+      "X-rays",
+      "telephone",
+      "theory of natural selection"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_384",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Romeo and Juliet\"?",
+    "options": [
+      "William Shakespeare",
+      "Plato",
+      "Charles Dickens",
+      "Jane Austen"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_385",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "William Shakespeare is the author of:",
+    "options": [
+      "The Old Man and the Sea",
+      "The Wealth of Nations",
+      "Shah Jo Risalo",
+      "Romeo and Juliet"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_386",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Pride and Prejudice\"?",
+    "options": [
+      "Mirza Ghalib",
+      "Karl Marx",
+      "John Milton",
+      "Jane Austen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_387",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Jane Austen is the author of:",
+    "options": [
+      "The Old Man and the Sea",
+      "Treasure Island",
+      "Pride and Prejudice",
+      "Robinson Crusoe"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_388",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Oliver Twist\"?",
+    "options": [
+      "Niccolò Machiavelli",
+      "Charles Dickens",
+      "Plato",
+      "Daniel Defoe"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_389",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Charles Dickens is the author of:",
+    "options": [
+      "Oliver Twist",
+      "The Origin of Species",
+      "Animal Farm",
+      "The Republic"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_390",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"War and Peace\"?",
+    "options": [
+      "Leo Tolstoy",
+      "Ernest Hemingway",
+      "Jonathan Swift",
+      "Saadi"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_391",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Leo Tolstoy is the author of:",
+    "options": [
+      "Shahnameh",
+      "Animal Farm",
+      "The Prince",
+      "War and Peace"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_392",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Origin of Species\"?",
+    "options": [
+      "George Orwell",
+      "John Milton",
+      "Jane Austen",
+      "Charles Darwin"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_393",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Charles Darwin is the author of:",
+    "options": [
+      "Animal Farm",
+      "Paradise Lost",
+      "The Origin of Species",
+      "The Old Man and the Sea"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_394",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Das Kapital\"?",
+    "options": [
+      "Charles Dickens",
+      "Saadi",
+      "Niccolò Machiavelli",
+      "Karl Marx"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_395",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Karl Marx is the author of:",
+    "options": [
+      "Robinson Crusoe",
+      "Das Kapital",
+      "Muqaddimah",
+      "Treasure Island"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_396",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Republic\"?",
+    "options": [
+      "Plato",
+      "R.L. Stevenson",
+      "Daniel Defoe",
+      "Karl Marx"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_397",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Plato is the author of:",
+    "options": [
+      "Shahnameh",
+      "Pride and Prejudice",
+      "The Republic",
+      "Muqaddimah"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_398",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Prince\"?",
+    "options": [
+      "R.L. Stevenson",
+      "Ibn Sina",
+      "Niccolò Machiavelli",
+      "Charles Dickens"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_399",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Niccolò Machiavelli is the author of:",
+    "options": [
+      "Diwan-e-Ghalib",
+      "Das Kapital",
+      "The Prince",
+      "The Canon of Medicine"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_400",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Paradise Lost\"?",
+    "options": [
+      "Mirza Ghalib",
+      "Leo Tolstoy",
+      "Daniel Defoe",
+      "John Milton"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_401",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "John Milton is the author of:",
+    "options": [
+      "Bang-e-Dara",
+      "Paradise Lost",
+      "Animal Farm",
+      "Romeo and Juliet"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_402",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Gulliver's Travels\"?",
+    "options": [
+      "William Shakespeare",
+      "Victor Hugo",
+      "Jonathan Swift",
+      "Charles Darwin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_403",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Jonathan Swift is the author of:",
+    "options": [
+      "Muqaddimah",
+      "Gulliver's Travels",
+      "Oliver Twist",
+      "Les Misérables"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_404",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Animal Farm\"?",
+    "options": [
+      "Charles Dickens",
+      "Shah Abdul Latif Bhittai",
+      "George Orwell",
+      "Saadi"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_405",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "George Orwell is the author of:",
+    "options": [
+      "Don Quixote",
+      "Robinson Crusoe",
+      "Animal Farm",
+      "Shahnameh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_406",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Old Man and the Sea\"?",
+    "options": [
+      "John Milton",
+      "Ernest Hemingway",
+      "Ibn Khaldun",
+      "Ibn Sina"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_407",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Ernest Hemingway is the author of:",
+    "options": [
+      "The Old Man and the Sea",
+      "Gulliver's Travels",
+      "Das Kapital",
+      "Shah Jo Risalo"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_408",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Don Quixote\"?",
+    "options": [
+      "Jonathan Swift",
+      "Miguel de Cervantes",
+      "Victor Hugo",
+      "Niccolò Machiavelli"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_409",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Miguel de Cervantes is the author of:",
+    "options": [
+      "Das Kapital",
+      "Don Quixote",
+      "Oliver Twist",
+      "The Origin of Species"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_410",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Shahnameh\"?",
+    "options": [
+      "Saadi",
+      "Victor Hugo",
+      "Ferdowsi",
+      "George Orwell"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_411",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Ferdowsi is the author of:",
+    "options": [
+      "Paradise Lost",
+      "Shahnameh",
+      "The Old Man and the Sea",
+      "Diwan-e-Ghalib"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_412",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Gulistan\"?",
+    "options": [
+      "Miguel de Cervantes",
+      "Saadi",
+      "Mirza Ghalib",
+      "Leo Tolstoy"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_413",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Saadi is the author of:",
+    "options": [
+      "The Old Man and the Sea",
+      "Diwan-e-Ghalib",
+      "Gulistan",
+      "Bang-e-Dara"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_414",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Muqaddimah\"?",
+    "options": [
+      "Ibn Khaldun",
+      "Charles Dickens",
+      "Jane Austen",
+      "Victor Hugo"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_415",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Ibn Khaldun is the author of:",
+    "options": [
+      "The Prince",
+      "Muqaddimah",
+      "Gulistan",
+      "The Republic"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_416",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Canon of Medicine\"?",
+    "options": [
+      "Ibn Khaldun",
+      "Jonathan Swift",
+      "George Orwell",
+      "Ibn Sina"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_417",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Ibn Sina is the author of:",
+    "options": [
+      "Bang-e-Dara",
+      "The Canon of Medicine",
+      "The Prince",
+      "The Wealth of Nations"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_418",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Bang-e-Dara\"?",
+    "options": [
+      "John Milton",
+      "Mirza Ghalib",
+      "Allama Iqbal",
+      "Ibn Khaldun"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_419",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Allama Iqbal is the author of:",
+    "options": [
+      "Shah Jo Risalo",
+      "Bang-e-Dara",
+      "The Wealth of Nations",
+      "The Republic"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_420",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Diwan-e-Ghalib\"?",
+    "options": [
+      "Daniel Defoe",
+      "Mirza Ghalib",
+      "George Orwell",
+      "Shah Abdul Latif Bhittai"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_421",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Mirza Ghalib is the author of:",
+    "options": [
+      "Diwan-e-Ghalib",
+      "Bang-e-Dara",
+      "Shahnameh",
+      "Muqaddimah"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_422",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Shah Jo Risalo\"?",
+    "options": [
+      "John Milton",
+      "Shah Abdul Latif Bhittai",
+      "Niccolò Machiavelli",
+      "Victor Hugo"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_423",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Shah Abdul Latif Bhittai is the author of:",
+    "options": [
+      "Shah Jo Risalo",
+      "The Republic",
+      "Das Kapital",
+      "The Wealth of Nations"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_424",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Robinson Crusoe\"?",
+    "options": [
+      "Karl Marx",
+      "Allama Iqbal",
+      "Ibn Sina",
+      "Daniel Defoe"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_425",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Daniel Defoe is the author of:",
+    "options": [
+      "Das Kapital",
+      "Robinson Crusoe",
+      "Paradise Lost",
+      "War and Peace"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_426",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Les Misérables\"?",
+    "options": [
+      "Ibn Khaldun",
+      "Shah Abdul Latif Bhittai",
+      "Victor Hugo",
+      "Ferdowsi"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_427",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Victor Hugo is the author of:",
+    "options": [
+      "Paradise Lost",
+      "The Prince",
+      "Bang-e-Dara",
+      "Les Misérables"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_428",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"The Wealth of Nations\"?",
+    "options": [
+      "Charles Dickens",
+      "Adam Smith",
+      "Ibn Sina",
+      "John Milton"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_429",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Adam Smith is the author of:",
+    "options": [
+      "War and Peace",
+      "Shah Jo Risalo",
+      "The Wealth of Nations",
+      "Robinson Crusoe"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_430",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "Who wrote \"Treasure Island\"?",
+    "options": [
+      "Mirza Ghalib",
+      "Jonathan Swift",
+      "R.L. Stevenson",
+      "Charles Dickens"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_431",
+    "subject": "General Knowledge",
+    "topic": "Books and authors",
+    "question": "R.L. Stevenson is the author of:",
+    "options": [
+      "Treasure Island",
+      "The Republic",
+      "Bang-e-Dara",
+      "Das Kapital"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_432",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Health Day is observed on:",
+    "options": [
+      "21 September",
+      "5 June",
+      "7 April",
+      "4 February"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_433",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 7 April?",
+    "options": [
+      "International Day of Peace",
+      "World Health Day",
+      "World Press Freedom Day",
+      "World Population Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_434",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Environment Day is observed on:",
+    "options": [
+      "21 February",
+      "3 May",
+      "8 September",
+      "5 June"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_435",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 5 June?",
+    "options": [
+      "World Malaria Day",
+      "World Environment Day",
+      "World Water Day",
+      "World Press Freedom Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_436",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Human Rights Day is observed on:",
+    "options": [
+      "5 October",
+      "7 April",
+      "22 April",
+      "10 December"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_437",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 10 December?",
+    "options": [
+      "Earth Day",
+      "Human Rights Day",
+      "World Press Freedom Day",
+      "International Mother Language Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_438",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Women's Day is observed on:",
+    "options": [
+      "12 August",
+      "8 March",
+      "21 February",
+      "8 September"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_439",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 8 March?",
+    "options": [
+      "World Teachers' Day",
+      "World Population Day",
+      "World TB Day",
+      "International Women's Day"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_440",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Labour Day is observed on:",
+    "options": [
+      "5 June",
+      "1 December",
+      "1 May",
+      "8 September"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_441",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 1 May?",
+    "options": [
+      "World Food Day",
+      "International Day of Peace",
+      "World AIDS Day",
+      "International Labour Day"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_442",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "United Nations Day is observed on:",
+    "options": [
+      "21 September",
+      "3 May",
+      "5 June",
+      "24 October"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_443",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 24 October?",
+    "options": [
+      "World Water Day",
+      "International Literacy Day",
+      "United Nations Day",
+      "World Population Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_444",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Water Day is observed on:",
+    "options": [
+      "24 October",
+      "8 March",
+      "16 October",
+      "22 March"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_445",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 22 March?",
+    "options": [
+      "United Nations Day",
+      "World Water Day",
+      "World Diabetes Day",
+      "World Population Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_446",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Earth Day is observed on:",
+    "options": [
+      "16 October",
+      "24 October",
+      "22 April",
+      "24 March"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_447",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 22 April?",
+    "options": [
+      "Human Rights Day",
+      "World Malaria Day",
+      "International Day of Peace",
+      "Earth Day"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_448",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Population Day is observed on:",
+    "options": [
+      "11 July",
+      "14 November",
+      "12 August",
+      "5 June"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_449",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 11 July?",
+    "options": [
+      "World Malaria Day",
+      "World TB Day",
+      "World Population Day",
+      "United Nations Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_450",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Literacy Day is observed on:",
+    "options": [
+      "25 April",
+      "21 February",
+      "24 October",
+      "8 September"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_451",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 8 September?",
+    "options": [
+      "World Teachers' Day",
+      "International Literacy Day",
+      "World No Tobacco Day",
+      "World Environment Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_452",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Teachers' Day is observed on:",
+    "options": [
+      "1 May",
+      "24 October",
+      "14 November",
+      "5 October"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_453",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 5 October?",
+    "options": [
+      "International Mother Language Day",
+      "World TB Day",
+      "World Teachers' Day",
+      "World No Tobacco Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_454",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Food Day is observed on:",
+    "options": [
+      "16 October",
+      "21 February",
+      "25 April",
+      "24 October"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_455",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 16 October?",
+    "options": [
+      "World Water Day",
+      "World Food Day",
+      "World Teachers' Day",
+      "International Women's Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_456",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World AIDS Day is observed on:",
+    "options": [
+      "14 November",
+      "21 September",
+      "24 October",
+      "1 December"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_457",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 1 December?",
+    "options": [
+      "International Women's Day",
+      "World Teachers' Day",
+      "World Diabetes Day",
+      "World AIDS Day"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_458",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Mother Language Day is observed on:",
+    "options": [
+      "8 March",
+      "5 June",
+      "21 February",
+      "1 December"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_459",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 21 February?",
+    "options": [
+      "International Mother Language Day",
+      "World Cancer Day",
+      "World Teachers' Day",
+      "World Diabetes Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_460",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Press Freedom Day is observed on:",
+    "options": [
+      "12 August",
+      "1 December",
+      "11 July",
+      "3 May"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_461",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 3 May?",
+    "options": [
+      "Human Rights Day",
+      "World AIDS Day",
+      "World Press Freedom Day",
+      "World Environment Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_462",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World No Tobacco Day is observed on:",
+    "options": [
+      "24 March",
+      "11 July",
+      "31 May",
+      "21 September"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_463",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 31 May?",
+    "options": [
+      "World Food Day",
+      "International Labour Day",
+      "World No Tobacco Day",
+      "International Day of Peace"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_464",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Youth Day is observed on:",
+    "options": [
+      "10 December",
+      "31 May",
+      "5 October",
+      "12 August"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_465",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 12 August?",
+    "options": [
+      "International Youth Day",
+      "World Press Freedom Day",
+      "International Women's Day",
+      "World AIDS Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_466",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "International Day of Peace is observed on:",
+    "options": [
+      "21 September",
+      "3 May",
+      "21 February",
+      "31 May"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_467",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 21 September?",
+    "options": [
+      "International Day of Peace",
+      "World Environment Day",
+      "World Malaria Day",
+      "International Literacy Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_468",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Cancer Day is observed on:",
+    "options": [
+      "22 April",
+      "4 February",
+      "5 June",
+      "21 February"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_469",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 4 February?",
+    "options": [
+      "World Cancer Day",
+      "World Population Day",
+      "World TB Day",
+      "Earth Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_470",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World TB Day is observed on:",
+    "options": [
+      "25 April",
+      "31 May",
+      "11 July",
+      "24 March"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_471",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 24 March?",
+    "options": [
+      "World TB Day",
+      "International Mother Language Day",
+      "World Cancer Day",
+      "International Day of Peace"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_472",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Malaria Day is observed on:",
+    "options": [
+      "22 April",
+      "1 December",
+      "21 February",
+      "25 April"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_473",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 25 April?",
+    "options": [
+      "World Teachers' Day",
+      "World Malaria Day",
+      "World Diabetes Day",
+      "World Water Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_474",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "World Diabetes Day is observed on:",
+    "options": [
+      "24 March",
+      "16 October",
+      "14 November",
+      "8 September"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_475",
+    "subject": "General Knowledge",
+    "topic": "International days",
+    "question": "Which day is observed on 14 November?",
+    "options": [
+      "World Diabetes Day",
+      "World Press Freedom Day",
+      "Human Rights Day",
+      "World Health Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_476",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the United Nations is in:",
+    "options": [
+      "Vienna",
+      "Cairo",
+      "New York",
+      "Paris"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_477",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the World Health Organization is in:",
+    "options": [
+      "Geneva",
+      "Cairo",
+      "Manila",
+      "Paris"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_478",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the UNESCO is in:",
+    "options": [
+      "Jeddah",
+      "Paris",
+      "Kathmandu",
+      "Manila"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_479",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the Food and Agriculture Organization is in:",
+    "options": [
+      "Jeddah",
+      "Kathmandu",
+      "The Hague",
+      "Rome"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_480",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the International Court of Justice is in:",
+    "options": [
+      "Vienna",
+      "Washington, D.C.",
+      "Geneva",
+      "The Hague"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_481",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the OPEC is in:",
+    "options": [
+      "Brussels",
+      "Vienna",
+      "Paris",
+      "Jakarta"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_482",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the SAARC is in:",
+    "options": [
+      "Washington, D.C.",
+      "Nairobi",
+      "Geneva",
+      "Kathmandu"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_483",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the OIC is in:",
+    "options": [
+      "Cairo",
+      "Vienna",
+      "Rome",
+      "Jeddah"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_484",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the Asian Development Bank is in:",
+    "options": [
+      "Kathmandu",
+      "Washington, D.C.",
+      "Manila",
+      "Jakarta"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_485",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the World Bank is in:",
+    "options": [
+      "Jeddah",
+      "Washington, D.C.",
+      "Manila",
+      "Kathmandu"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_486",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the Interpol is in:",
+    "options": [
+      "Geneva",
+      "Paris",
+      "Lyon",
+      "Manila"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_487",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the Arab League is in:",
+    "options": [
+      "Jakarta",
+      "Geneva",
+      "Washington, D.C.",
+      "Cairo"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_488",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the UN Environment Programme is in:",
+    "options": [
+      "Jeddah",
+      "Cairo",
+      "Kathmandu",
+      "Nairobi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_489",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the ASEAN is in:",
+    "options": [
+      "Kathmandu",
+      "Brussels",
+      "Jakarta",
+      "Rome"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_490",
+    "subject": "General Knowledge",
+    "topic": "Organisations: headquarters",
+    "question": "The headquarters of the NATO is in:",
+    "options": [
+      "The Hague",
+      "Rome",
+      "Brussels",
+      "Jakarta"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_491",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The largest ocean is the:",
+    "options": [
+      "Atlantic",
+      "Indian",
+      "Pacific",
+      "Arctic"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_492",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The smallest ocean is the:",
+    "options": [
+      "Indian",
+      "Arctic",
+      "Atlantic",
+      "Southern"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gk_493",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The largest continent is:",
+    "options": [
+      "Asia",
+      "Europe",
+      "Antarctica",
+      "Africa"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_494",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The smallest continent is:",
+    "options": [
+      "Australia",
+      "Europe",
+      "Antarctica",
+      "South America"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_495",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The largest country by area is:",
+    "options": [
+      "United States",
+      "Canada",
+      "Russia",
+      "China"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_496",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The smallest country is:",
+    "options": [
+      "Vatican City",
+      "Nauru",
+      "Maldives",
+      "Monaco"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_497",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The highest mountain above sea level is:",
+    "options": [
+      "Mount Everest",
+      "Nanga Parbat",
+      "K2",
+      "Kangchenjunga"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gk_498",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The largest hot desert is the:",
+    "options": [
+      "Gobi",
+      "Kalahari",
+      "Thar",
+      "Sahara"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gk_499",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The largest island is:",
+    "options": [
+      "Borneo",
+      "Madagascar",
+      "Greenland",
+      "New Guinea"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gk_500",
+    "subject": "General Knowledge",
+    "topic": "World geography",
+    "question": "The deepest ocean trench is the:",
+    "options": [
+      "Puerto Rico Trench",
+      "Java Trench",
+      "Mariana Trench",
+      "Tonga Trench"
+    ],
+    "answer": "C",
+    "explanation": ""
+  }
+]

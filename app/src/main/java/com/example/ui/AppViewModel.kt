@@ -8,6 +8,7 @@ import com.example.data.AnnouncementEntity
 import com.example.data.AppDatabase
 import com.example.data.AppLanguage
 import com.example.data.AppUpdatesBundle
+import com.example.data.AttemptedMcqsStorage
 import com.example.data.EcosystemService
 import com.example.data.ExamCategoryId
 import com.example.data.ExamTestItem
@@ -15,6 +16,7 @@ import com.example.data.FeatureAccessLevel
 import com.example.data.FeaturePricingParser
 import com.example.data.GeminiApiClient
 import com.example.data.IslamicWeatherApiClient
+import com.example.data.JestSolvedMcqsLoader
 import com.example.data.LectureEntity
 import com.example.data.LocalUserEntity
 import com.example.data.LocationPlace
@@ -39,6 +41,7 @@ import com.example.data.SindhQuickLocations
 import com.example.data.SindhTestRepository
 import com.example.data.StudySummary
 import com.example.data.SubjectId
+import com.example.data.SubjectMcqsBankLoader
 import com.example.data.SupabaseAuthClient
 import com.example.data.SupportReportItem
 import com.example.data.TestAttemptEntity
@@ -233,6 +236,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _quizState = MutableStateFlow(ActiveQuizState())
     val quizState: StateFlow<ActiveQuizState> = _quizState.asStateFlow()
 
+    private val _assetBankQuestions = MutableStateFlow<List<QuestionEntity>>(emptyList())
+    val assetBankQuestions: StateFlow<List<QuestionEntity>> = _assetBankQuestions.asStateFlow()
+
     private val _authFeedback = MutableStateFlow(AuthFeedback())
     val authFeedback: StateFlow<AuthFeedback> = _authFeedback.asStateFlow()
 
@@ -355,6 +361,13 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     weather = cachedW,
                     prayers = cachedP
                 )
+            }
+        }
+        viewModelScope.launch {
+            runCatching {
+                val jest = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+                val subjectBank = SubjectMcqsBankLoader.loadAllQuestions(getApplication())
+                _assetBankQuestions.value = SubjectMcqsBankLoader.deduplicate(jest + subjectBank)
             }
         }
     }
@@ -1663,15 +1676,21 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         )
         val localRoom = runCatching { repository.loadQuestions(baseCfg) }.getOrDefault(emptyList())
         val catalogMcqs = _quizzesCatalogState.value.bundle.quizzes.flatMap { it.questions }
-        val seen = mutableSetOf<String>()
-        val combined = (extraCloudQuestions + catalogMcqs + localRoom).filter { q ->
-            val key = (q.questionEn.ifBlank { q.questionSd }).trim().lowercase()
-            key.isNotBlank() && seen.add(key)
-        }
+        val assetSolvedMcqs = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+        val subjectBankMcqs = SubjectMcqsBankLoader.loadAllQuestions(getApplication())
+        val mergedRemoteAndAssets = JestSolvedMcqsLoader.mergeWithRemote(
+            assetItems = assetSolvedMcqs,
+            remoteMcqs = extraCloudQuestions
+        )
+        val combined = SubjectMcqsBankLoader.deduplicate(
+            mergedRemoteAndAssets + subjectBankMcqs + catalogMcqs + localRoom
+        )
         if (combined.isEmpty()) return emptyList()
 
         val bySubject = combined.groupBy { it.subjectId }
-            .mapValues { (_, list) -> list.shuffled().toMutableList() }
+            .mapValues { (_, list) ->
+                AttemptedMcqsStorage.orderUnseenFirst(getApplication(), list).toMutableList()
+            }
             .toMutableMap()
         val subjectsOrder = SubjectId.entries.shuffled()
         val picked = mutableListOf<QuestionEntity>()
@@ -1689,7 +1708,44 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             }
             if (!addedInRound) break
         }
-        return picked.shuffled()
+        val finalSelection = picked.shuffled()
+        AttemptedMcqsStorage.markAttempted(getApplication(), finalSelection, combined.size)
+        return finalSelection
+    }
+
+    fun startCustomQuestionsQuiz(
+        titleEn: String,
+        titleSd: String,
+        questions: List<QuestionEntity>,
+        durationPerQuestionSec: Int = 30,
+        mode: QuizMode = QuizMode.PAST_PAPERS,
+        onReady: () -> Unit
+    ) {
+        if (questions.isEmpty()) return
+        timerJob?.cancel()
+        val perQ = durationPerQuestionSec.coerceIn(10, 120)
+        val duration = questions.size * perQ
+        val cfg = QuizSessionConfig(
+            titleSd = titleSd,
+            titleEn = titleEn,
+            mode = mode,
+            durationSeconds = duration
+        )
+        _quizState.value = ActiveQuizState(
+            config = cfg,
+            questions = questions,
+            currentIndex = 0,
+            selectedAnswers = emptyMap(),
+            remainingSeconds = duration,
+            totalDurationSeconds = duration,
+            perQuestionTimerEnabled = true,
+            perQuestionDurationSeconds = perQ,
+            perQuestionSecondsLeft = perQ,
+            negativeMarkingEnabled = false,
+            isLoading = false
+        )
+        startTimer()
+        onReady()
     }
 
     fun startQuickQuiz25(
@@ -1797,8 +1853,31 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             _quizState.value = ActiveQuizState(config = config, isLoading = true)
             var loaded = repository.loadQuestions(config)
-            if (shuffleQuestions) loaded = loaded.shuffled()
+            if (config.mode == QuizMode.PAST_PAPERS) {
+                val assetSolved = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+                loaded = SubjectMcqsBankLoader.deduplicate(assetSolved + loaded)
+            } else if (config.mode == QuizMode.MCQS_PRACTICE && config.subjectId != null) {
+                val jestMatching = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+                    .filter { it.subjectId == config.subjectId.name }
+                val subjectBank = SubjectMcqsBankLoader.loadBySubject(getApplication(), config.subjectId)
+                loaded = SubjectMcqsBankLoader.deduplicate(jestMatching + subjectBank + loaded)
+            } else if (config.mode == QuizMode.MCQS_PRACTICE && config.subjectId == null) {
+                val assetSolved = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+                val subjectBank = SubjectMcqsBankLoader.loadAllQuestions(getApplication())
+                loaded = SubjectMcqsBankLoader.deduplicate(assetSolved + subjectBank + loaded)
+            }
+            val poolSizeBeforeLimit = loaded.size
+            if (shuffleQuestions) {
+                loaded = if (config.mode == QuizMode.MCQS_PRACTICE) {
+                    AttemptedMcqsStorage.orderUnseenFirst(getApplication(), loaded)
+                } else {
+                    loaded.shuffled()
+                }
+            }
             if (limitCount != null && loaded.size > limitCount) loaded = loaded.take(limitCount)
+            if (shuffleQuestions && config.mode == QuizMode.MCQS_PRACTICE && loaded.isNotEmpty()) {
+                AttemptedMcqsStorage.markAttempted(getApplication(), loaded, poolSizeBeforeLimit)
+            }
             if (loaded.isEmpty()) {
                 _quizState.value = ActiveQuizState(isLoading = false)
                 _toastMessage.value = if (preferences.value.language == AppLanguage.SINDHI) {
@@ -2027,7 +2106,14 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 durationSeconds = 450
             )
             _quizState.value = ActiveQuizState(config = cfg, isLoading = true)
-            val loaded = repository.loadQuestions(cfg).shuffled().take(10)
+            val localRoom = runCatching { repository.loadQuestions(cfg) }.getOrDefault(emptyList())
+            val catalogMcqs = _quizzesCatalogState.value.bundle.quizzes.flatMap { it.questions }
+            val assetSolved = JestSolvedMcqsLoader.loadQuestionsFromAssets(getApplication())
+            val subjectBank = SubjectMcqsBankLoader.loadAllQuestions(getApplication())
+            val combined = SubjectMcqsBankLoader.deduplicate(
+                assetSolved + subjectBank + catalogMcqs + localRoom
+            )
+            val loaded = AttemptedMcqsStorage.pickUnseenShuffled(getApplication(), combined, 10)
             if (loaded.isEmpty()) {
                 _quizState.value = ActiveQuizState(isLoading = false)
                 return@launch

@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "eg_001",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"go\" is:",
+    "options": [
+      "gone",
+      "went",
+      "go",
+      "gos"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_002",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"go\" is:",
+    "options": [
+      "went",
+      "gone",
+      "gos",
+      "goed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_003",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"eat\" is:",
+    "options": [
+      "eated",
+      "eaten",
+      "ate",
+      "eat"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_004",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"eat\" is:",
+    "options": [
+      "eated",
+      "eats",
+      "eaten",
+      "eat"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_005",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"write\" is:",
+    "options": [
+      "written",
+      "wrote",
+      "write",
+      "writeed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_006",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"write\" is:",
+    "options": [
+      "writeed",
+      "written",
+      "writes",
+      "write"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_007",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"speak\" is:",
+    "options": [
+      "spoken",
+      "speaked",
+      "spoke",
+      "speaks"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_008",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"speak\" is:",
+    "options": [
+      "speak",
+      "spoken",
+      "speaked",
+      "spoke"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_009",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"take\" is:",
+    "options": [
+      "took",
+      "taken",
+      "takes",
+      "take"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_010",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"take\" is:",
+    "options": [
+      "take",
+      "taken",
+      "takeed",
+      "takes"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_011",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"give\" is:",
+    "options": [
+      "gave",
+      "giveed",
+      "give",
+      "given"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_012",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"give\" is:",
+    "options": [
+      "giveed",
+      "gave",
+      "gives",
+      "given"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_013",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"see\" is:",
+    "options": [
+      "seeed",
+      "saw",
+      "seen",
+      "see"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_014",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"see\" is:",
+    "options": [
+      "sees",
+      "see",
+      "seen",
+      "seeed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_015",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"break\" is:",
+    "options": [
+      "breaked",
+      "breaks",
+      "broke",
+      "broken"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_016",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"break\" is:",
+    "options": [
+      "broken",
+      "breaks",
+      "break",
+      "breaked"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_017",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"choose\" is:",
+    "options": [
+      "chosen",
+      "chose",
+      "chooses",
+      "chooseed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_018",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"choose\" is:",
+    "options": [
+      "chooseed",
+      "choose",
+      "chooses",
+      "chosen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_019",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"drive\" is:",
+    "options": [
+      "driveed",
+      "drives",
+      "drove",
+      "drive"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_020",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"drive\" is:",
+    "options": [
+      "drives",
+      "drove",
+      "driven",
+      "drive"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_021",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"fall\" is:",
+    "options": [
+      "falled",
+      "falls",
+      "fell",
+      "fall"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_022",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"fall\" is:",
+    "options": [
+      "fell",
+      "fall",
+      "falled",
+      "fallen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_023",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"fly\" is:",
+    "options": [
+      "flyed",
+      "flys",
+      "flew",
+      "flown"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_024",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"fly\" is:",
+    "options": [
+      "flys",
+      "fly",
+      "flown",
+      "flyed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_025",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"grow\" is:",
+    "options": [
+      "grew",
+      "grow",
+      "grows",
+      "grown"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_026",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"grow\" is:",
+    "options": [
+      "growed",
+      "grows",
+      "grown",
+      "grew"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_027",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"know\" is:",
+    "options": [
+      "knows",
+      "knew",
+      "know",
+      "knowed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_028",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"know\" is:",
+    "options": [
+      "knew",
+      "knows",
+      "known",
+      "knowed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_029",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"throw\" is:",
+    "options": [
+      "thrown",
+      "throw",
+      "threw",
+      "throws"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_030",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"throw\" is:",
+    "options": [
+      "throwed",
+      "throws",
+      "throw",
+      "thrown"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_031",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"begin\" is:",
+    "options": [
+      "began",
+      "begined",
+      "begins",
+      "begin"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_032",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"begin\" is:",
+    "options": [
+      "begined",
+      "began",
+      "begin",
+      "begun"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_033",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"drink\" is:",
+    "options": [
+      "drank",
+      "drink",
+      "drunk",
+      "drinks"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_034",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"drink\" is:",
+    "options": [
+      "drank",
+      "drink",
+      "drunk",
+      "drinks"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_035",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"ring\" is:",
+    "options": [
+      "ringed",
+      "rang",
+      "ring",
+      "rings"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_036",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"ring\" is:",
+    "options": [
+      "rang",
+      "rung",
+      "ringed",
+      "ring"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_037",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"sing\" is:",
+    "options": [
+      "sings",
+      "sang",
+      "sung",
+      "sing"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_038",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"sing\" is:",
+    "options": [
+      "singed",
+      "sung",
+      "sang",
+      "sing"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_039",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"swim\" is:",
+    "options": [
+      "swimed",
+      "swims",
+      "swam",
+      "swim"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_040",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"swim\" is:",
+    "options": [
+      "swum",
+      "swims",
+      "swam",
+      "swimed"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_041",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"sink\" is:",
+    "options": [
+      "sink",
+      "sunk",
+      "sinks",
+      "sank"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_042",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"sink\" is:",
+    "options": [
+      "sinked",
+      "sunk",
+      "sinks",
+      "sink"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_043",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"ride\" is:",
+    "options": [
+      "rides",
+      "ridden",
+      "rode",
+      "rideed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_044",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"ride\" is:",
+    "options": [
+      "ride",
+      "rides",
+      "rideed",
+      "ridden"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_045",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"rise\" is:",
+    "options": [
+      "rose",
+      "riseed",
+      "risen",
+      "rise"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_046",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"rise\" is:",
+    "options": [
+      "risen",
+      "rose",
+      "riseed",
+      "rises"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_047",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"steal\" is:",
+    "options": [
+      "stole",
+      "steals",
+      "steal",
+      "stealed"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_048",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"steal\" is:",
+    "options": [
+      "steals",
+      "stole",
+      "stolen",
+      "stealed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_049",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"freeze\" is:",
+    "options": [
+      "freezes",
+      "froze",
+      "frozen",
+      "freeze"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_050",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"freeze\" is:",
+    "options": [
+      "freeze",
+      "froze",
+      "freezes",
+      "frozen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_051",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"forget\" is:",
+    "options": [
+      "forgets",
+      "forgeted",
+      "forgot",
+      "forgotten"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_052",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"forget\" is:",
+    "options": [
+      "forgets",
+      "forgeted",
+      "forgot",
+      "forgotten"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_053",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"hide\" is:",
+    "options": [
+      "hides",
+      "hidden",
+      "hid",
+      "hideed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_054",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"hide\" is:",
+    "options": [
+      "hide",
+      "hideed",
+      "hidden",
+      "hides"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_055",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"bite\" is:",
+    "options": [
+      "bite",
+      "bites",
+      "biteed",
+      "bit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_056",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"bite\" is:",
+    "options": [
+      "bites",
+      "biteed",
+      "bite",
+      "bitten"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_057",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"shake\" is:",
+    "options": [
+      "shakes",
+      "shake",
+      "shook",
+      "shaken"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_058",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"shake\" is:",
+    "options": [
+      "shakeed",
+      "shake",
+      "shaken",
+      "shakes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_059",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"wear\" is:",
+    "options": [
+      "wore",
+      "weared",
+      "wear",
+      "wears"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_060",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"wear\" is:",
+    "options": [
+      "wear",
+      "wears",
+      "wore",
+      "worn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_061",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"tear\" is:",
+    "options": [
+      "tear",
+      "torn",
+      "tore",
+      "tears"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_062",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"tear\" is:",
+    "options": [
+      "tore",
+      "tears",
+      "tear",
+      "torn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_063",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"draw\" is:",
+    "options": [
+      "drawn",
+      "draws",
+      "drew",
+      "drawed"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_064",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"draw\" is:",
+    "options": [
+      "drawn",
+      "drew",
+      "draw",
+      "draws"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_065",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"blow\" is:",
+    "options": [
+      "blow",
+      "blowed",
+      "blows",
+      "blew"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_066",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"blow\" is:",
+    "options": [
+      "blows",
+      "blown",
+      "blow",
+      "blew"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_067",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"do\" is:",
+    "options": [
+      "done",
+      "did",
+      "do",
+      "doed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_068",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"do\" is:",
+    "options": [
+      "doed",
+      "done",
+      "did",
+      "dos"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_069",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"bear\" is:",
+    "options": [
+      "bear",
+      "bore",
+      "borne",
+      "bears"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_070",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"bear\" is:",
+    "options": [
+      "borne",
+      "bore",
+      "bear",
+      "beared"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_071",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"swear\" is:",
+    "options": [
+      "swore",
+      "sweared",
+      "sworn",
+      "swear"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_072",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"swear\" is:",
+    "options": [
+      "sweared",
+      "swears",
+      "swear",
+      "sworn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_073",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"sew\" is:",
+    "options": [
+      "sewn",
+      "sewed",
+      "sews",
+      "sew"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_074",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"sew\" is:",
+    "options": [
+      "sew",
+      "sewn",
+      "sewed",
+      "sews"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_075",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"sow\" is:",
+    "options": [
+      "sown",
+      "sow",
+      "sowed",
+      "sows"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_076",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"sow\" is:",
+    "options": [
+      "sow",
+      "sowed",
+      "sown",
+      "sows"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_077",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"shrink\" is:",
+    "options": [
+      "shrink",
+      "shrank",
+      "shrinked",
+      "shrinks"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_078",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"shrink\" is:",
+    "options": [
+      "shrinks",
+      "shrinked",
+      "shrunk",
+      "shrink"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_079",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"spring\" is:",
+    "options": [
+      "sprang",
+      "sprung",
+      "springed",
+      "springs"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_080",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"spring\" is:",
+    "options": [
+      "springed",
+      "spring",
+      "springs",
+      "sprung"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_081",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"weave\" is:",
+    "options": [
+      "weave",
+      "weaves",
+      "weaveed",
+      "wove"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_082",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"weave\" is:",
+    "options": [
+      "woven",
+      "weave",
+      "weaves",
+      "weaveed"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_083",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"wake\" is:",
+    "options": [
+      "wake",
+      "woke",
+      "wakeed",
+      "wakes"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_084",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"wake\" is:",
+    "options": [
+      "wakeed",
+      "wakes",
+      "wake",
+      "woken"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_085",
+    "subject": "English",
+    "topic": "Verb forms: Past tense",
+    "question": "The past tense of \"mistake\" is:",
+    "options": [
+      "mistake",
+      "mistaken",
+      "mistook",
+      "mistakes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_086",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"mistake\" is:",
+    "options": [
+      "mistaken",
+      "mistakeed",
+      "mistook",
+      "mistake"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_087",
+    "subject": "English",
+    "topic": "Verb forms: Past participle",
+    "question": "The past participle of \"forgive\" is:",
+    "options": [
+      "forgiveed",
+      "forgives",
+      "forgive",
+      "forgiven"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_088",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "She ___ tennis every day.",
+    "options": [
+      "to play",
+      "plays",
+      "playing",
+      "play"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_089",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "She ___ tennis yesterday.",
+    "options": [
+      "play",
+      "plays",
+      "to play",
+      "played"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_090",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "She will ___ tennis tomorrow.",
+    "options": [
+      "played",
+      "play",
+      "playing",
+      "to play"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_091",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "She is ___ tennis now.",
+    "options": [
+      "playing",
+      "plays",
+      "to play",
+      "played"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_092",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "She has already ___ tennis.",
+    "options": [
+      "play",
+      "playing",
+      "played",
+      "plays"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_093",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "She does not ___ tennis.",
+    "options": [
+      "play",
+      "played",
+      "to play",
+      "plays"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_094",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did she ___ tennis?",
+    "options": [
+      "plays",
+      "playing",
+      "play",
+      "to play"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_095",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "He ___ television every day.",
+    "options": [
+      "watch",
+      "to watch",
+      "watching",
+      "watches"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_096",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "He ___ television yesterday.",
+    "options": [
+      "to watch",
+      "watched",
+      "watching",
+      "watch"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_097",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "He will ___ television tomorrow.",
+    "options": [
+      "watch",
+      "watches",
+      "watched",
+      "to watch"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_098",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "He is ___ television now.",
+    "options": [
+      "watches",
+      "watch",
+      "watched",
+      "watching"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_099",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "He has already ___ television.",
+    "options": [
+      "watch",
+      "to watch",
+      "watches",
+      "watched"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_100",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "He does not ___ television.",
+    "options": [
+      "watches",
+      "watching",
+      "watch",
+      "watched"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_101",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did he ___ television?",
+    "options": [
+      "watched",
+      "watching",
+      "to watch",
+      "watch"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_102",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "Ali ___ his room every day.",
+    "options": [
+      "cleaning",
+      "clean",
+      "to clean",
+      "cleans"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_103",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "Ali ___ his room yesterday.",
+    "options": [
+      "cleans",
+      "cleaning",
+      "cleaned",
+      "to clean"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_104",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "Ali will ___ his room tomorrow.",
+    "options": [
+      "to clean",
+      "cleaning",
+      "cleaned",
+      "clean"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_105",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "Ali is ___ his room now.",
+    "options": [
+      "cleaned",
+      "cleans",
+      "clean",
+      "cleaning"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_106",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "Ali has already ___ his room.",
+    "options": [
+      "clean",
+      "to clean",
+      "cleaned",
+      "cleaning"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_107",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Ali does not ___ his room.",
+    "options": [
+      "cleaned",
+      "clean",
+      "cleans",
+      "to clean"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_108",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did Ali ___ his room?",
+    "options": [
+      "cleans",
+      "clean",
+      "to clean",
+      "cleaning"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_109",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "Sara ___ dinner every day.",
+    "options": [
+      "to cook",
+      "cooking",
+      "cook",
+      "cooks"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_110",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "Sara ___ dinner yesterday.",
+    "options": [
+      "cooks",
+      "cooking",
+      "cooked",
+      "to cook"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_111",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "Sara will ___ dinner tomorrow.",
+    "options": [
+      "to cook",
+      "cooked",
+      "cooking",
+      "cook"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_112",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "Sara is ___ dinner now.",
+    "options": [
+      "cooked",
+      "cooks",
+      "to cook",
+      "cooking"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_113",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "Sara has already ___ dinner.",
+    "options": [
+      "cooked",
+      "to cook",
+      "cook",
+      "cooks"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_114",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Sara does not ___ dinner.",
+    "options": [
+      "cook",
+      "cooking",
+      "cooked",
+      "to cook"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_115",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did Sara ___ dinner?",
+    "options": [
+      "cooked",
+      "cooks",
+      "to cook",
+      "cook"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_116",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "My father ___ to the office every day.",
+    "options": [
+      "walks",
+      "to walk",
+      "walking",
+      "walk"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_117",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "My father ___ to the office yesterday.",
+    "options": [
+      "walk",
+      "to walk",
+      "walking",
+      "walked"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_118",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "My father will ___ to the office tomorrow.",
+    "options": [
+      "walks",
+      "walking",
+      "walk",
+      "to walk"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_119",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "My father is ___ to the office now.",
+    "options": [
+      "walk",
+      "walking",
+      "walked",
+      "to walk"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_120",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "My father has already ___ to the office.",
+    "options": [
+      "to walk",
+      "walked",
+      "walking",
+      "walk"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_121",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "My father does not ___ to the office.",
+    "options": [
+      "walking",
+      "walks",
+      "walk",
+      "walked"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_122",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did my father ___ to the office?",
+    "options": [
+      "walking",
+      "walked",
+      "walk",
+      "walks"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_123",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The boy ___ his mother every day.",
+    "options": [
+      "helps",
+      "to help",
+      "helping",
+      "help"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_124",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The boy ___ his mother yesterday.",
+    "options": [
+      "helped",
+      "help",
+      "helping",
+      "helps"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_125",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The boy will ___ his mother tomorrow.",
+    "options": [
+      "helped",
+      "helping",
+      "to help",
+      "help"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_126",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The boy is ___ his mother now.",
+    "options": [
+      "helping",
+      "helps",
+      "helped",
+      "help"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_127",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The boy has already ___ his mother.",
+    "options": [
+      "helped",
+      "helping",
+      "to help",
+      "help"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_128",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The boy does not ___ his mother.",
+    "options": [
+      "help",
+      "helping",
+      "helps",
+      "helped"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_129",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the boy ___ his mother?",
+    "options": [
+      "to help",
+      "helping",
+      "help",
+      "helps"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_130",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "Ahmed ___ pictures every day.",
+    "options": [
+      "to paint",
+      "paint",
+      "paints",
+      "painting"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_131",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "Ahmed ___ pictures yesterday.",
+    "options": [
+      "to paint",
+      "paint",
+      "painted",
+      "painting"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_132",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "Ahmed will ___ pictures tomorrow.",
+    "options": [
+      "painted",
+      "to paint",
+      "paint",
+      "paints"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_133",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "Ahmed is ___ pictures now.",
+    "options": [
+      "to paint",
+      "painting",
+      "paints",
+      "painted"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_134",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "Ahmed has already ___ pictures.",
+    "options": [
+      "painting",
+      "paints",
+      "painted",
+      "to paint"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_135",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Ahmed does not ___ pictures.",
+    "options": [
+      "to paint",
+      "paints",
+      "paint",
+      "painted"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_136",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did Ahmed ___ pictures?",
+    "options": [
+      "paint",
+      "painted",
+      "to paint",
+      "painting"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_137",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The farmer ___ the field every day.",
+    "options": [
+      "to plough",
+      "ploughing",
+      "plough",
+      "ploughs"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_138",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The farmer ___ the field yesterday.",
+    "options": [
+      "plough",
+      "ploughed",
+      "ploughing",
+      "to plough"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_139",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The farmer will ___ the field tomorrow.",
+    "options": [
+      "plough",
+      "ploughing",
+      "ploughs",
+      "ploughed"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_140",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The farmer is ___ the field now.",
+    "options": [
+      "to plough",
+      "ploughed",
+      "ploughs",
+      "ploughing"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_141",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The farmer has already ___ the field.",
+    "options": [
+      "ploughing",
+      "ploughed",
+      "plough",
+      "to plough"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_142",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The farmer does not ___ the field.",
+    "options": [
+      "plough",
+      "ploughed",
+      "ploughs",
+      "ploughing"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_143",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the farmer ___ the field?",
+    "options": [
+      "plough",
+      "ploughs",
+      "ploughing",
+      "to plough"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_144",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "My sister ___ French every day.",
+    "options": [
+      "to learn",
+      "learning",
+      "learns",
+      "learn"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_145",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "My sister ___ French yesterday.",
+    "options": [
+      "learning",
+      "learned",
+      "to learn",
+      "learns"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_146",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "My sister will ___ French tomorrow.",
+    "options": [
+      "learned",
+      "learns",
+      "to learn",
+      "learn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_147",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "My sister is ___ French now.",
+    "options": [
+      "learn",
+      "learning",
+      "learns",
+      "learned"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_148",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "My sister has already ___ French.",
+    "options": [
+      "to learn",
+      "learned",
+      "learns",
+      "learn"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_149",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "My sister does not ___ French.",
+    "options": [
+      "learn",
+      "learns",
+      "learned",
+      "learning"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_150",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did my sister ___ French?",
+    "options": [
+      "learned",
+      "learns",
+      "learning",
+      "learn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_151",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The teacher ___ the lesson every day.",
+    "options": [
+      "explain",
+      "explains",
+      "explaining",
+      "to explain"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_152",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The teacher ___ the lesson yesterday.",
+    "options": [
+      "explains",
+      "explain",
+      "explained",
+      "explaining"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_153",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The teacher will ___ the lesson tomorrow.",
+    "options": [
+      "explain",
+      "explained",
+      "explaining",
+      "to explain"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_154",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The teacher is ___ the lesson now.",
+    "options": [
+      "explain",
+      "to explain",
+      "explaining",
+      "explains"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_155",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The teacher has already ___ the lesson.",
+    "options": [
+      "to explain",
+      "explained",
+      "explaining",
+      "explains"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_156",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The teacher does not ___ the lesson.",
+    "options": [
+      "explain",
+      "to explain",
+      "explained",
+      "explains"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_157",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the teacher ___ the lesson?",
+    "options": [
+      "explaining",
+      "explains",
+      "explained",
+      "explain"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_158",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The girl ___ the plants every day.",
+    "options": [
+      "waters",
+      "to water",
+      "water",
+      "watering"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_159",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The girl ___ the plants yesterday.",
+    "options": [
+      "water",
+      "watered",
+      "watering",
+      "to water"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_160",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The girl will ___ the plants tomorrow.",
+    "options": [
+      "watering",
+      "water",
+      "watered",
+      "waters"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_161",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The girl is ___ the plants now.",
+    "options": [
+      "to water",
+      "watering",
+      "waters",
+      "watered"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_162",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The girl has already ___ the plants.",
+    "options": [
+      "waters",
+      "watering",
+      "water",
+      "watered"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_163",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The girl does not ___ the plants.",
+    "options": [
+      "water",
+      "to water",
+      "watering",
+      "watered"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_164",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the girl ___ the plants?",
+    "options": [
+      "water",
+      "watered",
+      "to water",
+      "watering"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_165",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "Bilal ___ bicycles every day.",
+    "options": [
+      "to repair",
+      "repairs",
+      "repair",
+      "repairing"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_166",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "Bilal ___ bicycles yesterday.",
+    "options": [
+      "repair",
+      "repaired",
+      "to repair",
+      "repairs"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_167",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "Bilal will ___ bicycles tomorrow.",
+    "options": [
+      "repairs",
+      "repaired",
+      "repair",
+      "to repair"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_168",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "Bilal is ___ bicycles now.",
+    "options": [
+      "repairing",
+      "repaired",
+      "repair",
+      "repairs"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_169",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "Bilal has already ___ bicycles.",
+    "options": [
+      "repairs",
+      "repair",
+      "to repair",
+      "repaired"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_170",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Bilal does not ___ bicycles.",
+    "options": [
+      "repaired",
+      "to repair",
+      "repairs",
+      "repair"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_171",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did Bilal ___ bicycles?",
+    "options": [
+      "repairing",
+      "repaired",
+      "to repair",
+      "repair"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_172",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "My mother ___ bread every day.",
+    "options": [
+      "to bake",
+      "bakes",
+      "bake",
+      "baking"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_173",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "My mother ___ bread yesterday.",
+    "options": [
+      "bake",
+      "to bake",
+      "baking",
+      "baked"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_174",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "My mother will ___ bread tomorrow.",
+    "options": [
+      "bake",
+      "baking",
+      "baked",
+      "to bake"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_175",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "My mother is ___ bread now.",
+    "options": [
+      "baked",
+      "bake",
+      "baking",
+      "bakes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_176",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "My mother has already ___ bread.",
+    "options": [
+      "baked",
+      "bake",
+      "to bake",
+      "baking"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_177",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "My mother does not ___ bread.",
+    "options": [
+      "bakes",
+      "baked",
+      "baking",
+      "bake"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_178",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did my mother ___ bread?",
+    "options": [
+      "baking",
+      "baked",
+      "to bake",
+      "bake"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_179",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The child ___ the coins every day.",
+    "options": [
+      "counting",
+      "count",
+      "counts",
+      "to count"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_180",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The child ___ the coins yesterday.",
+    "options": [
+      "counting",
+      "counted",
+      "to count",
+      "counts"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_181",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The child will ___ the coins tomorrow.",
+    "options": [
+      "counting",
+      "count",
+      "counted",
+      "counts"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_182",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The child is ___ the coins now.",
+    "options": [
+      "count",
+      "counting",
+      "counts",
+      "counted"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_183",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The child has already ___ the coins.",
+    "options": [
+      "counted",
+      "to count",
+      "counts",
+      "count"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_184",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The child does not ___ the coins.",
+    "options": [
+      "count",
+      "counts",
+      "counted",
+      "counting"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_185",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the child ___ the coins?",
+    "options": [
+      "counted",
+      "counting",
+      "counts",
+      "count"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_186",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The man ___ fruit every day.",
+    "options": [
+      "to sell",
+      "selling",
+      "sells",
+      "sell"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_187",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The man ___ fruit yesterday.",
+    "options": [
+      "to sell",
+      "selling",
+      "sold",
+      "sell"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_188",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The man will ___ fruit tomorrow.",
+    "options": [
+      "to sell",
+      "sell",
+      "sells",
+      "sold"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_189",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The man is ___ fruit now.",
+    "options": [
+      "sell",
+      "selling",
+      "to sell",
+      "sold"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_190",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The man has already ___ fruit.",
+    "options": [
+      "sell",
+      "selling",
+      "sold",
+      "sells"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_191",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The man does not ___ fruit.",
+    "options": [
+      "to sell",
+      "sells",
+      "sold",
+      "sell"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_192",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the man ___ fruit?",
+    "options": [
+      "to sell",
+      "selling",
+      "sell",
+      "sold"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_193",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "My uncle ___ houses every day.",
+    "options": [
+      "building",
+      "builds",
+      "to build",
+      "build"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_194",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "My uncle ___ houses yesterday.",
+    "options": [
+      "to build",
+      "build",
+      "builds",
+      "built"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_195",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "My uncle will ___ houses tomorrow.",
+    "options": [
+      "built",
+      "building",
+      "build",
+      "builds"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_196",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "My uncle is ___ houses now.",
+    "options": [
+      "building",
+      "build",
+      "to build",
+      "builds"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_197",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "My uncle has already ___ houses.",
+    "options": [
+      "build",
+      "building",
+      "to build",
+      "built"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_198",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "My uncle does not ___ houses.",
+    "options": [
+      "build",
+      "to build",
+      "builds",
+      "building"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_199",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did my uncle ___ houses?",
+    "options": [
+      "building",
+      "build",
+      "built",
+      "builds"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_200",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "The nurse ___ the patient every day.",
+    "options": [
+      "visits",
+      "visiting",
+      "visit",
+      "to visit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_201",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "The nurse ___ the patient yesterday.",
+    "options": [
+      "visit",
+      "visits",
+      "visited",
+      "visiting"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_202",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "The nurse will ___ the patient tomorrow.",
+    "options": [
+      "visiting",
+      "visit",
+      "to visit",
+      "visited"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_203",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "The nurse is ___ the patient now.",
+    "options": [
+      "visiting",
+      "visited",
+      "visits",
+      "visit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_204",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "The nurse has already ___ the patient.",
+    "options": [
+      "to visit",
+      "visits",
+      "visited",
+      "visiting"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_205",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "The nurse does not ___ the patient.",
+    "options": [
+      "visited",
+      "visits",
+      "visiting",
+      "visit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_206",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did the nurse ___ the patient?",
+    "options": [
+      "visiting",
+      "visits",
+      "to visit",
+      "visit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_207",
+    "subject": "English",
+    "topic": "Tenses: Present simple",
+    "question": "Our neighbour ___ the car every day.",
+    "options": [
+      "to wash",
+      "washes",
+      "wash",
+      "washing"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_208",
+    "subject": "English",
+    "topic": "Tenses: Past simple",
+    "question": "Our neighbour ___ the car yesterday.",
+    "options": [
+      "washed",
+      "washes",
+      "washing",
+      "wash"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_209",
+    "subject": "English",
+    "topic": "Tenses: Future simple",
+    "question": "Our neighbour will ___ the car tomorrow.",
+    "options": [
+      "washes",
+      "washing",
+      "wash",
+      "to wash"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_210",
+    "subject": "English",
+    "topic": "Tenses: Present continuous",
+    "question": "Our neighbour is ___ the car now.",
+    "options": [
+      "wash",
+      "washed",
+      "washes",
+      "washing"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_211",
+    "subject": "English",
+    "topic": "Tenses: Present perfect",
+    "question": "Our neighbour has already ___ the car.",
+    "options": [
+      "wash",
+      "washes",
+      "washed",
+      "washing"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_212",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Our neighbour does not ___ the car.",
+    "options": [
+      "washing",
+      "wash",
+      "washes",
+      "washed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_213",
+    "subject": "English",
+    "topic": "Questions and negatives",
+    "question": "Did our neighbour ___ the car?",
+    "options": [
+      "wash",
+      "washing",
+      "washes",
+      "washed"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_214",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"child\" is:",
+    "options": [
+      "childrenes",
+      "childs",
+      "children",
+      "childrens"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_215",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"man\" is:",
+    "options": [
+      "manes",
+      "men",
+      "manies",
+      "mans"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_216",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"woman\" is:",
+    "options": [
+      "womans",
+      "womens",
+      "women",
+      "womanes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_217",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"tooth\" is:",
+    "options": [
+      "tooths",
+      "tooth",
+      "teeth",
+      "teeths"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_218",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"foot\" is:",
+    "options": [
+      "footies",
+      "feets",
+      "foots",
+      "feet"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_219",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"goose\" is:",
+    "options": [
+      "goosees",
+      "geesees",
+      "gooseies",
+      "geese"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_220",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"mouse\" is:",
+    "options": [
+      "mouseies",
+      "mousees",
+      "mice",
+      "mouses"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_221",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"ox\" is:",
+    "options": [
+      "oxens",
+      "oxen",
+      "oxies",
+      "oxes"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_222",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"leaf\" is:",
+    "options": [
+      "leaf",
+      "leafies",
+      "leaves",
+      "leaveses"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_223",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"knife\" is:",
+    "options": [
+      "knives",
+      "knifes",
+      "knife",
+      "kniveses"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_224",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"wife\" is:",
+    "options": [
+      "wife",
+      "wives",
+      "wiveses",
+      "wifes"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_225",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"life\" is:",
+    "options": [
+      "livess",
+      "lives",
+      "lifees",
+      "lifeies"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_226",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"thief\" is:",
+    "options": [
+      "thieveses",
+      "thieves",
+      "thiefies",
+      "thiefs"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_227",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"half\" is:",
+    "options": [
+      "halves",
+      "halveses",
+      "halfes",
+      "halvess"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_228",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"shelf\" is:",
+    "options": [
+      "shelfies",
+      "shelf",
+      "shelves",
+      "shelfes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_229",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"city\" is:",
+    "options": [
+      "citys",
+      "cities",
+      "cityies",
+      "city"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_230",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"baby\" is:",
+    "options": [
+      "babies",
+      "baby",
+      "babyes",
+      "babieses"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_231",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"lady\" is:",
+    "options": [
+      "ladys",
+      "ladyies",
+      "ladies",
+      "lady"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_232",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"story\" is:",
+    "options": [
+      "stories",
+      "story",
+      "storieses",
+      "storyes"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_233",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"box\" is:",
+    "options": [
+      "boxeses",
+      "boxes",
+      "boxies",
+      "box"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_234",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"watch\" is:",
+    "options": [
+      "watchies",
+      "watches",
+      "watchs",
+      "watcheses"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_235",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"bush\" is:",
+    "options": [
+      "bushess",
+      "bushs",
+      "bushes",
+      "busheses"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_236",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"class\" is:",
+    "options": [
+      "classes",
+      "classs",
+      "class",
+      "classeses"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_237",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"hero\" is:",
+    "options": [
+      "heroeses",
+      "heroes",
+      "heros",
+      "heroess"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_238",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"potato\" is:",
+    "options": [
+      "potatoeses",
+      "potatoies",
+      "potatoes",
+      "potato"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_239",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"tomato\" is:",
+    "options": [
+      "tomatos",
+      "tomatoes",
+      "tomatoeses",
+      "tomato"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_240",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"crisis\" is:",
+    "options": [
+      "crisiss",
+      "crisess",
+      "crisises",
+      "crises"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_241",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"analysis\" is:",
+    "options": [
+      "analysiss",
+      "analyses",
+      "analyseses",
+      "analysises"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_242",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"criterion\" is:",
+    "options": [
+      "criteria",
+      "criteriones",
+      "criteriaes",
+      "criterias"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_243",
+    "subject": "English",
+    "topic": "Singular and plural",
+    "question": "The plural of \"phenomenon\" is:",
+    "options": [
+      "phenomena",
+      "phenomenas",
+      "phenomenon",
+      "phenomenonies"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_244",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"king\" is:",
+    "options": [
+      "lioness",
+      "wife",
+      "queen",
+      "witch"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_245",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"boy\" is:",
+    "options": [
+      "tigress",
+      "girl",
+      "wife",
+      "hen"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_246",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"man\" is:",
+    "options": [
+      "widow",
+      "cow",
+      "heroine",
+      "woman"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_247",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"father\" is:",
+    "options": [
+      "heroine",
+      "mother",
+      "widow",
+      "daughter"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_248",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"brother\" is:",
+    "options": [
+      "hostess",
+      "heroine",
+      "sister",
+      "daughter"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_249",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"uncle\" is:",
+    "options": [
+      "girl",
+      "aunt",
+      "goose",
+      "mare"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_250",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"nephew\" is:",
+    "options": [
+      "heroine",
+      "princess",
+      "niece",
+      "sister"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_251",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"husband\" is:",
+    "options": [
+      "daughter",
+      "wife",
+      "sister",
+      "mare"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_252",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"son\" is:",
+    "options": [
+      "girl",
+      "mother",
+      "daughter",
+      "princess"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_253",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"lion\" is:",
+    "options": [
+      "mother",
+      "lioness",
+      "princess",
+      "aunt"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_254",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"tiger\" is:",
+    "options": [
+      "tigress",
+      "widow",
+      "lioness",
+      "waitress"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_255",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"actor\" is:",
+    "options": [
+      "widow",
+      "niece",
+      "tigress",
+      "actress"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_256",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"hero\" is:",
+    "options": [
+      "mare",
+      "heroine",
+      "hostess",
+      "hen"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_257",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"prince\" is:",
+    "options": [
+      "niece",
+      "princess",
+      "woman",
+      "goose"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_258",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"monk\" is:",
+    "options": [
+      "queen",
+      "nun",
+      "heroine",
+      "waitress"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_259",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"wizard\" is:",
+    "options": [
+      "mother",
+      "witch",
+      "cow",
+      "goose"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_260",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"horse\" is:",
+    "options": [
+      "mare",
+      "aunt",
+      "goose",
+      "duck"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_261",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"bull\" is:",
+    "options": [
+      "cow",
+      "heroine",
+      "tigress",
+      "queen"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_262",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"cock\" is:",
+    "options": [
+      "hen",
+      "queen",
+      "hostess",
+      "goose"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_263",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"drake\" is:",
+    "options": [
+      "heroine",
+      "duck",
+      "lioness",
+      "mare"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_264",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"gander\" is:",
+    "options": [
+      "goose",
+      "mare",
+      "cow",
+      "witch"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_265",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"emperor\" is:",
+    "options": [
+      "waitress",
+      "empress",
+      "heroine",
+      "nun"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_266",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"host\" is:",
+    "options": [
+      "hen",
+      "cow",
+      "hostess",
+      "waitress"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_267",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"waiter\" is:",
+    "options": [
+      "empress",
+      "cow",
+      "girl",
+      "waitress"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_268",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"bridegroom\" is:",
+    "options": [
+      "sister",
+      "bride",
+      "princess",
+      "actress"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_269",
+    "subject": "English",
+    "topic": "Gender",
+    "question": "The feminine of \"widower\" is:",
+    "options": [
+      "empress",
+      "hen",
+      "widow",
+      "queen"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_270",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"tall\" is:",
+    "options": [
+      "tallest",
+      "more tall",
+      "taller",
+      "most tall"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_271",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"tall\" is:",
+    "options": [
+      "tallest",
+      "most tall",
+      "tall",
+      "taller"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_272",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"big\" is:",
+    "options": [
+      "most big",
+      "biger",
+      "bigest",
+      "bigger"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_273",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"big\" is:",
+    "options": [
+      "big",
+      "bigger",
+      "most big",
+      "biggest"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_274",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"hot\" is:",
+    "options": [
+      "hot",
+      "more hot",
+      "hottest",
+      "hotter"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_275",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"hot\" is:",
+    "options": [
+      "most hot",
+      "hottest",
+      "hotter",
+      "hot"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_276",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"happy\" is:",
+    "options": [
+      "happyest",
+      "more happy",
+      "most happy",
+      "happier"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_277",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"happy\" is:",
+    "options": [
+      "happyest",
+      "happiest",
+      "happy",
+      "happyer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_278",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"heavy\" is:",
+    "options": [
+      "heavier",
+      "most heavy",
+      "more heavy",
+      "heavy"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_279",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"heavy\" is:",
+    "options": [
+      "heavyer",
+      "heavier",
+      "heavyest",
+      "heaviest"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_280",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"large\" is:",
+    "options": [
+      "large",
+      "largeest",
+      "largeer",
+      "larger"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_281",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"large\" is:",
+    "options": [
+      "largest",
+      "larger",
+      "largeest",
+      "more large"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_282",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"good\" is:",
+    "options": [
+      "goodest",
+      "better",
+      "best",
+      "most good"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_283",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"good\" is:",
+    "options": [
+      "most good",
+      "good",
+      "best",
+      "gooder"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_284",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"bad\" is:",
+    "options": [
+      "worse",
+      "worst",
+      "most bad",
+      "badest"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_285",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"bad\" is:",
+    "options": [
+      "more bad",
+      "worse",
+      "bad",
+      "worst"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_286",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"little\" is:",
+    "options": [
+      "less",
+      "most little",
+      "least",
+      "littleest"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_287",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"little\" is:",
+    "options": [
+      "more little",
+      "least",
+      "little",
+      "littleest"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_288",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"much\" is:",
+    "options": [
+      "mucher",
+      "much",
+      "more",
+      "more much"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_289",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"much\" is:",
+    "options": [
+      "most",
+      "much",
+      "mucher",
+      "more much"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_290",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"easy\" is:",
+    "options": [
+      "easier",
+      "more easy",
+      "easyer",
+      "easiest"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_291",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"easy\" is:",
+    "options": [
+      "easiest",
+      "easyest",
+      "more easy",
+      "easyer"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_292",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"thin\" is:",
+    "options": [
+      "thinner",
+      "most thin",
+      "thiner",
+      "thinnest"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_293",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"thin\" is:",
+    "options": [
+      "thin",
+      "most thin",
+      "thinest",
+      "thinnest"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_294",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"fat\" is:",
+    "options": [
+      "fater",
+      "more fat",
+      "fat",
+      "fatter"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_295",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"fat\" is:",
+    "options": [
+      "fattest",
+      "fat",
+      "most fat",
+      "more fat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_296",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"brave\" is:",
+    "options": [
+      "bravest",
+      "braveest",
+      "braver",
+      "more brave"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_297",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"brave\" is:",
+    "options": [
+      "most brave",
+      "bravest",
+      "braveer",
+      "more brave"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_298",
+    "subject": "English",
+    "topic": "Degrees: Comparative",
+    "question": "The comparative degree of \"dry\" is:",
+    "options": [
+      "dryest",
+      "dry",
+      "most dry",
+      "drier"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_299",
+    "subject": "English",
+    "topic": "Degrees: Superlative",
+    "question": "The superlative degree of \"dry\" is:",
+    "options": [
+      "drier",
+      "dryest",
+      "dry",
+      "driest"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_300",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ apple.",
+    "options": [
+      "a",
+      "many",
+      "any of",
+      "an"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_301",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ egg.",
+    "options": [
+      "an",
+      "a",
+      "any of",
+      "the few"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_302",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ orange.",
+    "options": [
+      "an",
+      "the few",
+      "a",
+      "many"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_303",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ umbrella.",
+    "options": [
+      "any of",
+      "many",
+      "an",
+      "a"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_304",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ elephant.",
+    "options": [
+      "any of",
+      "an",
+      "the few",
+      "a"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_305",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ honest man.",
+    "options": [
+      "an",
+      "any of",
+      "a",
+      "the few"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_306",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ hour.",
+    "options": [
+      "an",
+      "the few",
+      "any of",
+      "a"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_307",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ M.A. degree.",
+    "options": [
+      "many",
+      "an",
+      "a",
+      "any of"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_308",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ X-ray report.",
+    "options": [
+      "a",
+      "any of",
+      "many",
+      "an"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_309",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ ink pot.",
+    "options": [
+      "many",
+      "a",
+      "an",
+      "the few"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_310",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ idle boy.",
+    "options": [
+      "an",
+      "the few",
+      "any of",
+      "a"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_311",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ old coat.",
+    "options": [
+      "many",
+      "an",
+      "a",
+      "the few"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_312",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ book.",
+    "options": [
+      "many",
+      "a",
+      "the few",
+      "an"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_313",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ university.",
+    "options": [
+      "an",
+      "the few",
+      "a",
+      "any of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_314",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ European.",
+    "options": [
+      "the few",
+      "an",
+      "any of",
+      "a"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_315",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ one-eyed man.",
+    "options": [
+      "many",
+      "any of",
+      "a",
+      "the few"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_316",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ useful tool.",
+    "options": [
+      "an",
+      "the few",
+      "a",
+      "any of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_317",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ union.",
+    "options": [
+      "an",
+      "many",
+      "a",
+      "the few"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_318",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ house.",
+    "options": [
+      "many",
+      "a",
+      "any of",
+      "an"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_319",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ car.",
+    "options": [
+      "any of",
+      "the few",
+      "an",
+      "a"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_320",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ uniform.",
+    "options": [
+      "a",
+      "the few",
+      "any of",
+      "an"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_321",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ horse.",
+    "options": [
+      "a",
+      "the few",
+      "any of",
+      "an"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_322",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ year.",
+    "options": [
+      "the few",
+      "an",
+      "a",
+      "any of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_323",
+    "subject": "English",
+    "topic": "Articles",
+    "question": "Choose the correct article: This is ___ unit.",
+    "options": [
+      "the few",
+      "many",
+      "a",
+      "an"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_324",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is good ___ English.",
+    "options": [
+      "at",
+      "with",
+      "into",
+      "of"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_325",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She is afraid ___ snakes.",
+    "options": [
+      "at",
+      "in",
+      "with",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_326",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The cat jumped ___ the wall.",
+    "options": [
+      "with",
+      "at",
+      "over",
+      "of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_327",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "We will meet ___ Friday.",
+    "options": [
+      "of",
+      "since",
+      "on",
+      "with"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_328",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "I was born ___ 2002.",
+    "options": [
+      "of",
+      "at",
+      "in",
+      "since"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_329",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The class starts ___ 9 o'clock.",
+    "options": [
+      "from",
+      "of",
+      "at",
+      "into"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_330",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "I am fond ___ music.",
+    "options": [
+      "with",
+      "to",
+      "at",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_331",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is married ___ a teacher.",
+    "options": [
+      "at",
+      "from",
+      "to",
+      "into"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_332",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She has been ill ___ Sunday.",
+    "options": [
+      "at",
+      "on",
+      "since",
+      "to"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_333",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "They have lived here ___ ten years.",
+    "options": [
+      "of",
+      "for",
+      "on",
+      "at"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_334",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The book is lying ___ the table.",
+    "options": [
+      "with",
+      "from",
+      "on",
+      "of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_335",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is interested ___ science.",
+    "options": [
+      "from",
+      "in",
+      "at",
+      "of"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_336",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She is proud ___ her son.",
+    "options": [
+      "with",
+      "to",
+      "at",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_337",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He died ___ cancer.",
+    "options": [
+      "with",
+      "in",
+      "to",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_338",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "I agree ___ you.",
+    "options": [
+      "with",
+      "of",
+      "from",
+      "since"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_339",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He was angry ___ me.",
+    "options": [
+      "into",
+      "since",
+      "with",
+      "from"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_340",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "Divide the mangoes ___ the two boys.",
+    "options": [
+      "between",
+      "of",
+      "into",
+      "since"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_341",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The sweets were shared ___ all the children.",
+    "options": [
+      "since",
+      "among",
+      "of",
+      "into"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_342",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is addicted ___ smoking.",
+    "options": [
+      "to",
+      "of",
+      "at",
+      "from"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_343",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She is capable ___ doing it.",
+    "options": [
+      "of",
+      "with",
+      "in",
+      "at"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_344",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "Please listen ___ me.",
+    "options": [
+      "at",
+      "into",
+      "of",
+      "to"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_345",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "We are waiting ___ the bus.",
+    "options": [
+      "into",
+      "for",
+      "on",
+      "at"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_346",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He insisted ___ going.",
+    "options": [
+      "since",
+      "of",
+      "on",
+      "from"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_347",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "Congratulations ___ your success.",
+    "options": [
+      "on",
+      "of",
+      "with",
+      "from"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_348",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She is jealous ___ her rival.",
+    "options": [
+      "in",
+      "with",
+      "at",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_349",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is junior ___ me.",
+    "options": [
+      "at",
+      "to",
+      "of",
+      "into"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_350",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "I prefer tea ___ coffee.",
+    "options": [
+      "to",
+      "at",
+      "of",
+      "from"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_351",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The baby is similar ___ his father.",
+    "options": [
+      "to",
+      "at",
+      "from",
+      "into"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_352",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "This pen is different ___ that one.",
+    "options": [
+      "with",
+      "at",
+      "of",
+      "from"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_353",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He abstains ___ wine.",
+    "options": [
+      "from",
+      "with",
+      "of",
+      "at"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_354",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "We must comply ___ the rules.",
+    "options": [
+      "of",
+      "into",
+      "with",
+      "since"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_355",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He succeeded ___ passing the test.",
+    "options": [
+      "since",
+      "at",
+      "in",
+      "of"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_356",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The thief was accused ___ theft.",
+    "options": [
+      "at",
+      "of",
+      "in",
+      "to"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_357",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "She apologised ___ her mistake.",
+    "options": [
+      "at",
+      "of",
+      "for",
+      "into"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_358",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is responsible ___ this work.",
+    "options": [
+      "on",
+      "for",
+      "of",
+      "at"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_359",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "I am tired ___ waiting.",
+    "options": [
+      "of",
+      "to",
+      "in",
+      "with"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_360",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He is deaf ___ all advice.",
+    "options": [
+      "to",
+      "from",
+      "into",
+      "at"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_361",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "Water consists ___ hydrogen and oxygen.",
+    "options": [
+      "at",
+      "to",
+      "in",
+      "of"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_362",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "The police are looking ___ the case.",
+    "options": [
+      "into",
+      "since",
+      "of",
+      "with"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_363",
+    "subject": "English",
+    "topic": "Prepositions",
+    "question": "He believes ___ God.",
+    "options": [
+      "from",
+      "in",
+      "at",
+      "since"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_364",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"happy\":",
+    "options": [
+      "odd",
+      "sensible",
+      "glad",
+      "purchase"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_365",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"begin\":",
+    "options": [
+      "choose",
+      "commence",
+      "glad",
+      "swift"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_366",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"rapid\":",
+    "options": [
+      "rich",
+      "swift",
+      "accurate",
+      "intelligent"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_367",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"brave\":",
+    "options": [
+      "courageous",
+      "sensible",
+      "reply",
+      "peril"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_368",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"assist\":",
+    "options": [
+      "rich",
+      "help",
+      "allow",
+      "truthful"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_369",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"ancient\":",
+    "options": [
+      "old",
+      "commence",
+      "reply",
+      "allow"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_370",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"enormous\":",
+    "options": [
+      "sensible",
+      "rich",
+      "commence",
+      "huge"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_371",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"correct\":",
+    "options": [
+      "accurate",
+      "renowned",
+      "delicate",
+      "furious"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_372",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"wealthy\":",
+    "options": [
+      "large",
+      "choose",
+      "glad",
+      "rich"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_373",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"silent\":",
+    "options": [
+      "courageous",
+      "truthful",
+      "finish",
+      "quiet"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_374",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"honest\":",
+    "options": [
+      "courageous",
+      "delicate",
+      "truthful",
+      "mistake"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_375",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"difficult\":",
+    "options": [
+      "tiny",
+      "reply",
+      "hard",
+      "renowned"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_376",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"famous\":",
+    "options": [
+      "sensible",
+      "rich",
+      "renowned",
+      "tiny"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_377",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"angry\":",
+    "options": [
+      "peril",
+      "quiet",
+      "furious",
+      "renowned"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_378",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"clever\":",
+    "options": [
+      "plentiful",
+      "intelligent",
+      "old",
+      "tiny"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_379",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"end\":",
+    "options": [
+      "mistake",
+      "odd",
+      "finish",
+      "swift"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_380",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"buy\":",
+    "options": [
+      "peaceful",
+      "commence",
+      "intelligent",
+      "purchase"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_381",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"answer\":",
+    "options": [
+      "huge",
+      "reply",
+      "peril",
+      "purchase"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_382",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"big\":",
+    "options": [
+      "renowned",
+      "purchase",
+      "large",
+      "courageous"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_383",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"small\":",
+    "options": [
+      "reply",
+      "hide",
+      "tiny",
+      "quiet"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_384",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"danger\":",
+    "options": [
+      "peril",
+      "furious",
+      "hard",
+      "hide"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_385",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"error\":",
+    "options": [
+      "help",
+      "mistake",
+      "intelligent",
+      "hard"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_386",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"strange\":",
+    "options": [
+      "finish",
+      "odd",
+      "glad",
+      "swift"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_387",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"wise\":",
+    "options": [
+      "huge",
+      "intelligent",
+      "sensible",
+      "large"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_388",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"calm\":",
+    "options": [
+      "sensible",
+      "swift",
+      "peaceful",
+      "commence"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_389",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"select\":",
+    "options": [
+      "choose",
+      "delicate",
+      "truthful",
+      "courageous"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_390",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"permit\":",
+    "options": [
+      "hard",
+      "help",
+      "truthful",
+      "allow"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_391",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"conceal\":",
+    "options": [
+      "rich",
+      "hide",
+      "finish",
+      "allow"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_392",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"abundant\":",
+    "options": [
+      "sensible",
+      "choose",
+      "help",
+      "plentiful"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_393",
+    "subject": "English",
+    "topic": "Synonyms",
+    "question": "Choose the synonym of \"fragile\":",
+    "options": [
+      "courageous",
+      "delicate",
+      "allow",
+      "rich"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_394",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"accept\":",
+    "options": [
+      "depart",
+      "cowardly",
+      "late",
+      "reject"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_395",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"arrive\":",
+    "options": [
+      "plentiful",
+      "hate",
+      "depart",
+      "late"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_396",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"above\":",
+    "options": [
+      "never",
+      "below",
+      "minor",
+      "blame"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_397",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"victory\":",
+    "options": [
+      "defeat",
+      "lend",
+      "shallow",
+      "cowardly"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_398",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"expand\":",
+    "options": [
+      "lend",
+      "failure",
+      "expensive",
+      "shrink"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_399",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"humble\":",
+    "options": [
+      "narrow",
+      "plentiful",
+      "shrink",
+      "proud"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_400",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"scarce\":",
+    "options": [
+      "depart",
+      "plentiful",
+      "shallow",
+      "lend"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_401",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"fertile\":",
+    "options": [
+      "barren",
+      "blunt",
+      "shut",
+      "exit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_402",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"always\":",
+    "options": [
+      "reject",
+      "never",
+      "defeat",
+      "failure"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_403",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"brave\":",
+    "options": [
+      "cowardly",
+      "blame",
+      "depart",
+      "expensive"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_404",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"ancient\":",
+    "options": [
+      "despair",
+      "narrow",
+      "modern",
+      "enemy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_405",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"rich\":",
+    "options": [
+      "innocent",
+      "late",
+      "depart",
+      "poor"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_406",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"open\":",
+    "options": [
+      "decrease",
+      "shut",
+      "reject",
+      "shallow"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_407",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"love\":",
+    "options": [
+      "hate",
+      "defeat",
+      "decrease",
+      "exit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_408",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"increase\":",
+    "options": [
+      "narrow",
+      "decrease",
+      "failure",
+      "darkness"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_409",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"success\":",
+    "options": [
+      "shallow",
+      "narrow",
+      "failure",
+      "barren"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_410",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"friend\":",
+    "options": [
+      "blame",
+      "enemy",
+      "blunt",
+      "defeat"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_411",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"light\":",
+    "options": [
+      "darkness",
+      "below",
+      "exit",
+      "blame"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_412",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"sharp\":",
+    "options": [
+      "shallow",
+      "below",
+      "blunt",
+      "despair"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_413",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"deep\":",
+    "options": [
+      "blame",
+      "below",
+      "depart",
+      "shallow"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_414",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"wide\":",
+    "options": [
+      "late",
+      "decrease",
+      "narrow",
+      "cowardly"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_415",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"early\":",
+    "options": [
+      "late",
+      "darkness",
+      "enemy",
+      "lend"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_416",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"hope\":",
+    "options": [
+      "exit",
+      "below",
+      "despair",
+      "expensive"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_417",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"praise\":",
+    "options": [
+      "late",
+      "narrow",
+      "blame",
+      "expensive"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_418",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"entrance\":",
+    "options": [
+      "never",
+      "shut",
+      "exit",
+      "defeat"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_419",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"import\":",
+    "options": [
+      "never",
+      "export",
+      "exit",
+      "cowardly"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_420",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"major\":",
+    "options": [
+      "minor",
+      "cowardly",
+      "reject",
+      "decrease"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_421",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"cheap\":",
+    "options": [
+      "expensive",
+      "exit",
+      "modern",
+      "lend"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_422",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"guilty\":",
+    "options": [
+      "late",
+      "lend",
+      "innocent",
+      "enemy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_423",
+    "subject": "English",
+    "topic": "Antonyms",
+    "question": "Choose the antonym of \"borrow\":",
+    "options": [
+      "failure",
+      "decrease",
+      "lend",
+      "shut"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_424",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A person who cannot read or write:",
+    "options": [
+      "biography",
+      "illiterate",
+      "annual",
+      "library"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_425",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who eats no meat:",
+    "options": [
+      "vegetarian",
+      "extempore",
+      "orphanage",
+      "aquarium"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_426",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who looks at the bright side:",
+    "options": [
+      "library",
+      "optimist",
+      "democracy",
+      "pessimist"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_427",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who looks at the dark side:",
+    "options": [
+      "optimist",
+      "invisible",
+      "biography",
+      "pessimist"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_428",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A life history written by oneself:",
+    "options": [
+      "inaudible",
+      "autobiography",
+      "democracy",
+      "annual"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_429",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A life history written by another:",
+    "options": [
+      "annual",
+      "extempore",
+      "astronomy",
+      "biography"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_430",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who loves books:",
+    "options": [
+      "library",
+      "illegible",
+      "bibliophile",
+      "biography"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_431",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A place for keeping books:",
+    "options": [
+      "autobiography",
+      "autocracy",
+      "library",
+      "biography"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_432",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A place where birds are kept:",
+    "options": [
+      "aviary",
+      "democracy",
+      "novice",
+      "astronomy"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_433",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A place where fish are kept:",
+    "options": [
+      "pedestrian",
+      "invisible",
+      "illiterate",
+      "aquarium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_434",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A place where bees are kept:",
+    "options": [
+      "autobiography",
+      "inaudible",
+      "aviary",
+      "apiary"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_435",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A home for orphans:",
+    "options": [
+      "astronomy",
+      "autocracy",
+      "pedestrian",
+      "orphanage"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_436",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who cannot be seen:",
+    "options": [
+      "invisible",
+      "biology",
+      "bibliophile",
+      "library"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_437",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "That which cannot be read:",
+    "options": [
+      "illegible",
+      "inaudible",
+      "novice",
+      "biography"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_438",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "That which cannot be heard:",
+    "options": [
+      "aviary",
+      "apiary",
+      "biology",
+      "inaudible"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_439",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A government by the people:",
+    "options": [
+      "extempore",
+      "pessimist",
+      "democracy",
+      "aquarium"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_440",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A government by one ruler with total power:",
+    "options": [
+      "bibliophile",
+      "autocracy",
+      "illegible",
+      "aviary"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_441",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "The study of stars and planets:",
+    "options": [
+      "aviary",
+      "autocracy",
+      "astronomy",
+      "orphanage"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_442",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "The study of living things:",
+    "options": [
+      "annual",
+      "biology",
+      "polyglot",
+      "democracy"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_443",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who travels on foot:",
+    "options": [
+      "pedestrian",
+      "pessimist",
+      "annual",
+      "optimist"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_444",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A speech made without preparation:",
+    "options": [
+      "pessimist",
+      "apiary",
+      "polyglot",
+      "extempore"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_445",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "Something that happens once a year:",
+    "options": [
+      "extempore",
+      "annual",
+      "aquarium",
+      "pessimist"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_446",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who is new to a job or skill:",
+    "options": [
+      "biology",
+      "vegetarian",
+      "novice",
+      "biography"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_447",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "One who knows many languages:",
+    "options": [
+      "astronomy",
+      "polyglot",
+      "invisible",
+      "biography"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_448",
+    "subject": "English",
+    "topic": "One-word substitution",
+    "question": "A doctor who treats children:",
+    "options": [
+      "paediatrician",
+      "polyglot",
+      "apiary",
+      "extempore"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_449",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of sheep.",
+    "options": [
+      "range",
+      "flock",
+      "pride",
+      "swarm"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_450",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of cattle.",
+    "options": [
+      "swarm",
+      "army",
+      "herd",
+      "crew"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_451",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of bees.",
+    "options": [
+      "pride",
+      "swarm",
+      "range",
+      "herd"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_452",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of wolves.",
+    "options": [
+      "pack",
+      "choir",
+      "crew",
+      "army"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_453",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of fish.",
+    "options": [
+      "choir",
+      "herd",
+      "shoal",
+      "crew"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_454",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of lions.",
+    "options": [
+      "pride",
+      "swarm",
+      "shoal",
+      "herd"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_455",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of soldiers.",
+    "options": [
+      "team",
+      "flock",
+      "herd",
+      "army"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_456",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of sailors.",
+    "options": [
+      "crew",
+      "bunch",
+      "army",
+      "herd"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_457",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of keys.",
+    "options": [
+      "army",
+      "herd",
+      "pack",
+      "bunch"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_458",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of players.",
+    "options": [
+      "galaxy",
+      "flock",
+      "team",
+      "army"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_459",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of stars.",
+    "options": [
+      "shoal",
+      "galaxy",
+      "bunch",
+      "fleet"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_460",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of ships.",
+    "options": [
+      "bunch",
+      "galaxy",
+      "fleet",
+      "herd"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_461",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of singers.",
+    "options": [
+      "herd",
+      "pride",
+      "choir",
+      "range"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_462",
+    "subject": "English",
+    "topic": "Collective nouns",
+    "question": "A ___ of mountains.",
+    "options": [
+      "army",
+      "crew",
+      "range",
+      "herd"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_463",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Once in a blue moon\" means:",
+    "options": [
+      "start a conversation",
+      "in writing",
+      "very rarely",
+      "at the last moment"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_464",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"A piece of cake\" means:",
+    "options": [
+      "something very easy",
+      "feeling unwell",
+      "start a conversation",
+      "work late into the night"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_465",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Break the ice\" means:",
+    "options": [
+      "be very expensive",
+      "start a conversation",
+      "avoid taking sides",
+      "something very easy"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_466",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"At the eleventh hour\" means:",
+    "options": [
+      "avoid taking sides",
+      "say exactly the right thing",
+      "work late into the night",
+      "at the last moment"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_467",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"In black and white\" means:",
+    "options": [
+      "a sudden shock",
+      "in writing",
+      "avoid taking sides",
+      "something very easy"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_468",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"A bolt from the blue\" means:",
+    "options": [
+      "work late into the night",
+      "reveal a secret",
+      "say exactly the right thing",
+      "a sudden shock"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_469",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Cry over spilt milk\" means:",
+    "options": [
+      "regret what cannot be changed",
+      "work late into the night",
+      "at the last moment",
+      "very rarely"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_470",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Hit the nail on the head\" means:",
+    "options": [
+      "say exactly the right thing",
+      "regret what cannot be changed",
+      "be very expensive",
+      "start a conversation"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_471",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Let the cat out of the bag\" means:",
+    "options": [
+      "be very expensive",
+      "start a conversation",
+      "reveal a secret",
+      "at the last moment"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_472",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Burn the midnight oil\" means:",
+    "options": [
+      "work late into the night",
+      "a sudden shock",
+      "avoid taking sides",
+      "reveal a secret"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_473",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Under the weather\" means:",
+    "options": [
+      "in writing",
+      "something very easy",
+      "start a conversation",
+      "feeling unwell"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_474",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Cost an arm and a leg\" means:",
+    "options": [
+      "be very expensive",
+      "very rarely",
+      "say exactly the right thing",
+      "feeling unwell"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_475",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Sit on the fence\" means:",
+    "options": [
+      "in writing",
+      "avoid taking sides",
+      "say exactly the right thing",
+      "reveal a secret"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_476",
+    "subject": "English",
+    "topic": "Idioms",
+    "question": "\"Turn a deaf ear\" means:",
+    "options": [
+      "feeling unwell",
+      "avoid taking sides",
+      "work late into the night",
+      "refuse to listen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_477",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Ali writes a letter.\"",
+    "options": [
+      "A letter was written by Ali.",
+      "A letter is written by Ali.",
+      "A letter is written by it.",
+      "A letter has written by Ali."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_478",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Ali wrote a letter.\"",
+    "options": [
+      "A letter has written by Ali.",
+      "A letter was written by it.",
+      "Ali was written a letter.",
+      "A letter was written by Ali."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_479",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Ali will write a letter.\"",
+    "options": [
+      "A letter will be written by it.",
+      "A letter will be written by Ali.",
+      "Ali will be written a letter.",
+      "A letter would be written by Ali."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_480",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Sara sings a song.\"",
+    "options": [
+      "A song is sung by it.",
+      "A song has sung by Sara.",
+      "A song was sung by Sara.",
+      "A song is sung by Sara."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_481",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Sara sang a song.\"",
+    "options": [
+      "A song is sung by Sara.",
+      "A song was sung by it.",
+      "A song was sung by Sara.",
+      "Sara was sung a song."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_482",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"Sara will sing a song.\"",
+    "options": [
+      "Sara will be sung a song.",
+      "A song will be sung by it.",
+      "A song will be sung by Sara.",
+      "A song would be sung by Sara."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_483",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The boy breaks the glass.\"",
+    "options": [
+      "The glass has broken by the boy.",
+      "The glass was broken by the boy.",
+      "The glass is broken by it.",
+      "The glass is broken by the boy."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_484",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The boy broke the glass.\"",
+    "options": [
+      "The glass was broken by the boy.",
+      "The glass was broken by it.",
+      "The boy was broken the glass.",
+      "The glass has broken by the boy."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_485",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The boy will break the glass.\"",
+    "options": [
+      "The glass has broken by the boy.",
+      "The boy will be broken the glass.",
+      "The glass will be broken by the boy.",
+      "The glass will be broken by it."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_486",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The girl draws a picture.\"",
+    "options": [
+      "A picture is drawn by the girl.",
+      "A picture was drawn by the girl.",
+      "A picture has drawn by the girl.",
+      "A picture is drawn by it."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_487",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The girl drew a picture.\"",
+    "options": [
+      "A picture was drawn by it.",
+      "A picture is drawn by the girl.",
+      "The girl was drawn a picture.",
+      "A picture was drawn by the girl."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_488",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The girl will draw a picture.\"",
+    "options": [
+      "A picture will be drawn by it.",
+      "The girl will be drawn a picture.",
+      "A picture would be drawn by the girl.",
+      "A picture will be drawn by the girl."
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "eg_489",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"He eats a mango.\"",
+    "options": [
+      "A mango is eaten by him.",
+      "Him is eaten a mango.",
+      "A mango has eaten by him.",
+      "A mango is eaten by He."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_490",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"He ate a mango.\"",
+    "options": [
+      "A mango has eaten by him.",
+      "A mango was eaten by him.",
+      "Him was eaten a mango.",
+      "A mango was eaten by He."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_491",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"He will eat a mango.\"",
+    "options": [
+      "A mango would be eaten by him.",
+      "A mango will be eaten by him.",
+      "A mango has eaten by him.",
+      "A mango will be eaten by He."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_492",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"She opens the door.\"",
+    "options": [
+      "The door has opened by her.",
+      "The door is opened by She.",
+      "The door is opened by her.",
+      "Her is opened the door."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_493",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"She opened the door.\"",
+    "options": [
+      "The door was opened by her.",
+      "The door has opened by her.",
+      "The door was opened by She.",
+      "Her was opened the door."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_494",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"She will open the door.\"",
+    "options": [
+      "The door will be opened by her.",
+      "Her will be opened the door.",
+      "The door has opened by her.",
+      "The door would be opened by her."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_495",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The cook prepares the food.\"",
+    "options": [
+      "The food is prepared by the cook.",
+      "The food was prepared by the cook.",
+      "The food has prepared by the cook.",
+      "The cook is prepared the food."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_496",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The cook prepared the food.\"",
+    "options": [
+      "The food was prepared by it.",
+      "The food was prepared by the cook.",
+      "The food has prepared by the cook.",
+      "The cook was prepared the food."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_497",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The cook will prepare the food.\"",
+    "options": [
+      "The cook will be prepared the food.",
+      "The food will be prepared by it.",
+      "The food will be prepared by the cook.",
+      "The food has prepared by the cook."
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "eg_498",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The man steals the watch.\"",
+    "options": [
+      "The man is stolen the watch.",
+      "The watch is stolen by the man.",
+      "The watch has stolen by the man.",
+      "The watch is stolen by it."
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "eg_499",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The man stole the watch.\"",
+    "options": [
+      "The watch was stolen by the man.",
+      "The watch has stolen by the man.",
+      "The watch is stolen by the man.",
+      "The man was stolen the watch."
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "eg_500",
+    "subject": "English",
+    "topic": "Active and passive voice",
+    "question": "Passive voice of: \"The man will steal the watch.\"",
+    "options": [
+      "The watch will be stolen by the man.",
+      "The watch would be stolen by the man.",
+      "The watch has stolen by the man.",
+      "The watch will be stolen by it."
+    ],
+    "answer": "A",
+    "explanation": ""
+  }
+]

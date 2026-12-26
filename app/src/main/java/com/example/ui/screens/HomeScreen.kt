@@ -61,11 +61,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import android.speech.tts.TextToSpeech
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -204,16 +208,17 @@ fun HomeScreen(
     }
 
     val wordsList = DailyWordCatalog.allWords
-    var wordIndex by remember(dailyWord.word) { mutableIntStateOf(0) }
-    val displayedWord = remember(wordIndex, dailyWord) {
-        if (wordIndex == 0 && dailyWord.isLiveFromAdmin) dailyWord
+    val todayIdx = remember(wordsList.size) { DailyWordCatalog.dailyIndex(wordsList.size) }
+    var wordIndex by remember(dailyWord.word, todayIdx) { mutableIntStateOf(todayIdx) }
+    val displayedWord = remember(wordIndex, dailyWord, todayIdx) {
+        if (wordIndex == todayIdx && dailyWord.isLiveFromAdmin) dailyWord
         else wordsList[wordIndex.mod(wordsList.size)]
     }
 
     val statusTopPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val displayFirstName = remember(userName, isGuest) {
         when {
-            isGuest || userName.isNullOrBlank() -> "Mazhar"
+            userName.isNullOrBlank() || userName.equals("Guest", ignoreCase = true) -> "Welcome"
             else -> userName.trim().substringBefore(" ")
         }
     }
@@ -848,87 +853,184 @@ private fun FlagshipWordOfTheDayCard(
     onPrev: () -> Unit,
     onNext: () -> Unit
 ) {
+    val context = LocalContext.current
+    var isTtsReady by remember { mutableStateOf(false) }
+    var ttsEngine by remember { mutableStateOf<TextToSpeech?>(null) }
+
+    DisposableEffect(context) {
+        var engine: TextToSpeech? = null
+        try {
+            engine = TextToSpeech(context.applicationContext) { status ->
+                if (status == TextToSpeech.SUCCESS) {
+                    try {
+                        val res = engine?.setLanguage(Locale.US)
+                        if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                            engine?.setLanguage(Locale.UK)
+                        }
+                        engine?.setSpeechRate(0.9f)
+                        isTtsReady = true
+                    } catch (_: Exception) {
+                        isTtsReady = false
+                    }
+                }
+            }
+            ttsEngine = engine
+        } catch (_: Exception) {
+            isTtsReady = false
+        }
+        onDispose {
+            try {
+                engine?.stop()
+                engine?.shutdown()
+            } catch (_: Exception) { }
+            ttsEngine = null
+        }
+    }
+
+    fun speakWord(text: String) {
+        try {
+            val engine = ttsEngine
+            if (isTtsReady && engine != null) {
+                engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "wotd_${text.hashCode()}")
+            }
+        } catch (_: Exception) { }
+    }
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .testTag("home_word_of_the_day_card"),
         shape = RoundedCornerShape(22.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+        border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.65f)),
         shadowElevation = 3.dp
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            IconButton(
-                onClick = onPrev,
-                modifier = Modifier.testTag("wotd_prev_button")
+            // Top bar: label, part of speech, prev/next, speaker button
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-                    contentDescription = "Previous word",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(GoldAccent.copy(alpha = 0.22f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lightbulb,
+                        contentDescription = "Word of the Day",
+                        tint = GoldDeep,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    EnglishText(
+                        text = "Word of the Day",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = EmeraldDark,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    EnglishText(
+                        text = "${word.partOfSpeech} • ${word.pronunciation}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(
+                    onClick = { speakWord(word.word) },
+                    modifier = Modifier.testTag("wotd_speak_button")
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(EmeraldPrimary.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                            contentDescription = "Pronounce word",
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+                IconButton(
+                    onClick = onPrev,
+                    modifier = Modifier.testTag("wotd_prev_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                        contentDescription = "Previous word",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(
+                    onClick = onNext,
+                    modifier = Modifier.testTag("wotd_next_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        contentDescription = "Next word",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
-            Box(
+            // Word (LTR) + Sindhi Meaning (RTL)
+            Row(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(GoldAccent.copy(alpha = 0.22f)),
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(EmeraldPrimary.copy(alpha = 0.06f))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Lightbulb,
-                    contentDescription = "Word of the Day",
-                    tint = GoldDeep,
-                    modifier = Modifier.size(25.dp)
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                EnglishText(
-                    text = "Word of the Day",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.ExtraBold
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                SindhiText(
-                    text = word.meaningSd,
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp),
-                    color = EmeraldPrimary,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center
-                )
                 EnglishText(
                     text = word.word,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 21.sp),
+                    color = EmeraldPrimary,
+                    fontWeight = FontWeight.ExtraBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+                Spacer(modifier = Modifier.width(8.dp))
+                SindhiText(
+                    text = word.meaningSd,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = EmeraldDark,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
             }
 
-            IconButton(
-                onClick = onNext,
-                modifier = Modifier.testTag("wotd_next_button")
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
-                    contentDescription = "Next word",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+            EnglishText(
+                text = word.meaningEn,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium
+            )
+
+            if (word.exampleEn.isNotBlank()) {
+                EnglishText(
+                    text = "Example: ${word.exampleEn}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal
                 )
             }
         }

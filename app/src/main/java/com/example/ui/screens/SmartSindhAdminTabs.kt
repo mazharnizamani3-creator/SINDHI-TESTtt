@@ -43,6 +43,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import android.content.Intent
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.VisualTransformation
+import com.example.data.AdminAppUpdateInfo
+import com.example.data.AdminConfigStorage
+import com.example.data.AdminSyncUrls
 import com.example.data.CropDiseaseDoc
 import com.example.data.CropGuideDoc
 import com.example.data.DailyWordDoc
@@ -54,6 +63,8 @@ import com.example.data.MockScheduleDoc
 import com.example.data.NoticeDoc
 import com.example.data.OpportunityCatalog
 import com.example.data.OpportunityDoc
+import com.example.data.ScheduledMockItem
+import com.example.data.ScheduledMockStorage
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhiText
 import com.example.ui.theme.EmeraldPrimary
@@ -309,8 +320,12 @@ internal fun AdminMockAndWordTab(
     mockSchedule: MockScheduleDoc,
     dailyWord: DailyWordDoc?,
     onSaveMockSchedule: (MockScheduleDoc) -> Unit,
-    onSaveDailyWord: (DailyWordDoc) -> Unit
+    onSaveDailyWord: (DailyWordDoc) -> Unit,
+    scheduledMocks: List<ScheduledMockItem> = emptyList(),
+    onSaveScheduledMock: (ScheduledMockItem) -> Unit = {},
+    onDeleteScheduledMock: (String) -> Unit = {}
 ) {
+    val context = LocalContext.current
     val sdf = remember { SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US) }
     var enabled by remember(mockSchedule.enabled) { mutableStateOf(mockSchedule.enabled) }
     var titleEn by remember(mockSchedule.titleEn) { mutableStateOf(mockSchedule.titleEn) }
@@ -390,6 +405,128 @@ internal fun AdminMockAndWordTab(
                 Icon(Icons.Rounded.Save, contentDescription = null, tint = GoldBright)
                 Spacer(Modifier.width(6.dp))
                 Text("Save Mock Schedule Live", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    HorizontalDivider()
+
+    // Schedule Mock Test (Multiple entries + WhatsApp/Social Share)
+    var smTitle by remember { mutableStateOf("") }
+    var smDateTime by remember { mutableStateOf(sdf.format(Date(System.currentTimeMillis() + 2 * 3_600_000L))) }
+    var smSubject by remember { mutableStateOf("PST / JEST (All Subjects)") }
+    var smCount by remember { mutableStateOf("50") }
+    var smDurationMin by remember { mutableStateOf("30") }
+
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.6f))
+    ) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            EnglishText(
+                "Schedule Mock Test & Share",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = EmeraldPrimary
+            )
+            EnglishText(
+                "Saved to Firestore (scheduled_mocks) with offline cache. Shows inside Study & Tests.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            OutlinedTextField(
+                value = smTitle,
+                onValueChange = { smTitle = it },
+                label = { Text("Test Title (e.g. Sunday Mega PST Mock)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = smDateTime,
+                onValueChange = { smDateTime = it },
+                label = { Text("Date & Time (yyyy-MM-dd HH:mm)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = smSubject,
+                onValueChange = { smSubject = it },
+                label = { Text("Subject / Category") },
+                modifier = Modifier.fillMaxWidth()
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(
+                    value = smCount,
+                    onValueChange = { smCount = it.filter(Char::isDigit) },
+                    label = { Text("Questions") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.weight(1f)
+                )
+                OutlinedTextField(
+                    value = smDurationMin,
+                    onValueChange = { smDurationMin = it.filter(Char::isDigit) },
+                    label = { Text("Duration (min)") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Button(
+                onClick = {
+                    val cleanTitle = smTitle.trim()
+                    if (cleanTitle.isBlank()) return@Button
+                    val epoch = runCatching { sdf.parse(smDateTime.trim())?.time }.getOrNull()
+                        ?: (System.currentTimeMillis() + 3_600_000L)
+                    onSaveScheduledMock(
+                        ScheduledMockItem(
+                            title = cleanTitle,
+                            dateTimeLabel = smDateTime.trim(),
+                            startEpochMs = epoch,
+                            subjectCategory = smSubject.trim().ifBlank { "All Subjects" },
+                            questionCount = (smCount.toIntOrNull() ?: 50).coerceIn(5, 200),
+                            durationMinutes = (smDurationMin.toIntOrNull() ?: 30).coerceIn(5, 180),
+                            active = true
+                        )
+                    )
+                    smTitle = ""
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                modifier = Modifier.fillMaxWidth().height(48.dp)
+            ) {
+                Icon(Icons.Rounded.Save, contentDescription = null, tint = GoldBright)
+                Spacer(Modifier.width(6.dp))
+                Text("Save Scheduled Mock", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    scheduledMocks.forEach { item ->
+        Card(
+            shape = RoundedCornerShape(12.dp),
+            border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+        ) {
+            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    EnglishText(item.title, fontWeight = FontWeight.Bold)
+                    EnglishText(
+                        "${item.subjectCategory} • ${item.dateTimeLabel} • ${item.questionCount} Qs / ${item.durationMinutes} min",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                IconButton(onClick = {
+                    try {
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_SUBJECT, item.title)
+                            putExtra(Intent.EXTRA_TEXT, ScheduledMockStorage.buildShareText(item))
+                        }
+                        context.startActivity(Intent.createChooser(shareIntent, "Share Scheduled Mock Test"))
+                    } catch (_: Exception) { }
+                }) {
+                    Icon(Icons.Rounded.Share, contentDescription = "Share Test", tint = EmeraldPrimary)
+                }
+                IconButton(onClick = { onDeleteScheduledMock(item.id) }) {
+                    Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = WrongRed)
+                }
             }
         }
     }
@@ -490,12 +627,18 @@ internal fun AdminNoticesAndKeyTab(
 
     HorizontalDivider()
 
+    val adminCtx = LocalContext.current
     var keyDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
-    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    var showKey by remember { mutableStateOf(false) }
+    Card(
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.65f))
+    ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            EnglishText("Gemini Vision API Key (Crop Scanner & AI)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = EmeraldPrimary)
+            EnglishText("AI Tutor / Gemini API Key (Admin Only)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = EmeraldPrimary)
             EnglishText(
-                "Stored privately on this device. Powers the Kisaan AI Crop Disease Scanner until Firebase AI Logic terms are enabled.",
+                "Hidden from regular users. Stored privately on this device to power AI Tutor and Crop Scanner.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -503,7 +646,17 @@ internal fun AdminNoticesAndKeyTab(
                 value = keyDraft,
                 onValueChange = { keyDraft = it },
                 label = { Text("Gemini API Key") },
-                visualTransformation = PasswordVisualTransformation(),
+                placeholder = { Text("AIza...") },
+                visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
+                    IconButton(onClick = { showKey = !showKey }) {
+                        Icon(
+                            imageVector = if (showKey) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = if (showKey) "Hide API key" else "Show API key",
+                            tint = EmeraldPrimary
+                        )
+                    }
+                },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -514,6 +667,81 @@ internal fun AdminNoticesAndKeyTab(
                     colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                     modifier = Modifier.weight(1f).height(48.dp)
                 ) { Text("Save Key", color = Color.White, fontWeight = FontWeight.Bold) }
+            }
+        }
+    }
+
+    HorizontalDivider()
+
+    // GitHub Raw JSON URLs Sync Config (Admin Only)
+    val initialUrls = remember { AdminConfigStorage.loadUrls(adminCtx) }
+    var mcqsUrl by remember { mutableStateOf(initialUrls.mcqsRawUrl) }
+    var notesUrl by remember { mutableStateOf(initialUrls.notesRawUrl) }
+    var pastPapersUrl by remember { mutableStateOf(initialUrls.pastPapersRawUrl) }
+    var dailyWordsUrl by remember { mutableStateOf(initialUrls.dailyWordsRawUrl) }
+    var urlsSavedMsg by remember { mutableStateOf<String?>(null) }
+
+    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            EnglishText("GitHub Raw JSON URLs", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = EmeraldPrimary)
+            OutlinedTextField(value = mcqsUrl, onValueChange = { mcqsUrl = it }, label = { Text("MCQs Raw URL") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = notesUrl, onValueChange = { notesUrl = it }, label = { Text("Notes Raw URL") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = pastPapersUrl, onValueChange = { pastPapersUrl = it }, label = { Text("Past Papers Raw URL") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = dailyWordsUrl, onValueChange = { dailyWordsUrl = it }, label = { Text("Daily Words Raw URL (optional)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            Button(
+                onClick = {
+                    AdminConfigStorage.saveUrls(
+                        adminCtx,
+                        AdminSyncUrls(
+                            mcqsRawUrl = mcqsUrl,
+                            notesRawUrl = notesUrl,
+                            pastPapersRawUrl = pastPapersUrl,
+                            dailyWordsRawUrl = dailyWordsUrl
+                        )
+                    )
+                    urlsSavedMsg = "GitHub Raw URLs saved ✓"
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                modifier = Modifier.fillMaxWidth().height(48.dp)
+            ) { Text("Save GitHub URLs", color = Color.White, fontWeight = FontWeight.Bold) }
+            if (!urlsSavedMsg.isNullOrBlank()) {
+                EnglishText(urlsSavedMsg.orEmpty(), style = MaterialTheme.typography.labelSmall, color = EmeraldPrimary, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+
+    HorizontalDivider()
+
+    // App Update Config (Admin Only)
+    val initialUpdate = remember { AdminConfigStorage.loadUpdateInfo(adminCtx) }
+    var latestVer by remember { mutableStateOf(initialUpdate.latestVersionName) }
+    var updateUrl by remember { mutableStateOf(initialUpdate.updateUrl) }
+    var releaseNotes by remember { mutableStateOf(initialUpdate.releaseNotes) }
+    var updateSavedMsg by remember { mutableStateOf<String?>(null) }
+
+    Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            EnglishText("App Update Settings (Admin Only)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = EmeraldPrimary)
+            OutlinedTextField(value = latestVer, onValueChange = { latestVer = it }, label = { Text("Latest Version Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = updateUrl, onValueChange = { updateUrl = it }, label = { Text("APK / Download URL") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = releaseNotes, onValueChange = { releaseNotes = it }, label = { Text("Release Notes") }, modifier = Modifier.fillMaxWidth())
+            Button(
+                onClick = {
+                    AdminConfigStorage.saveUpdateInfo(
+                        adminCtx,
+                        AdminAppUpdateInfo(
+                            latestVersionName = latestVer,
+                            updateUrl = updateUrl,
+                            releaseNotes = releaseNotes
+                        )
+                    )
+                    updateSavedMsg = "App update settings saved ✓"
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                modifier = Modifier.fillMaxWidth().height(48.dp)
+            ) { Text("Save Update Info", color = Color.White, fontWeight = FontWeight.Bold) }
+            if (!updateSavedMsg.isNullOrBlank()) {
+                EnglishText(updateSavedMsg.orEmpty(), style = MaterialTheme.typography.labelSmall, color = EmeraldPrimary, fontWeight = FontWeight.Bold)
             }
         }
     }

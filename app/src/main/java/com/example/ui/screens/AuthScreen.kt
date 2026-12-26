@@ -105,7 +105,7 @@ fun AuthScreen(
     onGoogleAuthSuccess: (FirebaseUser) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
     onRegister: (String, String, String) -> Unit = { _, _, _ -> },
-    onGuestLogin: () -> Unit,
+    onGuestLogin: () -> Unit = {},
     onForgotPasswordEmail: (String, (String) -> Unit) -> Unit = { _, _ -> },
     onToggleLanguage: () -> Unit,
     onClearError: () -> Unit = {}
@@ -618,41 +618,10 @@ fun AuthScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Continue as Guest Outlined Pill
-                OutlinedButton(
-                    onClick = onGuestLogin,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("continue_as_guest_button"),
-                    shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.2.dp, CreamOutline),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = Color.White.copy(alpha = 0.7f),
-                        contentColor = CharcoalText
-                    )
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.AccountCircle,
-                        contentDescription = "Guest Mode",
-                        tint = EmeraldPrimary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    EnglishText(
-                        text = "Continue as Guest",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = CharcoalText,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
                 Spacer(modifier = Modifier.height(12.dp))
 
-                SindhiText(
-                    text = "گوگل لاگ ان سان لائيو اپڊيٽ ۽ ايڊمن پينل کُلي ويندو",
+                EnglishText(
+                    text = "Sign in or create your free Smart Sindh account to continue.",
                     style = MaterialTheme.typography.labelSmall,
                     color = CharcoalMuted,
                     textAlign = TextAlign.Center,

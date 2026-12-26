@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "pk_001",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the War of Independence?",
+    "options": [
+      "1857",
+      "1971",
+      "1948",
+      "1930"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_002",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1857?",
+    "options": [
+      "Pakistan's nuclear tests at Chagai",
+      "the Lahore Resolution",
+      "Ziaul Haq's martial law",
+      "the War of Independence"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_003",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the founding of MAO College Aligarh?",
+    "options": [
+      "2010",
+      "1998",
+      "1875",
+      "1932"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_004",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1875?",
+    "options": [
+      "the Indus Waters Treaty",
+      "the Simla Conference of Wavell",
+      "the founding of MAO College Aligarh",
+      "the War of Independence"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_005",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the founding of the Indian National Congress?",
+    "options": [
+      "1929",
+      "1909",
+      "1972",
+      "1885"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_006",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1885?",
+    "options": [
+      "the Cripps Mission",
+      "the Simla Agreement",
+      "the founding of the Indian National Congress",
+      "the first Partition of Bengal"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_007",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the first Partition of Bengal?",
+    "options": [
+      "1885",
+      "1971",
+      "1905",
+      "1973"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_008",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1905?",
+    "options": [
+      "the first cricket World Cup win of Pakistan",
+      "the first constitution of Pakistan",
+      "the first Partition of Bengal",
+      "Pakistan's Champions Trophy win"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_009",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the founding of the All-India Muslim League?",
+    "options": [
+      "1875",
+      "1919",
+      "1906",
+      "1960"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_010",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1906?",
+    "options": [
+      "the annulment of the Partition of Bengal",
+      "the founding of the All-India Muslim League",
+      "the Montagu-Chelmsford Reforms",
+      "Jinnah's Fourteen Points"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_011",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Minto-Morley Reforms?",
+    "options": [
+      "1909",
+      "1875",
+      "1974",
+      "1930"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_012",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1909?",
+    "options": [
+      "the first cricket World Cup win of Pakistan",
+      "the first constitution of Pakistan",
+      "the war with India over Operation Gibraltar",
+      "the Minto-Morley Reforms"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_013",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the annulment of the Partition of Bengal?",
+    "options": [
+      "1885",
+      "1929",
+      "1911",
+      "1932"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_014",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1911?",
+    "options": [
+      "the annulment of the Partition of Bengal",
+      "Ziaul Haq's martial law",
+      "the Simla Conference of Wavell",
+      "the founding of the All-India Muslim League"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_015",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Lucknow Pact?",
+    "options": [
+      "1906",
+      "1916",
+      "1940",
+      "1935"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_016",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1916?",
+    "options": [
+      "the second constitution of Pakistan",
+      "Ziaul Haq's martial law",
+      "the Montagu-Chelmsford Reforms",
+      "the Lucknow Pact"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_017",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Montagu-Chelmsford Reforms?",
+    "options": [
+      "1919",
+      "1935",
+      "1929",
+      "1956"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_018",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1919?",
+    "options": [
+      "the death of Quaid-e-Azam",
+      "Pakistan's Champions Trophy win",
+      "the separation of East Pakistan",
+      "the Montagu-Chelmsford Reforms"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_019",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Nehru Report?",
+    "options": [
+      "1973",
+      "1998",
+      "1960",
+      "1928"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_020",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1928?",
+    "options": [
+      "the first cricket World Cup win of Pakistan",
+      "the Nehru Report",
+      "the assassination of Liaquat Ali Khan",
+      "the second constitution of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_021",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Jinnah's Fourteen Points?",
+    "options": [
+      "1962",
+      "1947",
+      "1875",
+      "1929"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_022",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1929?",
+    "options": [
+      "the first cricket World Cup win of Pakistan",
+      "the Minto-Morley Reforms",
+      "Jinnah's Fourteen Points",
+      "Allama Iqbal's Allahabad Address"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_023",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Allama Iqbal's Allahabad Address?",
+    "options": [
+      "1906",
+      "1857",
+      "1992",
+      "1930"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_024",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1930?",
+    "options": [
+      "the Cripps Mission",
+      "the 18th Constitutional Amendment",
+      "the assassination of Liaquat Ali Khan",
+      "Allama Iqbal's Allahabad Address"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_025",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Communal Award?",
+    "options": [
+      "1930",
+      "1916",
+      "1932",
+      "1929"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_026",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1932?",
+    "options": [
+      "the first constitution of Pakistan",
+      "Ayub Khan's martial law",
+      "the Communal Award",
+      "the Objectives Resolution"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_027",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Government of India Act that introduced provincial autonomy?",
+    "options": [
+      "1911",
+      "1945",
+      "1929",
+      "1935"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_028",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1935?",
+    "options": [
+      "Allama Iqbal's Allahabad Address",
+      "the Government of India Act that introduced provincial autonomy",
+      "the Simla Agreement",
+      "the founding of the All-India Muslim League"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_029",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Lahore Resolution?",
+    "options": [
+      "1960",
+      "1885",
+      "1940",
+      "1929"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_030",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1940?",
+    "options": [
+      "the separation of East Pakistan",
+      "the Simla Conference of Wavell",
+      "the Lahore Resolution",
+      "the 18th Constitutional Amendment"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_031",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Cripps Mission?",
+    "options": [
+      "1958",
+      "1942",
+      "1929",
+      "1857"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_032",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1942?",
+    "options": [
+      "the Cripps Mission",
+      "the first cricket World Cup win of Pakistan",
+      "Pakistan's nuclear tests at Chagai",
+      "the second constitution of Pakistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_033",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Simla Conference of Wavell?",
+    "options": [
+      "1942",
+      "1906",
+      "1929",
+      "1945"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_034",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1945?",
+    "options": [
+      "the separation of East Pakistan",
+      "the Simla Conference of Wavell",
+      "Ziaul Haq's martial law",
+      "the present constitution of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_035",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Cabinet Mission Plan?",
+    "options": [
+      "1948",
+      "1905",
+      "1946",
+      "1945"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_036",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1946?",
+    "options": [
+      "the Cabinet Mission Plan",
+      "the founding of the Indian National Congress",
+      "the separation of East Pakistan",
+      "the death of Quaid-e-Azam"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_037",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the independence of Pakistan?",
+    "options": [
+      "1947",
+      "1965",
+      "1929",
+      "1942"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_038",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1947?",
+    "options": [
+      "the first constitution of Pakistan",
+      "the Nehru Report",
+      "the independence of Pakistan",
+      "the founding of the All-India Muslim League"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_039",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the death of Quaid-e-Azam?",
+    "options": [
+      "1928",
+      "1905",
+      "1977",
+      "1948"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_040",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1948?",
+    "options": [
+      "the Simla Conference of Wavell",
+      "the death of Quaid-e-Azam",
+      "the Montagu-Chelmsford Reforms",
+      "the 18th Constitutional Amendment"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_041",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Objectives Resolution?",
+    "options": [
+      "1935",
+      "1875",
+      "1949",
+      "1977"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_042",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1949?",
+    "options": [
+      "the Objectives Resolution",
+      "the Indus Waters Treaty",
+      "the Simla Agreement",
+      "the Nehru Report"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_043",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the assassination of Liaquat Ali Khan?",
+    "options": [
+      "1948",
+      "1951",
+      "1992",
+      "1977"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_044",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1951?",
+    "options": [
+      "the assassination of Liaquat Ali Khan",
+      "the Cabinet Mission Plan",
+      "Pakistan's Champions Trophy win",
+      "the Montagu-Chelmsford Reforms"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_045",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the first constitution of Pakistan?",
+    "options": [
+      "1956",
+      "1919",
+      "1962",
+      "1857"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_046",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1956?",
+    "options": [
+      "the founding of MAO College Aligarh",
+      "the Simla Conference of Wavell",
+      "the Montagu-Chelmsford Reforms",
+      "the first constitution of Pakistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_047",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Ayub Khan's martial law?",
+    "options": [
+      "1958",
+      "1942",
+      "1949",
+      "1971"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_048",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1958?",
+    "options": [
+      "the Montagu-Chelmsford Reforms",
+      "the Simla Conference of Wavell",
+      "the war with India over Operation Gibraltar",
+      "Ayub Khan's martial law"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_049",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Indus Waters Treaty?",
+    "options": [
+      "1911",
+      "1928",
+      "1919",
+      "1960"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_050",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1960?",
+    "options": [
+      "Allama Iqbal's Allahabad Address",
+      "the war with India over Operation Gibraltar",
+      "the annulment of the Partition of Bengal",
+      "the Indus Waters Treaty"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_051",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the second constitution of Pakistan?",
+    "options": [
+      "1962",
+      "1875",
+      "1973",
+      "1928"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_052",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1962?",
+    "options": [
+      "the founding of the All-India Muslim League",
+      "the Lucknow Pact",
+      "the second constitution of Pakistan",
+      "the independence of Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_053",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the war with India over Operation Gibraltar?",
+    "options": [
+      "1919",
+      "1948",
+      "2017",
+      "1965"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_054",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1965?",
+    "options": [
+      "the Objectives Resolution",
+      "the second constitution of Pakistan",
+      "the first cricket World Cup win of Pakistan",
+      "the war with India over Operation Gibraltar"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_055",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the separation of East Pakistan?",
+    "options": [
+      "1930",
+      "1929",
+      "1940",
+      "1971"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_056",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1971?",
+    "options": [
+      "the separation of East Pakistan",
+      "the Communal Award",
+      "Allama Iqbal's Allahabad Address",
+      "the Indus Waters Treaty"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_057",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Simla Agreement?",
+    "options": [
+      "1998",
+      "1972",
+      "1885",
+      "1905"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_058",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1972?",
+    "options": [
+      "the Islamic Summit Conference in Lahore",
+      "the Simla Agreement",
+      "the Indus Waters Treaty",
+      "the War of Independence"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_059",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the present constitution of Pakistan?",
+    "options": [
+      "1930",
+      "1973",
+      "1962",
+      "1906"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_060",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1973?",
+    "options": [
+      "the present constitution of Pakistan",
+      "the Simla Conference of Wavell",
+      "the Objectives Resolution",
+      "the Lahore Resolution"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_061",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Islamic Summit Conference in Lahore?",
+    "options": [
+      "1960",
+      "1942",
+      "1974",
+      "1885"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_062",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1974?",
+    "options": [
+      "the Nehru Report",
+      "the independence of Pakistan",
+      "the death of Quaid-e-Azam",
+      "the Islamic Summit Conference in Lahore"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_063",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Ziaul Haq's martial law?",
+    "options": [
+      "1992",
+      "1998",
+      "1977",
+      "1911"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_064",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1977?",
+    "options": [
+      "Pakistan's Champions Trophy win",
+      "the first Partition of Bengal",
+      "Ziaul Haq's martial law",
+      "Pakistan's nuclear tests at Chagai"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_065",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the first cricket World Cup win of Pakistan?",
+    "options": [
+      "1992",
+      "1949",
+      "1948",
+      "2010"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_066",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1992?",
+    "options": [
+      "the Communal Award",
+      "the 18th Constitutional Amendment",
+      "the first cricket World Cup win of Pakistan",
+      "the independence of Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_067",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Pakistan's nuclear tests at Chagai?",
+    "options": [
+      "1949",
+      "1998",
+      "1906",
+      "1932"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_068",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1998?",
+    "options": [
+      "the first constitution of Pakistan",
+      "the Objectives Resolution",
+      "the founding of the All-India Muslim League",
+      "Pakistan's nuclear tests at Chagai"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_069",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the 18th Constitutional Amendment?",
+    "options": [
+      "1911",
+      "1965",
+      "1906",
+      "2010"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_070",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 2010?",
+    "options": [
+      "the founding of the All-India Muslim League",
+      "the Simla Agreement",
+      "the 18th Constitutional Amendment",
+      "the first cricket World Cup win of Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_071",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Pakistan's Champions Trophy win?",
+    "options": [
+      "1972",
+      "1875",
+      "2017",
+      "1974"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_072",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 2017?",
+    "options": [
+      "the first cricket World Cup win of Pakistan",
+      "the Indus Waters Treaty",
+      "Pakistan's nuclear tests at Chagai",
+      "Pakistan's Champions Trophy win"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_073",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Muhammad bin Qasim's conquest of Sindh?",
+    "options": [
+      "1994",
+      "1939",
+      "1936",
+      "712"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_074",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 712?",
+    "options": [
+      "Jinnah's joining of the All-India Muslim League",
+      "the Sino-Pakistan boundary agreement",
+      "the launch of One Unit",
+      "Muhammad bin Qasim's conquest of Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_075",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the First Battle of Panipat?",
+    "options": [
+      "1526",
+      "1898",
+      "1913",
+      "1948"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_076",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1526?",
+    "options": [
+      "the Sino-Pakistan boundary agreement",
+      "Pakistan's T20 World Cup win",
+      "the First Battle of Panipat",
+      "the Battle of Plassey"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_077",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Second Battle of Panipat?",
+    "options": [
+      "1799",
+      "1964",
+      "1999",
+      "1556"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_078",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1556?",
+    "options": [
+      "the Second Battle of Panipat",
+      "the introduction of Basic Democracies",
+      "Pakistan's T20 World Cup win",
+      "the Jallianwala Bagh massacre"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_079",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Battle of Plassey?",
+    "options": [
+      "1556",
+      "1757",
+      "1867",
+      "1955"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_080",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1757?",
+    "options": [
+      "the Battle of Plassey",
+      "the British annexation of Punjab",
+      "Muhammad bin Qasim's conquest of Sindh",
+      "the first general elections of Pakistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_081",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the death of Tipu Sultan?",
+    "options": [
+      "1799",
+      "1948",
+      "1955",
+      "1994"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_082",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1799?",
+    "options": [
+      "the death of Tipu Sultan",
+      "the opening of the State Bank of Pakistan",
+      "the start of Pakistan Television",
+      "General Musharraf's takeover"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_083",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the British annexation of Sindh?",
+    "options": [
+      "1898",
+      "1964",
+      "1936",
+      "1843"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_084",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1843?",
+    "options": [
+      "the first general elections of Pakistan",
+      "the British annexation of Sindh",
+      "the founding of the Pakistan Peoples Party",
+      "the separation of Sindh from Bombay"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_085",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the British annexation of Punjab?",
+    "options": [
+      "1932",
+      "1849",
+      "2009",
+      "1967"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_086",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1849?",
+    "options": [
+      "the Sino-Pakistan boundary agreement",
+      "the British annexation of Punjab",
+      "Jinnah's joining of the All-India Muslim League",
+      "the first general elections of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_087",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the start of the Hindi-Urdu controversy?",
+    "options": [
+      "1849",
+      "1843",
+      "1936",
+      "1867"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_088",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1867?",
+    "options": [
+      "the start of the Hindi-Urdu controversy",
+      "the Jallianwala Bagh massacre",
+      "the first general elections of Pakistan",
+      "Muhammad bin Qasim's conquest of Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_089",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the death of Sir Syed Ahmad Khan?",
+    "options": [
+      "1898",
+      "1936",
+      "1932",
+      "1849"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_090",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1898?",
+    "options": [
+      "the devastating floods that submerged much of Sindh most recently",
+      "the founding of the Pakistan Peoples Party",
+      "Jinnah's joining of the All-India Muslim League",
+      "the death of Sir Syed Ahmad Khan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_091",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Jinnah's joining of the All-India Muslim League?",
+    "options": [
+      "1964",
+      "1913",
+      "1967",
+      "1988"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_092",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1913?",
+    "options": [
+      "Pakistan's T20 World Cup win",
+      "the opening of the Sukkur Barrage",
+      "Jinnah's joining of the All-India Muslim League",
+      "the Muslim League's Day of Deliverance"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_093",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Jallianwala Bagh massacre?",
+    "options": [
+      "1919",
+      "1959",
+      "1913",
+      "1988"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_094",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the start of Gandhi's Non-Cooperation Movement?",
+    "options": [
+      "1927",
+      "1967",
+      "1920",
+      "1898"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_095",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1920?",
+    "options": [
+      "the Jallianwala Bagh massacre",
+      "the Delhi Muslim Proposals",
+      "the opening of the State Bank of Pakistan",
+      "the start of Gandhi's Non- Cooperation Movement"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_096",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Delhi Muslim Proposals?",
+    "options": [
+      "1526",
+      "1936",
+      "1927",
+      "1948"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_097",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1927?",
+    "options": [
+      "the Delhi Muslim Proposals",
+      "the founding of the Pakistan Peoples Party",
+      "the British annexation of Sindh",
+      "the death of Sir Syed Ahmad Khan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_098",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the opening of the Sukkur Barrage?",
+    "options": [
+      "2022",
+      "1867",
+      "2009",
+      "1932"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_099",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the separation of Sindh from Bombay?",
+    "options": [
+      "1867",
+      "1999",
+      "1936",
+      "1964"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_100",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1936?",
+    "options": [
+      "the separation of Sindh from Bombay",
+      "Pakistan's fourth Hockey World Cup title",
+      "the introduction of Basic Democracies",
+      "the British annexation of Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_101",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the provincial elections under British rule held in the winter ending this year?",
+    "options": [
+      "1919",
+      "1843",
+      "1963",
+      "1937"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_102",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1937?",
+    "options": [
+      "the provincial elections under British rule held in the winter ending this year",
+      "the opening of the State Bank of Pakistan",
+      "the founding of the Pakistan Peoples Party",
+      "Benazir Bhutto first becoming Prime Minister"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_103",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Muslim League's Day of Deliverance?",
+    "options": [
+      "1556",
+      "1963",
+      "1526",
+      "1939"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_104",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1939?",
+    "options": [
+      "the founding of the Pakistan Peoples Party",
+      "the Muslim League's Day of Deliverance",
+      "Pakistan's T20 World Cup win",
+      "the First Battle of Panipat"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_105",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the opening of the State Bank of Pakistan?",
+    "options": [
+      "2009",
+      "1948",
+      "1937",
+      "2005"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_106",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the launch of One Unit?",
+    "options": [
+      "1843",
+      "2005",
+      "1955",
+      "1927"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_107",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1955?",
+    "options": [
+      "Jinnah's joining of the All-India Muslim League",
+      "the launch of One Unit",
+      "the separation of Sindh from Bombay",
+      "General Musharraf's takeover"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_108",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the introduction of Basic Democracies?",
+    "options": [
+      "1526",
+      "1843",
+      "1959",
+      "1799"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_109",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1959?",
+    "options": [
+      "the launch of One Unit",
+      "the Delhi Muslim Proposals",
+      "the British annexation of Sindh",
+      "the introduction of Basic Democracies"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_110",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the Sino-Pakistan boundary agreement?",
+    "options": [
+      "1936",
+      "1843",
+      "1964",
+      "1963"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_111",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1963?",
+    "options": [
+      "the Jallianwala Bagh massacre",
+      "the Delhi Muslim Proposals",
+      "General Musharraf's takeover",
+      "the Sino-Pakistan boundary agreement"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_112",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the start of Pakistan Television?",
+    "options": [
+      "1967",
+      "1849",
+      "1964",
+      "1757"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_113",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1964?",
+    "options": [
+      "the start of Pakistan Television",
+      "the Muslim League's Day of Deliverance",
+      "the great Kashmir earthquake",
+      "the Sino-Pakistan boundary agreement"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_114",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the founding of the Pakistan Peoples Party?",
+    "options": [
+      "1843",
+      "1919",
+      "1967",
+      "1757"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_115",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1967?",
+    "options": [
+      "the First Battle of Panipat",
+      "the Delhi Muslim Proposals",
+      "the Battle of Plassey",
+      "the founding of the Pakistan Peoples Party"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_116",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the first general elections of Pakistan?",
+    "options": [
+      "1919",
+      "1963",
+      "1999",
+      "1970"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_117",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1970?",
+    "options": [
+      "the opening of the State Bank of Pakistan",
+      "the first general elections of Pakistan",
+      "the Delhi Muslim Proposals",
+      "General Musharraf's takeover"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_118",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Benazir Bhutto first becoming Prime Minister?",
+    "options": [
+      "1970",
+      "1988",
+      "1937",
+      "1898"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_119",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1988?",
+    "options": [
+      "General Musharraf's takeover",
+      "the first general elections of Pakistan",
+      "the Second Battle of Panipat",
+      "Benazir Bhutto first becoming Prime Minister"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_120",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Pakistan's fourth Hockey World Cup title?",
+    "options": [
+      "1526",
+      "1927",
+      "1994",
+      "1988"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_121",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1994?",
+    "options": [
+      "the Muslim League's Day of Deliverance",
+      "Pakistan's fourth Hockey World Cup title",
+      "Benazir Bhutto first becoming Prime Minister",
+      "the launch of One Unit"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_122",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: General Musharraf's takeover?",
+    "options": [
+      "1999",
+      "1920",
+      "1799",
+      "1898"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_123",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 1999?",
+    "options": [
+      "the Muslim League's Day of Deliverance",
+      "General Musharraf's takeover",
+      "the provincial elections under British rule held in the winter ending this year",
+      "the Second Battle of Panipat"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_124",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the great Kashmir earthquake?",
+    "options": [
+      "1919",
+      "1999",
+      "1757",
+      "2005"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_125",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 2005?",
+    "options": [
+      "the opening of the Sukkur Barrage",
+      "the separation of Sindh from Bombay",
+      "the great Kashmir earthquake",
+      "the Delhi Muslim Proposals"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_126",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: Pakistan's T20 World Cup win?",
+    "options": [
+      "1999",
+      "2009",
+      "1936",
+      "1963"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_127",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 2009?",
+    "options": [
+      "Jinnah's joining of the All-India Muslim League",
+      "Pakistan's T20 World Cup win",
+      "the provincial elections under British rule held in the winter ending this year",
+      "Benazir Bhutto first becoming Prime Minister"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_128",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "In which year did this happen: the devastating floods that submerged much of Sindh most recently?",
+    "options": [
+      "2009",
+      "1959",
+      "1994",
+      "2022"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_129",
+    "subject": "Pakistan Studies",
+    "topic": "History: years of events",
+    "question": "Which of these happened in 2022?",
+    "options": [
+      "the First Battle of Panipat",
+      "the start of the Hindi-Urdu controversy",
+      "the devastating floods that submerged much of Sindh most recently",
+      "the opening of the Sukkur Barrage"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_130",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Larkana district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_131",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sukkur district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_132",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Thatta district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_133",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Badin district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_134",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Dadu district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_135",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Jacobabad district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_136",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Shikarpur district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_137",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Khairpur district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_138",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Ghotki district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_139",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sanghar district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_140",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Umerkot district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_141",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Tharparkar district is in:",
+    "options": [
+      "Balochistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_142",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Jamshoro district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_143",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Matiari district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_144",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kashmore district is in:",
+    "options": [
+      "Balochistan",
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_145",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Naushahro Feroze district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_146",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sujawal district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_147",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Hyderabad district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_148",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mirpur Khas district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_149",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Tando Allahyar district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_150",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Lahore district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_151",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Faisalabad district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_152",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Rawalpindi district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_153",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Multan district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_154",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Gujranwala district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_155",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sialkot district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Punjab",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_156",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sargodha district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_157",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Bahawalpur district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_158",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sahiwal district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_159",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Jhang district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_160",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Attock district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_161",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Jhelum district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_162",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Chakwal district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_163",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Okara district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_164",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kasur district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_165",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Vehari district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_166",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mianwali district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_167",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Layyah district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_168",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Rahim Yar Khan district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_169",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sheikhupura district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_170",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Quetta district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_171",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Gwadar district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_172",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kech district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_173",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Khuzdar district is in:",
+    "options": [
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_174",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Lasbela district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_175",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sibi district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_176",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Zhob district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_177",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Chagai district is in:",
+    "options": [
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_178",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Panjgur district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_179",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kharan district is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_180",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Nushki district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_181",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mastung district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_182",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kalat district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_183",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Awaran district is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_184",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Loralai district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_185",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Pishin district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_186",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Ziarat district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_187",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Jaffarabad district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_188",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Peshawar district is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_189",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mardan district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_190",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Swat district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_191",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Abbottabad district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_192",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kohat district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_193",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Bannu district is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_194",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Dera Ismail Khan district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_195",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mansehra district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_196",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Swabi district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_197",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Charsadda district is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_198",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Nowshera district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_199",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Haripur district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_200",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Karak district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_201",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Buner district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_202",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Shangla district is in:",
+    "options": [
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_203",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Battagram district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_204",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Hangu district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_205",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Lakki Marwat district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_206",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Skardu district is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_207",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Hunza district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_208",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Ghizer district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_209",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Astore district is in:",
+    "options": [
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_210",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Diamer district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_211",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Ghanche district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_212",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Tando Muhammad Khan district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_213",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Shaheed Benazirabad district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_214",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Qambar Shahdadkot district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_215",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Malir district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_216",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Korangi district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_217",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Keamari district is in:",
+    "options": [
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_218",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Bahawalnagar district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_219",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Bhakkar district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_220",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Chiniot district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_221",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Dera Ghazi Khan district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_222",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Gujrat district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_223",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Hafizabad district is in:",
+    "options": [
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_224",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Khanewal district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_225",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Khushab district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_226",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Lodhran district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_227",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mandi Bahauddin district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_228",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Muzaffargarh district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_229",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Nankana Sahib district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh",
+      "Punjab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_230",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Narowal district is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_231",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Pakpattan district is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_232",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Rajanpur district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_233",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Toba Tek Singh district is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_234",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Barkhan district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Balochistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_235",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Harnai district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_236",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Musakhel district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_237",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Washuk district is in:",
+    "options": [
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_238",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kohlu district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Balochistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_239",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Dera Bugti district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_240",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Nasirabad district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_241",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Killa Saifullah district is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Punjab"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_242",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Killa Abdullah district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_243",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Sherani district is in:",
+    "options": [
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_244",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Duki district is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_245",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Surab district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_246",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Tank district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Sindh",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_247",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Torghar district is in:",
+    "options": [
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_248",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Malakand district is in:",
+    "options": [
+      "Sindh",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Balochistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_249",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kurram district is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_250",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Khyber district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_251",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Bajaur district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Balochistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_252",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Mohmand district is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_253",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Orakzai district is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Punjab",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_254",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Gilgit district is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_255",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Nagar district is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_256",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Shigar district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_257",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: districts",
+    "question": "Kharmang district is in:",
+    "options": [
+      "Punjab",
+      "Balochistan",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_258",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Quaid-e-Azam?",
+    "options": [
+      "Abdul Ghaffar Khan",
+      "Ahmed G. Chagla",
+      "Muhammad Ali Jinnah",
+      "Liaquat Ali Khan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_259",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Shair-e-Mashriq (Poet of the East)?",
+    "options": [
+      "Allama Iqbal",
+      "Hassan Ali Effendi",
+      "Chaudhry Rahmat Ali",
+      "Maulvi Abdul Haq"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_260",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Allama Iqbal is associated with which title or role?",
+    "options": [
+      "Baba-e-Urdu",
+      "Baba-e-Sahafat (father of Urdu journalism)",
+      "first Prime Minister of Pakistan",
+      "Shair-e-Mashriq (Poet of the East)"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_261",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Quaid-e-Millat?",
+    "options": [
+      "Allama Iqbal",
+      "Liaquat Ali Khan",
+      "Muhammad Ali Jinnah",
+      "Nawabzada Liaquat Ali Khan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_262",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Liaquat Ali Khan is associated with which title or role?",
+    "options": [
+      "first Chief Justice of Pakistan",
+      "writer of the national anthem",
+      "designer of the national flag",
+      "Quaid-e-Millat"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_263",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Madar-e-Millat?",
+    "options": [
+      "Abdul Ghaffar Khan",
+      "Sir Abdul Rashid",
+      "Ayub Khan",
+      "Fatima Jinnah"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_264",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Fatima Jinnah is associated with which title or role?",
+    "options": [
+      "founder of the Sindh Madressatul Islam",
+      "first woman Prime Minister of Pakistan",
+      "Madar-e-Millat",
+      "proposer of the name Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_265",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Sher-e-Bangla?",
+    "options": [
+      "Malala Yousafzai",
+      "Benazir Bhutto",
+      "Syed Amir-uddin Kedwaii",
+      "A.K. Fazlul Haq"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_266",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "A.K. Fazlul Haq is associated with which title or role?",
+    "options": [
+      "Quaid-e-Azam",
+      "Shair-e-Mashriq (Poet of the East)",
+      "first Governor General of Pakistan",
+      "Sher-e-Bangla"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_267",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Baba-e-Urdu?",
+    "options": [
+      "Benazir Bhutto",
+      "A.K. Fazlul Haq",
+      "Ahmed G. Chagla",
+      "Maulvi Abdul Haq"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_268",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Maulvi Abdul Haq is associated with which title or role?",
+    "options": [
+      "Baba-e-Urdu",
+      "first Pakistani Commander-in-Chief of the Army",
+      "first Prime Minister of Pakistan",
+      "first Governor General of Pakistan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_269",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Baba-e-Sahafat (father of Urdu journalism)?",
+    "options": [
+      "Maulana Zafar Ali Khan",
+      "Ghulam Muhammad",
+      "Ayub Khan",
+      "Sir Abdul Rashid"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_270",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Maulana Zafar Ali Khan is associated with which title or role?",
+    "options": [
+      "Quaid-e-Millat",
+      "second Governor General of Pakistan",
+      "architect of Minar-e-Pakistan",
+      "Baba-e-Sahafat (father of Urdu journalism)"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_271",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the Frontier Gandhi?",
+    "options": [
+      "Sir Syed Ahmad Khan",
+      "Abdul Ghaffar Khan",
+      "Fatima Jinnah",
+      "Quaid-e-Azam Muhammad Ali Jinnah (as Governor General)"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_272",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Abdul Ghaffar Khan is associated with which title or role?",
+    "options": [
+      "Frontier Gandhi",
+      "third Governor General of Pakistan",
+      "founder of the Aligarh Movement",
+      "founder of the Sindh Madressatul Islam"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_273",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the proposer of the name Pakistan?",
+    "options": [
+      "Ayub Khan",
+      "Fatima Jinnah",
+      "Chaudhry Rahmat Ali",
+      "Maulana Zafar Ali Khan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_274",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Chaudhry Rahmat Ali is associated with which title or role?",
+    "options": [
+      "composer of the national anthem",
+      "Quaid-e-Millat",
+      "proposer of the name Pakistan",
+      "second Governor General of Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_275",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the founder of the Aligarh Movement?",
+    "options": [
+      "Abdul Ghaffar Khan",
+      "Hassan Ali Effendi",
+      "Sir Syed Ahmad Khan",
+      "Hafeez Jalandhari"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_276",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Sir Syed Ahmad Khan is associated with which title or role?",
+    "options": [
+      "third Governor General of Pakistan",
+      "founder of the Aligarh Movement",
+      "Sher-e-Bangla",
+      "proposer of the name Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_277",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the writer of the national anthem?",
+    "options": [
+      "Fatima Jinnah",
+      "Khawaja Nazimuddin",
+      "Syed Amir-uddin Kedwaii",
+      "Hafeez Jalandhari"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_278",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Hafeez Jalandhari is associated with which title or role?",
+    "options": [
+      "third Governor General of Pakistan",
+      "writer of the national anthem",
+      "Baba-e-Sahafat (father of Urdu journalism)",
+      "founder of the Aligarh Movement"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_279",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the composer of the national anthem?",
+    "options": [
+      "Dr. Abdus Salam",
+      "Ahmed G. Chagla",
+      "Maulana Zafar Ali Khan",
+      "A.K. Fazlul Haq"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_280",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first Governor General of Pakistan?",
+    "options": [
+      "Hafeez Jalandhari",
+      "Syed Amir-uddin Kedwaii",
+      "Quaid-e-Azam Muhammad Ali Jinnah (as Governor General)",
+      "Allama Iqbal"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_281",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Quaid-e-Azam Muhammad Ali Jinnah (as Governor General) is associated with which title or role?",
+    "options": [
+      "third Governor General of Pakistan",
+      "first Governor General of Pakistan",
+      "composer of the national anthem",
+      "first Nobel laureate of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_282",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first Prime Minister of Pakistan?",
+    "options": [
+      "Muhammad Ali Jinnah",
+      "Maulana Zafar Ali Khan",
+      "Nawabzada Liaquat Ali Khan",
+      "A.K. Fazlul Haq"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_283",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Nawabzada Liaquat Ali Khan is associated with which title or role?",
+    "options": [
+      "proposer of the name Pakistan",
+      "founder of the Aligarh Movement",
+      "Shair-e-Mashriq (Poet of the East)",
+      "first Prime Minister of Pakistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_284",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first President of Pakistan?",
+    "options": [
+      "Iskander Mirza",
+      "Nasreddin Murat-Khan",
+      "Nawabzada Liaquat Ali Khan",
+      "Allama Iqbal"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_285",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Iskander Mirza is associated with which title or role?",
+    "options": [
+      "third Governor General of Pakistan",
+      "Madar-e-Millat",
+      "second Governor General of Pakistan",
+      "first President of Pakistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_286",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first Pakistani Commander-in-Chief of the Army?",
+    "options": [
+      "Ayub Khan",
+      "Muhammad Ali Jinnah",
+      "Hassan Ali Effendi",
+      "Dr. Abdus Salam"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_287",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first woman Prime Minister of Pakistan?",
+    "options": [
+      "Dr. Abdus Salam",
+      "Iskander Mirza",
+      "Ayub Khan",
+      "Benazir Bhutto"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_288",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Benazir Bhutto is associated with which title or role?",
+    "options": [
+      "composer of the national anthem",
+      "youngest Nobel laureate of Pakistan",
+      "first Prime Minister of Pakistan",
+      "first woman Prime Minister of Pakistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_289",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first Nobel laureate of Pakistan?",
+    "options": [
+      "Dr. Abdus Salam",
+      "Muhammad Ali Jinnah",
+      "Ahmed G. Chagla",
+      "Ghulam Muhammad"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_290",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Dr. Abdus Salam is associated with which title or role?",
+    "options": [
+      "first Governor General of Pakistan",
+      "composer of the national anthem",
+      "first Nobel laureate of Pakistan",
+      "Sher-e-Bangla"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_291",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the youngest Nobel laureate of Pakistan?",
+    "options": [
+      "Hassan Ali Effendi",
+      "Iskander Mirza",
+      "Malala Yousafzai",
+      "Ghulam Muhammad"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_292",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Malala Yousafzai is associated with which title or role?",
+    "options": [
+      "first Chief Justice of Pakistan",
+      "youngest Nobel laureate of Pakistan",
+      "Frontier Gandhi",
+      "first woman Prime Minister of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_293",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the first Chief Justice of Pakistan?",
+    "options": [
+      "Muhammad Ali Jinnah",
+      "Iskander Mirza",
+      "Sir Abdul Rashid",
+      "Abdul Ghaffar Khan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_294",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Sir Abdul Rashid is associated with which title or role?",
+    "options": [
+      "first Chief Justice of Pakistan",
+      "third Governor General of Pakistan",
+      "first President of Pakistan",
+      "Frontier Gandhi"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_295",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the second Governor General of Pakistan?",
+    "options": [
+      "Malala Yousafzai",
+      "Hassan Ali Effendi",
+      "Khawaja Nazimuddin",
+      "Liaquat Ali Khan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_296",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Khawaja Nazimuddin is associated with which title or role?",
+    "options": [
+      "first Pakistani Commander-in-Chief of the Army",
+      "Sher-e-Bangla",
+      "second Governor General of Pakistan",
+      "composer of the national anthem"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_297",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the third Governor General of Pakistan?",
+    "options": [
+      "Muhammad Ali Jinnah",
+      "Ghulam Muhammad",
+      "Chaudhry Rahmat Ali",
+      "Maulvi Abdul Haq"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_298",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Ghulam Muhammad is associated with which title or role?",
+    "options": [
+      "writer of the national anthem",
+      "architect of Minar-e-Pakistan",
+      "third Governor General of Pakistan",
+      "founder of the Aligarh Movement"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_299",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the designer of the national flag?",
+    "options": [
+      "Allama Iqbal",
+      "Syed Amir-uddin Kedwaii",
+      "Maulana Zafar Ali Khan",
+      "Iskander Mirza"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_300",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Syed Amir-uddin Kedwaii is associated with which title or role?",
+    "options": [
+      "Sher-e-Bangla",
+      "Baba-e-Sahafat (father of Urdu journalism)",
+      "designer of the national flag",
+      "Baba-e-Urdu"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_301",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the architect of Minar-e-Pakistan?",
+    "options": [
+      "Nasreddin Murat-Khan",
+      "Muhammad Ali Jinnah",
+      "Sir Abdul Rashid",
+      "Maulvi Abdul Haq"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_302",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Nasreddin Murat-Khan is associated with which title or role?",
+    "options": [
+      "first Nobel laureate of Pakistan",
+      "Sher-e-Bangla",
+      "Frontier Gandhi",
+      "architect of Minar-e-Pakistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_303",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Who is known as or was the founder of the Sindh Madressatul Islam?",
+    "options": [
+      "Fatima Jinnah",
+      "Maulvi Abdul Haq",
+      "Dr. Abdus Salam",
+      "Hassan Ali Effendi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_304",
+    "subject": "Pakistan Studies",
+    "topic": "Personalities and titles",
+    "question": "Hassan Ali Effendi is associated with which title or role?",
+    "options": [
+      "second Governor General of Pakistan",
+      "founder of the Sindh Madressatul Islam",
+      "first Governor General of Pakistan",
+      "Madar-e-Millat"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_305",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national animal of Pakistan is:",
+    "options": [
+      "Indus river dolphin",
+      "Urdu",
+      "Jasmine",
+      "Markhor"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_306",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Markhor is Pakistan's:",
+    "options": [
+      "national reptile",
+      "national animal",
+      "national language",
+      "national bird"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_307",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national bird of Pakistan is:",
+    "options": [
+      "Chukar partridge",
+      "Jasmine",
+      "Urdu",
+      "Mugger crocodile"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_308",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Chukar partridge is Pakistan's:",
+    "options": [
+      "national flower",
+      "national aquatic mammal",
+      "national language",
+      "national bird"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_309",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national flower of Pakistan is:",
+    "options": [
+      "Jasmine",
+      "Markhor",
+      "Urdu",
+      "Okra (lady finger)"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_310",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Jasmine is Pakistan's:",
+    "options": [
+      "national fruit",
+      "national game",
+      "national vegetable",
+      "national flower"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_311",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national tree of Pakistan is:",
+    "options": [
+      "Deodar",
+      "Markhor",
+      "Mango",
+      "Okra (lady finger)"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_312",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Deodar is Pakistan's:",
+    "options": [
+      "national drink",
+      "national tree",
+      "national animal",
+      "national aquatic mammal"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_313",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national language of Pakistan is:",
+    "options": [
+      "Urdu",
+      "Jasmine",
+      "Okra (lady finger)",
+      "Sugarcane juice"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_314",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Urdu is Pakistan's:",
+    "options": [
+      "national bird",
+      "national game",
+      "national language",
+      "national animal"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_315",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national game of Pakistan is:",
+    "options": [
+      "Hockey",
+      "Sugarcane juice",
+      "Urdu",
+      "Jasmine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_316",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Hockey is Pakistan's:",
+    "options": [
+      "national game",
+      "national language",
+      "national reptile",
+      "national fruit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_317",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national fruit of Pakistan is:",
+    "options": [
+      "Okra (lady finger)",
+      "Sugarcane juice",
+      "Mango",
+      "Urdu"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_318",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Mango is Pakistan's:",
+    "options": [
+      "national language",
+      "national animal",
+      "national bird",
+      "national fruit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_319",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national vegetable of Pakistan is:",
+    "options": [
+      "Okra (lady finger)",
+      "Chukar partridge",
+      "Urdu",
+      "Sugarcane juice"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_320",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Okra (lady finger) is Pakistan's:",
+    "options": [
+      "national vegetable",
+      "national flower",
+      "national game",
+      "national reptile"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_321",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national drink of Pakistan is:",
+    "options": [
+      "Sugarcane juice",
+      "Mango",
+      "Indus river dolphin",
+      "Urdu"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_322",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Sugarcane juice is Pakistan's:",
+    "options": [
+      "national bird",
+      "national language",
+      "national vegetable",
+      "national drink"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_323",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national reptile of Pakistan is:",
+    "options": [
+      "Mugger crocodile",
+      "Hockey",
+      "Markhor",
+      "Deodar"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_324",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Mugger crocodile is Pakistan's:",
+    "options": [
+      "national reptile",
+      "national fruit",
+      "national bird",
+      "national drink"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_325",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "The national aquatic mammal of Pakistan is:",
+    "options": [
+      "Indus river dolphin",
+      "Hockey",
+      "Okra (lady finger)",
+      "Deodar"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_326",
+    "subject": "Pakistan Studies",
+    "topic": "National symbols",
+    "question": "Indus river dolphin is Pakistan's:",
+    "options": [
+      "national tree",
+      "national vegetable",
+      "national animal",
+      "national aquatic mammal"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_327",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Mazar-e-Quaid is located in:",
+    "options": [
+      "Jamshoro and Dadu area",
+      "Thatta district",
+      "Jamshoro district",
+      "Karachi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_328",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Minar-e-Pakistan is located in:",
+    "options": [
+      "Bahawalpur district",
+      "Sahiwal district",
+      "Lahore",
+      "Bhit Shah"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_329",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Badshahi Mosque is located in:",
+    "options": [
+      "Ziarat",
+      "Lahore city (Walled City)",
+      "Karachi",
+      "Bhit Shah"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_330",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Faisal Mosque is located in:",
+    "options": [
+      "Islamabad",
+      "Rawalpindi district",
+      "Lahore",
+      "Sahiwal district"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_331",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Shah Jahan Mosque is located in:",
+    "options": [
+      "Thatta",
+      "Bahawalpur district",
+      "Sahiwal district",
+      "Rawalpindi district"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_332",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Mohenjo-daro is located in:",
+    "options": [
+      "Naran",
+      "Mardan district",
+      "Karachi",
+      "Larkana district"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_333",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Harappa is located in:",
+    "options": [
+      "Mardan district",
+      "Sehwan",
+      "Jamshoro and Dadu area",
+      "Sahiwal district"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_334",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Taxila is located in:",
+    "options": [
+      "Jhelum district (Pind Dadan Khan area)",
+      "Ziarat",
+      "Rawalpindi district",
+      "Khairpur district"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_335",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Takht-i-Bahi is located in:",
+    "options": [
+      "Thatta district",
+      "Sahiwal district",
+      "Jhelum district",
+      "Mardan district"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_336",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Rohtas Fort is located in:",
+    "options": [
+      "Larkana district",
+      "Jhelum district",
+      "Khairpur district",
+      "Daraza"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_337",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Ranikot Fort is located in:",
+    "options": [
+      "Jamshoro district",
+      "Thatta",
+      "Khairpur district",
+      "Bahawalpur district"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_338",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Derawar Fort is located in:",
+    "options": [
+      "Jhelum district",
+      "Thatta",
+      "Bahawalpur district",
+      "Jamshoro and Dadu area"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_339",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Kot Diji Fort is located in:",
+    "options": [
+      "Lahore",
+      "Naran",
+      "Khairpur district",
+      "Lahore city (Walled City)"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_340",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Khewra Salt Mine is located in:",
+    "options": [
+      "Rawalpindi district",
+      "Jamshoro district",
+      "Jhelum district (Pind Dadan Khan area)",
+      "Jhelum district"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_341",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Shrine of Shah Abdul Latif is located in:",
+    "options": [
+      "Skardu region",
+      "Khairpur district",
+      "Larkana district",
+      "Bhit Shah"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_342",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Shrine of Lal Shahbaz Qalandar is located in:",
+    "options": [
+      "Jamshoro and Dadu area",
+      "Sehwan",
+      "Karachi",
+      "Khairpur district"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_343",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Shrine of Sachal Sarmast is located in:",
+    "options": [
+      "Sahiwal district",
+      "Mardan district",
+      "Daraza",
+      "Quetta"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_344",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Quaid-e-Azam Residency is located in:",
+    "options": [
+      "Islamabad",
+      "Ziarat",
+      "Rawalpindi district",
+      "Thatta district"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_345",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Deosai Plains is located in:",
+    "options": [
+      "Karachi",
+      "Sahiwal district",
+      "Skardu region",
+      "Khairpur district"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_346",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Hanna Lake is located in:",
+    "options": [
+      "Sahiwal district",
+      "Sehwan",
+      "Quetta",
+      "Jamshoro and Dadu area"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_347",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Keenjhar Lake is located in:",
+    "options": [
+      "Sahiwal district",
+      "Thatta district",
+      "Naran",
+      "Daraza"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_348",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Manchar Lake is located in:",
+    "options": [
+      "Jamshoro and Dadu area",
+      "Jhelum district (Pind Dadan Khan area)",
+      "Larkana district",
+      "Thatta district"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_349",
+    "subject": "Pakistan Studies",
+    "topic": "Landmarks and places",
+    "question": "Saiful Muluk Lake is located in:",
+    "options": [
+      "Jhelum district",
+      "Naran",
+      "Khairpur district",
+      "Jamshoro and Dadu area"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_350",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the highest peak of Pakistan?",
+    "options": [
+      "Nanga Parbat",
+      "K2",
+      "Bolan Pass",
+      "Thar"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_351",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "K2 is:",
+    "options": [
+      "the pass near Quetta",
+      "the second highest peak in Pakistan",
+      "the highest peak of Pakistan",
+      "the desert in eastern Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_352",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the second highest peak in Pakistan?",
+    "options": [
+      "Lowari Pass",
+      "Nanga Parbat",
+      "Punjab",
+      "Khunjerab Pass"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_353",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Nanga Parbat is:",
+    "options": [
+      "the historic pass between Peshawar and Afghanistan",
+      "the second highest peak in Pakistan",
+      "the plateau between the Indus and Jhelum",
+      "the highest peak of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_354",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the longest river of Pakistan?",
+    "options": [
+      "Khunjerab Pass",
+      "Mangla Dam",
+      "Indus",
+      "Nanga Parbat"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_355",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Indus is:",
+    "options": [
+      "the longest river of Pakistan",
+      "the earth-filled dam on the Indus",
+      "the pass linking Chitral and Dir",
+      "the dam on the Jhelum River"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_356",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the pass linking Pakistan and China?",
+    "options": [
+      "Tarbela Dam",
+      "Khunjerab Pass",
+      "Balochistan",
+      "Tirich Mir"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_357",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Khunjerab Pass is:",
+    "options": [
+      "the historic pass between Peshawar and Afghanistan",
+      "the pass near Quetta",
+      "the desert in eastern Sindh",
+      "the pass linking Pakistan and China"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_358",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the historic pass between Peshawar and Afghanistan?",
+    "options": [
+      "Gwadar",
+      "Khyber Pass",
+      "K2",
+      "Sukkur Barrage"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_359",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Khyber Pass is:",
+    "options": [
+      "the largest province by population",
+      "the desert in southern Punjab",
+      "the historic pass between Peshawar and Afghanistan",
+      "the largest city"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_360",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the pass near Quetta?",
+    "options": [
+      "Cholistan",
+      "Bolan Pass",
+      "Karachi",
+      "Mangla Dam"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_361",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Bolan Pass is:",
+    "options": [
+      "the historic pass between Peshawar and Afghanistan",
+      "the pass near Quetta",
+      "the deep-sea port in Balochistan",
+      "the largest city"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_362",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the pass linking Chitral and Dir?",
+    "options": [
+      "Lowari Pass",
+      "Sukkur Barrage",
+      "Khunjerab Pass",
+      "Gwadar"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_363",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Lowari Pass is:",
+    "options": [
+      "the historic pass between Peshawar and Afghanistan",
+      "the pass linking Chitral and Dir",
+      "the pass near Quetta",
+      "the longest river of Pakistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_364",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the largest province by area?",
+    "options": [
+      "Balochistan",
+      "Bolan Pass",
+      "Sukkur Barrage",
+      "K2"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_365",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Balochistan is:",
+    "options": [
+      "the desert in eastern Sindh",
+      "the second highest peak in Pakistan",
+      "the pass near Quetta",
+      "the largest province by area"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_366",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the largest province by population?",
+    "options": [
+      "Lowari Pass",
+      "Punjab",
+      "Karachi",
+      "Gwadar"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_367",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Punjab is:",
+    "options": [
+      "the highest peak of Pakistan",
+      "the desert in eastern Sindh",
+      "the largest province by population",
+      "the second highest peak in Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_368",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the largest city?",
+    "options": [
+      "Bolan Pass",
+      "Potwar Plateau",
+      "K2",
+      "Karachi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_369",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Karachi is:",
+    "options": [
+      "the desert in southern Punjab",
+      "the largest city",
+      "the largest province by area",
+      "the historic pass between Peshawar and Afghanistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_370",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the earth-filled dam on the Indus?",
+    "options": [
+      "Karachi",
+      "Mangla Dam",
+      "Tarbela Dam",
+      "Bolan Pass"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_371",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Tarbela Dam is:",
+    "options": [
+      "the pass linking Pakistan and China",
+      "the pass linking Chitral and Dir",
+      "the earth-filled dam on the Indus",
+      "the longest river of Pakistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_372",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the dam on the Jhelum River?",
+    "options": [
+      "Mangla Dam",
+      "Karachi",
+      "Cholistan",
+      "Khyber Pass"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_373",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Mangla Dam is:",
+    "options": [
+      "the pass linking Chitral and Dir",
+      "the earth-filled dam on the Indus",
+      "the dam on the Jhelum River",
+      "the deep-sea port in Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_374",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the deep-sea port in Balochistan?",
+    "options": [
+      "Thar",
+      "Gwadar",
+      "Potwar Plateau",
+      "Sukkur Barrage"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_375",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Gwadar is:",
+    "options": [
+      "the second highest peak in Pakistan",
+      "the largest city",
+      "the pass linking Pakistan and China",
+      "the deep-sea port in Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_376",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the desert in eastern Sindh?",
+    "options": [
+      "Karachi",
+      "Thar",
+      "Tarbela Dam",
+      "Khunjerab Pass"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_377",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Thar is:",
+    "options": [
+      "the deep-sea port in Balochistan",
+      "the desert in southern Punjab",
+      "the largest city",
+      "the desert in eastern Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_378",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the desert in southern Punjab?",
+    "options": [
+      "Karachi",
+      "Cholistan",
+      "Indus",
+      "Lowari Pass"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_379",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Cholistan is:",
+    "options": [
+      "the dam on the Jhelum River",
+      "the desert in southern Punjab",
+      "the Sindh barrage opened in 1932",
+      "the highest mountain of the Hindu Kush"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_380",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the highest mountain of the Hindu Kush?",
+    "options": [
+      "Bolan Pass",
+      "Mangla Dam",
+      "Sukkur Barrage",
+      "Tirich Mir"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_381",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Tirich Mir is:",
+    "options": [
+      "the desert in southern Punjab",
+      "the second highest peak in Pakistan",
+      "the highest mountain of the Hindu Kush",
+      "the Sindh barrage opened in 1932"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_382",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the plateau between the Indus and Jhelum?",
+    "options": [
+      "Tirich Mir",
+      "Nanga Parbat",
+      "Gwadar",
+      "Potwar Plateau"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_383",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Potwar Plateau is:",
+    "options": [
+      "the pass near Quetta",
+      "the highest mountain of the Hindu Kush",
+      "the desert in eastern Sindh",
+      "the plateau between the Indus and Jhelum"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_384",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "What is the Sindh barrage opened in 1932?",
+    "options": [
+      "K2",
+      "Khunjerab Pass",
+      "Sukkur Barrage",
+      "Mangla Dam"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_385",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: features",
+    "question": "Sukkur Barrage is:",
+    "options": [
+      "the highest peak of Pakistan",
+      "the largest city",
+      "the largest province by population",
+      "the Sindh barrage opened in 1932"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_386",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution declares Islam the state religion?",
+    "options": [
+      "Article 19A",
+      "Article 2",
+      "Article 25A",
+      "Article 2A"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_387",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 2 of the Constitution:",
+    "options": [
+      "makes the Objectives Resolution a substantive part",
+      "protects dignity of man",
+      "declares Islam the state religion",
+      "deals with equality of citizens"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_388",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution makes the Objectives Resolution a substantive part?",
+    "options": [
+      "Article 19",
+      "Article 251",
+      "Article 19A",
+      "Article 2A"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_389",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 2A of the Constitution:",
+    "options": [
+      "makes the Objectives Resolution a substantive part",
+      "protects dignity of man",
+      "deals with high treason",
+      "names Urdu as the national language"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_390",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution deals with equality of citizens?",
+    "options": [
+      "Article 25A",
+      "Article 19",
+      "Article 25",
+      "Article 11"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_391",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 25 of the Constitution:",
+    "options": [
+      "provides the right to education",
+      "deals with high treason",
+      "gives freedom of speech",
+      "deals with equality of citizens"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_392",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution provides the right to education?",
+    "options": [
+      "Article 2A",
+      "Article 25A",
+      "Article 25",
+      "Article 11"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_393",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 25A of the Constitution:",
+    "options": [
+      "gives the right to information",
+      "names Urdu as the national language",
+      "gives freedom of speech",
+      "provides the right to education"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_394",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution deals with high treason?",
+    "options": [
+      "Article 19A",
+      "Article 19",
+      "Article 6",
+      "Article 25A"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_395",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 6 of the Constitution:",
+    "options": [
+      "deals with high treason",
+      "makes the Objectives Resolution a substantive part",
+      "deals with equality of citizens",
+      "forbids slavery and forced labour"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_396",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution gives freedom of speech?",
+    "options": [
+      "Article 14",
+      "Article 19",
+      "Article 11",
+      "Article 2"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_397",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 19 of the Constitution:",
+    "options": [
+      "provides the right to education",
+      "forbids slavery and forced labour",
+      "protects dignity of man",
+      "gives freedom of speech"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_398",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution gives the right to information?",
+    "options": [
+      "Article 19",
+      "Article 25",
+      "Article 14",
+      "Article 19A"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_399",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 19A of the Constitution:",
+    "options": [
+      "provides the right to education",
+      "forbids slavery and forced labour",
+      "gives the right to information",
+      "gives freedom of speech"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_400",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution names Urdu as the national language?",
+    "options": [
+      "Article 251",
+      "Article 25",
+      "Article 14",
+      "Article 11"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_401",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 251 of the Constitution:",
+    "options": [
+      "gives freedom of speech",
+      "provides the right to education",
+      "deals with equality of citizens",
+      "names Urdu as the national language"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_402",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution protects dignity of man?",
+    "options": [
+      "Article 251",
+      "Article 19A",
+      "Article 14",
+      "Article 11"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_403",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 14 of the Constitution:",
+    "options": [
+      "deals with high treason",
+      "makes the Objectives Resolution a substantive part",
+      "protects dignity of man",
+      "provides the right to education"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_404",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Which article of the 1973 Constitution forbids slavery and forced labour?",
+    "options": [
+      "Article 14",
+      "Article 25",
+      "Article 11",
+      "Article 2"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_405",
+    "subject": "Pakistan Studies",
+    "topic": "Constitution articles",
+    "question": "Article 11 of the Constitution:",
+    "options": [
+      "deals with high treason",
+      "deals with equality of citizens",
+      "gives the right to information",
+      "forbids slavery and forced labour"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_406",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The capital of Pakistan is:",
+    "options": [
+      "Islamabad",
+      "Lahore",
+      "Karachi",
+      "Rawalpindi"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_407",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The first capital of Pakistan was:",
+    "options": [
+      "Karachi",
+      "Lahore",
+      "Islamabad",
+      "Dhaka"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_408",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The capital of Sindh is:",
+    "options": [
+      "Karachi",
+      "Larkana",
+      "Sukkur",
+      "Hyderabad"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_409",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The capital of Punjab is:",
+    "options": [
+      "Faisalabad",
+      "Lahore",
+      "Rawalpindi",
+      "Multan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_410",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The capital of Balochistan is:",
+    "options": [
+      "Quetta",
+      "Khuzdar",
+      "Gwadar",
+      "Turbat"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_411",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The capital of Khyber Pakhtunkhwa is:",
+    "options": [
+      "Swat",
+      "Mardan",
+      "Abbottabad",
+      "Peshawar"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_412",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The colours of the national flag are:",
+    "options": [
+      "Dark green and white",
+      "Black and green",
+      "Green and red",
+      "Blue and white"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_413",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "Pakistan joined the United Nations in:",
+    "options": [
+      "1948",
+      "1950",
+      "1949",
+      "1947"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_414",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The country to the east of Pakistan is:",
+    "options": [
+      "Iran",
+      "India",
+      "China",
+      "Afghanistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_415",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The country to the north-east of Pakistan is:",
+    "options": [
+      "Nepal",
+      "Iran",
+      "China",
+      "India"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_416",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The country to the south-west of Pakistan is:",
+    "options": [
+      "Iran",
+      "China",
+      "Oman",
+      "India"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_417",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The sea to the south of Pakistan is the:",
+    "options": [
+      "Red Sea",
+      "Black Sea",
+      "Arabian Sea",
+      "Caspian Sea"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_418",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The boundary between Pakistan and Afghanistan is called the:",
+    "options": [
+      "Durand Line",
+      "Maginot Line",
+      "McMahon Line",
+      "Radcliffe Line"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_419",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The 1947 boundary award with India is called the:",
+    "options": [
+      "Curzon Line",
+      "Radcliffe Line",
+      "McMahon Line",
+      "Durand Line"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_420",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The currency of Pakistan is the:",
+    "options": [
+      "Riyal",
+      "Taka",
+      "Dinar",
+      "Rupee"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_421",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The national anthem lasts about:",
+    "options": [
+      "3 minutes",
+      "30 seconds",
+      "5 minutes",
+      "80 seconds"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_422",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The upper house of Parliament is the:",
+    "options": [
+      "Cabinet",
+      "Senate",
+      "Provincial Assembly",
+      "National Assembly"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_423",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The lower house of Parliament is the:",
+    "options": [
+      "Senate",
+      "Supreme Court",
+      "Cabinet",
+      "National Assembly"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_424",
+    "subject": "Pakistan Studies",
+    "topic": "Basic facts",
+    "question": "The highest court of Pakistan is the:",
+    "options": [
+      "Civil Court",
+      "Session Court",
+      "High Court",
+      "Supreme Court"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_425",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Mughal Empire?",
+    "options": [
+      "Muhammad bin Qasim",
+      "Bahlul Lodhi",
+      "Babur",
+      "Sher Shah Suri"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_426",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Babur:",
+    "options": [
+      "led the Arab conquest of Sindh",
+      "founded the Mughal Empire",
+      "founded the Lodhi dynasty",
+      "founded the Khilji dynasty"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_427",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Slave (Mamluk) dynasty of Delhi?",
+    "options": [
+      "Sher Shah Suri",
+      "Muhammad bin Tughlaq",
+      "Qutb-ud-din Aibak",
+      "Jalal-ud-din Khilji"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_428",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Qutb-ud-din Aibak:",
+    "options": [
+      "led the Arab conquest of Sindh",
+      "built the Badshahi Mosque",
+      "transferred the capital to Daulatabad",
+      "founded the Slave (Mamluk) dynasty of Delhi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_429",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Sur dynasty?",
+    "options": [
+      "Shah Jahan",
+      "Ghiyas-ud-din Tughlaq",
+      "Akbar",
+      "Sher Shah Suri"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_430",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Sher Shah Suri:",
+    "options": [
+      "built the Taj Mahal",
+      "founded the Mughal Empire",
+      "founded the Sur dynasty",
+      "led the Arab conquest of Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_431",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Khilji dynasty?",
+    "options": [
+      "Sher Shah Suri",
+      "Bahlul Lodhi",
+      "Jalal-ud-din Khilji",
+      "Muhammad bin Tughlaq"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_432",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Jalal-ud-din Khilji:",
+    "options": [
+      "invaded the subcontinent seventeen times",
+      "founded the Lodhi dynasty",
+      "founded the Khilji dynasty",
+      "introduced Din-e-Ilahi"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_433",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Tughlaq dynasty?",
+    "options": [
+      "Jahangir",
+      "Ghiyas-ud-din Tughlaq",
+      "Bahlul Lodhi",
+      "Shah Jahan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_434",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Ghiyas-ud-din Tughlaq:",
+    "options": [
+      "founded the Tughlaq dynasty",
+      "built the Taj Mahal",
+      "founded the Khilji dynasty",
+      "defeated Prithviraj Chauhan in 1192"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_435",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who founded the Lodhi dynasty?",
+    "options": [
+      "Bahlul Lodhi",
+      "Shah Jahan",
+      "Bahadur Shah Zafar",
+      "Tipu Sultan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_436",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Bahlul Lodhi:",
+    "options": [
+      "was famous for the Chain of Justice",
+      "transferred the capital to Daulatabad",
+      "founded the Lodhi dynasty",
+      "was the last Mughal Emperor"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_437",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who built the Taj Mahal?",
+    "options": [
+      "Shah Jahan",
+      "Tipu Sultan",
+      "Muhammad Ghori",
+      "Qutb-ud-din Aibak"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_438",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Shah Jahan:",
+    "options": [
+      "built the Taj Mahal",
+      "led the Arab conquest of Sindh",
+      "was famous for the Chain of Justice",
+      "founded the Khilji dynasty"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_439",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who introduced Din-e-Ilahi?",
+    "options": [
+      "Jahangir",
+      "Muhammad bin Qasim",
+      "Muhammad bin Tughlaq",
+      "Akbar"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_440",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Akbar:",
+    "options": [
+      "founded the Khilji dynasty",
+      "transferred the capital to Daulatabad",
+      "introduced Din-e-Ilahi",
+      "was the last Mughal Emperor"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_441",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who built the Badshahi Mosque?",
+    "options": [
+      "Sher Shah Suri",
+      "Muhammad bin Tughlaq",
+      "Aurangzeb Alamgir",
+      "Bahlul Lodhi"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_442",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Aurangzeb Alamgir:",
+    "options": [
+      "invaded the subcontinent seventeen times",
+      "was the first woman to rule Delhi",
+      "built the Badshahi Mosque",
+      "founded the Mughal Empire"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_443",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who was famous for the Chain of Justice?",
+    "options": [
+      "Razia Sultana",
+      "Jahangir",
+      "Qutb-ud-din Aibak",
+      "Babur"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_444",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Jahangir:",
+    "options": [
+      "introduced Din-e-Ilahi",
+      "founded the Sur dynasty",
+      "was called the Tiger of Mysore",
+      "was famous for the Chain of Justice"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_445",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who was the first woman to rule Delhi?",
+    "options": [
+      "Razia Sultana",
+      "Bahadur Shah Zafar",
+      "Akbar",
+      "Muhammad bin Qasim"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_446",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Razia Sultana:",
+    "options": [
+      "built the Badshahi Mosque",
+      "founded the Tughlaq dynasty",
+      "was the last Mughal Emperor",
+      "was the first woman to rule Delhi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_447",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who transferred the capital to Daulatabad?",
+    "options": [
+      "Bahadur Shah Zafar",
+      "Shah Jahan",
+      "Muhammad bin Tughlaq",
+      "Razia Sultana"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_448",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Muhammad bin Tughlaq:",
+    "options": [
+      "introduced Din-e-Ilahi",
+      "built the Badshahi Mosque",
+      "transferred the capital to Daulatabad",
+      "founded the Sur dynasty"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_449",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who invaded the subcontinent seventeen times?",
+    "options": [
+      "Mahmud of Ghazni",
+      "Qutb-ud-din Aibak",
+      "Akbar",
+      "Bahlul Lodhi"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_450",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Mahmud of Ghazni:",
+    "options": [
+      "invaded the subcontinent seventeen times",
+      "was called the Tiger of Mysore",
+      "founded the Khilji dynasty",
+      "built the Badshahi Mosque"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_451",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who defeated Prithviraj Chauhan in 1192?",
+    "options": [
+      "Ghiyas-ud-din Tughlaq",
+      "Muhammad Ghori",
+      "Bahadur Shah Zafar",
+      "Bahlul Lodhi"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_452",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Muhammad Ghori:",
+    "options": [
+      "was the last Mughal Emperor",
+      "founded the Slave (Mamluk) dynasty of Delhi",
+      "was called the Tiger of Mysore",
+      "defeated Prithviraj Chauhan in 1192"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_453",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who was the last Mughal Emperor?",
+    "options": [
+      "Jahangir",
+      "Babur",
+      "Tipu Sultan",
+      "Bahadur Shah Zafar"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_454",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Bahadur Shah Zafar:",
+    "options": [
+      "founded the Khilji dynasty",
+      "built the Badshahi Mosque",
+      "founded the Tughlaq dynasty",
+      "was the last Mughal Emperor"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_455",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who was called the Tiger of Mysore?",
+    "options": [
+      "Tipu Sultan",
+      "Razia Sultana",
+      "Muhammad bin Qasim",
+      "Muhammad Ghori"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_456",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Tipu Sultan:",
+    "options": [
+      "founded the Lodhi dynasty",
+      "founded the Slave (Mamluk) dynasty of Delhi",
+      "was called the Tiger of Mysore",
+      "led the Arab conquest of Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_457",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Who led the Arab conquest of Sindh?",
+    "options": [
+      "Muhammad bin Qasim",
+      "Razia Sultana",
+      "Akbar",
+      "Muhammad bin Tughlaq"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_458",
+    "subject": "Pakistan Studies",
+    "topic": "Muslim rule in the subcontinent",
+    "question": "Muhammad bin Qasim:",
+    "options": [
+      "founded the Sur dynasty",
+      "introduced Din-e-Ilahi",
+      "led the Arab conquest of Sindh",
+      "transferred the capital to Daulatabad"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_459",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Pakistan Day is observed on:",
+    "options": [
+      "7 September",
+      "5 February",
+      "1 May",
+      "23 March"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_460",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 23 March?",
+    "options": [
+      "Navy Day",
+      "Pakistan Day",
+      "Quaid-e-Azam's death anniversary",
+      "Quaid-e-Azam's birth anniversary"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_461",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Independence Day is observed on:",
+    "options": [
+      "14 August",
+      "7 September",
+      "11 September",
+      "28 May"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_462",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 14 August?",
+    "options": [
+      "Independence Day",
+      "Youm-e-Takbeer",
+      "Defence Day",
+      "Labour Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_463",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Defence Day is observed on:",
+    "options": [
+      "25 December",
+      "5 February",
+      "14 August",
+      "6 September"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_464",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 6 September?",
+    "options": [
+      "Air Force Day",
+      "Defence Day",
+      "Quaid-e-Azam's birth anniversary",
+      "Iqbal Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_465",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Quaid-e-Azam's birth anniversary is observed on:",
+    "options": [
+      "25 December",
+      "7 September",
+      "8 September",
+      "1 May"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_466",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 25 December?",
+    "options": [
+      "Independence Day",
+      "Quaid-e-Azam's birth anniversary",
+      "Quaid-e-Azam's death anniversary",
+      "Kashmir Solidarity Day"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_467",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Quaid-e-Azam's death anniversary is observed on:",
+    "options": [
+      "25 December",
+      "9 November",
+      "11 September",
+      "1 May"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_468",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 11 September?",
+    "options": [
+      "Pakistan Day",
+      "Kashmir Solidarity Day",
+      "Quaid-e-Azam's death anniversary",
+      "Navy Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_469",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Iqbal Day is observed on:",
+    "options": [
+      "11 September",
+      "9 November",
+      "28 May",
+      "5 February"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_470",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 9 November?",
+    "options": [
+      "Youm-e-Takbeer",
+      "Defence Day",
+      "Iqbal Day",
+      "Pakistan Day"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_471",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Kashmir Solidarity Day is observed on:",
+    "options": [
+      "23 March",
+      "5 February",
+      "1 May",
+      "11 September"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_472",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 5 February?",
+    "options": [
+      "Independence Day",
+      "Defence Day",
+      "Air Force Day",
+      "Kashmir Solidarity Day"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_473",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Labour Day is observed on:",
+    "options": [
+      "25 December",
+      "14 August",
+      "23 March",
+      "1 May"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_474",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 1 May?",
+    "options": [
+      "Labour Day",
+      "Independence Day",
+      "Quaid-e-Azam's birth anniversary",
+      "Kashmir Solidarity Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_475",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Air Force Day is observed on:",
+    "options": [
+      "28 May",
+      "6 September",
+      "7 September",
+      "5 February"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_476",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 7 September?",
+    "options": [
+      "Air Force Day",
+      "Quaid-e-Azam's birth anniversary",
+      "Youm-e-Takbeer",
+      "Independence Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_477",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Navy Day is observed on:",
+    "options": [
+      "8 September",
+      "23 March",
+      "1 May",
+      "14 August"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_478",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 8 September?",
+    "options": [
+      "Navy Day",
+      "Pakistan Day",
+      "Labour Day",
+      "Kashmir Solidarity Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_479",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Youm-e-Takbeer is observed on:",
+    "options": [
+      "6 September",
+      "5 February",
+      "28 May",
+      "1 May"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_480",
+    "subject": "Pakistan Studies",
+    "topic": "National days",
+    "question": "Which of these is observed on 28 May?",
+    "options": [
+      "Youm-e-Takbeer",
+      "Quaid-e-Azam's birth anniversary",
+      "Navy Day",
+      "Defence Day"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_481",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Lahore stands on which river or stream?",
+    "options": [
+      "Indus",
+      "Jhelum",
+      "Ravi",
+      "Chenab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_482",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Jhelum city stands on which river or stream?",
+    "options": [
+      "Indus",
+      "Ravi",
+      "Kabul",
+      "Jhelum"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_483",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Nowshera stands on which river or stream?",
+    "options": [
+      "Jhelum",
+      "Ravi",
+      "Indus",
+      "Kabul"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_484",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Sukkur stands on which river or stream?",
+    "options": [
+      "Indus",
+      "Chenab",
+      "Gilgit",
+      "Jhelum"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_485",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Gilgit town stands on which river or stream?",
+    "options": [
+      "Gilgit",
+      "Ravi",
+      "Kabul",
+      "Indus"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "pk_486",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: rivers and cities",
+    "question": "Wazirabad stands on which river or stream?",
+    "options": [
+      "Indus",
+      "Gilgit",
+      "Chenab",
+      "Kabul"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_487",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Turbat is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_488",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Mingora is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Punjab",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_489",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Mithi is in:",
+    "options": [
+      "Balochistan",
+      "Gilgit-Baltistan",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_490",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Moro is in:",
+    "options": [
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan",
+      "Sindh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_491",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Taunsa is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_492",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Chaman is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "pk_493",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Chilas is in:",
+    "options": [
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan",
+      "Khyber Pakhtunkhwa"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_494",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Kamoke is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Punjab",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_495",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Rohri is in:",
+    "options": [
+      "Gilgit-Baltistan",
+      "Balochistan",
+      "Sindh",
+      "Punjab"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_496",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Parachinar is in:",
+    "options": [
+      "Punjab",
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_497",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Hub is in:",
+    "options": [
+      "Sindh",
+      "Balochistan",
+      "Khyber Pakhtunkhwa",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "pk_498",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Murree is in:",
+    "options": [
+      "Khyber Pakhtunkhwa",
+      "Balochistan",
+      "Punjab",
+      "Sindh"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_499",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Kotri is in:",
+    "options": [
+      "Punjab",
+      "Gilgit-Baltistan",
+      "Sindh",
+      "Balochistan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "pk_500",
+    "subject": "Pakistan Studies",
+    "topic": "Geography: towns",
+    "question": "The town of Burewala is in:",
+    "options": [
+      "Balochistan",
+      "Punjab",
+      "Sindh",
+      "Gilgit-Baltistan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  }
+]

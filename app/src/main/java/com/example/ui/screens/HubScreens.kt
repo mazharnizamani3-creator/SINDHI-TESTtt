@@ -67,6 +67,8 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -131,6 +133,8 @@ fun TestsHubScreen(
     language: AppLanguage,
     pastPapersCount: Int,
     catalogState: TestsCatalogUiState,
+    scheduledMocks: List<com.example.data.ScheduledMockItem> = emptyList(),
+    onJoinScheduledMock: (com.example.data.ScheduledMockItem) -> Unit = {},
     onRefreshCatalog: () -> Unit,
     onOpenTestDetail: (ExamTestItem) -> Unit,
     onStartDailyQuiz: () -> Unit,
@@ -306,6 +310,85 @@ fun TestsHubScreen(
                     isSyncedRemote = catalogState.isSyncedRemote,
                     updatedAt = catalogState.bundle.updatedAt
                 )
+            }
+
+            // Upcoming / Live Scheduled Mock Test Card (Admin-controlled)
+            val activeScheduled = scheduledMocks.filter { it.active }
+            if (activeScheduled.isNotEmpty()) {
+                val upcoming = activeScheduled.first()
+                item {
+                    val isLive = upcoming.startEpochMs <= 0L || System.currentTimeMillis() >= upcoming.startEpochMs
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = EmeraldDark,
+                        border = BorderStroke(1.4.dp, GoldBright),
+                        shadowElevation = 5.dp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("tests_scheduled_mock_card")
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(100),
+                                    color = if (isLive) GoldBright else Color.White.copy(alpha = 0.16f)
+                                ) {
+                                    EnglishText(
+                                        text = if (isLive) "LIVE SCHEDULED MOCK" else "UPCOMING MOCK TEST",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (isLive) EmeraldDark else GoldBright,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                                EnglishText(
+                                    text = "${upcoming.questionCount} MCQs • ${upcoming.durationMinutes} min",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.White.copy(alpha = 0.85f),
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                            EnglishText(
+                                text = upcoming.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            EnglishText(
+                                text = "${upcoming.subjectCategory} • ${upcoming.dateTimeLabel}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = GoldBright,
+                                fontWeight = FontWeight.Medium
+                            )
+                            Button(
+                                onClick = { onJoinScheduledMock(upcoming) },
+                                enabled = isLive,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = GoldAccent,
+                                    disabledContainerColor = Color.White.copy(alpha = 0.18f)
+                                ),
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(48.dp)
+                                    .testTag("tests_join_scheduled_mock_button")
+                            ) {
+                                EnglishText(
+                                    text = if (isLive) "Join Test Now" else "Starts on ${upcoming.dateTimeLabel}",
+                                    color = if (isLive) EmeraldDark else Color.White.copy(alpha = 0.85f),
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                        }
+                    }
+                }
             }
 
             // 4 Vibrant Vertical Quick-Action Cards (Mock Tests | Daily Quiz | AI Generator | Past Papers)

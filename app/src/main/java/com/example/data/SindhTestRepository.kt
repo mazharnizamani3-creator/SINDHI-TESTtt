@@ -866,7 +866,7 @@ class SindhTestRepository(
         } else {
             val salt = generateSalt()
             val guest = LocalUserEntity(
-                name = "Mazhar Ali",
+                name = "Welcome",
                 phoneOrEmail = guestId,
                 passwordHash = hashPassword("guest", salt),
                 salt = salt,

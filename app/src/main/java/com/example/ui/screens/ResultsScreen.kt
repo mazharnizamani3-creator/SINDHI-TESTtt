@@ -82,6 +82,8 @@ import com.example.data.AppLanguage
 import com.example.data.QuizReviewItem
 import com.example.data.TestAttemptEntity
 import com.example.ui.AppText
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldLightContainer
@@ -543,23 +545,74 @@ fun ResultsScreen(
                                     Text("Q${idx + 1}", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
                                     Text(statusLabel, color = statusColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
                                 }
-                                Text(item.question.questionText(language), style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold))
+                                val qText = item.question.questionText(language)
+                                val qIsSindhi = qText.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                if (qIsSindhi) {
+                                    SindhiText(
+                                        text = qText,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                } else {
+                                    EnglishText(
+                                        text = qText,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
                                 if (item.selectedOptionIndex != null && !item.isCorrect) {
-                                    Text(
-                                        text = "You: ${options.getOrElse(item.selectedOptionIndex) { "-" }}",
-                                        color = WrongRed,
+                                    val selectedOpt = options.getOrElse(item.selectedOptionIndex) { "-" }
+                                    val selIsSindhi = selectedOpt.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                    if (selIsSindhi) {
+                                        SindhiText(
+                                            text = "You: $selectedOpt",
+                                            color = WrongRed,
+                                            style = MaterialTheme.typography.labelSmall
+                                        )
+                                    } else {
+                                        EnglishText(
+                                            text = "You: $selectedOpt",
+                                            color = WrongRed,
+                                            style = MaterialTheme.typography.labelSmall
+                                        )
+                                    }
+                                }
+                                val correctOpt = options.getOrElse(item.question.correctIndex) { "" }
+                                val corIsSindhi = correctOpt.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                if (corIsSindhi) {
+                                    SindhiText(
+                                        text = "✓ $correctOpt",
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                } else {
+                                    EnglishText(
+                                        text = "✓ $correctOpt",
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.Bold,
                                         style = MaterialTheme.typography.labelSmall
                                     )
                                 }
-                                Text(
-                                    text = "✓ ${options.getOrElse(item.question.correctIndex) { "" }}",
-                                    color = EmeraldPrimary,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold)
-                                )
-                                Text(
-                                    text = item.question.explanationText(language),
-                                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                )
+                                val expText = item.question.explanationText(language)
+                                if (expText.isNotBlank()) {
+                                    val expIsSindhi = expText.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                    if (expIsSindhi) {
+                                        SindhiText(
+                                            text = expText,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    } else {
+                                        EnglishText(
+                                            text = expText,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

@@ -241,7 +241,7 @@ fun ProfileScreen(
 
                 Column(modifier = Modifier.weight(1f)) {
                     EnglishText(
-                        text = user?.name ?: "Mazhar Ali",
+                        text = user?.name?.takeIf { it.isNotBlank() && !it.equals("Guest", ignoreCase = true) } ?: "Welcome",
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.ExtraBold,
@@ -656,7 +656,14 @@ fun ProfileScreen(
             )
 
             DeveloperSignatureFooter(
-                modifier = Modifier.padding(bottom = 112.dp)
+                modifier = Modifier
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onAdminFiveTap
+                    )
+                    .padding(bottom = 112.dp)
+                    .testTag("profile_developer_footer")
             )
         }
     }

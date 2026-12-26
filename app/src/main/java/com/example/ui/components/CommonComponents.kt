@@ -103,6 +103,7 @@ object NavRoutes {
     const val CROP_DISEASE_GUIDE = "crop_disease_guide"
     const val OTAQ_STORIES = "otaq_stories"
     const val FOLK_MUSIC = "folk_music"
+    const val PAST_PAPERS = "past_papers"
 }
 
 /** Wraps text containing English dates, numbers, or units with Unicode LTR isolate marks. */

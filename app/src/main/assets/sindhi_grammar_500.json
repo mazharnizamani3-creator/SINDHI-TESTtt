@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "sg_001",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”گرم“ جو ضد ڇا آھي؟",
+    "options": [
+      "موت",
+      "ابتو",
+      "ٿڌو",
+      "رحمدل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_002",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”وڏو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڇنڻ",
+      "جنگ",
+      "ويجھو",
+      "ننڍو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_003",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڊگھو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ٿڌو",
+      "ٺينگو",
+      "رات",
+      "ٿورو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_004",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٿلھو“ جو ضد ڇا آھي؟",
+    "options": [
+      "سنھو",
+      "ناڪام",
+      "دوزخ",
+      "نقصان"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_005",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”مٺو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڪڙو",
+      "شام",
+      "ٿڌو",
+      "آلو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_006",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”صاف“ جو ضد ڇا آھي؟",
+    "options": [
+      "ويجھو",
+      "شھري",
+      "ميرو",
+      "غلامي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_007",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڏاھو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڍرو",
+      "چريو",
+      "گال",
+      "نيچو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_008",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”بھادر“ جو ضد ڇا آھي؟",
+    "options": [
+      "سنھو",
+      "بزدل",
+      "جنگ",
+      "گناھ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_009",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”آباد“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڏک",
+      "ويران",
+      "ڍرو",
+      "شر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_010",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اندر“ جو ضد ڇا آھي؟",
+    "options": [
+      "رات",
+      "مھانگو",
+      "ٻاھر",
+      "ڏکيو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_011",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”مٿي“ جو ضد ڇا آھي؟",
+    "options": [
+      "دشمن",
+      "ھيٺ",
+      "وٺڻ",
+      "ناڪار"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_012",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اڳيان“ جو ضد ڇا آھي؟",
+    "options": [
+      "پٺيان",
+      "اونداھي",
+      "باطل",
+      "انڪار"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_013",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”کلڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "موت",
+      "گال",
+      "بدي",
+      "روئڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_014",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اچڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "وڃڻ",
+      "ڏکڻ",
+      "ننڍو",
+      "گھٽ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_015",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”کٽڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "دوزخ",
+      "ڪوڙ",
+      "ھارائڻ",
+      "پرايو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_016",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”زندگي“ جو ضد ڇا آھي؟",
+    "options": [
+      "موت",
+      "ڪوڙ",
+      "نفرت",
+      "ٺينگو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_017",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”آسان“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڏکيو",
+      "روئڻ",
+      "سمھڻ",
+      "ڊاھڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_018",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سستو“ جو ضد ڇا آھي؟",
+    "options": [
+      "مھانگو",
+      "آخري",
+      "شڪست",
+      "ھارائڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_019",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڀريل“ جو ضد ڇا آھي؟",
+    "options": [
+      "چريو",
+      "خالي",
+      "ھارائڻ",
+      "شھري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_020",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پري“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڪڙو",
+      "ويجھو",
+      "انڪار",
+      "شر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_021",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ھلڪو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڏکيو",
+      "انڪار",
+      "ڳرو",
+      "باطل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_022",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”نرم“ جو ضد ڇا آھي؟",
+    "options": [
+      "اولھ",
+      "رات",
+      "بدي",
+      "سخت"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_023",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سڪو“ جو ضد ڇا آھي؟",
+    "options": [
+      "وڃڻ",
+      "موت",
+      "ڏک",
+      "آلو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_024",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”علم“ جو ضد ڇا آھي؟",
+    "options": [
+      "بيعزتي",
+      "باطل",
+      "ٺينگو",
+      "جھالت"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_025",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”نيڪي“ جو ضد ڇا آھي؟",
+    "options": [
+      "ويران",
+      "غريب",
+      "بدي",
+      "ڏکيو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_026",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”فائدو“ جو ضد ڇا آھي؟",
+    "options": [
+      "نقصان",
+      "ڪوڙ",
+      "ابتو",
+      "آلو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_027",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”آزادي“ جو ضد ڇا آھي؟",
+    "options": [
+      "غلامي",
+      "پرايو",
+      "شر",
+      "جنگ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_028",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”امن“ جو ضد ڇا آھي؟",
+    "options": [
+      "جنگ",
+      "اونداھي",
+      "موت",
+      "ننڍو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_029",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اوڀر“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڳرو",
+      "اولھ",
+      "ڪوڙ",
+      "حرام"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_030",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اتر“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڏکڻ",
+      "چريو",
+      "ٿورو",
+      "جواب"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_031",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”صبح“ جو ضد ڇا آھي؟",
+    "options": [
+      "شام",
+      "بزدل",
+      "بيعزتي",
+      "ڍڪڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_032",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اونھارو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ٻاھر",
+      "وڃڻ",
+      "سيارو",
+      "شر"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_033",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پنھنجو“ جو ضد ڇا آھي؟",
+    "options": [
+      "پرايو",
+      "اولھ",
+      "خالي",
+      "ڳرو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_034",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”واڌ“ جو ضد ڇا آھي؟",
+    "options": [
+      "ناڪام",
+      "گھٽ",
+      "ھيٺ",
+      "ھارائڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_035",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سوڙھو“ جو ضد ڇا آھي؟",
+    "options": [
+      "شر",
+      "ڍڪڻ",
+      "انجام",
+      "ويڪرو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_036",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اونھو“ جو ضد ڇا آھي؟",
+    "options": [
+      "تراکڙو",
+      "ٿڌو",
+      "دشمن",
+      "انڪار"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_037",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ھار“ جو ضد ڇا آھي؟",
+    "options": [
+      "جيت",
+      "پراڻو",
+      "سنھو",
+      "شھري"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_038",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سوال“ جو ضد ڇا آھي؟",
+    "options": [
+      "سخت",
+      "جواب",
+      "ويجھو",
+      "باطل"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_039",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ھاڪار“ جو ضد ڇا آھي؟",
+    "options": [
+      "سخت",
+      "انڪار",
+      "ڊاھڻ",
+      "ناڪار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_040",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”خير“ جو ضد ڇا آھي؟",
+    "options": [
+      "رحمدل",
+      "غلامي",
+      "روئڻ",
+      "شر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_041",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”حق“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڍرو",
+      "باطل",
+      "خالي",
+      "چريو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_042",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ثواب“ جو ضد ڇا آھي؟",
+    "options": [
+      "شڪست",
+      "گناھ",
+      "ڍڪڻ",
+      "اونداھي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_043",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”جنت“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڏکيو",
+      "بدي",
+      "دوزخ",
+      "موت"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_044",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اقرار“ جو ضد ڇا آھي؟",
+    "options": [
+      "جھالت",
+      "ڍرو",
+      "ڏک",
+      "انڪار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_045",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”تازو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڳرو",
+      "گناھ",
+      "باسي",
+      "آخري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_046",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پڪو“ جو ضد ڇا آھي؟",
+    "options": [
+      "غريب",
+      "نفرت",
+      "ڪچو",
+      "روئڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_047",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سڌو“ جو ضد ڇا آھي؟",
+    "options": [
+      "ابتو",
+      "ڪنجوس",
+      "جيت",
+      "نقصان"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_048",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پھريون“ جو ضد ڇا آھي؟",
+    "options": [
+      "چريو",
+      "آخري",
+      "ننڍو",
+      "بيعزتي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_049",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”وڌيڪ“ جو ضد ڇا آھي؟",
+    "options": [
+      "ابتو",
+      "تراکڙو",
+      "بزدل",
+      "ٿورو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_050",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”جاڳڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "رحمدل",
+      "سمھڻ",
+      "سيارو",
+      "حرام"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_051",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڏيڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "پراڻو",
+      "وٺڻ",
+      "ڏک",
+      "بزدل"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_052",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”کولڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "سمھڻ",
+      "ڍڪڻ",
+      "اولھ",
+      "ويڪرو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_053",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٺاھڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڊاھڻ",
+      "پراڻو",
+      "اونداھي",
+      "ڏک"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_054",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڳنڍڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "اولھ",
+      "ڇنڻ",
+      "وٺڻ",
+      "ڍرو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_055",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اڀرڻ“ جو ضد ڇا آھي؟",
+    "options": [
+      "بزدل",
+      "اونداھي",
+      "ڏکڻ",
+      "لھڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_056",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڳوٺاڻو“ جو ضد ڇا آھي؟",
+    "options": [
+      "شھري",
+      "اونداھي",
+      "بيمار",
+      "ابتو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_057",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ظالم“ جو ضد ڇا آھي؟",
+    "options": [
+      "جيت",
+      "غريب",
+      "چريو",
+      "رحمدل"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_058",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سخي“ جو ضد ڇا آھي؟",
+    "options": [
+      "ويڪرو",
+      "ٿڌو",
+      "پرايو",
+      "ڪنجوس"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_059",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”محنتي“ جو ضد ڇا آھي؟",
+    "options": [
+      "اونداھي",
+      "سمھڻ",
+      "دوزخ",
+      "سست"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_060",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”تندرست“ جو ضد ڇا آھي؟",
+    "options": [
+      "نيچو",
+      "ڊاھڻ",
+      "بيمار",
+      "بيعزتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_061",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڪامياب“ جو ضد ڇا آھي؟",
+    "options": [
+      "جواب",
+      "ناڪام",
+      "ڪوڙ",
+      "حرام"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_062",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”فتح“ جو ضد ڇا آھي؟",
+    "options": [
+      "شڪست",
+      "اونداھي",
+      "ڪوڙ",
+      "ٿڌو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_063",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”تعريف“ جو ضد ڇا آھي؟",
+    "options": [
+      "ڪڙو",
+      "ننڍو",
+      "سخت",
+      "گال"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_064",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”عزت“ جو ضد ڇا آھي؟",
+    "options": [
+      "ناڪار",
+      "دوزخ",
+      "بيعزتي",
+      "سيارو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_065",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”حلال“ جو ضد ڇا آھي؟",
+    "options": [
+      "آخري",
+      "حرام",
+      "ڪچو",
+      "بيعزتي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_066",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”رات“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "وڏو",
+      "تندرست",
+      "ڏينھن",
+      "جاڳڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_067",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڪوڙ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ظالم",
+      "نئون",
+      "ڳوٺاڻو",
+      "سچ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_068",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڏک“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "کولڻ",
+      "سک",
+      "اتر",
+      "ڊگھو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_069",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”نيچو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "صاف",
+      "سک",
+      "اوچو",
+      "پري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_070",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پراڻو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڳنڍڻ",
+      "ٺاھڻ",
+      "سڪو",
+      "نئون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_071",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”غريب“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اوڀر",
+      "سچ",
+      "امير",
+      "سوال"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_072",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”دشمن“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "دوست",
+      "ظالم",
+      "زندگي",
+      "اندر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_073",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”نفرت“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "واڌ",
+      "محبت",
+      "کلڻ",
+      "سڌو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_074",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڍرو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "تڪڙو",
+      "ھلڪو",
+      "ڳنڍڻ",
+      "اونھارو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_075",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اونداھي“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ثواب",
+      "روشني",
+      "زندگي",
+      "سڪو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_076",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٿڌو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "پڪو",
+      "سستو",
+      "زندگي",
+      "گرم"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_077",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ننڍو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "وڏو",
+      "ڀريل",
+      "حلال",
+      "خير"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_078",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٺينگو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڊگھو",
+      "صبح",
+      "آباد",
+      "آسان"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_079",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سنھو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ٿلھو",
+      "آباد",
+      "سوڙھو",
+      "ڳنڍڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_080",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڪڙو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "مٺو",
+      "فائدو",
+      "امير",
+      "تڪڙو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_081",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ميرو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "پھريون",
+      "کلڻ",
+      "مٺو",
+      "صاف"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_082",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”چريو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "سستو",
+      "فائدو",
+      "ڏيڻ",
+      "ڏاھو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_083",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”بزدل“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ظالم",
+      "بھادر",
+      "ھاڪار",
+      "جنت"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_084",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ويران“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "پھريون",
+      "صبح",
+      "آباد",
+      "ڳنڍڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_085",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٻاھر“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اونھارو",
+      "اندر",
+      "نئون",
+      "روشني"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_086",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ھيٺ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "امير",
+      "مٿي",
+      "عزت",
+      "فائدو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_087",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پٺيان“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اتر",
+      "تعريف",
+      "اڳيان",
+      "اونھو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_088",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”روئڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ثواب",
+      "سک",
+      "کلڻ",
+      "بھادر"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_089",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”وڃڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "آغاز",
+      "وڌيڪ",
+      "اوچو",
+      "اچڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_090",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ھارائڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ھلڪو",
+      "آباد",
+      "نيڪي",
+      "کٽڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_091",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”انجام“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "دوست",
+      "آغاز",
+      "پھريون",
+      "مٺو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_092",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”موت“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "محنتي",
+      "ٿلھو",
+      "سوال",
+      "زندگي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_093",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڏکيو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "روشني",
+      "ڏيڻ",
+      "آغاز",
+      "آسان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_094",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”مھانگو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "سستو",
+      "سچ",
+      "سڪو",
+      "کلڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_095",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”خالي“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڀريل",
+      "محنتي",
+      "نئون",
+      "ڏيڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_096",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ويجھو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "سستو",
+      "پري",
+      "نيڪي",
+      "کلڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_097",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڳرو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "تندرست",
+      "ھلڪو",
+      "سوڙھو",
+      "ظالم"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_098",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سخت“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اڀرڻ",
+      "نرم",
+      "حق",
+      "مٿي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_099",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”آلو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "سڪو",
+      "جنت",
+      "وڏو",
+      "سستو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_100",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”بدي“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڏاھو",
+      "خير",
+      "پھريون",
+      "نيڪي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_101",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”نقصان“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "فائدو",
+      "وڌيڪ",
+      "آغاز",
+      "ڏينھن"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_102",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”غلامي“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڪامياب",
+      "ھاڪار",
+      "تعريف",
+      "آزادي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_103",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”جنگ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "امن",
+      "اڀرڻ",
+      "واڌ",
+      "جاڳڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_104",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”اولھ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "زندگي",
+      "اوڀر",
+      "اونھارو",
+      "ڊگھو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_105",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڏکڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "صاف",
+      "اتر",
+      "آسان",
+      "ھلڪو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_106",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”شام“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اوڀر",
+      "خير",
+      "وڏو",
+      "صبح"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_107",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سيارو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "صبح",
+      "اونھارو",
+      "محنتي",
+      "سڪو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_108",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”پرايو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "سوڙھو",
+      "اڀرڻ",
+      "سک",
+      "پنھنجو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_109",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”گھٽ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "واڌ",
+      "نئون",
+      "گرم",
+      "سڌو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_110",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ويڪرو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اقرار",
+      "پنھنجو",
+      "سوڙھو",
+      "ڪامياب"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_111",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”تراکڙو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "نيڪي",
+      "ٺاھڻ",
+      "اونھو",
+      "اوچو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_112",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”جيت“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "آسان",
+      "تڪڙو",
+      "ھار",
+      "تازو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_113",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”جواب“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "محنتي",
+      "سوال",
+      "کلڻ",
+      "نئون"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_114",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ناڪار“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "بھادر",
+      "اونھارو",
+      "ڏيڻ",
+      "ھاڪار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_115",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”شر“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "اندر",
+      "سڌو",
+      "خير",
+      "ظالم"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_116",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”باطل“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "وڏو",
+      "ڳنڍڻ",
+      "حلال",
+      "حق"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_117",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”گناھ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ثواب",
+      "سستو",
+      "سخي",
+      "سڌو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_118",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”دوزخ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "فتح",
+      "آزادي",
+      "جنت",
+      "اڳيان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_119",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”انڪار“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڳوٺاڻو",
+      "ظالم",
+      "اقرار",
+      "فتح"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_120",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”باسي“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "نرم",
+      "تازو",
+      "سوال",
+      "اوڀر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_121",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڪچو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "امن",
+      "زندگي",
+      "آباد",
+      "پڪو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_122",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ابتو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "تندرست",
+      "سخي",
+      "سڌو",
+      "علم"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_123",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”آخري“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "عزت",
+      "ڳنڍڻ",
+      "پھريون",
+      "آغاز"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_124",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ٿورو“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "محنتي",
+      "وڌيڪ",
+      "مٺو",
+      "ثواب"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_125",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”سمھڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "ڏينھن",
+      "سوال",
+      "اڀرڻ",
+      "جاڳڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_126",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”وٺڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "امير",
+      "اوچو",
+      "ڏيڻ",
+      "محنتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_127",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڍڪڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "حق",
+      "تندرست",
+      "ظالم",
+      "کولڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_128",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڊاھڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "صاف",
+      "تعريف",
+      "ٺاھڻ",
+      "کولڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_129",
+    "subject": "Sindhi",
+    "topic": "ضد",
+    "question": "”ڇنڻ“ جو ضد ڪھڙو لفظ آھي؟",
+    "options": [
+      "وڏو",
+      "اڳيان",
+      "ڳنڍڻ",
+      "تڪڙو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_130",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”آسمان“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "آڪاس",
+      "زمين",
+      "محنت",
+      "روز"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_131",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”باھ“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "آگ",
+      "ڄاڻ",
+      "زمين",
+      "سرھائي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_132",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”ھوا“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "بادشاھ",
+      "غم",
+      "واءُ",
+      "محنت"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_133",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”رات“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "شب",
+      "پشپ",
+      "تمنا",
+      "پھاڙ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_134",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”ڏينھن“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "ٻيلو",
+      "روز",
+      "شب",
+      "زمين"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_135",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”دوست“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "شب",
+      "محنت",
+      "يار",
+      "آفتاب"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_136",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”دشمن“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "راحت",
+      "طالب",
+      "ويري",
+      "پستڪ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_137",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”خوشي“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "معلم",
+      "ديس",
+      "سرھائي",
+      "سھائتا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_138",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”ڏک“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "غم",
+      "سھائتا",
+      "مڪان",
+      "شب"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_139",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”پيار“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "سگھ",
+      "آفتاب",
+      "محبت",
+      "محنت"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_140",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”سھڻو“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "مھتاب",
+      "سھائتا",
+      "آس",
+      "خوبصورت"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_141",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”بھادر“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "دلير",
+      "آڪاس",
+      "راحت",
+      "سگھ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_142",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”دولت“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "ديس",
+      "واءُ",
+      "ملڪيت",
+      "شب"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_143",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”استاد“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "معلم",
+      "آگ",
+      "روز",
+      "واءُ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_144",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”شاگرد“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "طالب",
+      "محنت",
+      "محبت",
+      "اجل"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_145",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”ڪتاب“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "چھرو",
+      "پستڪ",
+      "زمين",
+      "جل"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_146",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”راجا“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "دلير",
+      "محنت",
+      "مڪان",
+      "بادشاھ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_147",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”جھنگ“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "چھرو",
+      "ٻيلو",
+      "پشپ",
+      "بادشاھ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_148",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”جبل“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "پشپ",
+      "سھائتا",
+      "پھاڙ",
+      "معلم"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_149",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”گل“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "طالب",
+      "روز",
+      "حياتي",
+      "پشپ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_150",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”اک“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "نيڻ",
+      "مھتاب",
+      "شب",
+      "ماڻھو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_151",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”منھن“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "چھرو",
+      "نيڻ",
+      "ٻيلو",
+      "واءُ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_152",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”طاقت“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "بادشاھ",
+      "سگھ",
+      "شب",
+      "طالب"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_153",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”عقل“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "ڏاھپ",
+      "محنت",
+      "حياتي",
+      "آگ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_154",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”مدد“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "سھائتا",
+      "ڏاھپ",
+      "دلير",
+      "ماڻھو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_155",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”رستو“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "راحت",
+      "واٽ",
+      "ڄاڻ",
+      "بادشاھ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_156",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”خواھش“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "شب",
+      "ڏاھپ",
+      "تمنا",
+      "حياتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_157",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”اميد“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "سرھائي",
+      "اجل",
+      "آس",
+      "ملڪيت"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_158",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”آرام“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "راحت",
+      "ديس",
+      "غم",
+      "آگ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_159",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”موت“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "بادشاھ",
+      "ملڪيت",
+      "اجل",
+      "زمين"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_160",
+    "subject": "Sindhi",
+    "topic": "ھم معني",
+    "question": "”زندگي“ جو ھم معني لفظ ڇا آھي؟",
+    "options": [
+      "طالب",
+      "پھاڙ",
+      "واٽ",
+      "حياتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_161",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”گھوڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "گھوڙيون",
+      "گھوڙڙو",
+      "گھوڙي",
+      "گھوڙا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_162",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪمرو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪمريون",
+      "ڪمرو",
+      "ڪمرا",
+      "ڪمري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_163",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”دروازو“ جو جمع ڇا آھي؟",
+    "options": [
+      "دروازيون",
+      "دروازڙو",
+      "دروازي",
+      "دروازا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_164",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”رستو“ جو جمع ڇا آھي؟",
+    "options": [
+      "رستڙو",
+      "رستي",
+      "رستا",
+      "رستو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_165",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪپڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪپڙا",
+      "ڪپڙيون",
+      "ڪپڙي",
+      "ڪپڙو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_166",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڳوٺاڻو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڳوٺاڻي",
+      "ڳوٺاڻا",
+      "ڳوٺاڻو",
+      "ڳوٺاڻيون"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_167",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪتو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪتو",
+      "ڪتي",
+      "ڪتا",
+      "ڪتڙو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_168",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٻڪرو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٻڪري",
+      "ٻڪرو",
+      "ٻڪرا",
+      "ٻڪريون"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_169",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”تارو“ جو جمع ڇا آھي؟",
+    "options": [
+      "تارو",
+      "تارڙو",
+      "تاريون",
+      "تارا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_170",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪيلو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪيليون",
+      "ڪيال",
+      "ڪيلو",
+      "ڪيلڙو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_171",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”لوٽو“ جو جمع ڇا آھي؟",
+    "options": [
+      "لوٽا",
+      "لوٽڙو",
+      "لوٽو",
+      "لوٽي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_172",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”پيالو“ جو جمع ڇا آھي؟",
+    "options": [
+      "پيالا",
+      "پياليون",
+      "پيالو",
+      "پيالڙو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_173",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٽوڪرو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٽوڪري",
+      "ٽوڪرڙو",
+      "ٽوڪرو",
+      "ٽوڪرا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_174",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڏيئو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڏيئڙو",
+      "ڏيئيون",
+      "ڏيئي",
+      "ڏيئا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_175",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”پٿرڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "پٿرڙي",
+      "پٿرڙو",
+      "پٿرڙا",
+      "پٿرڙڙو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_176",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٻچڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٻچڙڙو",
+      "ٻچڙو",
+      "ٻچڙا",
+      "ٻچڙيون"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_177",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”بستو“ جو جمع ڇا آھي؟",
+    "options": [
+      "بستيون",
+      "بستا",
+      "بستڙو",
+      "بستو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_178",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪارخانو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪارخانڙو",
+      "ڪارخاني",
+      "ڪارخانيون",
+      "ڪارخانا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_179",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ميلو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ميلي",
+      "ميلڙو",
+      "ميليون",
+      "ميال"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_180",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”قصو“ جو جمع ڇا آھي؟",
+    "options": [
+      "قصڙو",
+      "قصو",
+      "قصيون",
+      "قصا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_181",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”نقشو“ جو جمع ڇا آھي؟",
+    "options": [
+      "نقشو",
+      "نقشا",
+      "نقشي",
+      "نقشڙو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_182",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”جوتو“ جو جمع ڇا آھي؟",
+    "options": [
+      "جوتا",
+      "جوتي",
+      "جوتو",
+      "جوتڙو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_183",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”گابو“ جو جمع ڇا آھي؟",
+    "options": [
+      "گابي",
+      "گابڙو",
+      "گابا",
+      "گابو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_184",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڦرڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڦرڙڙو",
+      "ڦرڙو",
+      "ڦرڙا",
+      "ڦرڙي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_185",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”مٽڪو“ جو جمع ڇا آھي؟",
+    "options": [
+      "مٽڪو",
+      "مٽڪڙو",
+      "مٽڪا",
+      "مٽڪي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_186",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”دلو“ جو جمع ڇا آھي؟",
+    "options": [
+      "دليون",
+      "دلڙو",
+      "دال",
+      "دلو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_187",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪالڪڙو“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪالڪڙڙو",
+      "ڪالڪڙو",
+      "ڪالڪڙا",
+      "ڪالڪڙيون"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_188",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”گھوڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "گھوڙا",
+      "گھوڙيون",
+      "گھوڙو",
+      "گھوڙي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_189",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٻڪري“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٻڪرا",
+      "ٻڪري",
+      "ٻڪريون",
+      "ٻڪرو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_190",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪرسي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪرسيڙا",
+      "ڪرسو",
+      "ڪرسيون",
+      "ڪرسا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_191",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”کڙڪي“ جو جمع ڇا آھي؟",
+    "options": [
+      "کڙڪو",
+      "کڙڪيون",
+      "کڙڪا",
+      "کڙڪيڙا"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_192",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪھاڻي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪھاڻي",
+      "ڪھاڻا",
+      "ڪھاڻيون",
+      "ڪھاڻيڙا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_193",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٽوپي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٽوپيڙا",
+      "ٽوپيون",
+      "ٽوپي",
+      "ٽوپا"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_194",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ندي“ جو جمع ڇا آھي؟",
+    "options": [
+      "نديون",
+      "نديڙا",
+      "ندا",
+      "ندو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_195",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڳلي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڳال",
+      "ڳليڙا",
+      "ڳلي",
+      "ڳليون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_196",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪاپي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪاپيڙا",
+      "ڪاپا",
+      "ڪاپو",
+      "ڪاپيون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_197",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”گاڏي“ جو جمع ڇا آھي؟",
+    "options": [
+      "گاڏي",
+      "گاڏيون",
+      "گاڏا",
+      "گاڏو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_198",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٻيڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٻيڙيڙا",
+      "ٻيڙيون",
+      "ٻيڙي",
+      "ٻيڙو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_199",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”مڇي“ جو جمع ڇا آھي؟",
+    "options": [
+      "مڇيون",
+      "مڇيڙا",
+      "مڇي",
+      "مڇو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_200",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”روٽي“ جو جمع ڇا آھي؟",
+    "options": [
+      "روٽيون",
+      "روٽيڙا",
+      "روٽا",
+      "روٽو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_201",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”پکڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "پکڙيڙا",
+      "پکڙيون",
+      "پکڙا",
+      "پکڙي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_202",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٿالھي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٿالھيون",
+      "ٿالھيڙا",
+      "ٿالھو",
+      "ٿالھا"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_203",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ڪنجي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ڪنجيون",
+      "ڪنجي",
+      "ڪنجو",
+      "ڪنجيڙا"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_204",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”گھڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "گھڙا",
+      "گھڙيون",
+      "گھڙي",
+      "گھڙو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_205",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”لٺي“ جو جمع ڇا آھي؟",
+    "options": [
+      "لٺا",
+      "لٺيڙا",
+      "لٺي",
+      "لٺيون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_206",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٻلي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٻليون",
+      "ٻال",
+      "ٻلي",
+      "ٻلو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_207",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”نينگري“ جو جمع ڇا آھي؟",
+    "options": [
+      "نينگريڙا",
+      "نينگريون",
+      "نينگرا",
+      "نينگري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_208",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ٽوڪري“ جو جمع ڇا آھي؟",
+    "options": [
+      "ٽوڪري",
+      "ٽوڪرا",
+      "ٽوڪرو",
+      "ٽوڪريون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_209",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”چمچي“ جو جمع ڇا آھي؟",
+    "options": [
+      "چمچي",
+      "چمچا",
+      "چمچيڙا",
+      "چمچيون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_210",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”رسي“ جو جمع ڇا آھي؟",
+    "options": [
+      "رسيڙا",
+      "رسا",
+      "رسيون",
+      "رسو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_211",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”ماڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "ماڙي",
+      "ماڙيڙا",
+      "ماڙا",
+      "ماڙيون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_212",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”واڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "واڙي",
+      "واڙو",
+      "واڙيڙا",
+      "واڙيون"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_213",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”جھوپڙي“ جو جمع ڇا آھي؟",
+    "options": [
+      "جھوپڙيون",
+      "جھوپڙو",
+      "جھوپڙي",
+      "جھوپڙيڙا"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_214",
+    "subject": "Sindhi",
+    "topic": "واحد جمع",
+    "question": "”بتي“ جو جمع ڇا آھي؟",
+    "options": [
+      "بتو",
+      "بتي",
+      "بتيون",
+      "بتيڙا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_215",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڇوڪرو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڏاچي",
+      "ڀيڻ",
+      "ڇوڪري",
+      "سس"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_216",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ٻڪرو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ماءُ",
+      "استادياڻي",
+      "شينھڻ",
+      "ٻڪري"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_217",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڪتو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "استادياڻي",
+      "ڌوٻڻ",
+      "گڏھي",
+      "ڪتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_218",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڏاڏو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڏاڏي",
+      "شينھڻ",
+      "نينگري",
+      "ڀائٽي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_219",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”نانو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ناني",
+      "ڌوٻڻ",
+      "گڏھي",
+      "ڀاڻيجي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_220",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”چاچو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "زال",
+      "مامي",
+      "چاچي",
+      "نوڪرياڻي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_221",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”مامو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڌوٻڻ",
+      "سس",
+      "ھارياڻي",
+      "مامي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_222",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڀاڻيجو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڀاڻيجي",
+      "ڏوھٽي",
+      "نينگري",
+      "ڏاچي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_223",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڀائٽيو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "عورت",
+      "ڪتي",
+      "ڀاڻيجي",
+      "ڀائٽي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_224",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”پوٽو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "پوٽي",
+      "مالھڻ",
+      "مامي",
+      "ماءُ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_225",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڏوھٽو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "زال",
+      "پوٽي",
+      "ٻڪري",
+      "ڏوھٽي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_226",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”پيءُ“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "عورت",
+      "ماءُ",
+      "ڀيڻ",
+      "ڌوٻڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_227",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڀاءُ“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڏوھٽي",
+      "ڀيڻ",
+      "چاچي",
+      "ٻوڙي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_228",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”پٽ“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڇوڪري",
+      "ڌيءَ",
+      "نوڪرياڻي",
+      "ڌوٻڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_229",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”مڙس“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "زال",
+      "چاچي",
+      "ٻڪري",
+      "راڻي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_230",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”مرد“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ھارياڻي",
+      "ٻوڙي",
+      "گڏھي",
+      "عورت"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_231",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”گڏھ“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ٻڪري",
+      "گڏھي",
+      "انڌي",
+      "چاچي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_232",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”نينگر“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "نينگري",
+      "سس",
+      "ماءُ",
+      "نوڪرياڻي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_233",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ٻوڙو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "چاچي",
+      "مامي",
+      "انڌي",
+      "ٻوڙي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_234",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”انڌو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "شينھڻ",
+      "مالھڻ",
+      "ڏاڏي",
+      "انڌي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_235",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”سھرو“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڀاڻيجي",
+      "انڌي",
+      "نينگري",
+      "سس"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_236",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”نوڪر“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڀاڻيجي",
+      "نوڪرياڻي",
+      "مامي",
+      "ھارياڻي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_237",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”استاد“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "مامي",
+      "ٻوڙي",
+      "استادياڻي",
+      "ڪتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_238",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڌوٻي“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڏوھٽي",
+      "ڌوٻڻ",
+      "عورت",
+      "زال"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_239",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”درزي“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "مالھڻ",
+      "ھارياڻي",
+      "ڏيراڻي",
+      "درزياڻي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_240",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”مالھي“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ھارياڻي",
+      "مالھڻ",
+      "نينگري",
+      "ناني"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_241",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ھاري“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڀيڻ",
+      "ھارياڻي",
+      "ڏوھٽي",
+      "نوڪرياڻي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_242",
+    "subject": "Sindhi",
+    "topic": "جنس",
+    "question": "”ڏير“ جو مؤنث ڇا آھي؟",
+    "options": [
+      "ڏيراڻي",
+      "ڏوھٽي",
+      "چاچي",
+      "مامي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_243",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ڪراچي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم معنوي",
+      "اسم عام"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_244",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”حيدرآباد“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم جمع",
+      "اسم خاص"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_245",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”سکر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم جمع"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_246",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”لاڙڪاڻو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم عام"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_247",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”سنڌو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم معنوي",
+      "اسم مادي",
+      "اسم عام"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_248",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ٿرپارڪر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم عام",
+      "اسم مادي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_249",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”شاھ لطيف“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم عام",
+      "اسم جمع"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_250",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”سچل سرمست“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم مادي",
+      "اسم عام"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_251",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”قائداعظم“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم جمع",
+      "اسم خاص",
+      "اسم مادي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_252",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”پاڪستان“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم مادي",
+      "اسم عام"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_253",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”مھراڻ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم عام",
+      "اسم جمع",
+      "اسم مادي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_254",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”مڪلي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم معنوي",
+      "اسم عام",
+      "اسم خاص"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_255",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”شھر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم عام",
+      "اسم مادي",
+      "اسم معنوي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_256",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”درياءُ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم عام",
+      "اسم معنوي",
+      "اسم مادي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_257",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ماڻھو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم خاص",
+      "اسم معنوي",
+      "اسم جمع"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_258",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ڪتاب“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم مادي",
+      "اسم عام",
+      "اسم جمع",
+      "اسم خاص"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_259",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”وڻ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم مادي",
+      "اسم عام",
+      "اسم معنوي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_260",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ڳوٺ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم عام",
+      "اسم مادي",
+      "اسم جمع"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_261",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”اسڪول“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم مادي",
+      "اسم جمع",
+      "اسم عام"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_262",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”جانور“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم خاص",
+      "اسم جمع",
+      "اسم معنوي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_263",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”پکي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم مادي",
+      "اسم عام",
+      "اسم خاص",
+      "اسم جمع"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_264",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”جبل“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم جمع",
+      "اسم خاص",
+      "اسم معنوي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_265",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ملڪ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم عام"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_266",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”شاعر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم عام",
+      "اسم مادي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_267",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”لشڪر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم عام",
+      "اسم مادي",
+      "اسم جمع"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_268",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ولر“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم معنوي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_269",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ڌڻ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم جمع",
+      "اسم خاص"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_270",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ميڙ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم عام",
+      "اسم جمع",
+      "اسم مادي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_271",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ٽولو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم مادي",
+      "اسم عام",
+      "اسم جمع",
+      "اسم خاص"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_272",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”جماعت“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم معنوي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_273",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”قافلو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم مادي",
+      "اسم معنوي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_274",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”چاندي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم جمع"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_275",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”لوھ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم مادي",
+      "اسم عام"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_276",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ٽامو“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم معنوي",
+      "اسم خاص"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_277",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ڪاٺ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم جمع",
+      "اسم مادي",
+      "اسم خاص"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_278",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”کير“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم جمع",
+      "اسم مادي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_279",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”تيل“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم مادي",
+      "اسم معنوي",
+      "اسم خاص"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_280",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”مٽي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم مادي",
+      "اسم معنوي",
+      "اسم عام"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_281",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”خوشي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم عام",
+      "اسم مادي",
+      "اسم جمع"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_282",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”بھادري“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم مادي",
+      "اسم معنوي",
+      "اسم عام",
+      "اسم خاص"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_283",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ننڍپڻ“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم جمع",
+      "اسم مادي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_284",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”محبت“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم عام",
+      "اسم جمع",
+      "اسم معنوي",
+      "اسم مادي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_285",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”ايمانداري“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم جمع",
+      "اسم مادي",
+      "اسم خاص",
+      "اسم معنوي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_286",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”غريبي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم خاص",
+      "اسم جمع",
+      "اسم عام",
+      "اسم معنوي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_287",
+    "subject": "Sindhi",
+    "topic": "اسم جا قسم",
+    "question": "”دوستي“ ڪھڙو اسم آھي؟",
+    "options": [
+      "اسم معنوي",
+      "اسم خاص",
+      "اسم عام",
+      "اسم مادي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_288",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”سھڻو گل“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت ذاتي",
+      "صفت اشاري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_289",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”بھادر سپاھي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت مقداري",
+      "صفت ذاتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_290",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ڏاھو ماڻھو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت ذاتي",
+      "صفت نسبتي",
+      "صفت اشاري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_291",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ڳاڙھو انب“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت اشاري",
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت ذاتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_292",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”مٺو ميوو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت اشاري",
+      "صفت ذاتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_293",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٿڌو پاڻي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت ذاتي",
+      "صفت اشاري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_294",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”اوچو جبل“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت اشاري",
+      "صفت نسبتي",
+      "صفت ذاتي",
+      "صفت عددي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_295",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”نيڪ ڇوڪرو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت مقداري",
+      "صفت ذاتي",
+      "صفت اشاري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_296",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”تيز گھوڙو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت ذاتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_297",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”صاف ڪمرو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت مقداري",
+      "صفت عددي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_298",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٽي ڇوڪرا“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت نسبتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_299",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”پنج ڪتاب“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت ذاتي",
+      "صفت اشاري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_300",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ڏھ رپيا“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت عددي",
+      "صفت مقداري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_301",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٻه اکيون“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت اشاري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_302",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”چار ڪرسيون“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت نسبتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_303",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”پھريون نمبر“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت عددي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_304",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٻيو سبق“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت نسبتي",
+      "صفت عددي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_305",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”سؤ ماڻھو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت ذاتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_306",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ست ڏينھن“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_307",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”اٺ انب“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت عددي",
+      "صفت مقداري",
+      "صفت اشاري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_308",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٿورو پاڻي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_309",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”گھڻو کير“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت اشاري",
+      "صفت ذاتي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_310",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”سير کنڊ“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت عددي",
+      "صفت ذاتي",
+      "صفت مقداري"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_311",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ڪجھ اٽو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت مقداري"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_312",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”سڄو تيل“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_313",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”اڌ ماني“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت اشاري"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_314",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٿوري مٽي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت اشاري",
+      "صفت مقداري",
+      "صفت ذاتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_315",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”گھڻو لوڻ“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت اشاري",
+      "صفت مقداري",
+      "صفت نسبتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_316",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”سنڌي ٽوپي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_317",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”لاڙڪاڻوي امرود“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت اشاري",
+      "صفت ذاتي",
+      "صفت نسبتي",
+      "صفت عددي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_318",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”شڪارپوري آچار“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت ذاتي",
+      "صفت مقداري",
+      "صفت اشاري"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_319",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ھالائي ڪاشي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت عددي",
+      "صفت ذاتي",
+      "صفت نسبتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_320",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ملتاني مٽي“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت نسبتي",
+      "صفت عددي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_321",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”عربي گھوڙو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_322",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”چيني رانديڪو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت مقداري",
+      "صفت نسبتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_323",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ٿري گاھ“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت اشاري",
+      "صفت ذاتي",
+      "صفت نسبتي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_324",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ھيءُ ڪتاب“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت ذاتي",
+      "صفت اشاري",
+      "صفت عددي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_325",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ھوءَ ڇوڪري“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت اشاري",
+      "صفت مقداري",
+      "صفت ذاتي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_326",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”اھو گھر“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت اشاري",
+      "صفت عددي",
+      "صفت نسبتي",
+      "صفت ذاتي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_327",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ھي ماڻھو“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت عددي",
+      "صفت نسبتي",
+      "صفت مقداري",
+      "صفت اشاري"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_328",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”ھو وڻ“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت مقداري",
+      "صفت اشاري",
+      "صفت عددي",
+      "صفت ذاتي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_329",
+    "subject": "Sindhi",
+    "topic": "صفت جا قسم",
+    "question": "”اھا ڳالھ“ ۾ صفت ڪھڙي قسم جي آھي؟",
+    "options": [
+      "صفت نسبتي",
+      "صفت مقداري",
+      "صفت اشاري",
+      "صفت ذاتي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_330",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”سڀاڻي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف مقدار",
+      "ظرف تميز"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_331",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ھاڻي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مڪان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_332",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”پرينھن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_333",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ھميشه“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف زمان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_334",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ڪڏھن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_335",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”تڏھن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف تميز",
+      "ظرف مقدار"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_336",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”جڏھن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مقدار",
+      "ظرف مڪان"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_337",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”اڳئين سال“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مڪان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_338",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ھتي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مڪان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_339",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ٻاھر“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_340",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”اندر“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف زمان"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_341",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”مٿي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف زمان",
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف مڪان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_342",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ويجھو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مقدار",
+      "ظرف مڪان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_343",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”پري“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف زمان",
+      "ظرف تميز",
+      "ظرف مڪان"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_344",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ڪٿي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف زمان",
+      "ظرف مڪان",
+      "ظرف تميز"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_345",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”اتي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_346",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”آھستي“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف زمان",
+      "ظرف مڪان",
+      "ظرف تميز",
+      "ظرف مقدار"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_347",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”تڪڙو تڪڙو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف مڪان",
+      "ظرف تميز",
+      "ظرف زمان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_348",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”اوچتو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف زمان"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_349",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ائين“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مقدار"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_350",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”جيئن تيئن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف مقدار"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_351",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ڪيئن“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف زمان"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_352",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”بلڪل“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف زمان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_353",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”تمام“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف مقدار",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_354",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ايترو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مقدار",
+      "ظرف مڪان",
+      "ظرف زمان",
+      "ظرف تميز"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_355",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”اوترو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف مڪان",
+      "ظرف تميز",
+      "ظرف زمان",
+      "ظرف مقدار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_356",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”ڪيترو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف زمان",
+      "ظرف تميز",
+      "ظرف مڪان",
+      "ظرف مقدار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_357",
+    "subject": "Sindhi",
+    "topic": "ظرف",
+    "question": "”جيترو“ ڪھڙو ظرف آھي؟",
+    "options": [
+      "ظرف زمان",
+      "ظرف تميز",
+      "ظرف مقدار",
+      "ظرف مڪان"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_358",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”مان“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير متڪلم",
+      "ضمير غائب",
+      "ضمير استفھام",
+      "ضمير موصول"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_359",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”آءٌ“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير غائب",
+      "ضمير استفھام",
+      "ضمير موصول",
+      "ضمير متڪلم"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_360",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”اسين“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير استفھام",
+      "ضمير متڪلم",
+      "ضمير غائب",
+      "ضمير موصول"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_361",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”اسان“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير متڪلم",
+      "ضمير استفھام",
+      "ضمير موصول"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_362",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”مون“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير متڪلم",
+      "ضمير غائب",
+      "ضمير استفھام",
+      "ضمير موصول"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_363",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”تون“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير متڪلم",
+      "ضمير موصول",
+      "ضمير غائب"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_364",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”تو“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير استفھام",
+      "ضمير حاضر",
+      "ضمير غائب",
+      "ضمير موصول"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_365",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”توھين“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير موصول",
+      "ضمير استفھام",
+      "ضمير متڪلم"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_366",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”اوھان“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير موصول",
+      "ضمير غائب",
+      "ضمير متڪلم"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_367",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ھو“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير موصول",
+      "ضمير غائب",
+      "ضمير استفھام",
+      "ضمير حاضر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_368",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ھوءَ“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير غائب",
+      "ضمير متڪلم",
+      "ضمير حاضر",
+      "ضمير موصول"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_369",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ھنن“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير غائب",
+      "ضمير موصول",
+      "ضمير استفھام",
+      "ضمير حاضر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_370",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”سندن“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير غائب",
+      "ضمير استفھام",
+      "ضمير متڪلم",
+      "ضمير موصول"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_371",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ڪير“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير استفھام",
+      "ضمير حاضر",
+      "ضمير موصول",
+      "ضمير غائب"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_372",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ڇا“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير استفھام",
+      "ضمير موصول",
+      "ضمير متڪلم"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_373",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ڪنھن“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير غائب",
+      "ضمير موصول",
+      "ضمير متڪلم",
+      "ضمير استفھام"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_374",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ڪھڙو“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير موصول",
+      "ضمير متڪلم",
+      "ضمير حاضر",
+      "ضمير استفھام"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_375",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”ڪنھن جو“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير موصول",
+      "ضمير متڪلم",
+      "ضمير حاضر",
+      "ضمير استفھام"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_376",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”جيڪو“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير موصول",
+      "ضمير متڪلم",
+      "ضمير غائب",
+      "ضمير حاضر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_377",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”جيڪا“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير متڪلم",
+      "ضمير موصول",
+      "ضمير استفھام"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_378",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”جيڪي“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير موصول",
+      "ضمير حاضر",
+      "ضمير استفھام",
+      "ضمير غائب"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_379",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”جنھن“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير حاضر",
+      "ضمير متڪلم",
+      "ضمير استفھام",
+      "ضمير موصول"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_380",
+    "subject": "Sindhi",
+    "topic": "ضمير",
+    "question": "”جن“ ڪھڙو ضمير آھي؟",
+    "options": [
+      "ضمير استفھام",
+      "ضمير حاضر",
+      "ضمير متڪلم",
+      "ضمير موصول"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_381",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”۾“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف ندا",
+      "حرف جملو",
+      "حرف جر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_382",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”تي“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف ندا",
+      "حرف جملو",
+      "حرف جر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_383",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”کان“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف جملو",
+      "ضمير",
+      "حرف ندا",
+      "حرف جر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_384",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”سان“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جملو",
+      "حرف ندا",
+      "حرف جر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_385",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”تائين“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف ندا",
+      "حرف جملو",
+      "حرف جر"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_386",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”کي“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جملو",
+      "حرف جر",
+      "حرف ندا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_387",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”۽“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف جملو",
+      "ضمير",
+      "حرف ندا",
+      "حرف جر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_388",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”پر“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "حرف جملو",
+      "ضمير",
+      "حرف جر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_389",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”مگر“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "حرف جملو",
+      "ضمير",
+      "حرف جر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_390",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”ليڪن“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف جملو",
+      "ضمير",
+      "حرف جر",
+      "حرف ندا"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_391",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”يا“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جر",
+      "حرف جملو",
+      "حرف ندا"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_392",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”ڇاڪاڻ ته“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جملو",
+      "حرف جر",
+      "حرف ندا"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_393",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”تنھنڪري“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف جر",
+      "حرف ندا",
+      "ضمير",
+      "حرف جملو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_394",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”جيڪڏھن“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف جملو",
+      "حرف ندا",
+      "حرف جر",
+      "ضمير"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_395",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”اڙي“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جر",
+      "حرف جملو",
+      "حرف ندا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_396",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”اي“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جر",
+      "حرف جملو",
+      "حرف ندا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_397",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”او“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "حرف جر",
+      "حرف جملو",
+      "ضمير"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_398",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”ھي ھي“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "ضمير",
+      "حرف جر",
+      "حرف جملو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_399",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”واھ“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف ندا",
+      "حرف جر",
+      "حرف جملو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_400",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”افسوس“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "حرف جر",
+      "ضمير",
+      "حرف جملو"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_401",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”شاباس“ ڪھڙو حرف آھي؟",
+    "options": [
+      "ضمير",
+      "حرف جر",
+      "حرف جملو",
+      "حرف ندا"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_402",
+    "subject": "Sindhi",
+    "topic": "حرف",
+    "question": "”ھاءِ“ ڪھڙو حرف آھي؟",
+    "options": [
+      "حرف ندا",
+      "حرف جملو",
+      "حرف جر",
+      "ضمير"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_403",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”احمد ڪتاب پڙھيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان حال",
+      "امر",
+      "زمان مستقبل"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_404",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”احمد ڪتاب پڙھي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان مستقبل",
+      "امر",
+      "زمان حال"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_405",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”احمد ڪتاب پڙھندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان مستقبل",
+      "زمان حال"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_406",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”علي خط لکيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان مستقبل",
+      "زمان ماضي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_407",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”علي خط لکي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "زمان مستقبل",
+      "زمان ماضي",
+      "امر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_408",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”علي خط لکندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان مستقبل",
+      "زمان حال",
+      "امر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_409",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”شاگرد سبق ياد ڪيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "زمان مستقبل",
+      "امر",
+      "زمان ماضي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_410",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”شاگرد سبق ياد ڪري ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان مستقبل",
+      "امر",
+      "زمان حال"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_411",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”شاگرد سبق ياد ڪندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان حال",
+      "زمان مستقبل"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_412",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ھاري ٻج پوکيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "زمان ماضي",
+      "امر",
+      "زمان مستقبل"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_413",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ھاري ٻج پوکي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان حال",
+      "زمان مستقبل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_414",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ھاري ٻج پوکيندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان مستقبل",
+      "زمان حال",
+      "زمان ماضي",
+      "امر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_415",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ڇوڪرو انب کاڌو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان مستقبل",
+      "زمان حال",
+      "امر",
+      "زمان ماضي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_416",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ڇوڪرو انب کائي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان مستقبل",
+      "زمان حال"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_417",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ڇوڪرو انب کائيندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "امر",
+      "زمان مستقبل",
+      "زمان ماضي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_418",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”استاد سبق پڙھايو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان مستقبل",
+      "امر",
+      "زمان حال"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_419",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”استاد سبق پڙھائي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان حال",
+      "زمان مستقبل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_420",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”استاد سبق پڙھائيندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "امر",
+      "زمان حال",
+      "زمان مستقبل"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_421",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”درزي ڪپڙو سبيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان ماضي",
+      "زمان مستقبل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_422",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”درزي ڪپڙو سبي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان مستقبل",
+      "زمان ماضي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_423",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”درزي ڪپڙو سبندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان ماضي",
+      "زمان مستقبل"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_424",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ٻار کير پيتو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان حال",
+      "زمان مستقبل",
+      "امر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_425",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ٻار کير پيئي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "امر",
+      "زمان ماضي",
+      "زمان مستقبل"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_426",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”ٻار کير پيئندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان ماضي",
+      "زمان مستقبل"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_427",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”مزدور پٿر کنيو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان حال",
+      "زمان ماضي",
+      "زمان مستقبل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_428",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”مزدور پٿر کڻي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "امر",
+      "زمان ماضي",
+      "زمان حال",
+      "زمان مستقبل"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_429",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”مزدور پٿر کڻندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان ماضي",
+      "زمان مستقبل",
+      "زمان حال",
+      "امر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_430",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”اسلم دروازو کوليو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "امر",
+      "زمان مستقبل",
+      "زمان ماضي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_431",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”اسلم دروازو کولي ٿو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان مستقبل",
+      "زمان ماضي",
+      "زمان حال",
+      "امر"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_432",
+    "subject": "Sindhi",
+    "topic": "زمانا",
+    "question": "”اسلم دروازو کوليندو“ جملي ۾ ڪھڙو زمان آھي؟",
+    "options": [
+      "زمان حال",
+      "زمان مستقبل",
+      "امر",
+      "زمان ماضي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_433",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”احمد ڪتاب پڙھي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "ٿو",
+      "ڪتاب",
+      "پڙھي",
+      "احمد"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_434",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”احمد ڪتاب پڙھي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "ڪتاب",
+      "ٿو",
+      "احمد",
+      "پڙھي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_435",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”علي خط لکي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "علي",
+      "ٿو",
+      "خط",
+      "لکي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_436",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”علي خط لکي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "علي",
+      "خط",
+      "ٿو",
+      "لکي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_437",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”شاگرد سبق ياد ڪري ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "ٿو",
+      "سبق",
+      "شاگرد",
+      "ياد ڪري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_438",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”شاگرد سبق ياد ڪري ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "ٿو",
+      "شاگرد",
+      "سبق",
+      "ياد ڪري"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_439",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ھاري ٻج پوکي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "ٿو",
+      "ھاري",
+      "پوکي",
+      "ٻج"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_440",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ھاري ٻج پوکي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "پوکي",
+      "ھاري",
+      "ٻج",
+      "ٿو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_441",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ڇوڪرو انب کائي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "کائي",
+      "ڇوڪرو",
+      "انب",
+      "ٿو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_442",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ڇوڪرو انب کائي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "کائي",
+      "ٿو",
+      "انب",
+      "ڇوڪرو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_443",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”استاد سبق پڙھائي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "ٿو",
+      "استاد",
+      "سبق",
+      "پڙھائي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_444",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”استاد سبق پڙھائي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "استاد",
+      "سبق",
+      "پڙھائي",
+      "ٿو"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_445",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”درزي ڪپڙو سبي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "درزي",
+      "ڪپڙو",
+      "ٿو",
+      "سبي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_446",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”درزي ڪپڙو سبي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "سبي",
+      "درزي",
+      "ڪپڙو",
+      "ٿو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_447",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ٻار کير پيئي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "ٿو",
+      "کير",
+      "پيئي",
+      "ٻار"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_448",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”ٻار کير پيئي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "ٻار",
+      "پيئي",
+      "کير",
+      "ٿو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_449",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”مزدور پٿر کڻي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "کڻي",
+      "پٿر",
+      "مزدور",
+      "ٿو"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_450",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”مزدور پٿر کڻي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "ٿو",
+      "پٿر",
+      "کڻي",
+      "مزدور"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_451",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”اسلم دروازو کولي ٿو“ ۾ فاعل ڪھڙو آھي؟",
+    "options": [
+      "کولي",
+      "دروازو",
+      "ٿو",
+      "اسلم"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_452",
+    "subject": "Sindhi",
+    "topic": "جملي جي ترڪيب",
+    "question": "”اسلم دروازو کولي ٿو“ ۾ مفعول ڇا آھي؟",
+    "options": [
+      "ٿو",
+      "کولي",
+      "اسلم",
+      "دروازو"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_453",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ٻار سمھي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل نھي",
+      "فعل امر"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_454",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”پکي اڏامي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل لازمي",
+      "فعل نھي",
+      "فعل متعدي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_455",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”احمد ڊوڙي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل متعدي",
+      "فعل لازمي",
+      "فعل امر",
+      "فعل نھي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_456",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”گل ٽڙي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل لازمي",
+      "فعل نھي",
+      "فعل متعدي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_457",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ڇوڪرو کلي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل نھي",
+      "فعل لازمي",
+      "فعل متعدي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_458",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”پوڙھو ويھي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل امر",
+      "فعل نھي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_459",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”سج اڀري ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل نھي",
+      "فعل متعدي",
+      "فعل لازمي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_460",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ٻار روئي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل نھي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_461",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ھاري ٻني کيڙي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل نھي",
+      "فعل امر",
+      "فعل متعدي",
+      "فعل لازمي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_462",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ڇوڪرو خط لکي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل امر",
+      "فعل متعدي",
+      "فعل نھي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_463",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”امان ماني پچائي ٿي“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل نھي",
+      "فعل امر",
+      "فعل متعدي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_464",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”واڍو ميز ٺاھي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل متعدي",
+      "فعل امر",
+      "فعل نھي",
+      "فعل لازمي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_465",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”مالھي گل پٽي ٿو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل نھي",
+      "فعل لازمي",
+      "فعل امر",
+      "فعل متعدي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_466",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”دروازو بند ڪر“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل متعدي",
+      "فعل لازمي",
+      "فعل نھي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_467",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”سبق ياد ڪريو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل لازمي",
+      "فعل نھي",
+      "فعل متعدي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_468",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ھيڏانھن اچ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل امر",
+      "فعل نھي"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_469",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”سچ ڳالھايو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل امر",
+      "فعل متعدي",
+      "فعل نھي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_470",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”پاڻي کڻي اچ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل امر",
+      "فعل نھي",
+      "فعل لازمي",
+      "فعل متعدي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_471",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”خاموش ويھو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل متعدي",
+      "فعل امر",
+      "فعل لازمي",
+      "فعل نھي"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_472",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”گوڙ نه ڪريو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل نھي",
+      "فعل لازمي",
+      "فعل امر",
+      "فعل متعدي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_473",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ڪوڙ نه ڳالھاءِ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل نھي",
+      "فعل متعدي",
+      "فعل امر"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_474",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ٻاھر نه وڃ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل امر",
+      "فعل نھي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_475",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”وڻ نه وڍيو“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل نھي",
+      "فعل متعدي",
+      "فعل امر",
+      "فعل لازمي"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_476",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”وقت نه وڃاءِ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل امر",
+      "فعل نھي"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_477",
+    "subject": "Sindhi",
+    "topic": "فعل",
+    "question": "”ڪنھن کي نه ستاءِ“ ۾ فعل جو قسم ڪھڙو آھي؟",
+    "options": [
+      "فعل لازمي",
+      "فعل متعدي",
+      "فعل نھي",
+      "فعل امر"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_478",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”تمام خوش ٿيڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ڳاڙھو پيلو ٿيڻ",
+      "ڪن ڏيڻ",
+      "ھٿ ڊگھيرڻ",
+      "باغ باغ ٿيڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_479",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”شرمسار ٿيڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "منھن موڙڻ",
+      "اکين جو تارو ھئڻ",
+      "پاڻي پاڻي ٿيڻ",
+      "وار ونگو نه ٿيڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_480",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”اکين جو تارو ھئڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "ڪو نقصان نه پھچڻ",
+      "تمام خوش ٿيڻ",
+      "تمام پيارو ھئڻ",
+      "بي رخي ڪرڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_481",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”تمام پيارو ھئڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "منھن موڙڻ",
+      "ھٿ مھٽڻ",
+      "ڪن ڏيڻ",
+      "اکين جو تارو ھئڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_482",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”تيار ٿيڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ڪمر ٻڌڻ",
+      "اکين جو تارو ھئڻ",
+      "وار ونگو نه ٿيڻ",
+      "نَو ٻه يارنھن ٿيڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_483",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڀڄي وڃڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ڳاڙھو پيلو ٿيڻ",
+      "نَو ٻه يارنھن ٿيڻ",
+      "اکيون وڇائڻ",
+      "ھٿ مھٽڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_484",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڌيان سان ٻڌڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "وار ونگو نه ٿيڻ",
+      "ھٿ مھٽڻ",
+      "ڪن ڏيڻ",
+      "اکيون وڇائڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_485",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”پشيمان ٿيڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "پيٽ ۾ ڪوئا ڊوڙڻ",
+      "نَو ٻه يارنھن ٿيڻ",
+      "اکيون وڇائڻ",
+      "ھٿ مھٽڻ"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "sg_486",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڪو نقصان نه پھچڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "باغ باغ ٿيڻ",
+      "وار ونگو نه ٿيڻ",
+      "ھٿ مھٽڻ",
+      "اکيون وڇائڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_487",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”منھن موڙڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "شرمسار ٿيڻ",
+      "ڌيان سان ٻڌڻ",
+      "بي رخي ڪرڻ",
+      "ڪم ۾ رڪاوٽ پيدا ڪرڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_488",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”بي رخي ڪرڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "باغ باغ ٿيڻ",
+      "منھن موڙڻ",
+      "ھٿ مھٽڻ",
+      "نَو ٻه يارنھن ٿيڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_489",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڳاٽ اوچو ڪرڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "فخر ڪرڻ",
+      "پشيمان ٿيڻ",
+      "سخت بک لڳڻ",
+      "ڪو نقصان نه پھچڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_490",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”فخر ڪرڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "اکيون وڇائڻ",
+      "نَو ٻه يارنھن ٿيڻ",
+      "ڳاٽ اوچو ڪرڻ",
+      "وار ونگو نه ٿيڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_491",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”پيٽ ۾ ڪوئا ڊوڙڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "شرمسار ٿيڻ",
+      "ڌيان سان ٻڌڻ",
+      "سخت بک لڳڻ",
+      "ڀڄي وڃڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_492",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”سخت بک لڳڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "پيٽ ۾ ڪوئا ڊوڙڻ",
+      "باغ باغ ٿيڻ",
+      "ڪن ڏيڻ",
+      "رنڊڪ وجھڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_493",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڳاڙھو پيلو ٿيڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "فخر ڪرڻ",
+      "سخت ڪاوڙجڻ",
+      "ڪم ۾ رڪاوٽ پيدا ڪرڻ",
+      "ڌيان سان ٻڌڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_494",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”سخت ڪاوڙجڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "پيٽ ۾ ڪوئا ڊوڙڻ",
+      "نَو ٻه يارنھن ٿيڻ",
+      "ڳاڙھو پيلو ٿيڻ",
+      "رنڊڪ وجھڻ"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "sg_495",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”اکيون وڇائڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "سخت بک لڳڻ",
+      "دل سان آڌرڀاءُ ڪرڻ",
+      "تمام پيارو ھئڻ",
+      "ڪو نقصان نه پھچڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_496",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”دل سان آڌرڀاءُ ڪرڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ڪن ڏيڻ",
+      "اکيون وڇائڻ",
+      "ڳاٽ اوچو ڪرڻ",
+      "ھٿ مھٽڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_497",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ھٿ ڊگھيرڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "مدد گھرڻ",
+      "تمام خوش ٿيڻ",
+      "ڌيان سان ٻڌڻ",
+      "فخر ڪرڻ"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "sg_498",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”مدد گھرڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ڪمر ٻڌڻ",
+      "ھٿ ڊگھيرڻ",
+      "پاڻي پاڻي ٿيڻ",
+      "ڳاڙھو پيلو ٿيڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_499",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”رنڊڪ وجھڻ“ جي معني ڇا آھي؟",
+    "options": [
+      "تمام خوش ٿيڻ",
+      "ڪم ۾ رڪاوٽ پيدا ڪرڻ",
+      "سخت بک لڳڻ",
+      "فخر ڪرڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "sg_500",
+    "subject": "Sindhi",
+    "topic": "اصطلاح",
+    "question": "”ڪم ۾ رڪاوٽ پيدا ڪرڻ“ لاءِ ڪھڙو اصطلاح ڪم ايندو آھي؟",
+    "options": [
+      "ھٿ مھٽڻ",
+      "رنڊڪ وجھڻ",
+      "ڳاٽ اوچو ڪرڻ",
+      "منھن موڙڻ"
+    ],
+    "answer": "B",
+    "explanation": ""
+  }
+]

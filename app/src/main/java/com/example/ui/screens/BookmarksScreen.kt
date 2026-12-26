@@ -46,6 +46,8 @@ import com.example.data.AppLanguage
 import com.example.data.QuestionEntity
 import com.example.ui.AppText
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.EnglishText
+import com.example.ui.components.SindhiText
 import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldPrimary
 
@@ -131,14 +133,25 @@ fun BookmarksScreen(
                                     modifier = Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.Top
                                 ) {
-                                    Text(
-                                        text = q.questionText(language),
-                                        style = MaterialTheme.typography.titleMedium.copy(
+                                    val qText = q.questionText(language)
+                                    val qIsSindhi = qText.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                    if (qIsSindhi) {
+                                        SindhiText(
+                                            text = qText,
+                                            style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        ),
-                                        modifier = Modifier.weight(1f)
-                                    )
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    } else {
+                                        EnglishText(
+                                            text = qText,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
                                     IconButton(
                                         onClick = { onRemoveBookmark(q) },
                                         modifier = Modifier.testTag("remove_bookmark_${q.id}")
@@ -155,21 +168,42 @@ fun BookmarksScreen(
                                     shape = RoundedCornerShape(10.dp),
                                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
                                 ) {
-                                    Text(
-                                        text = "✓ ${q.options(language).getOrElse(q.correctIndex) { "" }}",
-                                        style = MaterialTheme.typography.labelLarge.copy(
-                                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                                        ),
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                                    )
+                                    val correctOpt = q.options(language).getOrElse(q.correctIndex) { "" }
+                                    val corIsSindhi = correctOpt.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                    if (corIsSindhi) {
+                                        SindhiText(
+                                            text = "✓ $correctOpt",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        )
+                                    } else {
+                                        EnglishText(
+                                            text = "✓ $correctOpt",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        )
+                                    }
                                 }
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = q.explanationText(language),
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                )
+                                val expText = q.explanationText(language)
+                                if (expText.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    val expIsSindhi = expText.any { it in '\u0600'..'\u06FF' || it in '\u0750'..'\u077F' }
+                                    if (expIsSindhi) {
+                                        SindhiText(
+                                            text = expText,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    } else {
+                                        EnglishText(
+                                            text = expText,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
                     }

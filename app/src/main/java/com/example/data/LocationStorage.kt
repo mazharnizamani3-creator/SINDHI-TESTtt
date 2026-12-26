@@ -103,8 +103,18 @@ object LocationStorage {
         }
     }
 
+    fun isLocationProviderEnabled(context: Context): Boolean {
+        return try {
+            val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return false
+            lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ||
+                lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     /**
-     * Crash-safe GPS helper using platform LocationManager (zero GMS dependency).
+     * Crash-safe GPS helper using platform LocationManager + Geocoder (zero GMS dependency).
      * Requires runtime location permission granted before calling.
      */
     @SuppressLint("MissingPermission")
@@ -127,19 +137,116 @@ object LocationStorage {
                     best = loc
                 }
             }
-            best?.let { loc ->
-                LocationPlace(
-                    id = "gps_current",
-                    nameEn = "Current Location",
-                    nameSd = "موجوده جڳهه",
-                    region = "${"%.3f".format(loc.latitude)}, ${"%.3f".format(loc.longitude)}",
-                    lat = loc.latitude,
-                    lon = loc.longitude
-                )
-            }
+            best?.let { reverseGeocodeToPlace(context, it) }
         } catch (e: Exception) {
             Log.w("LocationStorage", "GPS resolution skipped: ${e.message}")
             null
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    fun detectCurrentGpsPlace(
+        context: Context,
+        onResult: (LocationPlace?, String?) -> Unit
+    ) {
+        try {
+            val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+            if (lm == null) {
+                onResult(null, "Location service unavailable — please pick your district below.")
+                return
+            }
+            val gpsOn = try { lm.isProviderEnabled(LocationManager.GPS_PROVIDER) } catch (_: Exception) { false }
+            val netOn = try { lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) } catch (_: Exception) { false }
+            if (!gpsOn && !netOn) {
+                // Still attempt last known location before asking user to select district
+                val last = resolveCurrentGpsPlace(context)
+                if (last != null) {
+                    onResult(last, null)
+                } else {
+                    onResult(null, "GPS is turned off. Please enable Location or select your district below.")
+                }
+                return
+            }
+
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                val activeProvider = if (gpsOn) LocationManager.GPS_PROVIDER else LocationManager.NETWORK_PROVIDER
+                var delivered = false
+                try {
+                    lm.getCurrentLocation(
+                        activeProvider,
+                        null,
+                        context.mainExecutor
+                    ) { loc ->
+                        if (delivered) return@getCurrentLocation
+                        delivered = true
+                        if (loc != null) {
+                            onResult(reverseGeocodeToPlace(context, loc), null)
+                        } else {
+                            val fallback = resolveCurrentGpsPlace(context)
+                            if (fallback != null) onResult(fallback, null)
+                            else onResult(null, "GPS signal unavailable — please pick your district below.")
+                        }
+                    }
+                    return
+                } catch (_: Exception) {
+                    // Fall through to last-known fallback below
+                }
+            }
+
+            val fallback = resolveCurrentGpsPlace(context)
+            if (fallback != null) {
+                onResult(fallback, null)
+            } else {
+                onResult(null, "Could not detect GPS fix — please select your district below.")
+            }
+        } catch (e: Exception) {
+            Log.w("LocationStorage", "detectCurrentGpsPlace failed: ${e.message}")
+            onResult(null, "GPS unavailable — please choose your district below.")
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun reverseGeocodeToPlace(context: Context, loc: Location): LocationPlace {
+        var cityName: String? = null
+        var areaName: String? = null
+        try {
+            if (android.location.Geocoder.isPresent()) {
+                val geocoder = android.location.Geocoder(context, java.util.Locale.getDefault())
+                val list = geocoder.getFromLocation(loc.latitude, loc.longitude, 1)
+                val addr = list?.firstOrNull()
+                if (addr != null) {
+                    cityName = addr.locality?.takeIf { it.isNotBlank() }
+                        ?: addr.subAdminArea?.takeIf { it.isNotBlank() }
+                        ?: addr.adminArea?.takeIf { it.isNotBlank() }
+                    areaName = listOfNotNull(
+                        addr.subAdminArea?.takeIf { it.isNotBlank() && it != cityName },
+                        addr.adminArea?.takeIf { it.isNotBlank() && it != cityName }
+                    ).joinToString(", ").ifBlank { "Sindh, Pakistan" }
+                }
+            }
+        } catch (e: Exception) {
+            Log.w("LocationStorage", "Geocoder skipped: ${e.message}")
+        }
+
+        // Match closest Sindh district if Geocoder returned empty
+        val displayCity = cityName ?: findNearestSindhDistrict(loc.latitude, loc.longitude)?.nameEn ?: "Current Location"
+        val displaySd = findNearestSindhDistrict(loc.latitude, loc.longitude)?.nameSd ?: displayCity
+        val displayRegion = areaName ?: "${"%.3f".format(loc.latitude)}, ${"%.3f".format(loc.longitude)}"
+        return LocationPlace(
+            id = "gps_current",
+            nameEn = displayCity,
+            nameSd = displaySd,
+            region = displayRegion,
+            lat = loc.latitude,
+            lon = loc.longitude
+        )
+    }
+
+    private fun findNearestSindhDistrict(lat: Double, lon: Double): LocationPlace? {
+        return SindhDistrictDirectory.places.minByOrNull { p ->
+            val dLat = p.lat - lat
+            val dLon = p.lon - lon
+            dLat * dLat + dLon * dLon
         }
     }
 }

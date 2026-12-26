@@ -117,7 +117,10 @@ fun SmartSindhAdminScreen(
     onDeleteOpportunity: (String) -> Unit = {},
     onSaveHeritageItem: (String?, HeritageItemDoc) -> Unit = { _, _ -> },
     onDeleteHeritageItem: (String) -> Unit = {},
-    onSaveGeminiApiKey: (String) -> Unit
+    onSaveGeminiApiKey: (String) -> Unit,
+    scheduledMocks: List<com.example.data.ScheduledMockItem> = emptyList(),
+    onSaveScheduledMock: (com.example.data.ScheduledMockItem) -> Unit = {},
+    onDeleteScheduledMock: (String) -> Unit = {}
 ) {
     BackHandler { onBack() }
 
@@ -266,7 +269,10 @@ fun SmartSindhAdminScreen(
                     mockSchedule = mockSchedule,
                     dailyWord = dailyWord,
                     onSaveMockSchedule = onSaveMockSchedule,
-                    onSaveDailyWord = onSaveDailyWord
+                    onSaveDailyWord = onSaveDailyWord,
+                    scheduledMocks = scheduledMocks,
+                    onSaveScheduledMock = onSaveScheduledMock,
+                    onDeleteScheduledMock = onDeleteScheduledMock
                 )
                 else -> AdminNoticesAndKeyTab(
                     notices = notices,

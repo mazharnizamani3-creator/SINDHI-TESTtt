@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "cs_001",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CPU stands for:",
+    "options": [
+      "Operating System",
+      "Post Office Protocol",
+      "Million Instructions Per Second",
+      "Central Processing Unit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_002",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Central Processing Unit\" is:",
+    "options": [
+      "CPU",
+      "DHCP",
+      "AI",
+      "VPN"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_003",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ALU stands for:",
+    "options": [
+      "Transmission Control Protocol",
+      "Computer Aided Manufacturing",
+      "Integrated Development Environment",
+      "Arithmetic Logic Unit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_004",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Arithmetic Logic Unit\" is:",
+    "options": [
+      "XML",
+      "OOP",
+      "CPU",
+      "ALU"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_005",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CU stands for:",
+    "options": [
+      "Control Unit",
+      "Arithmetic Logic Unit",
+      "Magnetic Ink Character Recognition",
+      "High Definition Multimedia Interface"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_006",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Control Unit\" is:",
+    "options": [
+      "HTTPS",
+      "USB",
+      "FLOPS",
+      "CU"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_007",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "RAM stands for:",
+    "options": [
+      "Cascading Style Sheets",
+      "Random Access Memory",
+      "Erasable Programmable Read Only Memory",
+      "Dots Per Inch"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_008",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Random Access Memory\" is:",
+    "options": [
+      "SSL",
+      "PPM",
+      "BIT",
+      "RAM"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_009",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ROM stands for:",
+    "options": [
+      "Read Only Memory",
+      "Liquid Crystal Display",
+      "Programmable Read Only Memory",
+      "First In First Out"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_010",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Read Only Memory\" is:",
+    "options": [
+      "PAN",
+      "MICR",
+      "CAD",
+      "ROM"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_011",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PROM stands for:",
+    "options": [
+      "Programmable Read Only Memory",
+      "File Transfer Protocol",
+      "Local Area Network",
+      "Control Unit"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_012",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Programmable Read Only Memory\" is:",
+    "options": [
+      "WWW",
+      "MODEM",
+      "CU",
+      "PROM"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_013",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "EPROM stands for:",
+    "options": [
+      "Light Emitting Diode",
+      "Erasable Programmable Read Only Memory",
+      "Simple Mail Transfer Protocol",
+      "Graphics Processing Unit"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_014",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Erasable Programmable Read Only Memory\" is:",
+    "options": [
+      "IoT",
+      "EPROM",
+      "BCD",
+      "FTP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_015",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "HDD stands for:",
+    "options": [
+      "Read Only Memory",
+      "Hard Disk Drive",
+      "Virtual Private Network",
+      "Transmission Control Protocol"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_016",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Hard Disk Drive\" is:",
+    "options": [
+      "UDP",
+      "CD",
+      "HDD",
+      "XML"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_017",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SSD stands for:",
+    "options": [
+      "Solid State Drive",
+      "High Definition Multimedia Interface",
+      "Compact Disc",
+      "Domain Name System"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_018",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Solid State Drive\" is:",
+    "options": [
+      "VPN",
+      "UPS",
+      "WWW",
+      "SSD"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_019",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "USB stands for:",
+    "options": [
+      "User Datagram Protocol",
+      "Portable Document Format",
+      "Universal Serial Bus",
+      "Uninterruptible Power Supply"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_020",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Universal Serial Bus\" is:",
+    "options": [
+      "LIFO",
+      "LED",
+      "USB",
+      "HTTPS"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_021",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CD stands for:",
+    "options": [
+      "Optical Mark Recognition",
+      "Graphical User Interface",
+      "Binary Digit",
+      "Compact Disc"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_022",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Compact Disc\" is:",
+    "options": [
+      "NIC",
+      "PDF",
+      "CD",
+      "CAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_023",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DVD stands for:",
+    "options": [
+      "Portable Document Format",
+      "Power-On Self-Test",
+      "Digital Versatile Disc",
+      "Internet of Things"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_024",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Digital Versatile Disc\" is:",
+    "options": [
+      "LAN",
+      "DDL",
+      "DVD",
+      "RAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_025",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "LAN stands for:",
+    "options": [
+      "Central Processing Unit",
+      "Simple Mail Transfer Protocol",
+      "Local Area Network",
+      "Computer Aided Design"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_026",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Local Area Network\" is:",
+    "options": [
+      "SSD",
+      "LAN",
+      "GPU",
+      "IoT"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_027",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "WAN stands for:",
+    "options": [
+      "Wide Area Network",
+      "Media Access Control",
+      "Application Programming Interface",
+      "HyperText Markup Language"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_028",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Wide Area Network\" is:",
+    "options": [
+      "POST",
+      "PCI",
+      "OSI",
+      "WAN"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_029",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MAN stands for:",
+    "options": [
+      "Personal Area Network",
+      "Uninterruptible Power Supply",
+      "Metropolitan Area Network",
+      "Short Message Service"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_030",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Metropolitan Area Network\" is:",
+    "options": [
+      "MAN",
+      "TCP",
+      "POP",
+      "CRT"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_031",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PAN stands for:",
+    "options": [
+      "Media Access Control",
+      "Personal Area Network",
+      "Cathode Ray Tube",
+      "Liquid Crystal Display"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_032",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Personal Area Network\" is:",
+    "options": [
+      "WAN",
+      "SQL",
+      "BIOS",
+      "PAN"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_033",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "WWW stands for:",
+    "options": [
+      "World Wide Web",
+      "Post Office Protocol",
+      "Internet Message Access Protocol",
+      "Solid State Drive"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_034",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"World Wide Web\" is:",
+    "options": [
+      "SMTP",
+      "FLOPS",
+      "MICR",
+      "WWW"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_035",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "URL stands for:",
+    "options": [
+      "Application Programming Interface",
+      "Extensible Markup Language",
+      "Read Only Memory",
+      "Uniform Resource Locator"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_036",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Uniform Resource Locator\" is:",
+    "options": [
+      "VGA",
+      "URL",
+      "SMTP",
+      "BIT"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_037",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "HTTP stands for:",
+    "options": [
+      "Arithmetic Logic Unit",
+      "Cathode Ray Tube",
+      "Internet of Things",
+      "HyperText Transfer Protocol"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_038",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"HyperText Transfer Protocol\" is:",
+    "options": [
+      "SQL",
+      "CAM",
+      "HTTP",
+      "BCR"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_039",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "HTTPS stands for:",
+    "options": [
+      "Uninterruptible Power Supply",
+      "Structured Query Language",
+      "Simple Mail Transfer Protocol",
+      "HyperText Transfer Protocol Secure"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_040",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"HyperText Transfer Protocol Secure\" is:",
+    "options": [
+      "PPM",
+      "SSD",
+      "BIT",
+      "HTTPS"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_041",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "FTP stands for:",
+    "options": [
+      "Hard Disk Drive",
+      "Artificial Intelligence",
+      "File Transfer Protocol",
+      "Operating System"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_042",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"File Transfer Protocol\" is:",
+    "options": [
+      "RDBMS",
+      "EPROM",
+      "FTP",
+      "GUI"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_043",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SMTP stands for:",
+    "options": [
+      "Million Instructions Per Second",
+      "Read Only Memory",
+      "Structured Query Language",
+      "Simple Mail Transfer Protocol"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_044",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Simple Mail Transfer Protocol\" is:",
+    "options": [
+      "ASCII",
+      "SMTP",
+      "SSD",
+      "POP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_045",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "POP stands for:",
+    "options": [
+      "Light Emitting Diode",
+      "HyperText Transfer Protocol Secure",
+      "Post Office Protocol",
+      "HyperText Transfer Protocol"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_046",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Post Office Protocol\" is:",
+    "options": [
+      "DBMS",
+      "EPROM",
+      "POP",
+      "AI"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_047",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IMAP stands for:",
+    "options": [
+      "Artificial Intelligence",
+      "Internet Message Access Protocol",
+      "Uniform Resource Locator",
+      "Object Oriented Programming"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_048",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Internet Message Access Protocol\" is:",
+    "options": [
+      "IMAP",
+      "RAM",
+      "DHCP",
+      "OMR"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_049",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "TCP stands for:",
+    "options": [
+      "HyperText Transfer Protocol Secure",
+      "Media Access Control",
+      "Magnetic Ink Character Recognition",
+      "Transmission Control Protocol"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_050",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Transmission Control Protocol\" is:",
+    "options": [
+      "IoT",
+      "TCP",
+      "HDMI",
+      "FLOPS"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_051",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IP stands for:",
+    "options": [
+      "Basic Input Output System",
+      "Artificial Intelligence",
+      "Internet Protocol",
+      "Uniform Resource Locator"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_052",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Internet Protocol\" is:",
+    "options": [
+      "IP",
+      "VGA",
+      "DML",
+      "LIFO"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_053",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "UDP stands for:",
+    "options": [
+      "User Datagram Protocol",
+      "Bar Code Reader",
+      "Arithmetic Logic Unit",
+      "Uniform Resource Locator"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_054",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"User Datagram Protocol\" is:",
+    "options": [
+      "RAM",
+      "RDBMS",
+      "UDP",
+      "WWW"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_055",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DNS stands for:",
+    "options": [
+      "Video Graphics Array",
+      "Structured Query Language",
+      "Visual Display Unit",
+      "Domain Name System"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_056",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Domain Name System\" is:",
+    "options": [
+      "HDMI",
+      "DNS",
+      "MIPS",
+      "DBMS"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_057",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DHCP stands for:",
+    "options": [
+      "HyperText Transfer Protocol",
+      "Uniform Resource Locator",
+      "Dynamic Host Configuration Protocol",
+      "Binary Coded Decimal"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_058",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Dynamic Host Configuration Protocol\" is:",
+    "options": [
+      "DHCP",
+      "LAN",
+      "IMAP",
+      "ASCII"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_059",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "HTML stands for:",
+    "options": [
+      "HyperText Transfer Protocol",
+      "HyperText Markup Language",
+      "Random Access Memory",
+      "Network Interface Card"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_060",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"HyperText Markup Language\" is:",
+    "options": [
+      "HTML",
+      "OS",
+      "PAN",
+      "USB"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_061",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CSS stands for:",
+    "options": [
+      "Cascading Style Sheets",
+      "World Wide Web",
+      "Last In First Out",
+      "Command Line Interface"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_062",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Cascading Style Sheets\" is:",
+    "options": [
+      "ASCII",
+      "CAD",
+      "VDU",
+      "CSS"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_063",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "XML stands for:",
+    "options": [
+      "Extensible Markup Language",
+      "Short Message Service",
+      "Dynamic Host Configuration Protocol",
+      "Simple Mail Transfer Protocol"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_064",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Extensible Markup Language\" is:",
+    "options": [
+      "IP",
+      "IMAP",
+      "BCR",
+      "XML"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_065",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SQL stands for:",
+    "options": [
+      "Open Systems Interconnection",
+      "Programmable Read Only Memory",
+      "Graphics Processing Unit",
+      "Structured Query Language"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_066",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Structured Query Language\" is:",
+    "options": [
+      "ALU",
+      "CAM",
+      "HDD",
+      "SQL"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_067",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DBMS stands for:",
+    "options": [
+      "Database Management System",
+      "Portable Document Format",
+      "Internet Service Provider",
+      "Solid State Drive"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_068",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Database Management System\" is:",
+    "options": [
+      "ASCII",
+      "SMPS",
+      "DBMS",
+      "POP"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_069",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "RDBMS stands for:",
+    "options": [
+      "HyperText Markup Language",
+      "Structured Query Language",
+      "Open Systems Interconnection",
+      "Relational Database Management System"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_070",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Relational Database Management System\" is:",
+    "options": [
+      "POST",
+      "PROM",
+      "XML",
+      "RDBMS"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_071",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DDL stands for:",
+    "options": [
+      "Basic Input Output System",
+      "HyperText Transfer Protocol Secure",
+      "Portable Document Format",
+      "Data Definition Language"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_072",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Data Definition Language\" is:",
+    "options": [
+      "DDL",
+      "GPU",
+      "GUI",
+      "CAM"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_073",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DML stands for:",
+    "options": [
+      "Peripheral Component Interconnect",
+      "Data Manipulation Language",
+      "Internet of Things",
+      "Local Area Network"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_074",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Data Manipulation Language\" is:",
+    "options": [
+      "HDD",
+      "DML",
+      "MAC",
+      "FIFO"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_075",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OS stands for:",
+    "options": [
+      "Visual Display Unit",
+      "Operating System",
+      "Media Access Control",
+      "Integrated Development Environment"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_076",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Operating System\" is:",
+    "options": [
+      "OS",
+      "BIOS",
+      "GUI",
+      "API"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_077",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "GUI stands for:",
+    "options": [
+      "Uninterruptible Power Supply",
+      "Object Oriented Programming",
+      "Graphical User Interface",
+      "Short Message Service"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_078",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Graphical User Interface\" is:",
+    "options": [
+      "TCP",
+      "SSL",
+      "SSD",
+      "GUI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_079",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CLI stands for:",
+    "options": [
+      "Internet Protocol",
+      "Visual Display Unit",
+      "Command Line Interface",
+      "Optical Character Recognition"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_080",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Command Line Interface\" is:",
+    "options": [
+      "SSD",
+      "POST",
+      "CLI",
+      "MIPS"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_081",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "BIOS stands for:",
+    "options": [
+      "Basic Input Output System",
+      "Wide Area Network",
+      "Network Interface Card",
+      "Universal Serial Bus"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_082",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Basic Input Output System\" is:",
+    "options": [
+      "CU",
+      "SMS",
+      "BIOS",
+      "CAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_083",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "POST stands for:",
+    "options": [
+      "Virtual Private Network",
+      "Power-On Self-Test",
+      "Pages Per Minute",
+      "Application Programming Interface"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_084",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Power-On Self-Test\" is:",
+    "options": [
+      "IDE",
+      "BCD",
+      "PDF",
+      "POST"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_085",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "VDU stands for:",
+    "options": [
+      "Dynamic Host Configuration Protocol",
+      "Universal Serial Bus",
+      "Random Access Memory",
+      "Visual Display Unit"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_086",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Visual Display Unit\" is:",
+    "options": [
+      "EPROM",
+      "DPI",
+      "VDU",
+      "PROM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_087",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "LCD stands for:",
+    "options": [
+      "Data Definition Language",
+      "Extensible Markup Language",
+      "Liquid Crystal Display",
+      "Video Graphics Array"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_088",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Liquid Crystal Display\" is:",
+    "options": [
+      "FLOPS",
+      "MODEM",
+      "BCD",
+      "LCD"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_089",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "LED stands for:",
+    "options": [
+      "Cascading Style Sheets",
+      "Binary Coded Decimal",
+      "Portable Document Format",
+      "Light Emitting Diode"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_090",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Light Emitting Diode\" is:",
+    "options": [
+      "HTML",
+      "POST",
+      "IoT",
+      "LED"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_091",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CRT stands for:",
+    "options": [
+      "Cathode Ray Tube",
+      "Compact Disc",
+      "Artificial Intelligence",
+      "Read Only Memory"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_092",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Cathode Ray Tube\" is:",
+    "options": [
+      "MICR",
+      "IoT",
+      "CRT",
+      "POP"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_093",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OCR stands for:",
+    "options": [
+      "Network Interface Card",
+      "Open Systems Interconnection",
+      "Domain Name System",
+      "Optical Character Recognition"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_094",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Optical Character Recognition\" is:",
+    "options": [
+      "OCR",
+      "DBMS",
+      "SMS",
+      "OSI"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_095",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OMR stands for:",
+    "options": [
+      "Extensible Markup Language",
+      "Optical Mark Recognition",
+      "Artificial Intelligence",
+      "Computer Aided Design"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_096",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Optical Mark Recognition\" is:",
+    "options": [
+      "OMR",
+      "PDF",
+      "SSL",
+      "CLI"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_097",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MICR stands for:",
+    "options": [
+      "Magnetic Ink Character Recognition",
+      "Bar Code Reader",
+      "Central Processing Unit",
+      "Object Oriented Programming"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_098",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Magnetic Ink Character Recognition\" is:",
+    "options": [
+      "MICR",
+      "FTP",
+      "IP",
+      "BIOS"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_099",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "BCR stands for:",
+    "options": [
+      "Command Line Interface",
+      "American Standard Code for Information Interchange",
+      "HyperText Transfer Protocol",
+      "Bar Code Reader"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_100",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Bar Code Reader\" is:",
+    "options": [
+      "DVD",
+      "BCR",
+      "POP",
+      "GPU"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_101",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PDF stands for:",
+    "options": [
+      "Graphical User Interface",
+      "Portable Document Format",
+      "Compact Disc",
+      "Application Programming Interface"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_102",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Portable Document Format\" is:",
+    "options": [
+      "MICR",
+      "PDF",
+      "SMS",
+      "ISP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_103",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ASCII stands for:",
+    "options": [
+      "Dots Per Inch",
+      "Wide Area Network",
+      "Simple Mail Transfer Protocol",
+      "American Standard Code for Information Interchange"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_104",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"American Standard Code for Information Interchange\" is:",
+    "options": [
+      "ASCII",
+      "OMR",
+      "VDU",
+      "UDP"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_105",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "BCD stands for:",
+    "options": [
+      "Binary Coded Decimal",
+      "Transmission Control Protocol",
+      "High Definition Multimedia Interface",
+      "Database Management System"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_106",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Binary Coded Decimal\" is:",
+    "options": [
+      "CD",
+      "RAM",
+      "POST",
+      "BCD"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_107",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "BIT stands for:",
+    "options": [
+      "Structured Query Language",
+      "Binary Digit",
+      "HyperText Transfer Protocol Secure",
+      "Integrated Development Environment"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_108",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Binary Digit\" is:",
+    "options": [
+      "CAM",
+      "IP",
+      "BIT",
+      "CSS"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_109",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MIPS stands for:",
+    "options": [
+      "Million Instructions Per Second",
+      "Data Definition Language",
+      "Media Access Control",
+      "Magnetic Ink Character Recognition"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_110",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Million Instructions Per Second\" is:",
+    "options": [
+      "PDF",
+      "FTP",
+      "MIPS",
+      "ISP"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_111",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "FLOPS stands for:",
+    "options": [
+      "Dots Per Inch",
+      "American Standard Code for Information Interchange",
+      "Modulator-Demodulator",
+      "Floating Point Operations Per Second"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_112",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Floating Point Operations Per Second\" is:",
+    "options": [
+      "POP",
+      "SSL",
+      "FLOPS",
+      "DDL"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_113",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DPI stands for:",
+    "options": [
+      "Dots Per Inch",
+      "Short Message Service",
+      "Relational Database Management System",
+      "Bar Code Reader"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_114",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Dots Per Inch\" is:",
+    "options": [
+      "LAN",
+      "TCP",
+      "DNS",
+      "DPI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_115",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PPM stands for:",
+    "options": [
+      "Optical Mark Recognition",
+      "Light Emitting Diode",
+      "Pages Per Minute",
+      "Read Only Memory"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_116",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Pages Per Minute\" is:",
+    "options": [
+      "PPM",
+      "USB",
+      "CAM",
+      "CU"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_117",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "NIC stands for:",
+    "options": [
+      "Programmable Read Only Memory",
+      "High Definition Multimedia Interface",
+      "Portable Document Format",
+      "Network Interface Card"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_118",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Network Interface Card\" is:",
+    "options": [
+      "NIC",
+      "OSI",
+      "PPM",
+      "DPI"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_119",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MODEM stands for:",
+    "options": [
+      "Central Processing Unit",
+      "Cascading Style Sheets",
+      "First In First Out",
+      "Modulator-Demodulator"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_120",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Modulator-Demodulator\" is:",
+    "options": [
+      "CLI",
+      "MODEM",
+      "LAN",
+      "HTTP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_121",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ISP stands for:",
+    "options": [
+      "Optical Mark Recognition",
+      "Internet Service Provider",
+      "Transmission Control Protocol",
+      "Network Interface Card"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_122",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Internet Service Provider\" is:",
+    "options": [
+      "CPU",
+      "SMTP",
+      "ISP",
+      "OMR"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_123",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "VPN stands for:",
+    "options": [
+      "Uniform Resource Locator",
+      "Virtual Private Network",
+      "Peripheral Component Interconnect",
+      "Floating Point Operations Per Second"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_124",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Virtual Private Network\" is:",
+    "options": [
+      "OOP",
+      "EPROM",
+      "VPN",
+      "CLI"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_125",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "AI stands for:",
+    "options": [
+      "Binary Digit",
+      "American Standard Code for Information Interchange",
+      "Transmission Control Protocol",
+      "Artificial Intelligence"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_126",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Artificial Intelligence\" is:",
+    "options": [
+      "XML",
+      "DHCP",
+      "GPU",
+      "AI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_127",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IoT stands for:",
+    "options": [
+      "Modulator-Demodulator",
+      "Peripheral Component Interconnect",
+      "High Definition Multimedia Interface",
+      "Internet of Things"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_128",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Internet of Things\" is:",
+    "options": [
+      "HDMI",
+      "USB",
+      "IoT",
+      "CU"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_129",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CAD stands for:",
+    "options": [
+      "Computer Aided Design",
+      "Floating Point Operations Per Second",
+      "Transmission Control Protocol",
+      "Compact Disc"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_130",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Computer Aided Design\" is:",
+    "options": [
+      "HTTPS",
+      "IoT",
+      "CAD",
+      "HDD"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_131",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CAM stands for:",
+    "options": [
+      "Object Oriented Programming",
+      "Last In First Out",
+      "Open Systems Interconnection",
+      "Computer Aided Manufacturing"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_132",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Computer Aided Manufacturing\" is:",
+    "options": [
+      "ISP",
+      "AI",
+      "SMS",
+      "CAM"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_133",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IDE stands for:",
+    "options": [
+      "Liquid Crystal Display",
+      "Integrated Development Environment",
+      "HyperText Transfer Protocol Secure",
+      "Relational Database Management System"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_134",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Integrated Development Environment\" is:",
+    "options": [
+      "HTTPS",
+      "IDE",
+      "CRT",
+      "DML"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_135",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "API stands for:",
+    "options": [
+      "Arithmetic Logic Unit",
+      "Universal Serial Bus",
+      "Graphical User Interface",
+      "Application Programming Interface"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_136",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Application Programming Interface\" is:",
+    "options": [
+      "IMAP",
+      "SSD",
+      "API",
+      "CAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_137",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OOP stands for:",
+    "options": [
+      "Transmission Control Protocol",
+      "Object Oriented Programming",
+      "Local Area Network",
+      "Optical Character Recognition"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_138",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Object Oriented Programming\" is:",
+    "options": [
+      "OOP",
+      "HDD",
+      "CRT",
+      "RDBMS"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_139",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "LIFO stands for:",
+    "options": [
+      "File Transfer Protocol",
+      "Last In First Out",
+      "Read Only Memory",
+      "High Definition Multimedia Interface"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_140",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Last In First Out\" is:",
+    "options": [
+      "IoT",
+      "DDL",
+      "ASCII",
+      "LIFO"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_141",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "FIFO stands for:",
+    "options": [
+      "Wide Area Network",
+      "File Transfer Protocol",
+      "First In First Out",
+      "Read Only Memory"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_142",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"First In First Out\" is:",
+    "options": [
+      "OOP",
+      "FIFO",
+      "CRT",
+      "HTML"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_143",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "GPU stands for:",
+    "options": [
+      "Internet Protocol",
+      "Graphics Processing Unit",
+      "Structured Query Language",
+      "Binary Coded Decimal"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_144",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Graphics Processing Unit\" is:",
+    "options": [
+      "TCP",
+      "API",
+      "MIPS",
+      "GPU"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_145",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "UPS stands for:",
+    "options": [
+      "Compact Disc",
+      "Dynamic Host Configuration Protocol",
+      "Uninterruptible Power Supply",
+      "Power-On Self-Test"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_146",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Uninterruptible Power Supply\" is:",
+    "options": [
+      "DNS",
+      "PROM",
+      "UPS",
+      "CAD"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_147",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SMPS stands for:",
+    "options": [
+      "Switched Mode Power Supply",
+      "Object Oriented Programming",
+      "Open Systems Interconnection",
+      "Cathode Ray Tube"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_148",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Switched Mode Power Supply\" is:",
+    "options": [
+      "POP",
+      "OMR",
+      "CU",
+      "SMPS"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_149",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PCI stands for:",
+    "options": [
+      "Internet of Things",
+      "File Transfer Protocol",
+      "Virtual Private Network",
+      "Peripheral Component Interconnect"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_150",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Peripheral Component Interconnect\" is:",
+    "options": [
+      "PCI",
+      "DPI",
+      "DDL",
+      "CU"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_151",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "HDMI stands for:",
+    "options": [
+      "Secure Sockets Layer",
+      "Domain Name System",
+      "Hard Disk Drive",
+      "High Definition Multimedia Interface"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_152",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"High Definition Multimedia Interface\" is:",
+    "options": [
+      "OOP",
+      "MAN",
+      "HDMI",
+      "OSI"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_153",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "VGA stands for:",
+    "options": [
+      "Command Line Interface",
+      "Video Graphics Array",
+      "User Datagram Protocol",
+      "Bar Code Reader"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_154",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Video Graphics Array\" is:",
+    "options": [
+      "ALU",
+      "VGA",
+      "OCR",
+      "MODEM"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_155",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MAC stands for:",
+    "options": [
+      "Post Office Protocol",
+      "Secure Sockets Layer",
+      "Media Access Control",
+      "Cathode Ray Tube"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_156",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Media Access Control\" is:",
+    "options": [
+      "OSI",
+      "DBMS",
+      "MAC",
+      "RAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_157",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OSI stands for:",
+    "options": [
+      "File Transfer Protocol",
+      "Open Systems Interconnection",
+      "Internet Message Access Protocol",
+      "Magnetic Ink Character Recognition"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_158",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Open Systems Interconnection\" is:",
+    "options": [
+      "OSI",
+      "CAD",
+      "OOP",
+      "BCD"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_159",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SSL stands for:",
+    "options": [
+      "Dynamic Host Configuration Protocol",
+      "Secure Sockets Layer",
+      "User Datagram Protocol",
+      "Computer Aided Manufacturing"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_160",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Secure Sockets Layer\" is:",
+    "options": [
+      "GPU",
+      "SSL",
+      "DML",
+      "PPM"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_161",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SMS stands for:",
+    "options": [
+      "Optical Character Recognition",
+      "Short Message Service",
+      "Cascading Style Sheets",
+      "Compact Disc"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_162",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Short Message Service\" is:",
+    "options": [
+      "SMS",
+      "POP",
+      "ASCII",
+      "VGA"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_163",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "RTF stands for:",
+    "options": [
+      "Rich Text Format",
+      "Wireless Access Point",
+      "Comma Separated Values",
+      "New Technology File System"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_164",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Rich Text Format\" is:",
+    "options": [
+      "DRAM",
+      "PIN",
+      "RTF",
+      "UNIVAC"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_165",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "JPEG stands for:",
+    "options": [
+      "One Time Password",
+      "Very Large Scale Integration",
+      "Joint Photographic Experts Group",
+      "Personal Digital Assistant"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_166",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Joint Photographic Experts Group\" is:",
+    "options": [
+      "STP",
+      "CSV",
+      "JPEG",
+      "FDDI"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_167",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "GIF stands for:",
+    "options": [
+      "File Allocation Table",
+      "Graphics Interchange Format",
+      "Entity Relationship",
+      "Comma Separated Values"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_168",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Graphics Interchange Format\" is:",
+    "options": [
+      "LSI",
+      "IC",
+      "GIF",
+      "DFD"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_169",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PNG stands for:",
+    "options": [
+      "Static Random Access Memory",
+      "Dynamic Random Access Memory",
+      "Integrated Circuit",
+      "Portable Network Graphics"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_170",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Portable Network Graphics\" is:",
+    "options": [
+      "ICT",
+      "DVI",
+      "JSON",
+      "PNG"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_171",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "MPEG stands for:",
+    "options": [
+      "Data Flow Diagram",
+      "Dynamic Random Access Memory",
+      "Moving Picture Experts Group",
+      "Integrated Circuit"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_172",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Moving Picture Experts Group\" is:",
+    "options": [
+      "FDDI",
+      "MPEG",
+      "PC",
+      "WAP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_173",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CSV stands for:",
+    "options": [
+      "Information Technology",
+      "Comma Separated Values",
+      "Software Development Life Cycle",
+      "Joint Photographic Experts Group"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_174",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Comma Separated Values\" is:",
+    "options": [
+      "OTP",
+      "CSV",
+      "PNG",
+      "DFD"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_175",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "JSON stands for:",
+    "options": [
+      "JavaScript Object Notation",
+      "Integrated Circuit",
+      "New Technology File System",
+      "Data Flow Diagram"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_176",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"JavaScript Object Notation\" is:",
+    "options": [
+      "CSV",
+      "JSON",
+      "IC",
+      "GPS"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_177",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DVI stands for:",
+    "options": [
+      "Wireless Access Point",
+      "Digital Visual Interface",
+      "Unshielded Twisted Pair",
+      "Graphics Interchange Format"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_178",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Digital Visual Interface\" is:",
+    "options": [
+      "DRAM",
+      "VLSI",
+      "DVI",
+      "PDA"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_179",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "NTFS stands for:",
+    "options": [
+      "Large Scale Integration",
+      "Completely Automated Public Turing test to tell Computers and Humans Apart",
+      "New Technology File System",
+      "Portable Network Graphics"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_180",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"New Technology File System\" is:",
+    "options": [
+      "UNIVAC",
+      "NTFS",
+      "WAP",
+      "JPEG"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_181",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "FAT stands for:",
+    "options": [
+      "Joint Photographic Experts Group",
+      "Graphics Interchange Format",
+      "New Technology File System",
+      "File Allocation Table"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_182",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"File Allocation Table\" is:",
+    "options": [
+      "DRAM",
+      "FAT",
+      "PIN",
+      "VLSI"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_183",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ICT stands for:",
+    "options": [
+      "Information and Communication Technology",
+      "Comma Separated Values",
+      "Electronic Numerical Integrator and Computer",
+      "Wireless Access Point"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_184",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Information and Communication Technology\" is:",
+    "options": [
+      "PIN",
+      "PNG",
+      "STP",
+      "ICT"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_185",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IT stands for:",
+    "options": [
+      "Entity Relationship",
+      "Information Technology",
+      "Graphics Interchange Format",
+      "Automated Teller Machine"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_186",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Information Technology\" is:",
+    "options": [
+      "IT",
+      "GIF",
+      "ICT",
+      "NTFS"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_187",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ER stands for:",
+    "options": [
+      "Information and Communication Technology",
+      "Shielded Twisted Pair",
+      "Entity Relationship",
+      "Static Random Access Memory"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_188",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Entity Relationship\" is:",
+    "options": [
+      "VLSI",
+      "FDDI",
+      "ER",
+      "JPEG"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_189",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DFD stands for:",
+    "options": [
+      "Shielded Twisted Pair",
+      "Comma Separated Values",
+      "Personal Digital Assistant",
+      "Data Flow Diagram"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_190",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Data Flow Diagram\" is:",
+    "options": [
+      "CAPTCHA",
+      "VLSI",
+      "CSV",
+      "DFD"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_191",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SDLC stands for:",
+    "options": [
+      "Software Development Life Cycle",
+      "Moving Picture Experts Group",
+      "Universal Automatic Computer",
+      "Shielded Twisted Pair"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_192",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Software Development Life Cycle\" is:",
+    "options": [
+      "UTP",
+      "DRAM",
+      "OTP",
+      "SDLC"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_193",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "FDDI stands for:",
+    "options": [
+      "Rich Text Format",
+      "Data Flow Diagram",
+      "Fiber Distributed Data Interface",
+      "One Time Password"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_194",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Fiber Distributed Data Interface\" is:",
+    "options": [
+      "IC",
+      "ICT",
+      "UNIVAC",
+      "FDDI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_195",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "UTP stands for:",
+    "options": [
+      "Unshielded Twisted Pair",
+      "Information and Communication Technology",
+      "Rich Text Format",
+      "Universal Automatic Computer"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_196",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Unshielded Twisted Pair\" is:",
+    "options": [
+      "STP",
+      "FAT",
+      "UTP",
+      "MPEG"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_197",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "STP stands for:",
+    "options": [
+      "Unshielded Twisted Pair",
+      "Graphics Interchange Format",
+      "Shielded Twisted Pair",
+      "Information Technology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_198",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Shielded Twisted Pair\" is:",
+    "options": [
+      "SDLC",
+      "STP",
+      "UNIVAC",
+      "NTFS"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_199",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "WAP stands for:",
+    "options": [
+      "Wireless Access Point",
+      "Universal Automatic Computer",
+      "Entity Relationship",
+      "Large Scale Integration"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_200",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Wireless Access Point\" is:",
+    "options": [
+      "FAT",
+      "PIN",
+      "WAP",
+      "PNG"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_201",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "GPS stands for:",
+    "options": [
+      "Global Positioning System",
+      "Wireless Access Point",
+      "Completely Automated Public Turing test to tell Computers and Humans Apart",
+      "New Technology File System"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_202",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Global Positioning System\" is:",
+    "options": [
+      "ATM",
+      "PC",
+      "STP",
+      "GPS"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_203",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ATM stands for:",
+    "options": [
+      "Very Large Scale Integration",
+      "Data Flow Diagram",
+      "Automated Teller Machine",
+      "Large Scale Integration"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_204",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Automated Teller Machine\" is:",
+    "options": [
+      "OTP",
+      "ATM",
+      "GIF",
+      "IT"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_205",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PIN stands for:",
+    "options": [
+      "Personal Identification Number",
+      "Fiber Distributed Data Interface",
+      "Shielded Twisted Pair",
+      "Unshielded Twisted Pair"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_206",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Personal Identification Number\" is:",
+    "options": [
+      "ATM",
+      "SDLC",
+      "PC",
+      "PIN"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_207",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "OTP stands for:",
+    "options": [
+      "One Time Password",
+      "File Allocation Table",
+      "Personal Identification Number",
+      "Rich Text Format"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_208",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"One Time Password\" is:",
+    "options": [
+      "ENIAC",
+      "PNG",
+      "OTP",
+      "GIF"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_209",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "CAPTCHA stands for:",
+    "options": [
+      "Personal Digital Assistant",
+      "Completely Automated Public Turing test to tell Computers and Humans Apart",
+      "Information and Communication Technology",
+      "Dynamic Random Access Memory"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_210",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Completely Automated Public Turing test to tell Computers and Humans Apart\" is:",
+    "options": [
+      "PDA",
+      "CAPTCHA",
+      "FAT",
+      "ENIAC"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_211",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "LSI stands for:",
+    "options": [
+      "Software Development Life Cycle",
+      "Large Scale Integration",
+      "File Allocation Table",
+      "Personal Digital Assistant"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_212",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Large Scale Integration\" is:",
+    "options": [
+      "PIN",
+      "GIF",
+      "UNIVAC",
+      "LSI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_213",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "VLSI stands for:",
+    "options": [
+      "Digital Visual Interface",
+      "Very Large Scale Integration",
+      "Personal Digital Assistant",
+      "Static Random Access Memory"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_214",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Very Large Scale Integration\" is:",
+    "options": [
+      "UTP",
+      "PDA",
+      "ATM",
+      "VLSI"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_215",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "IC stands for:",
+    "options": [
+      "Digital Visual Interface",
+      "Joint Photographic Experts Group",
+      "Integrated Circuit",
+      "Wireless Access Point"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_216",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Integrated Circuit\" is:",
+    "options": [
+      "FDDI",
+      "UTP",
+      "GPS",
+      "IC"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_217",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PC stands for:",
+    "options": [
+      "Personal Computer",
+      "Moving Picture Experts Group",
+      "Information Technology",
+      "Universal Automatic Computer"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_218",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Personal Computer\" is:",
+    "options": [
+      "ENIAC",
+      "PC",
+      "PIN",
+      "OTP"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_219",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "PDA stands for:",
+    "options": [
+      "Personal Computer",
+      "Information Technology",
+      "Personal Digital Assistant",
+      "Electronic Discrete Variable Automatic Computer"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_220",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Personal Digital Assistant\" is:",
+    "options": [
+      "OTP",
+      "UNIVAC",
+      "PDA",
+      "SDLC"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_221",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "EDVAC stands for:",
+    "options": [
+      "Electronic Discrete Variable Automatic Computer",
+      "Static Random Access Memory",
+      "Information Technology",
+      "Fiber Distributed Data Interface"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_222",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Electronic Discrete Variable Automatic Computer\" is:",
+    "options": [
+      "CSV",
+      "EDVAC",
+      "LSI",
+      "DRAM"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_223",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "ENIAC stands for:",
+    "options": [
+      "Information and Communication Technology",
+      "One Time Password",
+      "Electronic Numerical Integrator and Computer",
+      "Moving Picture Experts Group"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_224",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Electronic Numerical Integrator and Computer\" is:",
+    "options": [
+      "ENIAC",
+      "WAP",
+      "PDA",
+      "FAT"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_225",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "UNIVAC stands for:",
+    "options": [
+      "Automated Teller Machine",
+      "Electronic Numerical Integrator and Computer",
+      "Universal Automatic Computer",
+      "Large Scale Integration"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_226",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Universal Automatic Computer\" is:",
+    "options": [
+      "UNIVAC",
+      "CSV",
+      "ER",
+      "LSI"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_227",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "DRAM stands for:",
+    "options": [
+      "Global Positioning System",
+      "Portable Network Graphics",
+      "Software Development Life Cycle",
+      "Dynamic Random Access Memory"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_228",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Dynamic Random Access Memory\" is:",
+    "options": [
+      "ATM",
+      "DRAM",
+      "GPS",
+      "CAPTCHA"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_229",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "SRAM stands for:",
+    "options": [
+      "Static Random Access Memory",
+      "Automated Teller Machine",
+      "Joint Photographic Experts Group",
+      "Information Technology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_230",
+    "subject": "Computer",
+    "topic": "Abbreviations",
+    "question": "The short form of \"Static Random Access Memory\" is:",
+    "options": [
+      "LSI",
+      "GPS",
+      "SRAM",
+      "RTF"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_231",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to copy is:",
+    "options": [
+      "F5 (in PowerPoint)",
+      "Ctrl+C",
+      "Ctrl+I",
+      "Ctrl+K"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_232",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+C is used to:",
+    "options": [
+      "italic text",
+      "copy",
+      "lock the computer",
+      "show the desktop"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_233",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to cut is:",
+    "options": [
+      "Ctrl+A",
+      "Ctrl+X",
+      "Ctrl+C",
+      "Ctrl+W"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_234",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+X is used to:",
+    "options": [
+      "close the current document window",
+      "centre text in MS Word",
+      "cut",
+      "close the active program"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_235",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to paste is:",
+    "options": [
+      "F5 (in PowerPoint)",
+      "Alt+Tab",
+      "Ctrl+C",
+      "Ctrl+V"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_236",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+V is used to:",
+    "options": [
+      "print",
+      "paste",
+      "switch between open windows",
+      "redo"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_237",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to undo is:",
+    "options": [
+      "Ctrl+K",
+      "Ctrl+J",
+      "Ctrl+P",
+      "Ctrl+Z"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_238",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+Z is used to:",
+    "options": [
+      "justify text in MS Word",
+      "italic text",
+      "undo",
+      "permanently delete a file"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_239",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to redo is:",
+    "options": [
+      "Ctrl+Y",
+      "Ctrl+F",
+      "Ctrl+S",
+      "Ctrl+Z"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_240",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+Y is used to:",
+    "options": [
+      "open a file",
+      "redo",
+      "centre text in MS Word",
+      "start a slide show in PowerPoint"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_241",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to select all is:",
+    "options": [
+      "F5",
+      "F2",
+      "Ctrl+L",
+      "Ctrl+A"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_242",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+A is used to:",
+    "options": [
+      "close the active program",
+      "print",
+      "select all",
+      "right-align text in MS Word"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_243",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to save is:",
+    "options": [
+      "Ctrl+P",
+      "Ctrl+S",
+      "F5",
+      "Ctrl+N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_244",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+S is used to:",
+    "options": [
+      "lock the computer",
+      "save",
+      "centre text in MS Word",
+      "select all"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_245",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to print is:",
+    "options": [
+      "Ctrl+U",
+      "Ctrl+R",
+      "Ctrl+O",
+      "Ctrl+P"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_246",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+P is used to:",
+    "options": [
+      "print",
+      "create a new document",
+      "cut",
+      "right-align text in MS Word"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_247",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to open a file is:",
+    "options": [
+      "Ctrl+K",
+      "Ctrl+L",
+      "Ctrl+O",
+      "Windows+D"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_248",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+O is used to:",
+    "options": [
+      "cut",
+      "open a file",
+      "save",
+      "open Task Manager directly"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_249",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to create a new document is:",
+    "options": [
+      "Ctrl+N",
+      "Ctrl+B",
+      "Ctrl+W",
+      "Windows+L"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_250",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+N is used to:",
+    "options": [
+      "find",
+      "left-align text in MS Word",
+      "create a new document",
+      "open Task Manager directly"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_251",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to find is:",
+    "options": [
+      "Ctrl+P",
+      "Ctrl+F",
+      "Alt+Tab",
+      "Ctrl+Y"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_252",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+F is used to:",
+    "options": [
+      "redo",
+      "underline text",
+      "select all",
+      "find"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_253",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to bold text is:",
+    "options": [
+      "Ctrl+X",
+      "Ctrl+U",
+      "Ctrl+B",
+      "Ctrl+C"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_254",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+B is used to:",
+    "options": [
+      "start a slide show in PowerPoint",
+      "show the desktop",
+      "bold text",
+      "close the active program"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_255",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to italic text is:",
+    "options": [
+      "Ctrl+I",
+      "Windows+L",
+      "Ctrl+W",
+      "Ctrl+N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_256",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+I is used to:",
+    "options": [
+      "right-align text in MS Word",
+      "save",
+      "left-align text in MS Word",
+      "italic text"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_257",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to underline text is:",
+    "options": [
+      "Ctrl+U",
+      "Alt+Tab",
+      "Ctrl+P",
+      "Windows+D"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_258",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+U is used to:",
+    "options": [
+      "open Task Manager directly",
+      "underline text",
+      "insert a hyperlink",
+      "close the active program"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_259",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to centre text in MS Word is:",
+    "options": [
+      "Ctrl+R",
+      "Ctrl+X",
+      "F5 (in PowerPoint)",
+      "Ctrl+E"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_260",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+E is used to:",
+    "options": [
+      "bold text",
+      "lock the computer",
+      "centre text in MS Word",
+      "copy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_261",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to left-align text in MS Word is:",
+    "options": [
+      "Ctrl+Y",
+      "Ctrl+L",
+      "Ctrl+R",
+      "Ctrl+F"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_262",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+L is used to:",
+    "options": [
+      "centre text in MS Word",
+      "bold text",
+      "italic text",
+      "left-align text in MS Word"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_263",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to right-align text in MS Word is:",
+    "options": [
+      "Ctrl+W",
+      "Ctrl+E",
+      "Ctrl+R",
+      "F5"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_264",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+R is used to:",
+    "options": [
+      "paste",
+      "right-align text in MS Word",
+      "rename a selected file",
+      "spelling check in MS Word"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_265",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to justify text in MS Word is:",
+    "options": [
+      "Alt+F4",
+      "Ctrl+J",
+      "Windows+D",
+      "Ctrl+O"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_266",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+J is used to:",
+    "options": [
+      "justify text in MS Word",
+      "undo",
+      "refresh",
+      "bold text"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_267",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to insert a hyperlink is:",
+    "options": [
+      "Ctrl+K",
+      "Ctrl+Shift+Esc",
+      "Alt+Tab",
+      "Ctrl+O"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_268",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+K is used to:",
+    "options": [
+      "centre text in MS Word",
+      "open Task Manager directly",
+      "insert a hyperlink",
+      "undo"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_269",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to close the current document window is:",
+    "options": [
+      "Ctrl+W",
+      "Ctrl+S",
+      "F2",
+      "Shift+Delete"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_270",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+W is used to:",
+    "options": [
+      "find",
+      "show the desktop",
+      "permanently delete a file",
+      "close the current document window"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_271",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to rename a selected file is:",
+    "options": [
+      "Ctrl+V",
+      "Alt+Tab",
+      "F2",
+      "Windows+D"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_272",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to refresh is:",
+    "options": [
+      "Windows+L",
+      "Alt+F4",
+      "Ctrl+Y",
+      "F5"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_273",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "F5 is used to:",
+    "options": [
+      "open a file",
+      "start a slide show in PowerPoint",
+      "undo",
+      "refresh"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_274",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to start a slide show in PowerPoint is:",
+    "options": [
+      "Ctrl+W",
+      "F2",
+      "F5 (in PowerPoint)",
+      "Ctrl+N"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_275",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "F5 (in PowerPoint) is used to:",
+    "options": [
+      "start a slide show in PowerPoint",
+      "save",
+      "redo",
+      "right-align text in MS Word"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_276",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to spelling check in MS Word is:",
+    "options": [
+      "F5 (in PowerPoint)",
+      "Ctrl+L",
+      "Alt+F4",
+      "F7"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_277",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "F7 is used to:",
+    "options": [
+      "save",
+      "spelling check in MS Word",
+      "cut",
+      "left-align text in MS Word"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_278",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to switch between open windows is:",
+    "options": [
+      "Shift+Delete",
+      "Ctrl+F",
+      "F5",
+      "Alt+Tab"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_279",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Alt+Tab is used to:",
+    "options": [
+      "bold text",
+      "rename a selected file",
+      "right-align text in MS Word",
+      "switch between open windows"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_280",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to close the active program is:",
+    "options": [
+      "Windows+L",
+      "Ctrl+C",
+      "Alt+F4",
+      "Ctrl+S"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_281",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Alt+F4 is used to:",
+    "options": [
+      "redo",
+      "create a new document",
+      "cut",
+      "close the active program"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_282",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to open Task Manager directly is:",
+    "options": [
+      "F5 (in PowerPoint)",
+      "Ctrl+O",
+      "Windows+L",
+      "Ctrl+Shift+Esc"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_283",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Ctrl+Shift+Esc is used to:",
+    "options": [
+      "cut",
+      "underline text",
+      "undo",
+      "open Task Manager directly"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_284",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to lock the computer is:",
+    "options": [
+      "Windows+L",
+      "Alt+Tab",
+      "Ctrl+W",
+      "Shift+Delete"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_285",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Windows+L is used to:",
+    "options": [
+      "lock the computer",
+      "right-align text in MS Word",
+      "copy",
+      "rename a selected file"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_286",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to show the desktop is:",
+    "options": [
+      "Ctrl+W",
+      "F7",
+      "Ctrl+P",
+      "Windows+D"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_287",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Windows+D is used to:",
+    "options": [
+      "start a slide show in PowerPoint",
+      "show the desktop",
+      "centre text in MS Word",
+      "left-align text in MS Word"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_288",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "The shortcut key to permanently delete a file is:",
+    "options": [
+      "Shift+Delete",
+      "Ctrl+R",
+      "Ctrl+J",
+      "Ctrl+B"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_289",
+    "subject": "Computer",
+    "topic": "Keyboard shortcuts (Windows)",
+    "question": "Shift+Delete is used to:",
+    "options": [
+      "underline text",
+      "rename a selected file",
+      "permanently delete a file",
+      "copy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_290",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a Word document is:",
+    "options": [
+      ".html",
+      ".jpg",
+      ".docx",
+      ".exe"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_291",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .docx is:",
+    "options": [
+      "a Python program",
+      "a web page",
+      "a Word document",
+      "a style sheet"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_292",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an Excel workbook is:",
+    "options": [
+      ".exe",
+      ".xlsx",
+      ".py",
+      ".accdb"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_293",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .xlsx is:",
+    "options": [
+      "a C program",
+      "a bitmap image",
+      "a ZIP archive",
+      "an Excel workbook"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_294",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a PowerPoint presentation is:",
+    "options": [
+      ".bmp",
+      ".pptx",
+      ".docx",
+      ".py"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_295",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .pptx is:",
+    "options": [
+      "a Windows executable",
+      "a PowerPoint presentation",
+      "a Python program",
+      "a bitmap image"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_296",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a plain text file is:",
+    "options": [
+      ".pptx",
+      ".accdb",
+      ".txt",
+      ".zip"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_297",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .txt is:",
+    "options": [
+      "a web page",
+      "a plain text file",
+      "a JPEG image",
+      "a Java source file"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_298",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a Portable Document Format file is:",
+    "options": [
+      ".png",
+      ".docx",
+      ".pdf",
+      ".mp3"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_299",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .pdf is:",
+    "options": [
+      "a WAV audio file",
+      "an MP4 video file",
+      "a comma-separated values file",
+      "a Portable Document Format file"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_300",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a JPEG image is:",
+    "options": [
+      ".jpg",
+      ".gif",
+      ".xlsx",
+      ".py"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_301",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .jpg is:",
+    "options": [
+      "a Portable Document Format file",
+      "a PNG image",
+      "an animated GIF image",
+      "a JPEG image"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_302",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a PNG image is:",
+    "options": [
+      ".png",
+      ".rar",
+      ".jpg",
+      ".docx"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_303",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .png is:",
+    "options": [
+      "a C++ program",
+      "a Portable Document Format file",
+      "a bitmap image",
+      "a PNG image"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_304",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an animated GIF image is:",
+    "options": [
+      ".jpg",
+      ".txt",
+      ".cpp",
+      ".gif"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_305",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .gif is:",
+    "options": [
+      "an animated GIF image",
+      "a plain text file",
+      "a style sheet",
+      "a Windows executable"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_306",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a bitmap image is:",
+    "options": [
+      ".csv",
+      ".png",
+      ".bmp",
+      ".txt"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_307",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .bmp is:",
+    "options": [
+      "a C++ program",
+      "a comma-separated values file",
+      "a bitmap image",
+      "a PNG image"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_308",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an MP3 audio file is:",
+    "options": [
+      ".pptx",
+      ".mp3",
+      ".gif",
+      ".docx"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_309",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .mp3 is:",
+    "options": [
+      "a ZIP archive",
+      "an animated GIF image",
+      "an MP3 audio file",
+      "a RAR archive"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_310",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a WAV audio file is:",
+    "options": [
+      ".wav",
+      ".txt",
+      ".gif",
+      ".png"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_311",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .wav is:",
+    "options": [
+      "a JavaScript file",
+      "a ZIP archive",
+      "a WAV audio file",
+      "a C program"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_312",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an MP4 video file is:",
+    "options": [
+      ".apk",
+      ".docx",
+      ".mp4",
+      ".csv"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_313",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .mp4 is:",
+    "options": [
+      "an MP3 audio file",
+      "an MP4 video file",
+      "a WAV audio file",
+      "a style sheet"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_314",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a web page is:",
+    "options": [
+      ".apk",
+      ".mp4",
+      ".html",
+      ".js"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_315",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .html is:",
+    "options": [
+      "a ZIP archive",
+      "a web page",
+      "an Excel workbook",
+      "a Java source file"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_316",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a style sheet is:",
+    "options": [
+      ".zip",
+      ".html",
+      ".css",
+      ".xlsx"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_317",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .css is:",
+    "options": [
+      "a style sheet",
+      "a Java source file",
+      "a JPEG image",
+      "an Excel workbook"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_318",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a JavaScript file is:",
+    "options": [
+      ".bmp",
+      ".exe",
+      ".pptx",
+      ".js"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_319",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .js is:",
+    "options": [
+      "a Java source file",
+      "an Access database",
+      "a bitmap image",
+      "a JavaScript file"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_320",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a Python program is:",
+    "options": [
+      ".c",
+      ".py",
+      ".mp3",
+      ".jpg"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_321",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .py is:",
+    "options": [
+      "an MP4 video file",
+      "an Android app package",
+      "a WAV audio file",
+      "a Python program"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_322",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a Java source file is:",
+    "options": [
+      ".exe",
+      ".java",
+      ".py",
+      ".bmp"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_323",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .java is:",
+    "options": [
+      "a Java source file",
+      "a web page",
+      "an MP3 audio file",
+      "an Excel workbook"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_324",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a C program is:",
+    "options": [
+      ".mp3",
+      ".txt",
+      ".zip",
+      ".c"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_325",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .c is:",
+    "options": [
+      "a C program",
+      "a WAV audio file",
+      "a PowerPoint presentation",
+      "a Python program"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_326",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a C++ program is:",
+    "options": [
+      ".mp3",
+      ".accdb",
+      ".pdf",
+      ".cpp"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_327",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .cpp is:",
+    "options": [
+      "a C++ program",
+      "a plain text file",
+      "an MP3 audio file",
+      "a web page"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_328",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a ZIP archive is:",
+    "options": [
+      ".apk",
+      ".zip",
+      ".js",
+      ".bmp"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_329",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .zip is:",
+    "options": [
+      "a ZIP archive",
+      "an MP4 video file",
+      "an animated GIF image",
+      "an Excel workbook"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_330",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a RAR archive is:",
+    "options": [
+      ".css",
+      ".java",
+      ".rar",
+      ".accdb"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_331",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .rar is:",
+    "options": [
+      "a RAR archive",
+      "a comma-separated values file",
+      "a plain text file",
+      "a Windows executable"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_332",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a Windows executable is:",
+    "options": [
+      ".exe",
+      ".py",
+      ".c",
+      ".png"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_333",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .exe is:",
+    "options": [
+      "a PNG image",
+      "an MP4 video file",
+      "a Windows executable",
+      "an Access database"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_334",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an Android app package is:",
+    "options": [
+      ".xlsx",
+      ".py",
+      ".rar",
+      ".apk"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_335",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .apk is:",
+    "options": [
+      "an Android app package",
+      "a ZIP archive",
+      "an MP3 audio file",
+      "a WAV audio file"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_336",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of a comma-separated values file is:",
+    "options": [
+      ".csv",
+      ".jpg",
+      ".css",
+      ".docx"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_337",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .csv is:",
+    "options": [
+      "a comma-separated values file",
+      "a PNG image",
+      "a Java source file",
+      "a style sheet"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_338",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "The file extension of an Access database is:",
+    "options": [
+      ".jpg",
+      ".xlsx",
+      ".png",
+      ".accdb"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_339",
+    "subject": "Computer",
+    "topic": "File extensions",
+    "question": "A file ending in .accdb is:",
+    "options": [
+      "an Access database",
+      "a WAV audio file",
+      "a JPEG image",
+      "a PNG image"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_340",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device types text into a computer?",
+    "options": [
+      "Keyboard",
+      "Mouse",
+      "RAM",
+      "Hub"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_341",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device moves a pointer on screen?",
+    "options": [
+      "Mouse",
+      "Hub",
+      "OMR reader",
+      "Cache"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_342",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device converts a paper picture into digital form?",
+    "options": [
+      "ALU",
+      "Motherboard",
+      "Printer",
+      "Scanner"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_343",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device captures sound?",
+    "options": [
+      "Motherboard",
+      "Cache",
+      "Router",
+      "Microphone"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_344",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device produces a hard copy?",
+    "options": [
+      "RAM",
+      "Monitor",
+      "Printer",
+      "Microphone"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_345",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device displays soft copy?",
+    "options": [
+      "Control Unit",
+      "Monitor",
+      "Speaker",
+      "Motherboard"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_346",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device produces sound output?",
+    "options": [
+      "Speaker",
+      "Control Unit",
+      "Monitor",
+      "Scanner"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_347",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device draws large engineering drawings?",
+    "options": [
+      "Plotter",
+      "Cache",
+      "ALU",
+      "Motherboard"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_348",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device reads pencil-marked answer sheets?",
+    "options": [
+      "Control Unit",
+      "Hub",
+      "Printer",
+      "OMR reader"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_349",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device connects different networks?",
+    "options": [
+      "Keyboard",
+      "ALU",
+      "Scanner",
+      "Router"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_350",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device connects devices in a LAN and sends data only to the intended port?",
+    "options": [
+      "Printer",
+      "Motherboard",
+      "Switch",
+      "Plotter"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_351",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device broadcasts data to all ports?",
+    "options": [
+      "Speaker",
+      "Switch",
+      "OMR reader",
+      "Hub"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_352",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device is the main circuit board?",
+    "options": [
+      "Monitor",
+      "Motherboard",
+      "Hub",
+      "Speaker"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_353",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device is temporary volatile memory?",
+    "options": [
+      "RAM",
+      "Keyboard",
+      "Router",
+      "Switch"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_354",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device is the very fast memory between CPU and RAM?",
+    "options": [
+      "Printer",
+      "ALU",
+      "Cache",
+      "OMR reader"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_355",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device performs calculations and comparisons?",
+    "options": [
+      "Router",
+      "Speaker",
+      "ALU",
+      "Motherboard"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_356",
+    "subject": "Computer",
+    "topic": "Devices and parts",
+    "question": "Which component or device directs the operations of the processor?",
+    "options": [
+      "Plotter",
+      "Mouse",
+      "Control Unit",
+      "Motherboard"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_357",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with C language?",
+    "options": [
+      "Bjarne Stroustrup",
+      "Tim Berners-Lee",
+      "Ada Lovelace",
+      "Dennis Ritchie"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_358",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Dennis Ritchie is credited with:",
+    "options": [
+      "JavaScript",
+      "C language",
+      "the relational database model",
+      "the World Wide Web"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_359",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with C++?",
+    "options": [
+      "Ada Lovelace",
+      "Guido van Rossum",
+      "Bjarne Stroustrup",
+      "Tim Berners-Lee"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_360",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Bjarne Stroustrup is credited with:",
+    "options": [
+      "Python",
+      "C++",
+      "the Linux kernel",
+      "the first published computer program"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_361",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with Java?",
+    "options": [
+      "Brendan Eich",
+      "Ada Lovelace",
+      "James Gosling",
+      "Dennis Ritchie"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_362",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "James Gosling is credited with:",
+    "options": [
+      "Python",
+      "C language",
+      "Java",
+      "C++"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_363",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with Python?",
+    "options": [
+      "Bjarne Stroustrup",
+      "Guido van Rossum",
+      "James Gosling",
+      "Edgar F. Codd"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_364",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Guido van Rossum is credited with:",
+    "options": [
+      "Python",
+      "C++",
+      "the relational database model",
+      "C language"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_365",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the World Wide Web?",
+    "options": [
+      "Bjarne Stroustrup",
+      "Tim Berners-Lee",
+      "Douglas Engelbart",
+      "Charles Babbage"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_366",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Tim Berners-Lee is credited with:",
+    "options": [
+      "the Linux kernel",
+      "the World Wide Web",
+      "Java",
+      "JavaScript"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_367",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the Linux kernel?",
+    "options": [
+      "Douglas Engelbart",
+      "Edgar F. Codd",
+      "Linus Torvalds",
+      "Tim Berners-Lee"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_368",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Linus Torvalds is credited with:",
+    "options": [
+      "the mouse",
+      "the Linux kernel",
+      "JavaScript",
+      "the first published computer program"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_369",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the Analytical Engine?",
+    "options": [
+      "Bjarne Stroustrup",
+      "Charles Babbage",
+      "Tim Berners-Lee",
+      "Linus Torvalds"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_370",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Charles Babbage is credited with:",
+    "options": [
+      "C language",
+      "the first published computer program",
+      "the Analytical Engine",
+      "the World Wide Web"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_371",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the first published computer program?",
+    "options": [
+      "Ada Lovelace",
+      "Linus Torvalds",
+      "Edgar F. Codd",
+      "Tim Berners-Lee"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_372",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Ada Lovelace is credited with:",
+    "options": [
+      "Java",
+      "the first published computer program",
+      "JavaScript",
+      "the Linux kernel"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_373",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the relational database model?",
+    "options": [
+      "Douglas Engelbart",
+      "Guido van Rossum",
+      "Linus Torvalds",
+      "Edgar F. Codd"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_374",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Edgar F. Codd is credited with:",
+    "options": [
+      "the mouse",
+      "the relational database model",
+      "Java",
+      "C++"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_375",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with JavaScript?",
+    "options": [
+      "Dennis Ritchie",
+      "Tim Berners-Lee",
+      "Brendan Eich",
+      "James Gosling"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_376",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Brendan Eich is credited with:",
+    "options": [
+      "Java",
+      "JavaScript",
+      "C language",
+      "the Linux kernel"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_377",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with PHP?",
+    "options": [
+      "Guido van Rossum",
+      "Rasmus Lerdorf",
+      "Linus Torvalds",
+      "Edgar F. Codd"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_378",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Rasmus Lerdorf is credited with:",
+    "options": [
+      "PHP",
+      "the mouse",
+      "JavaScript",
+      "C language"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_379",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Who is credited with the mouse?",
+    "options": [
+      "Edgar F. Codd",
+      "Douglas Engelbart",
+      "James Gosling",
+      "Linus Torvalds"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_380",
+    "subject": "Computer",
+    "topic": "Languages and people",
+    "question": "Douglas Engelbart is credited with:",
+    "options": [
+      "the mouse",
+      "Python",
+      "the Linux kernel",
+      "Java"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_381",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 5 is:",
+    "options": [
+      "110",
+      "100",
+      "111",
+      "101"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_382",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 101 is:",
+    "options": [
+      "9",
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_383",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 7 is:",
+    "options": [
+      "1011",
+      "1001",
+      "111",
+      "110"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_384",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 111 is:",
+    "options": [
+      "9",
+      "11",
+      "6",
+      "7"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_385",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 9 is:",
+    "options": [
+      "1010",
+      "1001",
+      "1101",
+      "1000"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_386",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1001 is:",
+    "options": [
+      "11",
+      "8",
+      "9",
+      "13"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_387",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 10 is:",
+    "options": [
+      "1110",
+      "1001",
+      "1010",
+      "1100"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_388",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1010 is:",
+    "options": [
+      "10",
+      "9",
+      "11",
+      "14"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_389",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 11 is:",
+    "options": [
+      "1101",
+      "1111",
+      "1011",
+      "1100"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_390",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1011 is:",
+    "options": [
+      "10",
+      "11",
+      "15",
+      "13"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_391",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 13 is:",
+    "options": [
+      "1100",
+      "1110",
+      "1111",
+      "1101"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_392",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1101 is:",
+    "options": [
+      "14",
+      "13",
+      "15",
+      "12"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_393",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 14 is:",
+    "options": [
+      "1111",
+      "10000",
+      "1101",
+      "1110"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_394",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1110 is:",
+    "options": [
+      "18",
+      "14",
+      "16",
+      "15"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_395",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 15 is:",
+    "options": [
+      "10000",
+      "1111",
+      "10011",
+      "10001"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_396",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1111 is:",
+    "options": [
+      "16",
+      "19",
+      "17",
+      "15"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_397",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 18 is:",
+    "options": [
+      "10110",
+      "10011",
+      "10010",
+      "10001"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_398",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 10010 is:",
+    "options": [
+      "22",
+      "17",
+      "20",
+      "18"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_399",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 20 is:",
+    "options": [
+      "10011",
+      "11000",
+      "10110",
+      "10100"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_400",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 10100 is:",
+    "options": [
+      "22",
+      "19",
+      "20",
+      "24"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_401",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 21 is:",
+    "options": [
+      "10100",
+      "11001",
+      "10110",
+      "10101"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_402",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 10101 is:",
+    "options": [
+      "25",
+      "21",
+      "20",
+      "22"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_403",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 25 is:",
+    "options": [
+      "11000",
+      "11101",
+      "11001",
+      "11011"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_404",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11001 is:",
+    "options": [
+      "26",
+      "27",
+      "24",
+      "25"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_405",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 27 is:",
+    "options": [
+      "11011",
+      "11111",
+      "11100",
+      "11101"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_406",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11011 is:",
+    "options": [
+      "29",
+      "28",
+      "27",
+      "31"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_407",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 31 is:",
+    "options": [
+      "100001",
+      "100011",
+      "11110",
+      "11111"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_408",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11111 is:",
+    "options": [
+      "35",
+      "31",
+      "30",
+      "32"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_409",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 32 is:",
+    "options": [
+      "11111",
+      "100100",
+      "100001",
+      "100000"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_410",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 100000 is:",
+    "options": [
+      "31",
+      "34",
+      "32",
+      "36"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_411",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 36 is:",
+    "options": [
+      "100100",
+      "100101",
+      "100011",
+      "101000"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_412",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 100100 is:",
+    "options": [
+      "37",
+      "36",
+      "35",
+      "38"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_413",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 42 is:",
+    "options": [
+      "101001",
+      "101011",
+      "101100",
+      "101010"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_414",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 101010 is:",
+    "options": [
+      "44",
+      "46",
+      "41",
+      "42"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_415",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 45 is:",
+    "options": [
+      "101110",
+      "101111",
+      "101101",
+      "101100"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_416",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 101101 is:",
+    "options": [
+      "45",
+      "49",
+      "47",
+      "46"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_417",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 50 is:",
+    "options": [
+      "110110",
+      "110100",
+      "110011",
+      "110010"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_418",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 110010 is:",
+    "options": [
+      "49",
+      "52",
+      "50",
+      "51"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_419",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 55 is:",
+    "options": [
+      "111001",
+      "111011",
+      "110111",
+      "111000"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_420",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 110111 is:",
+    "options": [
+      "57",
+      "59",
+      "55",
+      "54"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_421",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 63 is:",
+    "options": [
+      "111110",
+      "1000011",
+      "1000000",
+      "111111"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_422",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 111111 is:",
+    "options": [
+      "63",
+      "64",
+      "67",
+      "65"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_423",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 64 is:",
+    "options": [
+      "1000000",
+      "111111",
+      "1000010",
+      "1000100"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_424",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1000000 is:",
+    "options": [
+      "64",
+      "68",
+      "66",
+      "63"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_425",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 75 is:",
+    "options": [
+      "1001010",
+      "1001011",
+      "1001101",
+      "1001111"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_426",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1001011 is:",
+    "options": [
+      "75",
+      "76",
+      "74",
+      "79"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_427",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 99 is:",
+    "options": [
+      "1100111",
+      "1100101",
+      "1100010",
+      "1100011"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_428",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1100011 is:",
+    "options": [
+      "99",
+      "100",
+      "103",
+      "101"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_429",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 100 is:",
+    "options": [
+      "1100110",
+      "1100101",
+      "1101000",
+      "1100100"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_430",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1100100 is:",
+    "options": [
+      "99",
+      "100",
+      "102",
+      "101"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_431",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 127 is:",
+    "options": [
+      "10000000",
+      "10000001",
+      "1111111",
+      "10000011"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_432",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 1111111 is:",
+    "options": [
+      "127",
+      "126",
+      "128",
+      "129"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_433",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 128 is:",
+    "options": [
+      "10000010",
+      "10000001",
+      "10000000",
+      "10000100"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_434",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 10000000 is:",
+    "options": [
+      "128",
+      "127",
+      "132",
+      "129"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_435",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 200 is:",
+    "options": [
+      "11001100",
+      "11001000",
+      "11001001",
+      "11000111"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_436",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11001000 is:",
+    "options": [
+      "199",
+      "204",
+      "202",
+      "200"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_437",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 250 is:",
+    "options": [
+      "11111110",
+      "11111011",
+      "11111100",
+      "11111010"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_438",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11111010 is:",
+    "options": [
+      "254",
+      "250",
+      "252",
+      "249"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_439",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 255 is:",
+    "options": [
+      "100000011",
+      "100000000",
+      "11111110",
+      "11111111"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_440",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The decimal value of binary 11111111 is:",
+    "options": [
+      "256",
+      "254",
+      "259",
+      "255"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_441",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 10 is:",
+    "options": [
+      "9",
+      "C",
+      "A",
+      "B"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_442",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 11 is:",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "1B"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_443",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 12 is:",
+    "options": [
+      "D",
+      "B",
+      "C",
+      "1C"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_444",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 13 is:",
+    "options": [
+      "1D",
+      "F",
+      "C",
+      "D"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_445",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 14 is:",
+    "options": [
+      "F",
+      "D",
+      "1E",
+      "E"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_446",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 15 is:",
+    "options": [
+      "10",
+      "E",
+      "F",
+      "1F"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_447",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 26 is:",
+    "options": [
+      "2A",
+      "19",
+      "1A",
+      "1C"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_448",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 31 is:",
+    "options": [
+      "20",
+      "1E",
+      "1F",
+      "2F"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_449",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 47 is:",
+    "options": [
+      "3F",
+      "2F",
+      "2E",
+      "31"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_450",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 100 is:",
+    "options": [
+      "64",
+      "63",
+      "66",
+      "74"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_451",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 171 is:",
+    "options": [
+      "AB",
+      "AC",
+      "AA",
+      "BB"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_452",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The hexadecimal form of decimal 255 is:",
+    "options": [
+      "FE",
+      "100",
+      "FF",
+      "101"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_453",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 8 is:",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "7"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_454",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 9 is:",
+    "options": [
+      "11",
+      "10",
+      "13",
+      "21"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_455",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 15 is:",
+    "options": [
+      "16",
+      "27",
+      "21",
+      "17"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_456",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 20 is:",
+    "options": [
+      "23",
+      "25",
+      "24",
+      "34"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_457",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 33 is:",
+    "options": [
+      "51",
+      "43",
+      "41",
+      "40"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_458",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 64 is:",
+    "options": [
+      "110",
+      "77",
+      "100",
+      "102"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_459",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The octal form of decimal 100 is:",
+    "options": [
+      "146",
+      "144",
+      "145",
+      "154"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_460",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 6?",
+    "options": [
+      "1000",
+      "111",
+      "1010",
+      "110"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_461",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 12?",
+    "options": [
+      "1100",
+      "1101",
+      "10000",
+      "1110"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_462",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 17?",
+    "options": [
+      "10101",
+      "10000",
+      "10011",
+      "10001"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_463",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 19?",
+    "options": [
+      "10100",
+      "10101",
+      "10011",
+      "10010"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_464",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 23?",
+    "options": [
+      "10110",
+      "11000",
+      "10111",
+      "11001"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_465",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 29?",
+    "options": [
+      "11101",
+      "11110",
+      "100001",
+      "11100"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_466",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 35?",
+    "options": [
+      "100011",
+      "100010",
+      "100100",
+      "100101"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_467",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 48?",
+    "options": [
+      "110001",
+      "110000",
+      "110100",
+      "110010"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_468",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 60?",
+    "options": [
+      "111011",
+      "111110",
+      "1000000",
+      "111100"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_469",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 81?",
+    "options": [
+      "1010000",
+      "1010011",
+      "1010010",
+      "1010001"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_470",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 90?",
+    "options": [
+      "1011100",
+      "1011011",
+      "1011001",
+      "1011010"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_471",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "Which binary number equals decimal 120?",
+    "options": [
+      "1111000",
+      "1111100",
+      "1110111",
+      "1111001"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_472",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary form of decimal 1024 is:",
+    "options": [
+      "11111111111",
+      "1000000000",
+      "10000000000",
+      "100000000000"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_473",
+    "subject": "Computer",
+    "topic": "Number systems",
+    "question": "The binary sum 101 + 11 equals:",
+    "options": [
+      "1000",
+      "111",
+      "1001",
+      "110"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_474",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "The brain of the computer is the:",
+    "options": [
+      "Monitor",
+      "Hard disk",
+      "CPU",
+      "RAM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_475",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "One byte equals:",
+    "options": [
+      "2 bits",
+      "16 bits",
+      "4 bits",
+      "8 bits"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_476",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "One nibble equals:",
+    "options": [
+      "2 bits",
+      "4 bits",
+      "8 bits",
+      "16 bits"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_477",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "1 KB (binary) equals:",
+    "options": [
+      "1024 bytes",
+      "2048 bytes",
+      "512 bytes",
+      "1000 bits"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_478",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "The first generation of computers used:",
+    "options": [
+      "vacuum tubes",
+      "transistors",
+      "integrated circuits",
+      "microprocessors"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_479",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "The second generation used:",
+    "options": [
+      "vacuum tubes",
+      "microprocessors",
+      "integrated circuits",
+      "transistors"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_480",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "The third generation used:",
+    "options": [
+      "transistors",
+      "integrated circuits",
+      "vacuum tubes",
+      "relays"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_481",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "The fourth generation used:",
+    "options": [
+      "microprocessors",
+      "transistors",
+      "vacuum tubes",
+      "relays"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_482",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "Which is system software?",
+    "options": [
+      "Photoshop",
+      "Operating system",
+      "A media player",
+      "MS Word"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_483",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "Which memory loses data when power is off?",
+    "options": [
+      "DVD",
+      "Hard disk",
+      "RAM",
+      "ROM"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_484",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "A program that translates the whole source code at once is a:",
+    "options": [
+      "Assembler",
+      "Loader",
+      "Compiler",
+      "Interpreter"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_485",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "A program that translates and runs code line by line is an:",
+    "options": [
+      "Assembler",
+      "Interpreter",
+      "Editor",
+      "Compiler"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_486",
+    "subject": "Computer",
+    "topic": "Fundamentals",
+    "question": "Assembly language is translated by an:",
+    "options": [
+      "Compiler",
+      "Linker",
+      "Assembler",
+      "Interpreter"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_487",
+    "subject": "Computer",
+    "topic": "Database",
+    "question": "A column that uniquely identifies each row is the:",
+    "options": [
+      "Foreign key",
+      "Primary key",
+      "Index name",
+      "Attribute type"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "cs_488",
+    "subject": "Computer",
+    "topic": "Database",
+    "question": "A key that refers to the primary key of another table is a:",
+    "options": [
+      "Super key",
+      "Composite key",
+      "Candidate key",
+      "Foreign key"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_489",
+    "subject": "Computer",
+    "topic": "Database",
+    "question": "A row in a table is also called a:",
+    "options": [
+      "Schema",
+      "Attribute",
+      "Domain",
+      "Tuple"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_490",
+    "subject": "Computer",
+    "topic": "Database",
+    "question": "The SQL command to fetch data is:",
+    "options": [
+      "SELECT",
+      "DELETE",
+      "UPDATE",
+      "INSERT"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_491",
+    "subject": "Computer",
+    "topic": "Database",
+    "question": "The SQL command to add new rows is:",
+    "options": [
+      "SELECT",
+      "CREATE",
+      "INSERT",
+      "ALTER"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_492",
+    "subject": "Computer",
+    "topic": "Data structures",
+    "question": "A stack works on:",
+    "options": [
+      "LIFO",
+      "random order",
+      "FIFO",
+      "priority only"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_493",
+    "subject": "Computer",
+    "topic": "Data structures",
+    "question": "A queue works on:",
+    "options": [
+      "FIFO",
+      "random order",
+      "LIFO",
+      "reverse order"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_494",
+    "subject": "Computer",
+    "topic": "Data structures",
+    "question": "Binary search requires the data to be:",
+    "options": [
+      "sorted",
+      "encrypted",
+      "unsorted",
+      "linked"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_495",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "The number of layers in the OSI model is:",
+    "options": [
+      "4",
+      "6",
+      "7",
+      "5"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_496",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "An IPv4 address has:",
+    "options": [
+      "32 bits",
+      "64 bits",
+      "16 bits",
+      "128 bits"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "cs_497",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "An IPv6 address has:",
+    "options": [
+      "256 bits",
+      "32 bits",
+      "128 bits",
+      "64 bits"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "cs_498",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "A fake email that tries to steal passwords is called:",
+    "options": [
+      "Spooling",
+      "Caching",
+      "Buffering",
+      "Phishing"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_499",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "A system that filters network traffic for security is a:",
+    "options": [
+      "Browser",
+      "Driver",
+      "Compiler",
+      "Firewall"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "cs_500",
+    "subject": "Computer",
+    "topic": "Networks and security",
+    "question": "Self-replicating malware that spreads over networks is a:",
+    "options": [
+      "Worm",
+      "Driver",
+      "Patch",
+      "Cookie"
+    ],
+    "answer": "A",
+    "explanation": ""
+  }
+]

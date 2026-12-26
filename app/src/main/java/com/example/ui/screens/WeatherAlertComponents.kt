@@ -78,6 +78,7 @@ import com.example.data.WeatherAlertType
 import com.example.data.WeatherPrecautionSection
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhiText
+import com.example.ui.theme.AjrakRed
 import com.example.ui.theme.CreamCard
 import com.example.ui.theme.CreamOutline
 import com.example.ui.theme.EmeraldDark
@@ -350,28 +351,36 @@ fun MandatoryLocationSetupDialog(
         }
     }
 
+    var gpsStatusMessage by remember { mutableStateOf<String?>(null) }
+    var isDetectingGps by remember { mutableStateOf(false) }
+
+    val triggerGpsDetection = {
+        isDetectingGps = true
+        gpsStatusMessage = "Detecting your location..."
+        LocationStorage.detectCurrentGpsPlace(context) { place, errorMsg ->
+            isDetectingGps = false
+            if (place != null) {
+                gpsStatusMessage = null
+                onLocationSelected(place)
+            } else {
+                val msg = errorMsg ?: "GPS unavailable — please pick your Sindh district below."
+                gpsStatusMessage = msg
+                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     val gpsPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { grants ->
         val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
             grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true
         if (granted) {
-            val place = LocationStorage.resolveCurrentGpsPlace(context)
-            if (place != null) {
-                onLocationSelected(place)
-            } else {
-                Toast.makeText(
-                    context,
-                    "GPS signal unavailable — please pick your Sindh district below.",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            triggerGpsDetection()
         } else {
-            Toast.makeText(
-                context,
-                "Location permission skipped — please choose your district below.",
-                Toast.LENGTH_SHORT
-            ).show()
+            val msg = "Location permission denied — please search and select your Sindh district below."
+            gpsStatusMessage = msg
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -456,13 +465,7 @@ fun MandatoryLocationSetupDialog(
                                 context, Manifest.permission.ACCESS_COARSE_LOCATION
                             ) == PackageManager.PERMISSION_GRANTED
                             if (hasFine || hasCoarse) {
-                                val place = LocationStorage.resolveCurrentGpsPlace(context)
-                                if (place != null) onLocationSelected(place)
-                                else Toast.makeText(
-                                    context,
-                                    "Could not read GPS fix — select your city below.",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                triggerGpsDetection()
                             } else {
                                 try {
                                     gpsPermissionLauncher.launch(
@@ -472,14 +475,13 @@ fun MandatoryLocationSetupDialog(
                                         )
                                     )
                                 } catch (_: Exception) {
-                                    Toast.makeText(
-                                        context,
-                                        "Please pick your Sindh district below.",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    val msg = "Please pick your Sindh district below."
+                                    gpsStatusMessage = msg
+                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                                 }
                             }
                         },
+                        enabled = !isDetectingGps,
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                         modifier = Modifier
@@ -495,10 +497,19 @@ fun MandatoryLocationSetupDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         EnglishText(
-                            text = "Use My Current Location (GPS)",
+                            text = if (isDetectingGps) "Detecting Location..." else "Use GPS / Detect Location",
                             style = MaterialTheme.typography.labelLarge,
                             color = Color.White,
                             fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+
+                    if (!gpsStatusMessage.isNullOrBlank()) {
+                        EnglishText(
+                            text = gpsStatusMessage.orEmpty(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AjrakRed,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
 

@@ -1,0 +1,7002 @@
+[
+  {
+    "id": "gs_001",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Hydrogen is:",
+    "options": [
+      "Fe",
+      "S",
+      "Al",
+      "H"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_002",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"H\" is the symbol of:",
+    "options": [
+      "Nitrogen",
+      "Hydrogen",
+      "Carbon",
+      "Neon"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_003",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Helium is:",
+    "options": [
+      "He",
+      "I",
+      "Zn",
+      "H"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_004",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"He\" is the symbol of:",
+    "options": [
+      "Argon",
+      "Magnesium",
+      "Helium",
+      "Sulphur"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_005",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Lithium is:",
+    "options": [
+      "Fe",
+      "Be",
+      "Li",
+      "U"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_006",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Li\" is the symbol of:",
+    "options": [
+      "Magnesium",
+      "Iron",
+      "Potassium",
+      "Lithium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_007",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Beryllium is:",
+    "options": [
+      "Ag",
+      "Au",
+      "He",
+      "Be"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_008",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Be\" is the symbol of:",
+    "options": [
+      "Nitrogen",
+      "Silicon",
+      "Silver",
+      "Beryllium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_009",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Boron is:",
+    "options": [
+      "Au",
+      "P",
+      "S",
+      "B"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_010",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"B\" is the symbol of:",
+    "options": [
+      "Nitrogen",
+      "Fluorine",
+      "Helium",
+      "Boron"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_011",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Carbon is:",
+    "options": [
+      "B",
+      "Ar",
+      "Be",
+      "C"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_012",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"C\" is the symbol of:",
+    "options": [
+      "Iodine",
+      "Carbon",
+      "Lithium",
+      "Calcium"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_013",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Nitrogen is:",
+    "options": [
+      "Si",
+      "Ag",
+      "N",
+      "Sn"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_014",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"N\" is the symbol of:2",
+    "options": [
+      "Gold",
+      "Uranium",
+      "Nitrogen",
+      "Lead"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_015",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Oxygen is:",
+    "options": [
+      "Be",
+      "N",
+      "Na",
+      "O"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_016",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"O\" is the symbol of:",
+    "options": [
+      "Oxygen",
+      "Gold",
+      "Fluorine",
+      "Zinc"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_017",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Fluorine is:",
+    "options": [
+      "U",
+      "F",
+      "Pb",
+      "P"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_018",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"F\" is the symbol of:",
+    "options": [
+      "Tin",
+      "Neon",
+      "Lithium",
+      "Fluorine"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_019",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Neon is:",
+    "options": [
+      "N",
+      "Si",
+      "F",
+      "Ne"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_020",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Ne\" is the symbol of:",
+    "options": [
+      "Neon",
+      "Helium",
+      "Magnesium",
+      "Lead"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_021",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Sodium is:",
+    "options": [
+      "Ag",
+      "Na",
+      "U",
+      "N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_022",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Na\" is the symbol of:",
+    "options": [
+      "Hydrogen",
+      "Phosphorus",
+      "Uranium",
+      "Sodium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_023",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Magnesium is:",
+    "options": [
+      "He",
+      "U",
+      "Mg",
+      "Si"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_024",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Mg\" is the symbol of:",
+    "options": [
+      "Iodine",
+      "Boron",
+      "Chlorine",
+      "Magnesium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_025",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Aluminium is:",
+    "options": [
+      "H",
+      "P",
+      "O",
+      "Al"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_026",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Al\" is the symbol of:",
+    "options": [
+      "Iodine",
+      "Beryllium",
+      "Aluminium",
+      "Gold"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_027",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Silicon is:",
+    "options": [
+      "H",
+      "Fe",
+      "Be",
+      "Si"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_028",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Si\" is the symbol of:",
+    "options": [
+      "Calcium",
+      "Tin",
+      "Nitrogen",
+      "Silicon"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_029",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Phosphorus is:",
+    "options": [
+      "P",
+      "N",
+      "U",
+      "I"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_030",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"P\" is the symbol of:",
+    "options": [
+      "Phosphorus",
+      "Sodium",
+      "Hydrogen",
+      "Uranium"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_031",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Sulphur is:",
+    "options": [
+      "B",
+      "K",
+      "Li",
+      "S"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_032",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"S\" is the symbol of:",
+    "options": [
+      "Sulphur",
+      "Hydrogen",
+      "Lithium",
+      "Argon"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_033",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Chlorine is:",
+    "options": [
+      "S",
+      "Cl",
+      "K",
+      "Ca"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_034",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Cl\" is the symbol of:",
+    "options": [
+      "Silicon",
+      "Nitrogen",
+      "Chlorine",
+      "Lithium"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_035",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Argon is:",
+    "options": [
+      "Ar",
+      "Al",
+      "N",
+      "Cu"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_036",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Ar\" is the symbol of:",
+    "options": [
+      "Silver",
+      "Lithium",
+      "Argon",
+      "Tin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_037",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Potassium is:",
+    "options": [
+      "C",
+      "K",
+      "Ca",
+      "B"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_038",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"K\" is the symbol of:",
+    "options": [
+      "Helium",
+      "Potassium",
+      "Gold",
+      "Iron"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_039",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Calcium is:",
+    "options": [
+      "F",
+      "He",
+      "Ca",
+      "Ar"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_040",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Ca\" is the symbol of:",
+    "options": [
+      "Zinc",
+      "Iodine",
+      "Iron",
+      "Calcium"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_041",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Iron is:",
+    "options": [
+      "F",
+      "Fe",
+      "Au",
+      "B"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_042",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Fe\" is the symbol of:",
+    "options": [
+      "Potassium",
+      "Gold",
+      "Helium",
+      "Iron"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_043",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Copper is:",
+    "options": [
+      "Be",
+      "I",
+      "Cu",
+      "Ag"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_044",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Cu\" is the symbol of:",
+    "options": [
+      "Oxygen",
+      "Copper",
+      "Aluminium",
+      "Uranium"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_045",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Zinc is:",
+    "options": [
+      "C",
+      "Cl",
+      "Ca",
+      "Zn"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_046",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Zn\" is the symbol of:",
+    "options": [
+      "Magnesium",
+      "Gold",
+      "Helium",
+      "Zinc"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_047",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Silver is:",
+    "options": [
+      "Ag",
+      "I",
+      "Cu",
+      "Cl"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_048",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Ag\" is the symbol of:",
+    "options": [
+      "Silver",
+      "Potassium",
+      "Tin",
+      "Zinc"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_049",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Gold is:",
+    "options": [
+      "Li",
+      "Au",
+      "Mg",
+      "I"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_050",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Au\" is the symbol of:",
+    "options": [
+      "Iodine",
+      "Gold",
+      "Beryllium",
+      "Uranium"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_051",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Tin is:",
+    "options": [
+      "Sn",
+      "P",
+      "Mg",
+      "K"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_052",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Sn\" is the symbol of:",
+    "options": [
+      "Nitrogen",
+      "Aluminium",
+      "Potassium",
+      "Tin"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_053",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Lead is:",
+    "options": [
+      "H",
+      "Al",
+      "Pb",
+      "Ag"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_054",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Pb\" is the symbol of:",
+    "options": [
+      "Sodium",
+      "Calcium",
+      "Lead",
+      "Tin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_055",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Mercury is:",
+    "options": [
+      "H",
+      "Hg",
+      "Be",
+      "Si"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_056",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"Hg\" is the symbol of:",
+    "options": [
+      "Nitrogen",
+      "Oxygen",
+      "Mercury",
+      "Phosphorus"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_057",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "The chemical symbol of Iodine is:",
+    "options": [
+      "Na",
+      "F",
+      "I",
+      "Pb"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_058",
+    "subject": "Science",
+    "topic": "Chemistry: Symbols",
+    "question": "\"I\" is the symbol of:",
+    "options": [
+      "Iron",
+      "Iodine",
+      "Neon",
+      "Lithium"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_059",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Hydrogen is:",
+    "options": [
+      "9",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_060",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Helium is:",
+    "options": [
+      "2",
+      "5",
+      "10",
+      "1"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_061",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Lithium is:",
+    "options": [
+      "5",
+      "4",
+      "11",
+      "3"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_062",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Beryllium is:",
+    "options": [
+      "12",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_063",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Boron is:",
+    "options": [
+      "4",
+      "13",
+      "5",
+      "8"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_064",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Carbon is:",
+    "options": [
+      "9",
+      "14",
+      "6",
+      "8"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_065",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Nitrogen is:",
+    "options": [
+      "15",
+      "10",
+      "7",
+      "9"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_066",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Oxygen is:",
+    "options": [
+      "9",
+      "7",
+      "8",
+      "11"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_067",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Fluorine is:",
+    "options": [
+      "12",
+      "9",
+      "10",
+      "11"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_068",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Neon is:",
+    "options": [
+      "10",
+      "12",
+      "11",
+      "18"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_069",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Sodium is:",
+    "options": [
+      "11",
+      "19",
+      "12",
+      "13"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_070",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Magnesium is:",
+    "options": [
+      "14",
+      "12",
+      "11",
+      "20"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_071",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Aluminium is:",
+    "options": [
+      "15",
+      "13",
+      "21",
+      "14"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_072",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Silicon is:",
+    "options": [
+      "17",
+      "14",
+      "16",
+      "13"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_073",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Phosphorus is:",
+    "options": [
+      "18",
+      "15",
+      "23",
+      "16"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_074",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Sulphur is:",
+    "options": [
+      "19",
+      "15",
+      "17",
+      "16"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_075",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Chlorine is:",
+    "options": [
+      "19",
+      "17",
+      "18",
+      "25"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_076",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Argon is:",
+    "options": [
+      "17",
+      "18",
+      "21",
+      "20"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_077",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Potassium is:",
+    "options": [
+      "18",
+      "19",
+      "22",
+      "27"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_078",
+    "subject": "Science",
+    "topic": "Chemistry: Atomic number",
+    "question": "The atomic number of Calcium is:",
+    "options": [
+      "22",
+      "23",
+      "20",
+      "19"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_079",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of water is:",
+    "options": [
+      "Ca(OH)2",
+      "O3",
+      "H2O",
+      "NH3"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_080",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "H2O is the formula of:",
+    "options": [
+      "carbon monoxide",
+      "caustic soda",
+      "water",
+      "hydrogen peroxide"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_081",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of carbon dioxide is:",
+    "options": [
+      "CO2",
+      "NaCl",
+      "HCl",
+      "CH4"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_082",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "CO2 is the formula of:",
+    "options": [
+      "water",
+      "carbon dioxide",
+      "hydrochloric acid",
+      "nitric acid"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_083",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of carbon monoxide is:",
+    "options": [
+      "HCl",
+      "H2SO4",
+      "O3",
+      "CO"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_084",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "CO is the formula of:",
+    "options": [
+      "carbon monoxide",
+      "sulphur dioxide",
+      "glucose",
+      "baking soda"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_085",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of common salt is:",
+    "options": [
+      "NaCl",
+      "CO",
+      "HCl",
+      "O3"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_086",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "NaCl is the formula of:",
+    "options": [
+      "caustic soda",
+      "common salt",
+      "ethanol",
+      "carbon monoxide"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_087",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of ammonia is:",
+    "options": [
+      "NH3",
+      "H2O",
+      "CaCO3",
+      "Na2CO3·10H2O"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_088",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "NH3 is the formula of:",
+    "options": [
+      "carbon monoxide",
+      "ethanol",
+      "ammonia",
+      "hydrogen peroxide"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_089",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of methane is:",
+    "options": [
+      "C2H5OH",
+      "CH4",
+      "SO2",
+      "CaCO3"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_090",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "CH4 is the formula of:",
+    "options": [
+      "methane",
+      "nitric acid",
+      "ammonia",
+      "carbon monoxide"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_091",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of hydrochloric acid is:",
+    "options": [
+      "C2H5OH",
+      "O3",
+      "NaCl",
+      "HCl"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_092",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "HCl is the formula of:",
+    "options": [
+      "carbon dioxide",
+      "ozone",
+      "glucose",
+      "hydrochloric acid"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_093",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of sulphuric acid is:",
+    "options": [
+      "CO2",
+      "H2SO4",
+      "Ca(OH)2",
+      "H2O"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_094",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "H2SO4 is the formula of:",
+    "options": [
+      "nitric acid",
+      "ethanol",
+      "sulphuric acid",
+      "glucose"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_095",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of nitric acid is:",
+    "options": [
+      "H2SO4",
+      "O3",
+      "Ca(OH)2",
+      "HNO3"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_096",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "HNO3 is the formula of:",
+    "options": [
+      "nitric acid",
+      "carbon dioxide",
+      "carbon monoxide",
+      "ethanol"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_097",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of caustic soda is:",
+    "options": [
+      "NaOH",
+      "C2H5OH",
+      "CO",
+      "Na2CO3·10H2O"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_098",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "NaOH is the formula of:",
+    "options": [
+      "carbon dioxide",
+      "carbon monoxide",
+      "hydrochloric acid",
+      "caustic soda"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_099",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of limestone is:",
+    "options": [
+      "CO",
+      "CH4",
+      "SO2",
+      "CaCO3"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_100",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "CaCO3 is the formula of:",
+    "options": [
+      "slaked lime",
+      "water",
+      "limestone",
+      "ozone"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_101",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of quicklime is:",
+    "options": [
+      "SO2",
+      "O3",
+      "CaO",
+      "C2H5OH"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_102",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "CaO is the formula of:",
+    "options": [
+      "water",
+      "carbon monoxide",
+      "quicklime",
+      "limestone"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_103",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of slaked lime is:",
+    "options": [
+      "H2O",
+      "Ca(OH)2",
+      "CO",
+      "CaCO3"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_104",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "Ca(OH)2 is the formula of:",
+    "options": [
+      "glucose",
+      "slaked lime",
+      "ammonia",
+      "ethanol"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_105",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of baking soda is:",
+    "options": [
+      "NaHCO3",
+      "Ca(OH)2",
+      "O3",
+      "NH3"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_106",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "NaHCO3 is the formula of:",
+    "options": [
+      "common salt",
+      "baking soda",
+      "sulphuric acid",
+      "quicklime"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_107",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of washing soda is:",
+    "options": [
+      "NH3",
+      "HCl",
+      "C6H12O6",
+      "Na2CO3·10H2O"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_108",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "Na2CO3·10H2O is the formula of:",
+    "options": [
+      "sulphur dioxide",
+      "common salt",
+      "sulphuric acid",
+      "washing soda"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_109",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of glucose is:",
+    "options": [
+      "CO",
+      "NaCl",
+      "CO2",
+      "C6H12O6"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_110",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "C6H12O6 is the formula of:",
+    "options": [
+      "carbon monoxide",
+      "quicklime",
+      "common salt",
+      "glucose"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_111",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of ozone is:",
+    "options": [
+      "Na2CO3·10H2O",
+      "O3",
+      "H2O",
+      "H2O2"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_112",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "O3 is the formula of:",
+    "options": [
+      "ozone",
+      "hydrochloric acid",
+      "quicklime",
+      "carbon monoxide"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_113",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of hydrogen peroxide is:",
+    "options": [
+      "H2SO4",
+      "H2O2",
+      "HNO3",
+      "H2O"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_114",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "H2O2 is the formula of:",
+    "options": [
+      "hydrogen peroxide",
+      "water",
+      "hydrochloric acid",
+      "ozone"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_115",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of sulphur dioxide is:",
+    "options": [
+      "SO2",
+      "HNO3",
+      "H2O",
+      "Na2CO3·10H2O"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_116",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "SO2 is the formula of:",
+    "options": [
+      "common salt",
+      "sulphur dioxide",
+      "ozone",
+      "baking soda"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_117",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "The chemical formula of ethanol is:",
+    "options": [
+      "CO2",
+      "C6H12O6",
+      "HNO3",
+      "C2H5OH"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_118",
+    "subject": "Science",
+    "topic": "Chemistry: Compounds",
+    "question": "C2H5OH is the formula of:",
+    "options": [
+      "ethanol",
+      "carbon dioxide",
+      "limestone",
+      "sulphuric acid"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_119",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of force is:",
+    "options": [
+      "metre",
+      "newton",
+      "volt",
+      "pascal"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_120",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The newton is the SI unit of:",
+    "options": [
+      "amount of substance",
+      "force",
+      "work",
+      "potential difference"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_121",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of work is:",
+    "options": [
+      "mole",
+      "ohm",
+      "pascal",
+      "joule"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_122",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The joule is the SI unit of:",
+    "options": [
+      "work",
+      "capacitance",
+      "frequency",
+      "force"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_123",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of power is:",
+    "options": [
+      "farad",
+      "watt",
+      "volt",
+      "joule"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_124",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The watt is the SI unit of:",
+    "options": [
+      "resistance",
+      "electric charge",
+      "force",
+      "power"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_125",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of pressure is:",
+    "options": [
+      "hertz",
+      "pascal",
+      "kilogram",
+      "ampere"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_126",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The pascal is the SI unit of:",
+    "options": [
+      "electric charge",
+      "mass",
+      "resistance",
+      "pressure"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_127",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of electric current is:",
+    "options": [
+      "candela",
+      "ampere",
+      "ohm",
+      "hertz"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_128",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The ampere is the SI unit of:",
+    "options": [
+      "pressure",
+      "frequency",
+      "work",
+      "electric current"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_129",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of potential difference is:",
+    "options": [
+      "ampere",
+      "coulomb",
+      "volt",
+      "farad"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_130",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The volt is the SI unit of:",
+    "options": [
+      "luminous intensity",
+      "potential difference",
+      "mass",
+      "electric charge"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_131",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of resistance is:",
+    "options": [
+      "hertz",
+      "coulomb",
+      "ohm",
+      "farad"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_132",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The ohm is the SI unit of:",
+    "options": [
+      "power",
+      "potential difference",
+      "resistance",
+      "frequency"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_133",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of frequency is:",
+    "options": [
+      "volt",
+      "hertz",
+      "newton",
+      "joule"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_134",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The hertz is the SI unit of:",
+    "options": [
+      "power",
+      "temperature",
+      "frequency",
+      "potential difference"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_135",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of electric charge is:",
+    "options": [
+      "coulomb",
+      "candela",
+      "pascal",
+      "newton"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_136",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The coulomb is the SI unit of:",
+    "options": [
+      "potential difference",
+      "length",
+      "electric charge",
+      "time"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_137",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of temperature is:",
+    "options": [
+      "farad",
+      "metre",
+      "kelvin",
+      "watt"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_138",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The kelvin is the SI unit of:",
+    "options": [
+      "frequency",
+      "potential difference",
+      "work",
+      "temperature"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_139",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of mass is:",
+    "options": [
+      "kilogram",
+      "kelvin",
+      "farad",
+      "mole"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_140",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The kilogram is the SI unit of:",
+    "options": [
+      "capacitance",
+      "length",
+      "time",
+      "mass"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_141",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of length is:",
+    "options": [
+      "metre",
+      "pascal",
+      "ohm",
+      "second"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_142",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The metre is the SI unit of:",
+    "options": [
+      "amount of substance",
+      "potential difference",
+      "length",
+      "electric charge"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_143",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of time is:",
+    "options": [
+      "second",
+      "joule",
+      "newton",
+      "kilogram"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_144",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The second is the SI unit of:",
+    "options": [
+      "electric charge",
+      "resistance",
+      "frequency",
+      "time"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_145",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of amount of substance is:",
+    "options": [
+      "metre",
+      "candela",
+      "pascal",
+      "mole"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_146",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The mole is the SI unit of:",
+    "options": [
+      "luminous intensity",
+      "potential difference",
+      "amount of substance",
+      "time"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_147",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of luminous intensity is:",
+    "options": [
+      "coulomb",
+      "farad",
+      "joule",
+      "candela"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_148",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The candela is the SI unit of:",
+    "options": [
+      "frequency",
+      "length",
+      "luminous intensity",
+      "force"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_149",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The SI unit of capacitance is:",
+    "options": [
+      "farad",
+      "ampere",
+      "pascal",
+      "coulomb"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_150",
+    "subject": "Science",
+    "topic": "Physics: SI units",
+    "question": "The farad is the SI unit of:",
+    "options": [
+      "capacitance",
+      "force",
+      "work",
+      "pressure"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_151",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures temperature?",
+    "options": [
+      "Barometer",
+      "Thermometer",
+      "Hygrometer",
+      "Hydrometer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_152",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Thermometer is used to measure:",
+    "options": [
+      "earthquakes",
+      "temperature",
+      "very small electric currents",
+      "density of liquids"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_153",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures atmospheric pressure?",
+    "options": [
+      "Barometer",
+      "Odometer",
+      "Hygrometer",
+      "Rain gauge"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_154",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Barometer is used to measure:",
+    "options": [
+      "very small electric currents",
+      "atmospheric pressure",
+      "purity of milk",
+      "altitude"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_155",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures humidity?",
+    "options": [
+      "Lactometer",
+      "Altimeter",
+      "Hygrometer",
+      "Sphygmomanometer"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_156",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Hygrometer is used to measure:",
+    "options": [
+      "humidity",
+      "earthquakes",
+      "distance travelled by a vehicle",
+      "speed of a vehicle"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_157",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures earthquakes?",
+    "options": [
+      "Odometer",
+      "Seismograph",
+      "Rain gauge",
+      "Hydrometer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_158",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Seismograph is used to measure:",
+    "options": [
+      "electric current",
+      "earthquakes",
+      "potential difference",
+      "density of liquids"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_159",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures electric current?",
+    "options": [
+      "Ammeter",
+      "Lactometer",
+      "Hydrometer",
+      "Speedometer"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_160",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Ammeter is used to measure:",
+    "options": [
+      "electric current",
+      "altitude",
+      "speed of a vehicle",
+      "humidity"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_161",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures potential difference?",
+    "options": [
+      "Altimeter",
+      "Voltmeter",
+      "Speedometer",
+      "Hygrometer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_162",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Voltmeter is used to measure:",
+    "options": [
+      "potential difference",
+      "temperature",
+      "humidity",
+      "electric current"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_163",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures density of liquids?",
+    "options": [
+      "Hydrometer",
+      "Thermometer",
+      "Sphygmomanometer",
+      "Ammeter"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_164",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Hydrometer is used to measure:",
+    "options": [
+      "blood pressure",
+      "density of liquids",
+      "distance travelled by a vehicle",
+      "wind speed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_165",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures purity of milk?",
+    "options": [
+      "Lactometer",
+      "Altimeter",
+      "Hydrometer",
+      "Barometer"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_166",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Lactometer is used to measure:",
+    "options": [
+      "electric current",
+      "purity of milk",
+      "very small electric currents",
+      "humidity"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_167",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures wind speed?",
+    "options": [
+      "Altimeter",
+      "Odometer",
+      "Lactometer",
+      "Anemometer"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_168",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Anemometer is used to measure:",
+    "options": [
+      "blood pressure",
+      "humidity",
+      "wind speed",
+      "earthquakes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_169",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures distance travelled by a vehicle?",
+    "options": [
+      "Voltmeter",
+      "Rain gauge",
+      "Odometer",
+      "Hygrometer"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_170",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Odometer is used to measure:",
+    "options": [
+      "potential difference",
+      "rainfall",
+      "blood pressure",
+      "distance travelled by a vehicle"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_171",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures speed of a vehicle?",
+    "options": [
+      "Anemometer",
+      "Speedometer",
+      "Thermometer",
+      "Odometer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_172",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Speedometer is used to measure:",
+    "options": [
+      "speed of a vehicle",
+      "potential difference",
+      "temperature",
+      "electric current"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_173",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures blood pressure?",
+    "options": [
+      "Anemometer",
+      "Sphygmomanometer",
+      "Hygrometer",
+      "Odometer"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_174",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Sphygmomanometer is used to measure:",
+    "options": [
+      "speed of a vehicle",
+      "atmospheric pressure",
+      "blood pressure",
+      "altitude"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_175",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures rainfall?",
+    "options": [
+      "Hygrometer",
+      "Voltmeter",
+      "Lactometer",
+      "Rain gauge"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_176",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Rain gauge is used to measure:",
+    "options": [
+      "earthquakes",
+      "rainfall",
+      "blood pressure",
+      "wind speed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_177",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures altitude?",
+    "options": [
+      "Hygrometer",
+      "Hydrometer",
+      "Seismograph",
+      "Altimeter"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_178",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Altimeter is used to measure:",
+    "options": [
+      "altitude",
+      "speed of a vehicle",
+      "wind speed",
+      "earthquakes"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_179",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "Which instrument measures very small electric currents?",
+    "options": [
+      "Thermometer",
+      "Hydrometer",
+      "Odometer",
+      "Galvanometer"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_180",
+    "subject": "Science",
+    "topic": "Science: Instruments",
+    "question": "A Galvanometer is used to measure:",
+    "options": [
+      "altitude",
+      "very small electric currents",
+      "temperature",
+      "wind speed"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_181",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of insects is called:",
+    "options": [
+      "Entomology",
+      "Astronomy",
+      "Palaeontology",
+      "Geophysics"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_182",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Entomology is the study of:",
+    "options": [
+      "fossils",
+      "the functions of living bodies",
+      "fish",
+      "insects"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_183",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of birds is called:",
+    "options": [
+      "Palaeontology",
+      "Ornithology",
+      "Ecology",
+      "Herpetology"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_184",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Ornithology is the study of:",
+    "options": [
+      "the form and structure of organisms",
+      "the immune system",
+      "birds",
+      "the skin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_185",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of fish is called:",
+    "options": [
+      "Botany",
+      "Petrology",
+      "Thermodynamics",
+      "Ichthyology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_186",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Ichthyology is the study of:",
+    "options": [
+      "bacteria",
+      "fish",
+      "algae",
+      "classification of organisms"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_187",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of fungi is called:",
+    "options": [
+      "Ichthyology",
+      "Dermatology",
+      "Mycology",
+      "Meteorology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_188",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Mycology is the study of:",
+    "options": [
+      "fossils",
+      "the skin",
+      "cells",
+      "fungi"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_189",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of algae is called:",
+    "options": [
+      "Zoology",
+      "Physiology",
+      "Astronomy",
+      "Phycology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_190",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Phycology is the study of:",
+    "options": [
+      "celestial bodies",
+      "algae",
+      "bacteria",
+      "drugs and their effects"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_191",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of viruses is called:",
+    "options": [
+      "Entomology",
+      "Pedology",
+      "Pharmacology",
+      "Virology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_192",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Virology is the study of:",
+    "options": [
+      "heredity",
+      "viruses",
+      "classification of organisms",
+      "soil"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_193",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of bacteria is called:",
+    "options": [
+      "Virology",
+      "Entomology",
+      "Zoology",
+      "Bacteriology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_194",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Bacteriology is the study of:",
+    "options": [
+      "bacteria",
+      "the heart",
+      "birds",
+      "the internal structure of the earth using physics"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_195",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of plants is called:",
+    "options": [
+      "Bacteriology",
+      "Meteorology",
+      "Pedology",
+      "Botany"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_196",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Botany is the study of:",
+    "options": [
+      "plants",
+      "worms that live as parasites",
+      "tissues",
+      "heredity"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_197",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of animals is called:",
+    "options": [
+      "Geophysics",
+      "Phycology",
+      "Zoology",
+      "Genetics"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_198",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Zoology is the study of:",
+    "options": [
+      "the environment of living things",
+      "tissues",
+      "animals",
+      "birds"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_199",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of cells is called:",
+    "options": [
+      "Helminthology",
+      "Ichthyology",
+      "Ecology",
+      "Cytology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_200",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Cytology is the study of:",
+    "options": [
+      "plants",
+      "cells",
+      "celestial bodies",
+      "the form and structure of organisms"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_201",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of tissues is called:",
+    "options": [
+      "Histology",
+      "Ornithology",
+      "Geophysics",
+      "Morphology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_202",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Histology is the study of:",
+    "options": [
+      "tissues",
+      "heredity",
+      "worms that live as parasites",
+      "viruses"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_203",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of heredity is called:",
+    "options": [
+      "Dermatology",
+      "Meteorology",
+      "Genetics",
+      "Phycology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_204",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Genetics is the study of:",
+    "options": [
+      "rocks",
+      "the internal structure of the earth using physics",
+      "heredity",
+      "bacteria"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_205",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of fossils is called:",
+    "options": [
+      "Pharmacology",
+      "Herpetology",
+      "Pedology",
+      "Palaeontology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_206",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Palaeontology is the study of:",
+    "options": [
+      "fossils",
+      "the environment of living things",
+      "the heart",
+      "weather"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_207",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the environment of living things is called:",
+    "options": [
+      "Dermatology",
+      "Astronomy",
+      "Ecology",
+      "Herpetology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_208",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Ecology is the study of:",
+    "options": [
+      "worms that live as parasites",
+      "drugs and their effects",
+      "the environment of living things",
+      "algae"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_209",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the immune system is called:",
+    "options": [
+      "Palaeontology",
+      "Phycology",
+      "Ornithology",
+      "Immunology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_210",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Immunology is the study of:",
+    "options": [
+      "the functions of living bodies",
+      "the environment of living things",
+      "the immune system",
+      "cells"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_211",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the form and structure of organisms is called:",
+    "options": [
+      "Virology",
+      "Morphology",
+      "Helminthology",
+      "Thermodynamics"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_212",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Morphology is the study of:",
+    "options": [
+      "the form and structure of organisms",
+      "rocks",
+      "soil",
+      "the heart"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_213",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the functions of living bodies is called:",
+    "options": [
+      "Pharmacology",
+      "Physiology",
+      "Seismology",
+      "Mycology"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_214",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Physiology is the study of:",
+    "options": [
+      "the functions of living bodies",
+      "drugs and their effects",
+      "animals",
+      "the form and structure of organisms"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_215",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of drugs and their effects is called:",
+    "options": [
+      "Pharmacology",
+      "Genetics",
+      "Seismology",
+      "Zoology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_216",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Pharmacology is the study of:",
+    "options": [
+      "heredity",
+      "drugs and their effects",
+      "the heart",
+      "celestial bodies"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_217",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of classification of organisms is called:",
+    "options": [
+      "Bacteriology",
+      "Taxonomy",
+      "Entomology",
+      "Pharmacology"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_218",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Taxonomy is the study of:",
+    "options": [
+      "birds",
+      "rocks",
+      "classification of organisms",
+      "heat and energy changes"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_219",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of weather is called:",
+    "options": [
+      "Meteorology",
+      "Immunology",
+      "Physiology",
+      "Cytology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_220",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Meteorology is the study of:",
+    "options": [
+      "the heart",
+      "bacteria",
+      "weather",
+      "fungi"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_221",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of earthquakes is called:",
+    "options": [
+      "Cardiology",
+      "Seismology",
+      "Bacteriology",
+      "Entomology"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_222",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Seismology is the study of:",
+    "options": [
+      "the immune system",
+      "fungi",
+      "heat and energy changes",
+      "earthquakes"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_223",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of rocks is called:",
+    "options": [
+      "Cytology",
+      "Petrology",
+      "Zoology",
+      "Botany"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_224",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Petrology is the study of:",
+    "options": [
+      "insects",
+      "viruses",
+      "soil",
+      "rocks"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_225",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of soil is called:",
+    "options": [
+      "Pedology",
+      "Zoology",
+      "Seismology",
+      "Ecology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_226",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Pedology is the study of:",
+    "options": [
+      "tissues",
+      "soil",
+      "earthquakes",
+      "heredity"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_227",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the internal structure of the earth using physics is called:",
+    "options": [
+      "Geophysics",
+      "Virology",
+      "Pharmacology",
+      "Petrology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_228",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Geophysics is the study of:",
+    "options": [
+      "heat and energy changes",
+      "the internal structure of the earth using physics",
+      "insects",
+      "algae"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_229",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of heat and energy changes is called:",
+    "options": [
+      "Ichthyology",
+      "Bacteriology",
+      "Thermodynamics",
+      "Ornithology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_230",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Thermodynamics is the study of:",
+    "options": [
+      "heat and energy changes",
+      "insects",
+      "bacteria",
+      "animals"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_231",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of celestial bodies is called:",
+    "options": [
+      "Pedology",
+      "Helminthology",
+      "Astronomy",
+      "Dermatology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_232",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Astronomy is the study of:",
+    "options": [
+      "heredity",
+      "celestial bodies",
+      "the immune system",
+      "drugs and their effects"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_233",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of snakes and other reptiles is called:",
+    "options": [
+      "Thermodynamics",
+      "Ichthyology",
+      "Herpetology",
+      "Pedology"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_234",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Herpetology is the study of:",
+    "options": [
+      "fungi",
+      "soil",
+      "snakes and other reptiles",
+      "the environment of living things"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_235",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of worms that live as parasites is called:",
+    "options": [
+      "Ecology",
+      "Helminthology",
+      "Pedology",
+      "Virology"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_236",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Helminthology is the study of:",
+    "options": [
+      "classification of organisms",
+      "worms that live as parasites",
+      "birds",
+      "plants"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_237",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the heart is called:",
+    "options": [
+      "Phycology",
+      "Taxonomy",
+      "Physiology",
+      "Cardiology"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_238",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Cardiology is the study of:",
+    "options": [
+      "the environment of living things",
+      "the heart",
+      "heredity",
+      "worms that live as parasites"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_239",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "The study of the skin is called:",
+    "options": [
+      "Dermatology",
+      "Bacteriology",
+      "Pedology",
+      "Petrology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_240",
+    "subject": "Science",
+    "topic": "Science: Branches",
+    "question": "Dermatology is the study of:",
+    "options": [
+      "the heart",
+      "the skin",
+      "earthquakes",
+      "heredity"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_241",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body pumps blood round the body?",
+    "options": [
+      "Alveoli",
+      "Ovary",
+      "Heart",
+      "Kidney"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_242",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body filters blood and forms urine?",
+    "options": [
+      "Kidney",
+      "Large intestine",
+      "Cerebellum",
+      "Small intestine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_243",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body produces bile?",
+    "options": [
+      "Retina",
+      "Pituitary gland",
+      "Liver",
+      "Small intestine"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_244",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body stores bile?",
+    "options": [
+      "Gall bladder",
+      "Alveoli",
+      "Ovary",
+      "Medulla oblongata"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_245",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body secretes insulin?",
+    "options": [
+      "Pituitary gland",
+      "Pancreas",
+      "Gall bladder",
+      "Kidney"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_246",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body absorbs most digested food?",
+    "options": [
+      "Medulla oblongata",
+      "Small intestine",
+      "Epiglottis",
+      "Ciliary muscle"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_247",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body absorbs water from undigested waste?",
+    "options": [
+      "Large intestine",
+      "Medulla oblongata",
+      "Iris",
+      "Ciliary muscle"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_248",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body stops food entering the larynx?",
+    "options": [
+      "Medulla oblongata",
+      "Liver",
+      "Oesophagus",
+      "Epiglottis"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_249",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body changes the shape of the eye lens?",
+    "options": [
+      "Small intestine",
+      "Ciliary muscle",
+      "Kidney",
+      "Alveoli"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_250",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body controls the size of the pupil?",
+    "options": [
+      "Gall bladder",
+      "Iris",
+      "Large intestine",
+      "Cerebellum"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_251",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body contains the light-sensitive cells of the eye?",
+    "options": [
+      "Retina",
+      "Heart",
+      "Testis",
+      "Pancreas"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_252",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body controls body balance and coordination?",
+    "options": [
+      "Alveoli",
+      "Cerebellum",
+      "Large intestine",
+      "Liver"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_253",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body controls breathing and heartbeat?",
+    "options": [
+      "Large intestine",
+      "Iris",
+      "Medulla oblongata",
+      "Ciliary muscle"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_254",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body carries food from mouth to stomach?",
+    "options": [
+      "Small intestine",
+      "Iris",
+      "Oesophagus",
+      "Testis"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_255",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body is where gas exchange occurs in the lungs?",
+    "options": [
+      "Epiglottis",
+      "Heart",
+      "Pancreas",
+      "Alveoli"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_256",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body is called the master gland?",
+    "options": [
+      "Pituitary gland",
+      "Gall bladder",
+      "Iris",
+      "Heart"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_257",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body produces sperm?",
+    "options": [
+      "Large intestine",
+      "Testis",
+      "Epiglottis",
+      "Heart"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_258",
+    "subject": "Science",
+    "topic": "Biology: Organs and parts",
+    "question": "Which part of the human body produces egg cells?",
+    "options": [
+      "Medulla oblongata",
+      "Gall bladder",
+      "Ovary",
+      "Ciliary muscle"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_259",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part is called the powerhouse of the cell?",
+    "options": [
+      "Mitochondrion",
+      "Chloroplast",
+      "Cell wall",
+      "Nucleus"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_260",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part makes proteins?",
+    "options": [
+      "Lysosome",
+      "Mitochondrion",
+      "Ribosome",
+      "Cell wall"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_261",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part carries out photosynthesis?",
+    "options": [
+      "Nucleus",
+      "Chloroplast",
+      "Cell wall",
+      "Ribosome"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_262",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part controls the activities of the cell?",
+    "options": [
+      "Nucleus",
+      "Cell membrane",
+      "Golgi body",
+      "Cell wall"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_263",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part packages and secretes materials?",
+    "options": [
+      "Cell membrane",
+      "Chloroplast",
+      "Ribosome",
+      "Golgi body"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_264",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part contains digestive enzymes?",
+    "options": [
+      "Chloroplast",
+      "Lysosome",
+      "Cell membrane",
+      "Nucleus"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_265",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part is the outer rigid layer of a plant cell?",
+    "options": [
+      "Cell membrane",
+      "Golgi body",
+      "Cell wall",
+      "Chloroplast"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_266",
+    "subject": "Science",
+    "topic": "Biology: Cell",
+    "question": "Which cell part controls what enters and leaves the cell?",
+    "options": [
+      "Golgi body",
+      "Nucleus",
+      "Cell membrane",
+      "Lysosome"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_267",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower produces pollen grains?",
+    "options": [
+      "Anther",
+      "Stigma",
+      "Filament",
+      "Petals"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_268",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower receives pollen grains?",
+    "options": [
+      "Anther",
+      "Sepals",
+      "Petals",
+      "Stigma"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_269",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower contains the ovules?",
+    "options": [
+      "Ovary",
+      "Anther",
+      "Sepals",
+      "Stigma"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_270",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower protects the flower bud?",
+    "options": [
+      "Sepals",
+      "Stigma",
+      "Filament",
+      "Ovary"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_271",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower attracts insects with bright colours?",
+    "options": [
+      "Sepals",
+      "Petals",
+      "Filament",
+      "Ovary"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_272",
+    "subject": "Science",
+    "topic": "Biology: Flower",
+    "question": "Which part of a flower supports the anther?",
+    "options": [
+      "Anther",
+      "Ovary",
+      "Sepals",
+      "Filament"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_273",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Vitamin A causes:",
+    "options": [
+      "Scurvy",
+      "Night blindness",
+      "Beriberi",
+      "Anaemia"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_274",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Night blindness is caused by lack of:",
+    "options": [
+      "Vitamin B1",
+      "Vitamin A",
+      "Vitamin D",
+      "Iron"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_275",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Vitamin B1 causes:",
+    "options": [
+      "Beriberi",
+      "Scurvy",
+      "Pellagra",
+      "Anaemia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_276",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Beriberi is caused by lack of:",
+    "options": [
+      "Vitamin B1",
+      "Vitamin C",
+      "Vitamin A",
+      "Iodine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_277",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Vitamin B3 causes:",
+    "options": [
+      "Anaemia",
+      "Pellagra",
+      "Scurvy",
+      "Rickets"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_278",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Pellagra is caused by lack of:",
+    "options": [
+      "Vitamin B3",
+      "Iron",
+      "Vitamin C",
+      "Vitamin B1"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_279",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Vitamin C causes:",
+    "options": [
+      "Goitre",
+      "Scurvy",
+      "Anaemia",
+      "Pellagra"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_280",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Scurvy is caused by lack of:",
+    "options": [
+      "Vitamin C",
+      "Vitamin A",
+      "Vitamin D",
+      "Vitamin B3"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_281",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Vitamin D causes:",
+    "options": [
+      "Pellagra",
+      "Rickets",
+      "Goitre",
+      "Night blindness"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_282",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Rickets is caused by lack of:",
+    "options": [
+      "Vitamin D",
+      "Vitamin B3",
+      "Iron",
+      "Iodine"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_283",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Iron causes:",
+    "options": [
+      "Night blindness",
+      "Scurvy",
+      "Rickets",
+      "Anaemia"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_284",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Anaemia is caused by lack of:",
+    "options": [
+      "Vitamin A",
+      "Vitamin B3",
+      "Iron",
+      "Vitamin C"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_285",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Deficiency of Iodine causes:",
+    "options": [
+      "Beriberi",
+      "Scurvy",
+      "Anaemia",
+      "Goitre"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_286",
+    "subject": "Science",
+    "topic": "Health: Deficiency",
+    "question": "Goitre is caused by lack of:",
+    "options": [
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin B3",
+      "Iodine"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_287",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Malaria is caused by a:",
+    "options": [
+      "Virus",
+      "Fungus",
+      "Bacterium",
+      "Protozoan"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_288",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Tuberculosis is caused by a:",
+    "options": [
+      "Protozoan",
+      "Fungus",
+      "Bacterium",
+      "Virus"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_289",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Polio is caused by a:",
+    "options": [
+      "Virus",
+      "Bacterium",
+      "Fungus",
+      "Protozoan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_290",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Ringworm is caused by a:",
+    "options": [
+      "Virus",
+      "Protozoan",
+      "Bacterium",
+      "Fungus"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_291",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Typhoid is caused by a:",
+    "options": [
+      "Bacterium",
+      "Virus",
+      "Fungus",
+      "Protozoan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_292",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Cholera is caused by a:",
+    "options": [
+      "Fungus",
+      "Bacterium",
+      "Virus",
+      "Protozoan"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_293",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Tetanus is caused by a:",
+    "options": [
+      "Protozoan",
+      "Fungus",
+      "Bacterium",
+      "Virus"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_294",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Diphtheria is caused by a:",
+    "options": [
+      "Fungus",
+      "Bacterium",
+      "Protozoan",
+      "Virus"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_295",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Measles is caused by a:",
+    "options": [
+      "Virus",
+      "Protozoan",
+      "Fungus",
+      "Bacterium"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_296",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Dengue is caused by a:",
+    "options": [
+      "Fungus",
+      "Bacterium",
+      "Virus",
+      "Protozoan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_297",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Influenza is caused by a:",
+    "options": [
+      "Virus",
+      "Fungus",
+      "Bacterium",
+      "Protozoan"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_298",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Rabies is caused by a:",
+    "options": [
+      "Protozoan",
+      "Bacterium",
+      "Virus",
+      "Fungus"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_299",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Hepatitis B is caused by a:",
+    "options": [
+      "Fungus",
+      "Bacterium",
+      "Virus",
+      "Protozoan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_300",
+    "subject": "Science",
+    "topic": "Health: Disease agents",
+    "question": "Amoebic dysentery is caused by a:",
+    "options": [
+      "Virus",
+      "Protozoan",
+      "Fungus",
+      "Bacterium"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_301",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 12000 N acts on an area of 3 m². The pressure is:",
+    "options": [
+      "4000 N/m²",
+      "4005 N/m²",
+      "8000 N/m²",
+      "4010 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_302",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 4000 N/m² acts on an area of 3 m². The force is:",
+    "options": [
+      "24000 N",
+      "12010 N",
+      "12005 N",
+      "12000 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_303",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 1000 N acts on an area of 2 m². The pressure is:",
+    "options": [
+      "510 N/m²",
+      "1000 N/m²",
+      "500 N/m²",
+      "5000 N/m²"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_304",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 500 N/m² acts on an area of 2 m². The force is:",
+    "options": [
+      "10000 N",
+      "1005 N",
+      "1010 N",
+      "1000 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_305",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 6000 N acts on an area of 5 m². The pressure is:",
+    "options": [
+      "1200 N/m²",
+      "12000 N/m²",
+      "2400 N/m²",
+      "600 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_306",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 1200 N/m² acts on an area of 5 m². The force is:",
+    "options": [
+      "3000 N",
+      "60000 N",
+      "6000 N",
+      "6005 N"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_307",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 2000 N acts on an area of 8 m². The pressure is:",
+    "options": [
+      "250 N/m²",
+      "255 N/m²",
+      "500 N/m²",
+      "260 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_308",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 250 N/m² acts on an area of 8 m². The force is:",
+    "options": [
+      "2000 N",
+      "1000 N",
+      "4000 N",
+      "2010 N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_309",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 12000 N acts on an area of 4 m². The pressure is:",
+    "options": [
+      "3000 N/m²",
+      "3010 N/m²",
+      "3005 N/m²",
+      "1500 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_310",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 3000 N/m² acts on an area of 4 m². The force is:",
+    "options": [
+      "12000 N",
+      "12005 N",
+      "6000 N",
+      "120000 N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_311",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 900 N acts on an area of 6 m². The pressure is:",
+    "options": [
+      "150 N/m²",
+      "155 N/m²",
+      "75 N/m²",
+      "300 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_312",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 150 N/m² acts on an area of 6 m². The force is:",
+    "options": [
+      "1800 N",
+      "910 N",
+      "9000 N",
+      "900 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_313",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 6300 N acts on an area of 7 m². The pressure is:",
+    "options": [
+      "450 N/m²",
+      "1800 N/m²",
+      "900 N/m²",
+      "9000 N/m²"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_314",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 900 N/m² acts on an area of 7 m². The force is:",
+    "options": [
+      "3150 N",
+      "6305 N",
+      "63000 N",
+      "6300 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_315",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "A force of 12000 N acts on an area of 6 m². The pressure is:",
+    "options": [
+      "2000 N/m²",
+      "2005 N/m²",
+      "4000 N/m²",
+      "1000 N/m²"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_316",
+    "subject": "Science",
+    "topic": "Numericals: Pressure and force",
+    "question": "Pressure 2000 N/m² acts on an area of 6 m². The force is:",
+    "options": [
+      "12000 N",
+      "120000 N",
+      "24000 N",
+      "6000 N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_317",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 5 kg body moving at 4 m/s is:",
+    "options": [
+      "20 kg m/s",
+      "10 kg m/s",
+      "40 kg m/s",
+      "200 kg m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_318",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 5 kg has acceleration 4 m/s². The force on it is:",
+    "options": [
+      "10 N",
+      "20 N",
+      "40 N",
+      "200 N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_319",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 10 kg body moving at 3 m/s is:",
+    "options": [
+      "30 kg m/s",
+      "15 kg m/s",
+      "35 kg m/s",
+      "40 kg m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_320",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 10 kg has acceleration 3 m/s². The force on it is:",
+    "options": [
+      "300 N",
+      "35 N",
+      "30 N",
+      "60 N"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_321",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 2 kg body moving at 15 m/s is:",
+    "options": [
+      "40 kg m/s",
+      "30 kg m/s",
+      "15 kg m/s",
+      "35 kg m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_322",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 2 kg has acceleration 15 m/s². The force on it is:",
+    "options": [
+      "40 N",
+      "15 N",
+      "60 N",
+      "30 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_323",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 50 kg body moving at 6 m/s is:",
+    "options": [
+      "305 kg m/s",
+      "300 kg m/s",
+      "600 kg m/s",
+      "3000 kg m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_324",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 50 kg has acceleration 6 m/s². The force on it is:",
+    "options": [
+      "600 N",
+      "310 N",
+      "3000 N",
+      "300 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_325",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 8 kg body moving at 7 m/s is:",
+    "options": [
+      "56 kg m/s",
+      "61 kg m/s",
+      "66 kg m/s",
+      "560 kg m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_326",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 8 kg has acceleration 7 m/s². The force on it is:",
+    "options": [
+      "112 N",
+      "61 N",
+      "56 N",
+      "66 N"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_327",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 12 kg body moving at 5 m/s is:",
+    "options": [
+      "600 kg m/s",
+      "30 kg m/s",
+      "65 kg m/s",
+      "60 kg m/s"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_328",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 12 kg has acceleration 5 m/s². The force on it is:",
+    "options": [
+      "120 N",
+      "70 N",
+      "60 N",
+      "600 N"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_329",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 20 kg body moving at 9 m/s is:",
+    "options": [
+      "90 kg m/s",
+      "185 kg m/s",
+      "1800 kg m/s",
+      "180 kg m/s"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_330",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 20 kg has acceleration 9 m/s². The force on it is:",
+    "options": [
+      "360 N",
+      "180 N",
+      "190 N",
+      "90 N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_331",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "The momentum of a 60 kg body moving at 2 m/s is:",
+    "options": [
+      "130 kg m/s",
+      "60 kg m/s",
+      "240 kg m/s",
+      "120 kg m/s"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_332",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body of mass 60 kg has acceleration 2 m/s². The force on it is:",
+    "options": [
+      "120 N",
+      "130 N",
+      "125 N",
+      "240 N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_333",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 100 m in 20 s. Its speed is:",
+    "options": [
+      "5 m/s",
+      "15 m/s",
+      "50 m/s",
+      "10 m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_334",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 240 m in 4 s. Its speed is:",
+    "options": [
+      "65 m/s",
+      "60 m/s",
+      "70 m/s",
+      "600 m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_335",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 150 m in 3 s. Its speed is:",
+    "options": [
+      "50 m/s",
+      "100 m/s",
+      "500 m/s",
+      "55 m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_336",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 400 m in 50 s. Its speed is:",
+    "options": [
+      "4 m/s",
+      "18 m/s",
+      "16 m/s",
+      "8 m/s"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_337",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 90 m in 6 s. Its speed is:",
+    "options": [
+      "30 m/s",
+      "25 m/s",
+      "15 m/s",
+      "20 m/s"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_338",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 360 m in 9 s. Its speed is:",
+    "options": [
+      "20 m/s",
+      "80 m/s",
+      "400 m/s",
+      "40 m/s"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_339",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 500 m in 25 s. Its speed is:",
+    "options": [
+      "200 m/s",
+      "20 m/s",
+      "10 m/s",
+      "25 m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_340",
+    "subject": "Science",
+    "topic": "Numericals: Motion",
+    "question": "A body covers 72 m in 8 s. Its speed is:",
+    "options": [
+      "9 m/s",
+      "19 m/s",
+      "90 m/s",
+      "18 m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_341",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 10 N moves a body 5 m in its direction. The work done is:",
+    "options": [
+      "60 J",
+      "500 J",
+      "50 J",
+      "100 J"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_342",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "50 J of work is done in 5 s. The power is:",
+    "options": [
+      "5 W",
+      "10 W",
+      "15 W",
+      "20 W"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_343",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 25 N moves a body 4 m in its direction. The work done is:",
+    "options": [
+      "100 J",
+      "50 J",
+      "200 J",
+      "105 J"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_344",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "100 J of work is done in 4 s. The power is:",
+    "options": [
+      "50 W",
+      "250 W",
+      "25 W",
+      "30 W"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_345",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 40 N moves a body 3 m in its direction. The work done is:",
+    "options": [
+      "60 J",
+      "120 J",
+      "240 J",
+      "130 J"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_346",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "120 J of work is done in 3 s. The power is:",
+    "options": [
+      "20 W",
+      "50 W",
+      "80 W",
+      "40 W"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_347",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 100 N moves a body 7 m in its direction. The work done is:",
+    "options": [
+      "700 J",
+      "7000 J",
+      "705 J",
+      "1400 J"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_348",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "700 J of work is done in 7 s. The power is:",
+    "options": [
+      "50 W",
+      "100 W",
+      "110 W",
+      "200 W"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_349",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 15 N moves a body 8 m in its direction. The work done is:",
+    "options": [
+      "125 J",
+      "60 J",
+      "1200 J",
+      "120 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_350",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "120 J of work is done in 8 s. The power is:",
+    "options": [
+      "25 W",
+      "150 W",
+      "20 W",
+      "15 W"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_351",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 60 N moves a body 5 m in its direction. The work done is:",
+    "options": [
+      "305 J",
+      "3000 J",
+      "310 J",
+      "300 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_352",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "300 J of work is done in 5 s. The power is:",
+    "options": [
+      "60 W",
+      "120 W",
+      "30 W",
+      "65 W"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_353",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 35 N moves a body 6 m in its direction. The work done is:",
+    "options": [
+      "105 J",
+      "210 J",
+      "215 J",
+      "2100 J"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_354",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "210 J of work is done in 6 s. The power is:",
+    "options": [
+      "350 W",
+      "40 W",
+      "35 W",
+      "70 W"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_355",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A force of 80 N moves a body 9 m in its direction. The work done is:",
+    "options": [
+      "725 J",
+      "360 J",
+      "730 J",
+      "720 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_356",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "720 J of work is done in 9 s. The power is:",
+    "options": [
+      "160 W",
+      "85 W",
+      "40 W",
+      "80 W"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_357",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 200 g and volume 100 cm³. Its density is:",
+    "options": [
+      "2 g/cm³",
+      "7 g/cm³",
+      "12 g/cm³",
+      "20 g/cm³"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_358",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 500 g and volume 250 cm³. Its density is:",
+    "options": [
+      "1 g/cm³",
+      "2 g/cm³",
+      "12 g/cm³",
+      "20 g/cm³"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_359",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 780 g and volume 100 cm³. Its density is:",
+    "options": [
+      "78 g/cm³",
+      "7.8 g/cm³",
+      "17.8 g/cm³",
+      "15.6 g/cm³"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_360",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 90 g and volume 30 cm³. Its density is:",
+    "options": [
+      "1.5 g/cm³",
+      "6 g/cm³",
+      "13 g/cm³",
+      "3 g/cm³"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_361",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 1200 g and volume 400 cm³. Its density is:",
+    "options": [
+      "1.5 g/cm³",
+      "30 g/cm³",
+      "6 g/cm³",
+      "3 g/cm³"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_362",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 160 g and volume 20 cm³. Its density is:",
+    "options": [
+      "8 g/cm³",
+      "18 g/cm³",
+      "16 g/cm³",
+      "80 g/cm³"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_363",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 272 g and volume 20 cm³. Its density is:",
+    "options": [
+      "23.6 g/cm³",
+      "13.6 g/cm³",
+      "136 g/cm³",
+      "6.8 g/cm³"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_364",
+    "subject": "Science",
+    "topic": "Numericals: Work, power, density",
+    "question": "A body has mass 450 g and volume 90 cm³. Its density is:",
+    "options": [
+      "5 g/cm³",
+      "10 g/cm³",
+      "15 g/cm³",
+      "2.5 g/cm³"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_365",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 2 A flows through a 5 Ω resistor. The voltage is:",
+    "options": [
+      "15 V",
+      "5 V",
+      "100 V",
+      "10 V"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_366",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 3 A flows through a 4 Ω resistor. The voltage is:",
+    "options": [
+      "22 V",
+      "6 V",
+      "12 V",
+      "120 V"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_367",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 5 A flows through a 10 Ω resistor. The voltage is:",
+    "options": [
+      "100 V",
+      "25 V",
+      "60 V",
+      "50 V"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_368",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 2 A flows through a 12 Ω resistor. The voltage is:",
+    "options": [
+      "12 V",
+      "34 V",
+      "48 V",
+      "24 V"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_369",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 4 A flows through a 25 Ω resistor. The voltage is:",
+    "options": [
+      "100 V",
+      "50 V",
+      "200 V",
+      "110 V"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_370",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 6 A flows through a 8 Ω resistor. The voltage is:",
+    "options": [
+      "480 V",
+      "58 V",
+      "48 V",
+      "53 V"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_371",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 3 A flows through a 20 Ω resistor. The voltage is:",
+    "options": [
+      "120 V",
+      "60 V",
+      "600 V",
+      "70 V"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_372",
+    "subject": "Science",
+    "topic": "Numericals: Electricity",
+    "question": "A current of 7 A flows through a 6 Ω resistor. The voltage is:",
+    "options": [
+      "21 V",
+      "420 V",
+      "52 V",
+      "42 V"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_373",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of carbon has atomic number 6 and mass number 12. Its number of neutrons is:",
+    "options": [
+      "9",
+      "12",
+      "6",
+      "8"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_374",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of nitrogen has atomic number 7 and mass number 14. Its number of neutrons is:",
+    "options": [
+      "14",
+      "9",
+      "7",
+      "21"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_375",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of oxygen has atomic number 8 and mass number 16. Its number of neutrons is:",
+    "options": [
+      "16",
+      "6",
+      "24",
+      "8"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_376",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of fluorine has atomic number 9 and mass number 19. Its number of neutrons is:",
+    "options": [
+      "13",
+      "10",
+      "8",
+      "19"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_377",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of sodium has atomic number 11 and mass number 23. Its number of neutrons is:",
+    "options": [
+      "34",
+      "23",
+      "15",
+      "12"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_378",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of magnesium has atomic number 12 and mass number 24. Its number of neutrons is:",
+    "options": [
+      "15",
+      "10",
+      "12",
+      "24"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_379",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of aluminium has atomic number 13 and mass number 27. Its number of neutrons is:",
+    "options": [
+      "14",
+      "27",
+      "17",
+      "16"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_380",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of phosphorus has atomic number 15 and mass number 31. Its number of neutrons is:",
+    "options": [
+      "16",
+      "14",
+      "31",
+      "18"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_381",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of sulphur has atomic number 16 and mass number 32. Its number of neutrons is:",
+    "options": [
+      "16",
+      "32",
+      "19",
+      "14"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_382",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of potassium has atomic number 19 and mass number 39. Its number of neutrons is:",
+    "options": [
+      "39",
+      "20",
+      "23",
+      "58"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_383",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of calcium has atomic number 20 and mass number 40. Its number of neutrons is:",
+    "options": [
+      "22",
+      "60",
+      "20",
+      "23"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_384",
+    "subject": "Science",
+    "topic": "Numericals: Atoms",
+    "question": "An atom of iron has atomic number 26 and mass number 56. Its number of neutrons is:",
+    "options": [
+      "30",
+      "33",
+      "32",
+      "28"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_385",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 3 kg body is:",
+    "options": [
+      "40 N",
+      "300 N",
+      "60 N",
+      "30 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_386",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 5 kg body is:",
+    "options": [
+      "55 N",
+      "50 N",
+      "60 N",
+      "500 N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_387",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 8 kg body is:",
+    "options": [
+      "80 N",
+      "85 N",
+      "160 N",
+      "40 N"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_388",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 12 kg body is:",
+    "options": [
+      "130 N",
+      "120 N",
+      "60 N",
+      "240 N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_389",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 15 kg body is:",
+    "options": [
+      "1500 N",
+      "160 N",
+      "155 N",
+      "150 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_390",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 20 kg body is:",
+    "options": [
+      "205 N",
+      "400 N",
+      "100 N",
+      "200 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_391",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 45 kg body is:",
+    "options": [
+      "4500 N",
+      "450 N",
+      "460 N",
+      "455 N"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_392",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "Taking g = 10 m/s², the weight of a 70 kg body is:",
+    "options": [
+      "350 N",
+      "710 N",
+      "7000 N",
+      "700 N"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_393",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 2 kg body moving at 3 m/s is:",
+    "options": [
+      "90 J",
+      "9 J",
+      "4.5 J",
+      "18 J"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_394",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 4 kg body moving at 5 m/s is:",
+    "options": [
+      "25 J",
+      "500 J",
+      "50 J",
+      "100 J"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_395",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 6 kg body moving at 2 m/s is:",
+    "options": [
+      "22 J",
+      "6 J",
+      "12 J",
+      "120 J"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_396",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 8 kg body moving at 10 m/s is:",
+    "options": [
+      "200 J",
+      "405 J",
+      "410 J",
+      "400 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_397",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 10 kg body moving at 4 m/s is:",
+    "options": [
+      "90 J",
+      "80 J",
+      "40 J",
+      "800 J"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_398",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 3 kg body moving at 6 m/s is:",
+    "options": [
+      "59 J",
+      "540 J",
+      "64 J",
+      "54 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_399",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 5 kg body moving at 8 m/s is:",
+    "options": [
+      "320 J",
+      "80 J",
+      "1600 J",
+      "160 J"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_400",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "The kinetic energy of a 12 kg body moving at 3 m/s is:",
+    "options": [
+      "54 J",
+      "108 J",
+      "64 J",
+      "27 J"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_401",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 10 Hz and wavelength 2 m. Its speed is:",
+    "options": [
+      "20 m/s",
+      "10 m/s",
+      "200 m/s",
+      "40 m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_402",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 50 Hz and wavelength 4 m. Its speed is:",
+    "options": [
+      "100 m/s",
+      "200 m/s",
+      "2000 m/s",
+      "210 m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_403",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 200 Hz and wavelength 3 m. Its speed is:",
+    "options": [
+      "600 m/s",
+      "6000 m/s",
+      "605 m/s",
+      "300 m/s"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_404",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 25 Hz and wavelength 8 m. Its speed is:",
+    "options": [
+      "400 m/s",
+      "100 m/s",
+      "200 m/s",
+      "2000 m/s"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_405",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 100 Hz and wavelength 5 m. Its speed is:",
+    "options": [
+      "5000 m/s",
+      "500 m/s",
+      "1000 m/s",
+      "250 m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_406",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 40 Hz and wavelength 6 m. Its speed is:",
+    "options": [
+      "480 m/s",
+      "250 m/s",
+      "240 m/s",
+      "120 m/s"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_407",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 500 Hz and wavelength 2 m. Its speed is:",
+    "options": [
+      "2000 m/s",
+      "1000 m/s",
+      "500 m/s",
+      "10000 m/s"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_408",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A wave has frequency 60 Hz and wavelength 7 m. Its speed is:",
+    "options": [
+      "840 m/s",
+      "425 m/s",
+      "420 m/s",
+      "210 m/s"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_409",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 20 km/h for 5 hours covers:",
+    "options": [
+      "1000 km",
+      "200 km",
+      "110 km",
+      "100 km"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_410",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 15 km/h for 8 hours covers:",
+    "options": [
+      "240 km",
+      "1200 km",
+      "120 km",
+      "125 km"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_411",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 60 km/h for 3 hours covers:",
+    "options": [
+      "90 km",
+      "180 km",
+      "1800 km",
+      "190 km"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_412",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 45 km/h for 4 hours covers:",
+    "options": [
+      "360 km",
+      "185 km",
+      "90 km",
+      "180 km"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_413",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 12 km/h for 10 hours covers:",
+    "options": [
+      "130 km",
+      "1200 km",
+      "60 km",
+      "120 km"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_414",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 80 km/h for 6 hours covers:",
+    "options": [
+      "480 km",
+      "490 km",
+      "240 km",
+      "960 km"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_415",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 25 km/h for 7 hours covers:",
+    "options": [
+      "175 km",
+      "185 km",
+      "1750 km",
+      "350 km"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_416",
+    "subject": "Science",
+    "topic": "Numericals: More physics",
+    "question": "A car moving at 30 km/h for 9 hours covers:",
+    "options": [
+      "280 km",
+      "540 km",
+      "270 km",
+      "275 km"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_417",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "A place where a living thing naturally lives is called its:",
+    "options": [
+      "Ecosystem",
+      "Habitat",
+      "Biosphere",
+      "Niche only"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_418",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "Water where a river meets the sea is called:",
+    "options": [
+      "Stationary water",
+      "Ground water",
+      "Fresh water",
+      "Estuarine water"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_419",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The thick layer of air around the earth is the:",
+    "options": [
+      "Atmosphere",
+      "Lithosphere",
+      "Hydrosphere",
+      "Moisture"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_420",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The ozone layer is mainly found in the:",
+    "options": [
+      "Mesosphere",
+      "Stratosphere",
+      "Thermosphere",
+      "Troposphere"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_421",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "Weather changes mostly take place in the:",
+    "options": [
+      "Exosphere",
+      "Troposphere",
+      "Stratosphere",
+      "Mesosphere"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_422",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The main greenhouse gas released by burning fuels is:",
+    "options": [
+      "Helium",
+      "Argon",
+      "Carbon dioxide",
+      "Nitrogen"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_423",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The outermost layer of the earth is the:",
+    "options": [
+      "Mantle",
+      "Outer core",
+      "Inner core",
+      "Crust"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_424",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The thickest layer of the earth is the:",
+    "options": [
+      "Crust",
+      "Atmosphere",
+      "Inner core",
+      "Mantle"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_425",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "Green plants in a food chain are called:",
+    "options": [
+      "Decomposers",
+      "Producers",
+      "Consumers",
+      "Predators"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_426",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "Fungi and bacteria that break down dead matter are:",
+    "options": [
+      "Decomposers",
+      "Producers",
+      "Carnivores",
+      "Herbivores"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_427",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "Animals that eat only plants are:",
+    "options": [
+      "Decomposers",
+      "Omnivores",
+      "Carnivores",
+      "Herbivores"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_428",
+    "subject": "Science",
+    "topic": "Earth and environment",
+    "question": "The process of water vapour turning into liquid is:",
+    "options": [
+      "Freezing",
+      "Sublimation",
+      "Evaporation",
+      "Condensation"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_429",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The closest star to the earth is the:",
+    "options": [
+      "Polaris",
+      "Sun",
+      "Sirius",
+      "Vega"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_430",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The natural satellite of the earth is the:",
+    "options": [
+      "Sun",
+      "Moon",
+      "Venus",
+      "Mars"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_431",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The hottest planet of the solar system is:",
+    "options": [
+      "Mars",
+      "Mercury",
+      "Venus",
+      "Jupiter"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_432",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The planet known for its bright rings is:",
+    "options": [
+      "Mars",
+      "Saturn",
+      "Mercury",
+      "Venus"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_433",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The number of planets in the solar system is:",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_434",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The earth completes one rotation in about:",
+    "options": [
+      "30 days",
+      "24 hours",
+      "365 days",
+      "12 hours"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_435",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "The earth completes one revolution round the sun in about:",
+    "options": [
+      "100 days",
+      "30 days",
+      "24 hours",
+      "365¼ days"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_436",
+    "subject": "Science",
+    "topic": "Space",
+    "question": "A solar eclipse occurs when:",
+    "options": [
+      "the Sun comes between Earth and Moon",
+      "the Earth comes between Sun and Moon",
+      "Mars covers the Sun",
+      "the Moon comes between Sun and Earth"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_437",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Quantities that cannot be explained in terms of other quantities are:",
+    "options": [
+      "Chemical quantities",
+      "Derived quantities",
+      "Base (fundamental) quantities",
+      "Vector quantities"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_438",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Which of these is a derived quantity?",
+    "options": [
+      "Time",
+      "Mass",
+      "Length",
+      "Speed"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_439",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Which of these is a vector quantity?",
+    "options": [
+      "Speed",
+      "Velocity",
+      "Temperature",
+      "Mass"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_440",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Which of these is a scalar quantity?",
+    "options": [
+      "Velocity",
+      "Mass",
+      "Force",
+      "Momentum"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_441",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "A body changing position with respect to its surroundings is in:",
+    "options": [
+      "Motion",
+      "Equilibrium only",
+      "Rest",
+      "Inertia"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_442",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Force per unit area is called:",
+    "options": [
+      "Power",
+      "Pressure",
+      "Energy",
+      "Work"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_443",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "The energy of a moving body is:",
+    "options": [
+      "Chemical energy",
+      "Kinetic energy",
+      "Nuclear energy",
+      "Potential energy"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_444",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Water stored in a dam has mainly:",
+    "options": [
+      "Light energy",
+      "Kinetic energy",
+      "Potential energy",
+      "Sound energy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_445",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "Pressure applied to an enclosed fluid is transmitted equally in all directions. This is:",
+    "options": [
+      "Ohm's law",
+      "Pascal's principle",
+      "Archimedes' principle",
+      "Hooke's law"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_446",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "The upward force on a body in a liquid is explained by:",
+    "options": [
+      "Ohm's law",
+      "Boyle's law",
+      "Archimedes' principle",
+      "Newton's first law"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_447",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "At constant temperature, volume of a gas is inversely proportional to pressure. This is:",
+    "options": [
+      "Boyle's law",
+      "Pascal's principle",
+      "Ohm's law",
+      "Charles's law"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_448",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "The study and use of compressed air is called:",
+    "options": [
+      "Pneumatics",
+      "Biotechnology",
+      "Nanotechnology",
+      "Hydraulics"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_449",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "The fluid commonly used in hydraulic power systems is:",
+    "options": [
+      "Air",
+      "Steam",
+      "Oil",
+      "Smoke"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_450",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "A gas in a sealed rigid container is heated. Its pressure will:",
+    "options": [
+      "stay the same",
+      "decrease",
+      "increase",
+      "become zero"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_451",
+    "subject": "Science",
+    "topic": "Physics: Concepts",
+    "question": "A gas under a movable piston is heated at constant pressure. Its volume will:",
+    "options": [
+      "become zero",
+      "stay the same",
+      "decrease",
+      "increase"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_452",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "A bimetallic strip is used in:",
+    "options": [
+      "a torch cell",
+      "a mirror",
+      "an electric iron",
+      "an electric fan"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_453",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "Gaps are left between railway tracks to allow for:",
+    "options": [
+      "sound",
+      "friction",
+      "drainage only",
+      "expansion"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_454",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "The boiling point of pure water at normal pressure is:",
+    "options": [
+      "212 °C",
+      "0 °C",
+      "100 °C",
+      "37 °C"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_455",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "Normal human body temperature is about:",
+    "options": [
+      "25 °C",
+      "45 °C",
+      "98 °C",
+      "37 °C"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_456",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "Absolute zero is about:",
+    "options": [
+      "273 °C",
+      "0 °C",
+      "−100 °C",
+      "−273 °C"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_457",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "Heat travels through a solid mainly by:",
+    "options": [
+      "Radiation",
+      "Convection",
+      "Evaporation",
+      "Conduction"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_458",
+    "subject": "Science",
+    "topic": "Physics: Heat",
+    "question": "Heat from the sun reaches the earth by:",
+    "options": [
+      "Friction",
+      "Radiation",
+      "Conduction",
+      "Convection"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_459",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "Sound waves in liquids travel as:",
+    "options": [
+      "longitudinal waves",
+      "light waves",
+      "transverse waves",
+      "electromagnetic waves"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_460",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "The symbol λ (lambda) stands for:",
+    "options": [
+      "wavelength",
+      "speed",
+      "amplitude",
+      "frequency"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_461",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "Curved transparent glass that refracts light in a definite way is a:",
+    "options": [
+      "plane mirror",
+      "fibre",
+      "lens",
+      "filter paper"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_462",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "Long sight is corrected with a:",
+    "options": [
+      "prism",
+      "plane mirror",
+      "concave lens",
+      "convex lens"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_463",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "The splitting of white light into colours is:",
+    "options": [
+      "interference",
+      "reflection",
+      "dispersion",
+      "diffusion"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_464",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "The image formed by a plane mirror is:",
+    "options": [
+      "real and inverted",
+      "virtual and upright",
+      "real and upright",
+      "virtual and inverted"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_465",
+    "subject": "Science",
+    "topic": "Physics: Light and sound",
+    "question": "Sound travels fastest in:",
+    "options": [
+      "liquids",
+      "solids",
+      "gases",
+      "vacuum"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_466",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "The branch using living organisms or cells to make useful products is:",
+    "options": [
+      "Pneumatics",
+      "Thermodynamics",
+      "Biotechnology",
+      "Astronomy"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_467",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "Technology dealing with matter at about 1 to 100 nanometres is:",
+    "options": [
+      "Nanotechnology",
+      "Aerospace technology",
+      "Hydraulics",
+      "Biotechnology"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_468",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "The standard full GPS constellation is designed with at least:",
+    "options": [
+      "4 satellites",
+      "24 satellites",
+      "100 satellites",
+      "10 satellites"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_469",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "MRI scanning mainly uses:",
+    "options": [
+      "X-rays",
+      "magnetic fields and radio waves",
+      "ultrasound",
+      "ultraviolet rays"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_470",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "An X-ray is commonly used to examine:",
+    "options": [
+      "body temperature",
+      "blood pressure",
+      "taste",
+      "bones"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_471",
+    "subject": "Science",
+    "topic": "Technology",
+    "question": "The brain of the computer is the:",
+    "options": [
+      "CPU",
+      "Keyboard",
+      "Printer",
+      "Monitor"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_472",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "Bread tastes sweet when chewed because digestion of starch starts in the:",
+    "options": [
+      "Stomach",
+      "Intestine",
+      "Mouth",
+      "Liver"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_473",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The enzyme in saliva that digests starch is:",
+    "options": [
+      "Pepsin",
+      "Lipase",
+      "Amylase",
+      "Trypsin"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_474",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "Chemical digestion of proteins starts in the:",
+    "options": [
+      "Mouth",
+      "Stomach",
+      "Large intestine",
+      "Oesophagus"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_475",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The system that communicates and coordinates body functions quickly is the:",
+    "options": [
+      "Nervous system",
+      "Skeletal system",
+      "Excretory system",
+      "Digestive system"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_476",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The universal red cell donor blood group is:",
+    "options": [
+      "A positive",
+      "AB positive",
+      "O negative",
+      "B negative"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_477",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "White blood cells mainly:",
+    "options": [
+      "digest food",
+      "fight infection",
+      "carry oxygen",
+      "clot blood"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_478",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "Blood clotting is helped by:",
+    "options": [
+      "Neurons",
+      "Plasma water",
+      "Red cells",
+      "Platelets"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_479",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The longest bone of the human body is the:",
+    "options": [
+      "Humerus",
+      "Tibia",
+      "Femur",
+      "Radius"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_480",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The number of chromosomes in a normal human body cell is:",
+    "options": [
+      "23",
+      "48",
+      "46",
+      "44"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_481",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "A zygote is formed by the fusion of:",
+    "options": [
+      "two tissues",
+      "two embryos",
+      "two body cells",
+      "two gametes"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_482",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "The double helix molecule of two complementary strands is:",
+    "options": [
+      "DNA",
+      "RNA",
+      "Protein",
+      "Glucose"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_483",
+    "subject": "Science",
+    "topic": "Biology: Body",
+    "question": "DNA stands for:",
+    "options": [
+      "Double nucleic atom",
+      "Deoxyribose nitrogen atom",
+      "Deoxyribonucleic acid",
+      "Dinitric acid"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_484",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Cyanobacteria are also known as:",
+    "options": [
+      "brown algae",
+      "blue-green algae",
+      "yellow-green algae",
+      "red algae"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_485",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Plants take in which gas for photosynthesis?",
+    "options": [
+      "Hydrogen",
+      "Nitrogen",
+      "Carbon dioxide",
+      "Oxygen"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_486",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "The gas released during photosynthesis is:",
+    "options": [
+      "Carbon dioxide",
+      "Nitrogen",
+      "Methane",
+      "Oxygen"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_487",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Fertilisers are used to meet the ___ needs of plants.",
+    "options": [
+      "nutritional",
+      "reproductive",
+      "transport",
+      "circulatory"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_488",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Water moves up a plant through the:",
+    "options": [
+      "Phloem",
+      "Stomata",
+      "Cortex",
+      "Xylem"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_489",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Food made in leaves is carried through the:",
+    "options": [
+      "Pith",
+      "Xylem",
+      "Root hairs",
+      "Phloem"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_490",
+    "subject": "Science",
+    "topic": "Biology: Plants",
+    "question": "Plants lose water vapour mainly through the:",
+    "options": [
+      "Flowers",
+      "Bark",
+      "Roots",
+      "Stomata"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_491",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "Changing liquid oil into solid fat is done by:",
+    "options": [
+      "Hydrogenation",
+      "Fermentation",
+      "Oxidation",
+      "Hydrolysis"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_492",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "Horizontal rows of the periodic table are called:",
+    "options": [
+      "Blocks",
+      "Families",
+      "Periods",
+      "Groups"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_493",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "Elements of group 18 are called:",
+    "options": [
+      "Halogens",
+      "Noble gases",
+      "Transition metals",
+      "Alkali metals"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_494",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "Elements of group 17 are called:",
+    "options": [
+      "Noble gases",
+      "Alkali metals",
+      "Alkaline earth metals",
+      "Halogens"
+    ],
+    "answer": "D",
+    "explanation": ""
+  },
+  {
+    "id": "gs_495",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "A solution with pH less than 7 is:",
+    "options": [
+      "salty only",
+      "acidic",
+      "neutral",
+      "basic"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_496",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "A base turns red litmus:",
+    "options": [
+      "green",
+      "blue",
+      "white",
+      "yellow"
+    ],
+    "answer": "B",
+    "explanation": ""
+  },
+  {
+    "id": "gs_497",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "The negatively charged particle of an atom is the:",
+    "options": [
+      "Electron",
+      "Proton",
+      "Neutron",
+      "Nucleus"
+    ],
+    "answer": "A",
+    "explanation": ""
+  },
+  {
+    "id": "gs_498",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "The particle with no charge is the:",
+    "options": [
+      "Electron",
+      "Ion",
+      "Neutron",
+      "Proton"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_499",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "The hardest natural substance is:",
+    "options": [
+      "Iron",
+      "Gold",
+      "Diamond",
+      "Graphite"
+    ],
+    "answer": "C",
+    "explanation": ""
+  },
+  {
+    "id": "gs_500",
+    "subject": "Science",
+    "topic": "Chemistry: Concepts",
+    "question": "The metal that is liquid at room temperature is:",
+    "options": [
+      "Mercury",
+      "Iron",
+      "Aluminium",
+      "Sodium"
+    ],
+    "answer": "A",
+    "explanation": ""
+  }
+]
