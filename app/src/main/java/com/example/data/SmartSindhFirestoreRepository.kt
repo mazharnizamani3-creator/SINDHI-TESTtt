@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.example.R
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentSnapshot
@@ -23,7 +24,7 @@ private const val FS_TAG = "SmartSindhFirestore"
 
 class SmartSindhFirestoreRepository(
     private val db: FirebaseFirestore,
-    private val auth: FirebaseAuth = Firebase.auth
+    private val auth: FirebaseAuth? = try { Firebase.auth } catch (_: Exception) { null }
 ) {
     constructor(context: Context) : this(
         createConfiguredInstance(context.applicationContext)
@@ -34,8 +35,29 @@ class SmartSindhFirestoreRepository(
         private var configured = false
 
         fun createConfiguredInstance(context: Context): FirebaseFirestore {
-            val databaseId = context.getString(R.string.firestore_database_id)
-            val instance = FirebaseFirestore.getInstance(databaseId)
+            val appCtx = context.applicationContext
+            try {
+                if (FirebaseApp.getApps(appCtx).isEmpty()) {
+                    FirebaseApp.initializeApp(appCtx)
+                }
+            } catch (e: Exception) {
+                Log.w(FS_TAG, "FirebaseApp init failed inside repository: ${e.message}")
+            }
+            val databaseId = try {
+                appCtx.getString(R.string.firestore_database_id).trim()
+            } catch (_: Exception) {
+                ""
+            }
+            val instance = if (databaseId.isNotBlank()) {
+                try {
+                    FirebaseFirestore.getInstance(databaseId)
+                } catch (e: Exception) {
+                    Log.w(FS_TAG, "Named Firestore instance unavailable, falling back to default: ${e.message}")
+                    FirebaseFirestore.getInstance()
+                }
+            } else {
+                FirebaseFirestore.getInstance()
+            }
             if (!configured) {
                 synchronized(this) {
                     if (!configured) {
@@ -51,6 +73,9 @@ class SmartSindhFirestoreRepository(
                         } catch (e: IllegalStateException) {
                             Log.w(FS_TAG, "Firestore settings already locked: ${e.message}")
                             configured = true
+                        } catch (e: Exception) {
+                            Log.w(FS_TAG, "Firestore settings config skipped: ${e.message}")
+                            configured = true
                         }
                     }
                 }
@@ -60,17 +85,17 @@ class SmartSindhFirestoreRepository(
     }
 
     private fun requireUserId(): String =
-        auth.currentUser?.uid
+        auth?.currentUser?.uid
             ?: throw IllegalStateException("Please sign in with Google to sync with Smart Sindh cloud.")
 
     fun isCurrentUserAdmin(): Boolean {
-        val user = auth.currentUser ?: return false
+        val user = auth?.currentUser ?: return false
         val email = user.email?.trim()?.lowercase().orEmpty()
         return user.isEmailVerified && email in SMART_SINDH_ADMIN_EMAILS
     }
 
     suspend fun upsertUserProfile(displayName: String, photoUrl: String?, languageCode: String): Result<Unit> {
-        val uid = auth.currentUser?.uid ?: return Result.failure(IllegalStateException("Not signed in"))
+        val uid = auth?.currentUser?.uid ?: return Result.failure(IllegalStateException("Not signed in"))
         val path = "users/$uid"
         return try {
             val ref = db.collection("users").document(uid)

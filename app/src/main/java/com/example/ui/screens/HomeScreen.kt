@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -72,6 +73,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -80,6 +82,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.AnnouncementEntity
@@ -887,57 +890,112 @@ private fun FlagshipWordOfTheDayCard(
 
 @Composable
 private fun HeritageTeaserCard(onClick: () -> Unit) {
+    val context = LocalContext.current
+    val hasMohenjoDrawable = remember(context) {
+        try {
+            ContextCompat.getDrawable(context, R.drawable.mohenjodaro_hero) != null
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .height(114.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .height(142.dp)
+            .clip(RoundedCornerShape(24.dp))
             .clickable(onClick = onClick)
             .testTag("home_heritage_card"),
-        shape = RoundedCornerShape(22.dp),
-        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.55f)),
-        shadowElevation = 4.dp
+        shape = RoundedCornerShape(24.dp),
+        border = BorderStroke(1.8.dp, GoldAccent),
+        shadowElevation = 6.dp
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.horizontalGradient(
-                        listOf(Color(0xFF5D3A1A), Color(0xFF9E6B32), Color(0xFFD6A85C))
+                        listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)
                     )
                 )
         ) {
-            SindhLandmarksSilhouette(
-                modifier = Modifier.fillMaxSize(),
-                silhouetteColor = Color(0xFF3A220F),
-                bridgeHighlightColor = GoldBright,
-                riverTopColor = Color(0xFF0E5C45),
-                riverBottomColor = EmeraldDark,
-                horizonGlowColor = GoldBright,
-                horizonGlowAlpha = 0.35f,
-                goldRimAlpha = 0.7f,
-                compactMode = true
-            )
+            if (hasMohenjoDrawable) {
+                Image(
+                    painter = painterResource(id = R.drawable.mohenjodaro_hero),
+                    contentDescription = "Mohenjo-daro Heritage Hero Banner",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                SindhLandmarksSilhouette(
+                    modifier = Modifier.fillMaxSize(),
+                    silhouetteColor = Color(0xFF3A220F),
+                    bridgeHighlightColor = GoldBright,
+                    riverTopColor = Color(0xFF0E5C45),
+                    riverBottomColor = EmeraldDark,
+                    horizonGlowColor = GoldBright,
+                    horizonGlowAlpha = 0.35f,
+                    goldRimAlpha = 0.7f,
+                    compactMode = true
+                )
+            }
+            // Dark-emerald gradient overlay for crisp text legibility and cultural harmony
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.horizontalGradient(
-                            listOf(Color.Black.copy(alpha = 0.62f), Color.Transparent)
+                            colors = listOf(
+                                EmeraldDark.copy(alpha = 0.90f),
+                                EmeraldDark.copy(alpha = 0.62f),
+                                EmeraldPrimary.copy(alpha = 0.18f)
+                            )
+                        )
+                    )
+            )
+            // Subtle bottom emerald vignette
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                EmeraldDark.copy(alpha = 0.55f)
+                            )
                         )
                     )
             )
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
+                verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = GoldAccent.copy(alpha = 0.24f),
+                        border = BorderStroke(0.8.dp, GoldBright.copy(alpha = 0.8f))
+                    ) {
+                        EnglishText(
+                            text = "Mohenjo-daro • 2500 BCE",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = GoldBright,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(2.dp))
                     EnglishText(
                         text = "Sindh Heritage Explorer",
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                         color = Color.White,
                         fontWeight = FontWeight.ExtraBold
                     )
@@ -950,10 +1008,11 @@ private fun HeritageTeaserCard(onClick: () -> Unit) {
                 }
                 Surface(
                     shape = RoundedCornerShape(100),
-                    color = GoldAccent
+                    color = GoldAccent,
+                    shadowElevation = 3.dp
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         EnglishText(
@@ -965,9 +1024,9 @@ private fun HeritageTeaserCard(onClick: () -> Unit) {
                         Spacer(modifier = Modifier.width(4.dp))
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                            contentDescription = null,
+                            contentDescription = "Open Sindh Heritage Explorer",
                             tint = EmeraldDark,
-                            modifier = Modifier.size(14.dp)
+                            modifier = Modifier.size(15.dp)
                         )
                     }
                 }

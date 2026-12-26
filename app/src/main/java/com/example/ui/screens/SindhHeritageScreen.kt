@@ -56,8 +56,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -312,16 +314,45 @@ private fun resolveHeritageDrawable(item: HeritageItemDoc): Int {
 }
 
 @Composable
+private fun SafeHeritageDrawableImage(
+    @DrawableRes drawableRes: Int,
+    contentDescription: String,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val isValidDrawable = remember(context, drawableRes) {
+        try {
+            ContextCompat.getDrawable(context, drawableRes) != null
+        } catch (_: Exception) {
+            false
+        }
+    }
+    if (isValidDrawable) {
+        Image(
+            painter = painterResource(id = drawableRes),
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Crop,
+            modifier = modifier
+        )
+    } else {
+        Box(
+            modifier = modifier.background(
+                Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary, GoldDeep))
+            )
+        )
+    }
+}
+
+@Composable
 private fun HeritagePhoto(
     item: HeritageItemDoc,
     modifier: Modifier = Modifier
 ) {
     val drawableRes = remember(item.id) { resolveHeritageDrawable(item) }
     Box(modifier = modifier) {
-        Image(
-            painter = painterResource(id = drawableRes),
+        SafeHeritageDrawableImage(
+            drawableRes = drawableRes,
             contentDescription = item.titleEn,
-            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
         if (item.imageUrl.isNotBlank()) {
@@ -347,10 +378,9 @@ private fun MohenjoHeroBanner() {
             .clip(RoundedCornerShape(22.dp))
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            Image(
-                painter = painterResource(id = R.drawable.mohenjodaro_hero),
+            SafeHeritageDrawableImage(
+                drawableRes = R.drawable.mohenjodaro_hero,
                 contentDescription = "Mohenjo-daro Ancient Civilization",
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             Box(
@@ -417,10 +447,9 @@ private fun HistoricalPlacesBanner(onClick: () -> Unit) {
             .testTag("historical_places_banner")
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            Image(
-                painter = painterResource(id = R.drawable.historical_places),
+            SafeHeritageDrawableImage(
+                drawableRes = R.drawable.historical_places,
                 contentDescription = "Makli Historical Tombs",
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             Box(
@@ -534,10 +563,9 @@ private fun RisaloQuoteCard(item: HeritageItemDoc) {
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             // Real emerald-and-gold Shah Jo Risalo frame image background
-            Image(
-                painter = painterResource(id = R.drawable.shah_jo_risalo_bg),
+            SafeHeritageDrawableImage(
+                drawableRes = R.drawable.shah_jo_risalo_bg,
                 contentDescription = item.titleEn,
-                contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize()
             )
             if (item.imageUrl.isNotBlank()) {

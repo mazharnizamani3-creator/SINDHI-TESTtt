@@ -106,7 +106,13 @@ fun AuthScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val credentialManager = remember(context) { CredentialManager.create(context) }
+    val credentialManager = remember(context) {
+        try {
+            CredentialManager.create(context)
+        } catch (_: Exception) {
+            null
+        }
+    }
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Login, 1 = Sign Up
     var fullName by remember { mutableStateOf("") }

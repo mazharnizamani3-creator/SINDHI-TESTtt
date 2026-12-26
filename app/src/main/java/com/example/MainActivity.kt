@@ -10,10 +10,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,8 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -78,6 +86,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import android.util.Log
 import com.example.data.DailyWordCatalog
 import com.example.data.GrammarNotesRepository
 import com.example.data.MockScheduleDoc
@@ -86,24 +95,74 @@ import com.example.data.SindhCropCatalog
 import com.example.data.SmartSindhFirestoreRepository
 import com.example.data.attemptAutoGoogleSignIn
 import com.example.data.performGoogleSignOut
+import com.example.data.safeCreateCredentialManager
+import com.example.data.safeGetFirebaseAuth
 import com.example.ui.SmartSindhCloudViewModel
 import com.example.ui.screens.JobsScholarshipsScreen
 import com.example.ui.screens.SindhHeritageScreen
 import com.example.ui.screens.SmartSindhAdminScreen
 import com.example.ui.theme.SindhTestTayariTheme
-import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.auth.auth
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Defensive Firebase initialization so missing/blank google-services.json never crashes launch
+        try {
+            if (FirebaseApp.getApps(this).isEmpty()) {
+                FirebaseApp.initializeApp(this)
+            }
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "FirebaseApp init skipped safely: ${e.message}")
+        }
+        try {
+            enableEdgeToEdge()
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "enableEdgeToEdge fallback: ${e.message}")
+        }
+        var startupError: String? = null
+        val appViewModel: AppViewModel? = try {
+            ViewModelProvider(this)[AppViewModel::class.java]
+        } catch (e: Exception) {
+            Log.e("SmartSindhStartup", "AppViewModel init error", e)
+            startupError = e.localizedMessage ?: "Startup error"
+            null
+        }
         setContent {
-            val viewModel: AppViewModel = viewModel()
-            SindhTestTayariApp(viewModel = viewModel)
+            if (appViewModel != null) {
+                SindhTestTayariApp(viewModel = appViewModel)
+            } else {
+                SindhTestTayariTheme(darkTheme = false) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color(0xFF0B4F3A)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.padding(24.dp)
+                        ) {
+                            Text(
+                                text = "Smart Sindh",
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = Color(0xFFD4AF37),
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = startupError ?: "Unable to finish initializing app data. Please restart the app.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -154,34 +213,72 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val isGuestUser = currentUser?.isGuest == true
     val coroutineScope = rememberCoroutineScope()
 
-    // Reactive Firebase Auth state — strictly gates Firestore listeners (zero listeners when signed out / Guest)
+    // Reactive Firebase Auth state — strictly guarded so missing google-services.json never crashes launch
     var firebaseUser by remember { mutableStateOf<FirebaseUser?>(null) }
-    DisposableEffect(Unit) {
-        val auth = Firebase.auth
-        firebaseUser = auth.currentUser
-        val listener = FirebaseAuth.AuthStateListener { a ->
-            firebaseUser = a.currentUser
+    DisposableEffect(context) {
+        val auth = safeGetFirebaseAuth(context)
+        if (auth != null) {
+            try {
+                firebaseUser = auth.currentUser
+            } catch (_: Exception) {
+                firebaseUser = null
+            }
+            val listener = FirebaseAuth.AuthStateListener { a ->
+                try {
+                    firebaseUser = a.currentUser
+                } catch (_: Exception) {
+                    firebaseUser = null
+                }
+            }
+            try {
+                auth.addAuthStateListener(listener)
+            } catch (_: Exception) {
+                // Ignored if auth fails to attach
+            }
+            onDispose {
+                try {
+                    auth.removeAuthStateListener(listener)
+                } catch (_: Exception) {
+                }
+            }
+        } else {
+            onDispose {}
         }
-        auth.addAuthStateListener(listener)
-        onDispose { auth.removeAuthStateListener(listener) }
     }
 
     val signedInUid = firebaseUser?.uid
-    val cloudViewModel: SmartSindhCloudViewModel? = if (signedInUid != null) {
-        val app = context.applicationContext
-        viewModel(
-            key = "smart_sindh_cloud_$signedInUid",
-            factory = viewModelFactory {
-                initializer {
-                    SmartSindhCloudViewModel(
-                        repository = SmartSindhFirestoreRepository(app),
-                        currentUserId = signedInUid
-                    )
-                }
+    val cloudRepo = remember(signedInUid, context) {
+        if (signedInUid != null) {
+            try {
+                SmartSindhFirestoreRepository(context.applicationContext)
+            } catch (e: Exception) {
+                Log.w("SmartSindhStartup", "Firestore repository unavailable: ${e.message}")
+                null
             }
-        )
-    } else {
-        null
+        } else null
+    }
+    val viewModelStoreOwner = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+    val cloudViewModel: SmartSindhCloudViewModel? = remember(signedInUid, cloudRepo, viewModelStoreOwner) {
+        if (signedInUid != null && cloudRepo != null && viewModelStoreOwner != null) {
+            try {
+                ViewModelProvider(
+                    viewModelStoreOwner,
+                    viewModelFactory {
+                        initializer {
+                            SmartSindhCloudViewModel(
+                                repository = cloudRepo,
+                                currentUserId = signedInUid
+                            )
+                        }
+                    }
+                )["smart_sindh_cloud_$signedInUid", SmartSindhCloudViewModel::class.java]
+            } catch (e: Exception) {
+                Log.w("SmartSindhStartup", "CloudViewModel init skipped: ${e.message}")
+                null
+            }
+        } else {
+            null
+        }
     }
 
     val liveMcqs by cloudViewModel?.liveMcqDocs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
@@ -228,17 +325,22 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    // Attempt silent Google sign-in once on launch if user previously signed in
+    // Attempt silent Google sign-in once on launch if Firebase & client ID are properly configured
     LaunchedEffect(Unit) {
-        if (Firebase.auth.currentUser == null) {
-            val cm = CredentialManager.create(context)
-            attemptAutoGoogleSignIn(
-                context = context,
-                credentialManager = cm,
-                scope = coroutineScope,
-                onAuthSuccess = { user -> firebaseUser = user },
-                onUnauthenticated = {}
-            )
+        try {
+            val auth = safeGetFirebaseAuth(context)
+            if (auth != null && auth.currentUser == null) {
+                val cm = safeCreateCredentialManager(context)
+                attemptAutoGoogleSignIn(
+                    context = context,
+                    credentialManager = cm,
+                    scope = coroutineScope,
+                    onAuthSuccess = { user -> firebaseUser = user },
+                    onUnauthenticated = {}
+                )
+            }
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "Startup auto sign-in skipped safely: ${e.message}")
         }
     }
 
@@ -1079,7 +1181,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onLogout = {
                                 isAdminUnlocked = false
                                 performGoogleSignOut(
-                                    credentialManager = CredentialManager.create(context),
+                                    credentialManager = safeCreateCredentialManager(context),
                                     scope = coroutineScope,
                                     onComplete = {
                                         firebaseUser = null

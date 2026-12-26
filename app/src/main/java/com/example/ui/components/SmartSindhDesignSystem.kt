@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -56,7 +57,10 @@ fun SindhiText(
         Text(
             text = text,
             modifier = modifier,
-            style = style.copy(fontWeight = fontWeight ?: style.fontWeight),
+            style = style.copy(
+                fontWeight = fontWeight ?: style.fontWeight,
+                textDirection = TextDirection.Rtl
+            ),
             color = color,
             textAlign = textAlign,
             maxLines = maxLines,
@@ -84,7 +88,10 @@ fun EnglishText(
         Text(
             text = text,
             modifier = modifier,
-            style = style.copy(fontWeight = fontWeight ?: style.fontWeight),
+            style = style.copy(
+                fontWeight = fontWeight ?: style.fontWeight,
+                textDirection = TextDirection.Ltr
+            ),
             color = color,
             textAlign = textAlign,
             maxLines = maxLines,

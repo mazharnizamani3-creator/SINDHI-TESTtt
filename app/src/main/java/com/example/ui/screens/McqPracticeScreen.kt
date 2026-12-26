@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -14,6 +15,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +49,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -66,21 +68,24 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -97,7 +102,6 @@ import com.example.ui.theme.AjrakRedDark
 import com.example.ui.theme.CreamOutline
 import com.example.ui.theme.DarkExplanationBorder
 import com.example.ui.theme.DarkExplanationSurface
-import com.example.ui.theme.EmeraldBright
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldLightContainer
 import com.example.ui.theme.EmeraldPrimary
@@ -136,9 +140,27 @@ fun McqPracticeScreen(
     val question = quizState.currentQuestion
     val total = quizState.questions.size.coerceAtLeast(1)
     val qNumber = (quizState.currentIndex + 1).coerceIn(1, total)
-    val progress = qNumber.toFloat() / total.toFloat()
+    val progress by animateFloatAsState(
+        targetValue = qNumber.toFloat() / total.toFloat(),
+        animationSpec = tween(320, easing = FastOutSlowInEasing),
+        label = "quiz_progress"
+    )
     val selectedIndex = question?.let { quizState.selectedAnswers[it.id] }
     val answered = selectedIndex != null
+
+    // Session streak tracking (counts consecutive correct answers up to current question, never double counts)
+    val currentStreak = remember(quizState.selectedAnswers, quizState.questions) {
+        var streak = 0
+        for (q in quizState.questions) {
+            val ans = quizState.selectedAnswers[q.id] ?: continue
+            if (ans == q.correctIndex) streak++ else streak = 0
+        }
+        streak
+    }
+    var bestStreak by remember { mutableIntStateOf(0) }
+    LaunchedEffect(currentStreak) {
+        if (currentStreak > bestStreak) bestStreak = currentStreak
+    }
 
     val maxPerQ = if (quizState.perQuestionTimerEnabled) {
         quizState.perQuestionDurationSeconds.coerceAtLeast(10)
@@ -147,16 +169,22 @@ fun McqPracticeScreen(
         quizState.perQuestionSecondsLeft.coerceIn(0, maxPerQ)
     } else quizState.remainingSeconds.coerceAtLeast(0)
     val isUrgent = quizState.perQuestionTimerEnabled && secsLeft <= 5 && !answered
+    val ringTargetFraction = if (quizState.perQuestionTimerEnabled) {
+        (secsLeft.toFloat() / maxPerQ.toFloat()).coerceIn(0f, 1f)
+    } else {
+        val totalLimit = (quizState.config?.durationSeconds ?: 1200).coerceAtLeast(1)
+        (secsLeft.toFloat() / totalLimit.toFloat()).coerceIn(0f, 1f)
+    }
 
     val pulseTransition = rememberInfiniteTransition(label = "mcq_timer_pulse")
-    val pulseAlpha by pulseTransition.animateFloat(
+    val pulseScale by pulseTransition.animateFloat(
         initialValue = 1f,
-        targetValue = if (isUrgent) 0.55f else 1f,
+        targetValue = if (isUrgent) 1.09f else 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(360, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "mcq_pulse_alpha"
+        label = "mcq_pulse_scale"
     )
 
     Column(
@@ -165,17 +193,17 @@ fun McqPracticeScreen(
             .background(MaterialTheme.colorScheme.background)
             .testTag("mcq_practice_screen")
     ) {
-        // Modern Flagship Emerald Gradient Top Bar
+        // Curved Flagship Emerald Gradient Header with Circular Ring Timer & Streak Chip
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)),
-                    shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+                    shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
                 )
-                .padding(top = topInset + 8.dp, bottom = 14.dp, start = 8.dp, end = 12.dp)
+                .padding(top = topInset + 8.dp, bottom = 16.dp, start = 8.dp, end = 12.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -194,11 +222,11 @@ fun McqPracticeScreen(
                         )
                     }
 
-                    // Question Counter
+                    // Question Counter Pill
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = Color.White.copy(alpha = 0.16f),
-                        border = BorderStroke(0.8.dp, GoldBright.copy(alpha = 0.55f))
+                        border = BorderStroke(0.9.dp, GoldBright.copy(alpha = 0.55f))
                     ) {
                         EnglishText(
                             text = "Q $qNumber/$total",
@@ -209,41 +237,52 @@ fun McqPracticeScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Animated Countdown Timer Pill (turns Ajrak Red in last 5s)
+                    // Live Streak Chip
                     Surface(
                         shape = RoundedCornerShape(50),
-                        color = if (isUrgent) AjrakRed else Color.Black.copy(alpha = 0.28f),
+                        color = if (currentStreak > 0) GoldAccent.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.10f),
                         border = BorderStroke(
-                            1.dp,
-                            if (isUrgent) GoldBright else GoldBright.copy(alpha = 0.5f)
+                            0.9.dp,
+                            if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.22f)
                         ),
-                        modifier = Modifier
-                            .graphicsLayer { alpha = pulseAlpha }
-                            .testTag("per_question_timer_bar")
+                        modifier = Modifier.testTag("quiz_streak_chip")
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(3.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.Timer,
-                                contentDescription = "Countdown Timer",
-                                tint = if (isUrgent) Color.White else GoldBright,
-                                modifier = Modifier.size(16.dp)
+                                imageVector = Icons.Filled.LocalFireDepartment,
+                                contentDescription = "Answer Streak",
+                                tint = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.65f),
+                                modifier = Modifier.size(15.dp)
                             )
                             EnglishText(
-                                text = if (quizState.perQuestionTimerEnabled) "${secsLeft}s" else formatTimer(secsLeft),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = if (isUrgent) Color.White else GoldBright,
+                                text = "$currentStreak Streak",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.8f),
                                 fontWeight = FontWeight.ExtraBold
                             )
                         }
                     }
 
-                    // Bookmark Icon Button
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    // Animated Circular Ring Countdown Timer
+                    CircularRingTimer(
+                        fraction = ringTargetFraction,
+                        label = if (quizState.perQuestionTimerEnabled) "${secsLeft}s" else formatShortTimer(secsLeft),
+                        isUrgent = isUrgent,
+                        modifier = Modifier
+                            .graphicsLayer {
+                                scaleX = pulseScale
+                                scaleY = pulseScale
+                            }
+                            .testTag("per_question_timer_bar")
+                    )
+
+                    // Bookmark Button (48.dp touch target)
                     IconButton(
                         onClick = onToggleBookmark,
                         modifier = Modifier
@@ -275,7 +314,7 @@ fun McqPracticeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     LinearProgressIndicator(
                         progress = { progress },
@@ -295,7 +334,7 @@ fun McqPracticeScreen(
                         EnglishText(
                             text = quizState.config?.titleEn?.ifBlank { "Smart Sindh Mock Exam" } ?: "Smart Sindh Quiz",
                             style = MaterialTheme.typography.labelSmall,
-                            color = Color.White.copy(alpha = 0.85f),
+                            color = Color.White.copy(alpha = 0.88f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
@@ -350,68 +389,95 @@ fun McqPracticeScreen(
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                // Elevated Cream / White Question Card (Strict RTL/LTR Separation)
+                // Elevated Gold-Accent Cream / White Question Card (Strict RTL/LTR & Zero Duplication)
                 Card(
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = if (darkTheme) MaterialTheme.colorScheme.surface else Color(0xFFFFFDF8)
                     ),
-                    border = BorderStroke(1.2.dp, if (darkTheme) GoldAccent.copy(alpha = 0.45f) else CreamOutline),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+                    border = BorderStroke(
+                        1.6.dp,
+                        if (darkTheme) GoldAccent.copy(alpha = 0.65f) else GoldAccent.copy(alpha = 0.85f)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 5.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 18.dp, vertical = 18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        if (question.isPastPaper && question.pastPaperYear != null) {
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = EmeraldPrimary.copy(alpha = 0.12f),
-                                border = BorderStroke(0.8.dp, EmeraldPrimary.copy(alpha = 0.35f))
-                            ) {
-                                EnglishText(
-                                    text = "Past Paper ${question.pastPaperYear}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = EmeraldPrimary,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        // Subtle Warm Gold accent strip at top of question card
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(GoldDeep, GoldBright, GoldAccent, GoldDeep)
+                                    )
                                 )
+                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 18.dp, vertical = 18.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = GoldAccent.copy(alpha = 0.16f),
+                                    border = BorderStroke(0.8.dp, GoldAccent.copy(alpha = 0.5f))
+                                ) {
+                                    EnglishText(
+                                        text = "Question $qNumber",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (darkTheme) GoldBright else GoldDeep,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    )
+                                }
+                                if (question.isPastPaper && question.pastPaperYear != null) {
+                                    Surface(
+                                        shape = RoundedCornerShape(50),
+                                        color = EmeraldPrimary.copy(alpha = 0.12f),
+                                        border = BorderStroke(0.8.dp, EmeraldPrimary.copy(alpha = 0.35f))
+                                    ) {
+                                        EnglishText(
+                                            text = "Past Paper ${question.pastPaperYear}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = EmeraldPrimary,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                        )
+                                    }
+                                }
                             }
-                        }
 
-                        if (question.questionSd.isNotBlank()) {
-                            SindhiText(
-                                text = question.questionSd,
-                                style = MaterialTheme.typography.titleLarge.copy(
+                            StrictBilingualStack(
+                                firstText = question.questionSd,
+                                secondText = question.questionEn,
+                                preferSindhiFirst = language == AppLanguage.SINDHI,
+                                sindhiStyle = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
                                     lineHeight = 32.sp,
                                     fontSize = 20.sp
                                 ),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.fillMaxWidth()
-                            )
-                        }
-                        if (question.questionSd.isNotBlank() && question.questionEn.isNotBlank()) {
-                            HorizontalDivider(color = CreamOutline.copy(alpha = 0.55f))
-                        }
-                        if (question.questionEn.isNotBlank()) {
-                            EnglishText(
-                                text = question.questionEn,
-                                style = MaterialTheme.typography.titleMedium.copy(
+                                englishStyle = MaterialTheme.typography.titleMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     lineHeight = 25.sp
                                 ),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.fillMaxWidth()
+                                primaryColor = MaterialTheme.colorScheme.onSurface,
+                                secondaryColor = MaterialTheme.colorScheme.onSurface,
+                                showDivider = true,
+                                dividerColor = CreamOutline.copy(alpha = 0.55f)
                             )
                         }
                     }
                 }
 
-                // 4 Large Rounded Option Cards (A, B, C, D)
+                // 4 Animated Rounded Option Cards (A, B, C, D)
                 val sdOptions = listOf(question.optionASd, question.optionBSd, question.optionCSd, question.optionDSd)
                 val enOptions = listOf(question.optionAEn, question.optionBEn, question.optionCEn, question.optionDEn)
                 for (idx in 0 until 4) {
@@ -421,31 +487,50 @@ fun McqPracticeScreen(
                     val isSelected = selectedIndex == idx
 
                     val popScale by animateFloatAsState(
-                        targetValue = if (answered && isCorrectOption) 1.02f else 1f,
-                        animationSpec = spring(dampingRatio = 0.52f, stiffness = 420f),
+                        targetValue = when {
+                            answered && isCorrectOption -> 1.025f
+                            answered && isSelected && !isCorrectOption -> 0.985f
+                            else -> 1f
+                        },
+                        animationSpec = spring(dampingRatio = 0.5f, stiffness = 420f),
                         label = "option_pop_$idx"
                     )
                     val offsetX = if (answered && isSelected && !isCorrectOption) shakeX.value else 0f
 
-                    val borderColor = when {
+                    val targetBorderColor = when {
                         !answered -> if (darkTheme) MaterialTheme.colorScheme.outline.copy(alpha = 0.55f) else CreamOutline
                         isCorrectOption -> EmeraldPrimary
                         isSelected && !isCorrectOption -> AjrakRed
                         else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
                     }
+                    val borderColor by animateColorAsState(
+                        targetValue = targetBorderColor,
+                        animationSpec = tween(220),
+                        label = "option_border_$idx"
+                    )
 
-                    val bgColor = when {
+                    val targetBgColor = when {
                         !answered -> MaterialTheme.colorScheme.surface
-                        isCorrectOption -> if (darkTheme) EmeraldPrimary.copy(alpha = 0.30f) else EmeraldLightContainer.copy(alpha = 0.65f)
-                        isSelected && !isCorrectOption -> if (darkTheme) AjrakRedDark.copy(alpha = 0.45f) else AjrakRed.copy(alpha = 0.12f)
-                        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
+                        isCorrectOption -> if (darkTheme) EmeraldPrimary.copy(alpha = 0.32f) else EmeraldLightContainer.copy(alpha = 0.72f)
+                        isSelected && !isCorrectOption -> if (darkTheme) AjrakRedDark.copy(alpha = 0.45f) else AjrakRed.copy(alpha = 0.13f)
+                        else -> MaterialTheme.colorScheme.surface.copy(alpha = 0.78f)
                     }
+                    val bgColor by animateColorAsState(
+                        targetValue = targetBgColor,
+                        animationSpec = tween(220),
+                        label = "option_bg_$idx"
+                    )
 
-                    val badgeBg = when {
+                    val targetBadgeBg = when {
                         answered && isCorrectOption -> EmeraldPrimary
                         answered && isSelected && !isCorrectOption -> AjrakRed
                         else -> if (darkTheme) Color(0xFF2B3A35) else Color(0xFF1F2B27)
                     }
+                    val badgeBg by animateColorAsState(
+                        targetValue = targetBadgeBg,
+                        animationSpec = tween(200),
+                        label = "option_badge_$idx"
+                    )
 
                     Surface(
                         onClick = {
@@ -459,7 +544,7 @@ fun McqPracticeScreen(
                         },
                         shape = RoundedCornerShape(18.dp),
                         color = bgColor,
-                        shadowElevation = if (answered && isCorrectOption) 4.dp else 1.dp,
+                        shadowElevation = if (answered && (isCorrectOption || isSelected)) 5.dp else 1.5.dp,
                         border = BorderStroke(
                             width = if (answered && (isCorrectOption || isSelected)) 2.dp else 1.dp,
                             color = borderColor
@@ -482,7 +567,7 @@ fun McqPracticeScreen(
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(36.dp)
+                                    .size(38.dp)
                                     .clip(CircleShape)
                                     .background(badgeBg),
                                 contentAlignment = Alignment.Center
@@ -492,65 +577,42 @@ fun McqPracticeScreen(
                                         imageVector = Icons.Filled.Check,
                                         contentDescription = "Correct",
                                         tint = Color.White,
-                                        modifier = Modifier.size(19.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                     answered && isSelected && !isCorrectOption -> Icon(
                                         imageVector = Icons.Filled.Close,
                                         contentDescription = "Wrong",
                                         tint = Color.White,
-                                        modifier = Modifier.size(19.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                     else -> EnglishText(
                                         text = letters.getOrElse(idx) { "" },
                                         style = MaterialTheme.typography.titleSmall,
-                                        color = Color.White,
+                                        color = GoldBright,
                                         fontWeight = FontWeight.ExtraBold
                                     )
                                 }
                             }
-                            Column(
-                                modifier = Modifier.weight(1f),
-                                verticalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                if (language == AppLanguage.SINDHI && optSd.isNotBlank()) {
-                                    SindhiText(
-                                        text = optSd,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-                                    if (optEn.isNotBlank() && optEn != optSd) {
-                                        EnglishText(
-                                            text = optEn,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    }
-                                } else {
-                                    EnglishText(
-                                        text = optEn.ifBlank { optSd },
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium,
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-                                    if (optSd.isNotBlank() && optSd != optEn) {
-                                        SindhiText(
-                                            text = optSd,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    }
-                                }
-                            }
+                            StrictBilingualStack(
+                                firstText = optSd,
+                                secondText = optEn,
+                                preferSindhiFirst = language == AppLanguage.SINDHI,
+                                sindhiStyle = MaterialTheme.typography.bodyLarge.copy(
+                                    fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium
+                                ),
+                                englishStyle = MaterialTheme.typography.bodyLarge.copy(
+                                    fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium
+                                ),
+                                primaryColor = MaterialTheme.colorScheme.onSurface,
+                                secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                secondaryScaleDown = true,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
 
-                // Clean Explanation Reveal Box after answering (Strict RTL / LTR separation)
+                // Clean Explanation Reveal Box after answering (Strict RTL / LTR & Zero Duplication)
                 AnimatedVisibility(
                     visible = answered,
                     enter = fadeIn() + expandVertically()
@@ -592,27 +654,18 @@ fun McqPracticeScreen(
                                         color = if (selectedIndex == question.correctIndex) EmeraldPrimary else AjrakRed,
                                         fontWeight = FontWeight.ExtraBold
                                     )
-                                    if (question.explanationSd.isNotBlank()) {
-                                        SindhiText(
-                                            text = question.explanationSd,
-                                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 23.sp),
-                                            color = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    }
-                                    if (question.explanationSd.isNotBlank() && question.explanationEn.isNotBlank()) {
-                                        HorizontalDivider(
-                                            color = (if (darkTheme) DarkExplanationBorder else ExplanationBorder).copy(alpha = 0.45f)
-                                        )
-                                    }
-                                    if (question.explanationEn.isNotBlank()) {
-                                        EnglishText(
-                                            text = question.explanationEn,
-                                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
-                                            color = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                    }
+                                    val expTextColor = if (darkTheme) Color(0xFFFFE590) else ExplanationTextDark
+                                    StrictBilingualStack(
+                                        firstText = question.explanationSd,
+                                        secondText = question.explanationEn,
+                                        preferSindhiFirst = language == AppLanguage.SINDHI,
+                                        sindhiStyle = MaterialTheme.typography.bodyMedium.copy(lineHeight = 23.sp),
+                                        englishStyle = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
+                                        primaryColor = expTextColor,
+                                        secondaryColor = expTextColor,
+                                        showDivider = true,
+                                        dividerColor = (if (darkTheme) DarkExplanationBorder else ExplanationBorder).copy(alpha = 0.45f)
+                                    )
                                 }
                             }
                         }
@@ -854,6 +907,152 @@ fun McqPracticeScreen(
     }
 }
 
+@Composable
+private fun CircularRingTimer(
+    fraction: Float,
+    label: String,
+    isUrgent: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val animatedSweep by animateFloatAsState(
+        targetValue = (fraction.coerceIn(0f, 1f)) * 360f,
+        animationSpec = tween(durationMillis = 380, easing = FastOutSlowInEasing),
+        label = "timer_ring_sweep"
+    )
+    val ringColor by animateColorAsState(
+        targetValue = if (isUrgent) AjrakRed else GoldBright,
+        animationSpec = tween(220),
+        label = "timer_ring_color"
+    )
+    val trackColor = Color.White.copy(alpha = 0.22f)
+    val bgFill = if (isUrgent) AjrakRed.copy(alpha = 0.34f) else Color.Black.copy(alpha = 0.24f)
+
+    Box(
+        modifier = modifier.size(48.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val strokePx = 3.6.dp.toPx()
+            val inset = strokePx / 2f + 1.dp.toPx()
+            val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
+            drawCircle(
+                color = bgFill,
+                radius = (size.minDimension - inset * 2f) / 2f,
+                center = Offset(size.width / 2f, size.height / 2f)
+            )
+            drawArc(
+                color = trackColor,
+                startAngle = -90f,
+                sweepAngle = 360f,
+                useCenter = false,
+                topLeft = Offset(inset, inset),
+                size = arcSize,
+                style = Stroke(width = strokePx, cap = StrokeCap.Round)
+            )
+            drawArc(
+                color = ringColor,
+                startAngle = -90f,
+                sweepAngle = animatedSweep,
+                useCenter = false,
+                topLeft = Offset(inset, inset),
+                size = arcSize,
+                style = Stroke(width = strokePx, cap = StrokeCap.Round)
+            )
+        }
+        EnglishText(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = if (label.length > 4) 9.5.sp else 11.5.sp),
+            color = if (isUrgent) Color.White else GoldBright,
+            fontWeight = FontWeight.ExtraBold,
+            maxLines = 1
+        )
+    }
+}
+
+/**
+ * Strictly separates Sindhi (RTL) and English (LTR) lines while preventing duplicate
+ * rendering when both fields hold the same text (or when English text was placed in
+ * the Sindhi field). Ensures '?' and punctuation stay on the right side for English.
+ */
+@Composable
+private fun StrictBilingualStack(
+    firstText: String,
+    secondText: String,
+    preferSindhiFirst: Boolean,
+    sindhiStyle: androidx.compose.ui.text.TextStyle,
+    englishStyle: androidx.compose.ui.text.TextStyle,
+    primaryColor: Color,
+    secondaryColor: Color,
+    modifier: Modifier = Modifier,
+    showDivider: Boolean = false,
+    dividerColor: Color = CreamOutline.copy(alpha = 0.5f),
+    secondaryScaleDown: Boolean = false
+) {
+    val lines = remember(firstText, secondText, preferSindhiFirst) {
+        val rawCandidates = if (preferSindhiFirst) listOf(firstText, secondText) else listOf(secondText, firstText)
+        val seen = LinkedHashSet<String>()
+        buildList {
+            for (raw in rawCandidates) {
+                val clean = raw.trim()
+                if (clean.isBlank()) continue
+                val key = normalizeForDedup(clean)
+                if (seen.add(key)) {
+                    add(clean to hasSindhiScript(clean))
+                }
+            }
+        }
+    }
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(if (showDivider) 8.dp else 2.dp)
+    ) {
+        lines.forEachIndexed { idx, (text, isSindhi) ->
+            if (idx > 0 && showDivider) {
+                HorizontalDivider(color = dividerColor)
+            }
+            val color = if (idx == 0) primaryColor else secondaryColor
+            val baseStyle = if (isSindhi) sindhiStyle else englishStyle
+            val finalStyle = if (idx > 0 && secondaryScaleDown) {
+                baseStyle.copy(
+                    fontSize = (baseStyle.fontSize.value * 0.84f).sp,
+                    fontWeight = FontWeight.Normal
+                )
+            } else {
+                baseStyle
+            }
+            if (isSindhi) {
+                SindhiText(
+                    text = text,
+                    style = finalStyle,
+                    color = color,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            } else {
+                EnglishText(
+                    text = text,
+                    style = finalStyle,
+                    color = color,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+private fun hasSindhiScript(text: String): Boolean =
+    text.any { ch -> ch in '\u0600'..'\u06FF' || ch in '\u0750'..'\u077F' || ch in '\uFB50'..'\uFDFF' || ch in '\uFE70'..'\uFEFF' }
+
+private fun normalizeForDedup(text: String): String =
+    text.trim().replace(Regex("\\s+"), " ").lowercase()
+
+private fun formatShortTimer(seconds: Int): String {
+    val safe = seconds.coerceAtLeast(0)
+    val mins = safe / 60
+    val secs = safe % 60
+    return if (mins >= 60) "${mins / 60}h${mins % 60}m" else "%02d:%02d".format(mins, secs)
+}
+
 private fun formatTimer(seconds: Int): String {
     val hrs = seconds / 3600
     val mins = (seconds % 3600) / 60
@@ -861,3 +1060,4 @@ private fun formatTimer(seconds: Int): String {
     return if (hrs > 0) "%02d:%02d:%02d".format(hrs, mins, secs)
     else "%02d:%02d".format(mins, secs)
 }
+
