@@ -49,12 +49,14 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -85,6 +87,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import coil.compose.AsyncImage
 import com.example.R
+import com.example.data.ActiveWeatherAlert
 import com.example.data.AnnouncementEntity
 import com.example.data.AppLanguage
 import com.example.data.DailyWordCatalog
@@ -97,6 +100,7 @@ import com.example.data.OpportunityDoc
 import com.example.data.SindhiDateHelper
 import com.example.data.StudySummary
 import com.example.ui.IslamicWeatherUiState
+import com.example.ui.components.DeveloperSignatureFooter
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhLandmarksSilhouette
 import com.example.ui.components.SindhiText
@@ -139,6 +143,12 @@ fun HomeScreen(
     isGuest: Boolean = false,
     grammarChaptersCount: Int = 4,
     totalMcqsCount: Int = 0,
+    activeWeatherAlert: ActiveWeatherAlert? = null,
+    isGitHubSyncing: Boolean = false,
+    onSyncGitHub: () -> Unit = {},
+    onOpenWeatherPrecautions: () -> Unit = {},
+    onOpenLocationPicker: () -> Unit = {},
+    onOpenDrawer: () -> Unit = {},
     onOpenMcqs: () -> Unit,
     onOpenQuickQuiz: () -> Unit,
     onOpenMockTest: () -> Unit,
@@ -176,7 +186,7 @@ fun HomeScreen(
 
     val activeOpportunities = remember(opportunities) { opportunities.filter { it.active } }
     val alertCount = remember(liveNotices, activeOpportunities) {
-        (liveNotices.count { it.active } + activeOpportunities.count { it.featured }).coerceAtLeast(1)
+        liveNotices.count { it.active } + activeOpportunities.count { it.featured }
     }
     val tickerSd = remember(liveNotices, activeOpportunities) {
         val parts = buildList {
@@ -187,7 +197,7 @@ fun HomeScreen(
                 if (o.titleSd.isNotBlank()) add(o.titleSd)
             }
             if (isEmpty()) {
-                add("اڄ نوان سرڪاري نوڪريون جاري ٿيون آهن — تفصيل لاءِ هتي ٽيپ ڪريو")
+                add("سمارٽ سنڌ ۾ ڀليڪار — نئين نوڪرين ۽ اسڪالرشپس لاءِ هتي ٽيپ ڪريو")
             }
         }
         parts.joinToString("   •   ")
@@ -232,19 +242,19 @@ fun HomeScreen(
                     )
                     .padding(top = statusTopPadding + 4.dp, start = 8.dp, end = 8.dp, bottom = 18.dp)
             ) {
-                // Top Bar: Menu/Admin, Brand Centered, Search, Bell w/ Badge
+                // Top Bar: Menu Drawer (☰), Brand Centered, Sync, Search, Bell w/ Badge
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(
-                        onClick = onOpenAdmin,
-                        modifier = Modifier.testTag("home_admin_button")
+                        onClick = onOpenDrawer,
+                        modifier = Modifier.testTag("home_menu_drawer_button")
                     ) {
                         Icon(
-                            imageVector = if (isAdminUser) Icons.Rounded.AdminPanelSettings else Icons.Rounded.Menu,
-                            contentDescription = "Admin and Menu",
-                            tint = if (isAdminUser) GoldBright else Color.White
+                            imageVector = Icons.Rounded.Menu,
+                            contentDescription = "Open Menu",
+                            tint = Color.White
                         )
                     }
 
@@ -264,6 +274,26 @@ fun HomeScreen(
                             color = GoldBright,
                             fontWeight = FontWeight.Bold
                         )
+                    }
+
+                    IconButton(
+                        onClick = onSyncGitHub,
+                        enabled = !isGitHubSyncing,
+                        modifier = Modifier.testTag("home_sync_button")
+                    ) {
+                        if (isGitHubSyncing) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                color = GoldBright,
+                                strokeWidth = 2.2.dp
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.Sync,
+                                contentDescription = "Sync Latest Notes and MCQs",
+                                tint = Color.White
+                            )
+                        }
                     }
 
                     IconButton(
@@ -288,22 +318,24 @@ fun HomeScreen(
                                 tint = Color.White
                             )
                         }
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .offset(x = (-7).dp, y = 7.dp)
-                                .size(18.dp)
-                                .clip(CircleShape)
-                                .background(AjrakRed)
-                                .border(1.2.dp, EmeraldDark, CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            EnglishText(
-                                text = alertCount.coerceAtMost(9).toString(),
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
-                                color = Color.White,
-                                fontWeight = FontWeight.ExtraBold
-                            )
+                        if (alertCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .offset(x = (-7).dp, y = 7.dp)
+                                    .size(18.dp)
+                                    .clip(CircleShape)
+                                    .background(AjrakRed)
+                                    .border(1.2.dp, EmeraldDark, CircleShape),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                EnglishText(
+                                    text = alertCount.coerceAtMost(9).toString(),
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                                    color = Color.White,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
                         }
                     }
                 }
@@ -379,6 +411,15 @@ fun HomeScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 118.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            if (activeWeatherAlert != null) {
+                item {
+                    WeatherWarningTopBanner(
+                        alert = activeWeatherAlert,
+                        onClick = onOpenWeatherPrecautions
+                    )
+                }
+            }
+
             // Ajrak Red Live Scrolling Ticker Bar
             item {
                 AjrakRedTickerBar(
@@ -514,7 +555,8 @@ fun HomeScreen(
                     sindhiDateSd = "${desiPairSd.second} ${desiPairSd.first.substringBefore(" (")}",
                     sindhiDateEn = "${desiPairEn.second} ${desiPairEn.first}",
                     onOpenIslamicWeather = onOpenIslamicWeather,
-                    onOpenCalendar = onOpenCalendar
+                    onOpenCalendar = onOpenCalendar,
+                    onChangeLocation = onOpenLocationPicker
                 )
             }
 
@@ -546,6 +588,11 @@ fun HomeScreen(
                         onClick = onOpenSettings
                     )
                 }
+            }
+
+            // Brand Developer Signature Footer
+            item {
+                DeveloperSignatureFooter(modifier = Modifier.padding(top = 6.dp))
             }
         }
     }
@@ -1044,7 +1091,8 @@ private fun CompactInfoAndWeatherCard(
     sindhiDateSd: String,
     sindhiDateEn: String,
     onOpenIslamicWeather: () -> Unit,
-    onOpenCalendar: () -> Unit
+    onOpenCalendar: () -> Unit,
+    onChangeLocation: () -> Unit = {}
 ) {
     val weather = islamicWeatherState.weather
     val prayers = islamicWeatherState.prayers
@@ -1069,7 +1117,10 @@ private fun CompactInfoAndWeatherCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Icon(
                         imageVector = if (weather?.isDayTime != false) Icons.Rounded.WbSunny else Icons.Rounded.WbTwilight,
                         contentDescription = "Weather",
@@ -1077,13 +1128,28 @@ private fun CompactInfoAndWeatherCard(
                         modifier = Modifier.size(28.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Column {
-                        EnglishText(
-                            text = "${weather?.temperatureC?.roundToInt() ?: 29}°C • $areaEn",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.ExtraBold
-                        )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.clickable(onClick = onChangeLocation)
+                        ) {
+                            EnglishText(
+                                text = "${weather?.temperatureC?.roundToInt() ?: 29}°C • $areaEn",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontWeight = FontWeight.ExtraBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Icon(
+                                imageVector = Icons.Rounded.LocationOn,
+                                contentDescription = "Change Location",
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Rounded.Air, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(13.dp))

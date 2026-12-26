@@ -100,6 +100,9 @@ object NavRoutes {
     const val BLOOD_DONATION = "blood_donation"
     const val JOBS_SCHOLARSHIPS = "jobs_scholarships"
     const val HERITAGE_EXPLORER = "heritage_explorer"
+    const val CROP_DISEASE_GUIDE = "crop_disease_guide"
+    const val OTAQ_STORIES = "otaq_stories"
+    const val FOLK_MUSIC = "folk_music"
 }
 
 /** Wraps text containing English dates, numbers, or units with Unicode LTR isolate marks. */

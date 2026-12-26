@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -88,6 +89,7 @@ import com.example.data.AppLanguage
 import com.example.data.LocalUserEntity
 import com.example.data.StudySummary
 import com.example.ui.AppText
+import com.example.ui.components.DeveloperSignatureFooter
 import com.example.ui.components.EnglishText
 import com.example.ui.theme.AjrakRed
 import com.example.ui.theme.CreamOutline
@@ -111,6 +113,8 @@ fun ProfileScreen(
     onOpenSupport: () -> Unit = {},
     onOpenAdmin: () -> Unit = {},
     onStartDailyChallenge: () -> Unit = {},
+    selectedLocationLabel: String? = null,
+    onOpenLocationPicker: () -> Unit = {},
     onBack: (() -> Unit)? = null
 ) {
     val onAdminFiveTap = rememberAdminFiveTapHandler(onOpenAdmin)
@@ -585,6 +589,15 @@ fun ProfileScreen(
                     )
                     HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
                     ProfileMenuRow(
+                        icon = Icons.Filled.LocationOn,
+                        iconTint = EmeraldPrimary,
+                        label = if (language == AppLanguage.SINDHI) "موسم جو هنڌ تبديل ڪريو" else "Weather Location",
+                        trailingBadge = selectedLocationLabel,
+                        onClick = onOpenLocationPicker,
+                        testTag = "profile_location_row"
+                    )
+                    HorizontalDivider(color = CreamOutline.copy(alpha = 0.6f), modifier = Modifier.padding(horizontal = 16.dp))
+                    ProfileMenuRow(
                         icon = Icons.Filled.Settings,
                         iconTint = GoldDeep,
                         label = AppText.settingsMenu(language),
@@ -638,8 +651,12 @@ fun ProfileScreen(
                         indication = null,
                         onClick = onAdminFiveTap
                     )
-                    .padding(top = 8.dp, bottom = 112.dp)
+                    .padding(top = 8.dp, bottom = 4.dp)
                     .testTag("profile_version_footer")
+            )
+
+            DeveloperSignatureFooter(
+                modifier = Modifier.padding(bottom = 112.dp)
             )
         }
     }

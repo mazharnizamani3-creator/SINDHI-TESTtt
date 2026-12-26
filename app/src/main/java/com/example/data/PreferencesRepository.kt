@@ -63,7 +63,7 @@ class PreferencesRepository(private val context: Context) {
             remoteConfigUrl = prefs[Keys.REMOTE_CONFIG_URL] ?: "",
             supabaseUrl = prefs[Keys.SUPABASE_URL] ?: "",
             supabaseAnonKey = prefs[Keys.SUPABASE_ANON_KEY] ?: "",
-            adminEmail = prefs[Keys.ADMIN_EMAIL] ?: "mazharnizamani3@gmail.com",
+            adminEmail = prefs[Keys.ADMIN_EMAIL] ?: "mazharnizamani903@gmail.com",
             latestVersionCode = prefs[Keys.LATEST_VERSION_CODE] ?: 1,
             latestVersionName = prefs[Keys.LATEST_VERSION_NAME] ?: "1.0.0",
             forceUpdate = prefs[Keys.FORCE_UPDATE] ?: false,
@@ -122,7 +122,7 @@ class PreferencesRepository(private val context: Context) {
             it[Keys.REMOTE_CONFIG_URL] = remoteConfigUrl.trim()
             it[Keys.SUPABASE_URL] = supabaseUrl.trim()
             it[Keys.SUPABASE_ANON_KEY] = supabaseAnonKey.trim()
-            it[Keys.ADMIN_EMAIL] = adminEmail.trim().ifBlank { "mazharnizamani3@gmail.com" }
+            it[Keys.ADMIN_EMAIL] = adminEmail.trim().ifBlank { "mazharnizamani903@gmail.com" }
             it[Keys.LATEST_VERSION_CODE] = latestVersionCode.coerceAtLeast(1)
             it[Keys.LATEST_VERSION_NAME] = latestVersionName.trim().ifBlank { "1.0.0" }
             it[Keys.FORCE_UPDATE] = forceUpdate

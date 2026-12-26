@@ -445,13 +445,13 @@ fun JobsScholarshipsScreen(
                                 modifier = Modifier.size(38.dp)
                             )
                             EnglishText(
-                                text = "No matching opportunities found",
+                                text = "No active job alerts right now. Check back soon!",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 textAlign = TextAlign.Center
                             )
                             SindhiText(
-                                text = "ڪا به لاڳاپيل نوڪري يا اسڪالرشپ نه ملي",
+                                text = "في الحال ڪا به نئين نوڪري موجود ناهي.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
@@ -485,9 +485,9 @@ fun JobsScholarshipsScreen(
             onDismiss = { selectedDetail = null },
             onApply = { url ->
                 if (AssetContentLoader.isSafeHttpsUrl(url)) {
-                    runCatching {
+                    try {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    }.onFailure {
+                    } catch (_: Exception) {
                         Toast.makeText(context, "Could not open browser.", Toast.LENGTH_SHORT).show()
                     }
                 } else {
@@ -942,7 +942,7 @@ private fun OpportunityDetailDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     EnglishText(
-                        text = "Open Official Portal",
+                        text = "Apply Now",
                         style = MaterialTheme.typography.labelLarge,
                         color = Color.White,
                         fontWeight = FontWeight.Bold

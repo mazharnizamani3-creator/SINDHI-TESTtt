@@ -60,10 +60,7 @@ fun handleFirestoreError(exception: Throwable, operationType: OperationType, pat
     return jsonString
 }
 
-val SMART_SINDH_ADMIN_EMAILS = setOf(
-    "mazharnizamani903@gmail.com",
-    "mazharnizamani3@gmail.com"
-)
+const val ADMIN_EMAIL = "mazharnizamani903@gmail.com"
 
 @Keep
 @IgnoreExtraProperties

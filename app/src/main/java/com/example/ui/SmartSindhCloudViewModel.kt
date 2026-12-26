@@ -181,18 +181,11 @@ class SmartSindhCloudViewModel(
         repository.observeOpportunities().toSafeState(emptyList())
 
     val mergedOpportunities: StateFlow<List<OpportunityDoc>> = liveOpportunityDocs
-        .map { remote ->
-            if (remote.isEmpty()) {
-                OpportunityCatalog.defaultOpportunities
-            } else {
-                val remoteIds = remote.map { it.id }.toSet()
-                remote + OpportunityCatalog.defaultOpportunities.filter { it.id !in remoteIds }
-            }
-        }
+        .map { remote -> remote.filter { it.active } }
         .stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5000L),
-            OpportunityCatalog.defaultOpportunities
+            emptyList()
         )
 
     val liveHeritageDocs: StateFlow<List<HeritageItemDoc>> =

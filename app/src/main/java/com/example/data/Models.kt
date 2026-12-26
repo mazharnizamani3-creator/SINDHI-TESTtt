@@ -149,7 +149,7 @@ data class UserPreferences(
     val remoteConfigUrl: String = "",
     val supabaseUrl: String = "",
     val supabaseAnonKey: String = "",
-    val adminEmail: String = "mazharnizamani3@gmail.com",
+    val adminEmail: String = "mazharnizamani903@gmail.com",
     val latestVersionCode: Int = 1,
     val latestVersionName: String = "1.0.0",
     val forceUpdate: Boolean = false,

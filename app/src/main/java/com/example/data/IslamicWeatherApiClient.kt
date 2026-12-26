@@ -42,7 +42,9 @@ data class WeatherData(
     val tempMaxC: Double? = null,
     val tempMinC: Double? = null,
     val isOfflineFallback: Boolean = false,
-    val dailyForecast: List<WeatherDailyForecast> = emptyList()
+    val dailyForecast: List<WeatherDailyForecast> = emptyList(),
+    val next6HoursRainProbMax: Int = 0,
+    val next6HoursWeatherCodes: List<Int> = emptyList()
 ) {
     fun conditionLabel(lang: AppLanguage): String = weatherCodeLabel(weatherCode, lang)
 }
@@ -89,6 +91,7 @@ class IslamicWeatherApiClient {
             val url = "https://api.open-meteo.com/v1/forecast" +
                 "?latitude=$lat&longitude=$lon" +
                 "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
+                "&hourly=precipitation_probability,weather_code" +
                 "&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,relative_humidity_2m_max" +
                 "&forecast_days=10" +
                 "&timezone=auto"
@@ -99,6 +102,7 @@ class IslamicWeatherApiClient {
                 val current = root.optJSONObject("current")
                 val currentLegacy = root.optJSONObject("current_weather")
                 val daily = root.optJSONObject("daily")
+                val hourly = root.optJSONObject("hourly")
                 val timeArr = daily?.optJSONArray("time")
                 val codeArr = daily?.optJSONArray("weathercode")
                 val maxArr = daily?.optJSONArray("temperature_2m_max")
@@ -123,6 +127,33 @@ class IslamicWeatherApiClient {
                                 humidityMaxPercent = if (humArr != null && i < humArr.length() && !humArr.isNull(i)) humArr.optInt(i, 0) else 0
                             )
                         )
+                    }
+                }
+
+                // Short-term next 6 hours rain probability & weather codes
+                val hourlyProbArr = hourly?.optJSONArray("precipitation_probability")
+                val hourlyCodeArr = hourly?.optJSONArray("weather_code")
+                val hourlyTimeArr = hourly?.optJSONArray("time")
+                val currentIsoPrefix = current?.optString("time").orEmpty().take(13) // yyyy-MM-ddTHH
+                var startIdx = 0
+                if (currentIsoPrefix.isNotBlank() && hourlyTimeArr != null) {
+                    for (i in 0 until hourlyTimeArr.length()) {
+                        if (hourlyTimeArr.optString(i).startsWith(currentIsoPrefix)) {
+                            startIdx = i
+                            break
+                        }
+                    }
+                }
+                var maxRain6h = 0
+                val codes6h = mutableListOf<Int>()
+                for (offset in 0 until 6) {
+                    val idx = startIdx + offset
+                    if (hourlyProbArr != null && idx < hourlyProbArr.length() && !hourlyProbArr.isNull(idx)) {
+                        val p = hourlyProbArr.optInt(idx, 0)
+                        if (p > maxRain6h) maxRain6h = p
+                    }
+                    if (hourlyCodeArr != null && idx < hourlyCodeArr.length() && !hourlyCodeArr.isNull(idx)) {
+                        codes6h.add(hourlyCodeArr.optInt(idx, 0))
                     }
                 }
 
@@ -161,7 +192,9 @@ class IslamicWeatherApiClient {
                     tempMaxC = maxT,
                     tempMinC = minT,
                     isOfflineFallback = false,
-                    dailyForecast = forecastList
+                    dailyForecast = forecastList,
+                    next6HoursRainProbMax = maxRain6h,
+                    next6HoursWeatherCodes = codes6h
                 )
             }
         }

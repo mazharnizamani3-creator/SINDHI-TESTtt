@@ -155,7 +155,16 @@ fun launchInteractiveGoogleSignIn(
 ) {
     try {
         val auth = safeGetFirebaseAuth(context) ?: run {
-            onAuthError("Firebase is not configured in this build. Continue as Guest or use offline mode.")
+            val notConfigured = try {
+                FirebaseApp.getApps(context.applicationContext).isEmpty()
+            } catch (_: Exception) {
+                true
+            }
+            if (notConfigured) {
+                onAuthError("Firebase is not configured in this build. Continue as Guest or use offline mode.")
+            } else {
+                onAuthError("Authentication service is temporarily unavailable. Please try again.")
+            }
             return
         }
         val cm = credentialManager ?: safeCreateCredentialManager(context) ?: run {

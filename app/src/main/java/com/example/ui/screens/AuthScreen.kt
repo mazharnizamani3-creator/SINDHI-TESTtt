@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -62,8 +64,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -71,13 +75,15 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
+import com.example.R
 import com.example.data.AppLanguage
 import com.example.data.launchInteractiveGoogleSignIn
 import com.example.ui.AuthFeedback
 import com.example.ui.components.AjrakBorderStrip
+import com.example.ui.components.DeveloperSignatureFooter
 import com.example.ui.components.EnglishText
-import com.example.ui.components.SindhLandmarksSilhouette
 import com.example.ui.components.SindhiText
 import com.example.ui.theme.AjrakRed
 import com.example.ui.theme.CharcoalMuted
@@ -133,31 +139,41 @@ fun AuthScreen(
             .background(CreamBackground)
             .verticalScroll(rememberScrollState())
     ) {
-        // 1. WARM MOHENJO-DARO HEADER BANNER WITH AJRAK CORNER TRIM
+        // 1. REAL MOHENJO-DARO PHOTO HEADER BANNER WITH DARK-EMERALD GRADIENT OVERLAY
+        val hasMohenjoDrawable = remember(context) {
+            try {
+                ContextCompat.getDrawable(context, R.drawable.mohenjodaro_hero) != null
+            } catch (_: Exception) {
+                false
+            }
+        }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp)
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFFF6E7C1),
-                            Color(0xFFE9C98A),
-                            Color(0xFFC9934F)
+                .height(232.dp)
+                .background(EmeraldDark)
+        ) {
+            if (hasMohenjoDrawable) {
+                Image(
+                    painter = painterResource(id = R.drawable.mohenjodaro_hero),
+                    contentDescription = "Mohenjo-daro Ancient Civilization",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            // Dark-emerald gradient overlay for crisp text legibility and cultural identity
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                EmeraldDark.copy(alpha = 0.72f),
+                                EmeraldDark.copy(alpha = 0.34f),
+                                EmeraldDark.copy(alpha = 0.88f)
+                            )
                         )
                     )
-                )
-        ) {
-            // Subtle sunlit Mohenjo-daro & Indus River silhouette
-            SindhLandmarksSilhouette(
-                modifier = Modifier.fillMaxSize(),
-                silhouetteColor = Color(0xFF7C4D22),
-                bridgeHighlightColor = Color(0xFFFFF4C7),
-                riverTopColor = Color(0xFF0F6B50),
-                riverBottomColor = EmeraldDark,
-                horizonGlowColor = Color(0xFFFFF8DC),
-                horizonGlowAlpha = 0.55f,
-                goldRimAlpha = 0.85f
             )
 
             // Diagonal Ajrak Red top-right ribbon corner accent
@@ -667,6 +683,12 @@ fun AuthScreen(
                 modifier = Modifier.size(15.dp)
             )
         }
+
+        DeveloperSignatureFooter(
+            modifier = Modifier
+                .padding(top = 2.dp, bottom = 10.dp)
+                .navigationBarsPadding()
+        )
 
         AjrakBorderStrip(
             height = 10.dp,

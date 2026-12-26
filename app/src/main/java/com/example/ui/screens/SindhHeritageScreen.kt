@@ -35,18 +35,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.MenuBook
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -65,13 +66,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.AppLanguage
 import com.example.data.HeritageCatalog
 import com.example.data.HeritageItemDoc
 import com.example.data.HeritageSection
+import com.example.ui.components.DeveloperSignatureFooter
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhiText
 import com.example.ui.theme.AjrakRed
@@ -81,16 +82,47 @@ import com.example.ui.theme.GoldAccent
 import com.example.ui.theme.GoldBright
 import com.example.ui.theme.GoldDeep
 
+private enum class HeritageSubScreen {
+    HUB, DETAIL, OTAQ_STORIES, FOLK_MUSIC
+}
+
 @Composable
 fun SindhHeritageScreen(
     language: AppLanguage,
     items: List<HeritageItemDoc> = HeritageCatalog.defaultItems,
     onBack: () -> Unit
 ) {
-    BackHandler { onBack() }
-
     val activeItems = remember(items) {
         if (items.isEmpty()) HeritageCatalog.defaultItems else items.filter { it.active }
+    }
+    val mohenjoItem = remember {
+        HeritageItemDoc(
+            id = "mohenjo_daro",
+            section = HeritageSection.TRADITION,
+            titleEn = "Mohenjo-daro",
+            titleSd = "موئن جو دڙو",
+            subtitleEn = "Indus Valley Civilization • 2500 BCE",
+            subtitleSd = "سنڌو تهذيب جي شاندار سڃاڻپ",
+            meaningEn = "",
+            meaningSd = "",
+            imageUrl = ""
+        )
+    }
+    val makliItem = remember {
+        HeritageItemDoc(
+            id = "makli_necropolis",
+            section = HeritageSection.TRADITION,
+            titleEn = "Makli Historical Tombs",
+            titleSd = "مڪلي جا تاريخي مقبرا",
+            subtitleEn = "UNESCO World Heritage Site • Thatta",
+            subtitleSd = "ٺٽي جو عالمي ثقافتي ورثو",
+            meaningEn = "",
+            meaningSd = "",
+            imageUrl = ""
+        )
+    }
+    val allNavigable = remember(activeItems) {
+        listOf(mohenjoItem, makliItem) + activeItems
     }
     val risaloItems = remember(activeItems) {
         activeItems.filter { it.section.equals(HeritageSection.RISALO, ignoreCase = true) }
@@ -102,7 +134,40 @@ fun SindhHeritageScreen(
         activeItems.filter { it.section.equals(HeritageSection.TRADITION, ignoreCase = true) }
     }
 
-    var selectedPhoto by remember { mutableStateOf<HeritageItemDoc?>(null) }
+    var subScreen by remember { mutableStateOf(HeritageSubScreen.HUB) }
+    var selectedDetailIndex by remember { mutableIntStateOf(0) }
+
+    when (subScreen) {
+        HeritageSubScreen.DETAIL -> {
+            val safeIdx = selectedDetailIndex.coerceIn(0, allNavigable.lastIndex)
+            HeritageDetailPage(
+                item = allNavigable[safeIdx],
+                hasPrevious = safeIdx > 0,
+                hasNext = safeIdx < allNavigable.lastIndex,
+                onPrevious = { selectedDetailIndex = (safeIdx - 1).coerceAtLeast(0) },
+                onNext = { selectedDetailIndex = (safeIdx + 1).coerceAtMost(allNavigable.lastIndex) },
+                onBack = { subScreen = HeritageSubScreen.HUB }
+            )
+            return
+        }
+        HeritageSubScreen.OTAQ_STORIES -> {
+            OtaqStoriesScreen(onBack = { subScreen = HeritageSubScreen.HUB })
+            return
+        }
+        HeritageSubScreen.FOLK_MUSIC -> {
+            FolkMusicScreen(onBack = { subScreen = HeritageSubScreen.HUB })
+            return
+        }
+        HeritageSubScreen.HUB -> Unit
+    }
+
+    BackHandler { onBack() }
+
+    val openDetail: (HeritageItemDoc) -> Unit = { target ->
+        val found = allNavigable.indexOfFirst { it.id == target.id }
+        selectedDetailIndex = if (found >= 0) found else 0
+        subScreen = HeritageSubScreen.DETAIL
+    }
 
     val topInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -179,35 +244,123 @@ fun SindhHeritageScreen(
             contentPadding = PaddingValues(top = 14.dp, bottom = bottomInset + 116.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // Real Mohenjo-daro Hero Banner
+            // Real Mohenjo-daro Hero Banner (opens full-screen HeritageDetailPage)
             item {
                 Box(modifier = Modifier.padding(horizontal = 16.dp)) {
-                    MohenjoHeroBanner()
+                    MohenjoHeroBanner(onClick = { openDetail(mohenjoItem) })
                 }
             }
 
-            // Real Historical Places Showcase Card (Makli Tombs)
+            // Otaq Stories & Folk Music Full-Screen Entry Cards
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Surface(
+                        onClick = { subScreen = HeritageSubScreen.OTAQ_STORIES },
+                        shape = RoundedCornerShape(20.dp),
+                        color = EmeraldDark,
+                        border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.78f)),
+                        shadowElevation = 4.dp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(106.dp)
+                            .testTag("heritage_open_otaq_stories")
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(listOf(EmeraldPrimary, EmeraldDark))
+                                )
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.MenuBook,
+                                contentDescription = "Otaq Stories",
+                                tint = GoldBright,
+                                modifier = Modifier.size(26.dp)
+                            )
+                            Column {
+                                EnglishText(
+                                    text = "Otaq Stories",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    maxLines = 1
+                                )
+                                SindhiText(
+                                    text = "اوطاق جا قصا",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+
+                    Surface(
+                        onClick = { subScreen = HeritageSubScreen.FOLK_MUSIC },
+                        shape = RoundedCornerShape(20.dp),
+                        color = AjrakRed,
+                        border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.78f)),
+                        shadowElevation = 4.dp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(106.dp)
+                            .testTag("heritage_open_folk_music")
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(listOf(Color(0xFFC25145), AjrakRed))
+                                )
+                                .padding(12.dp),
+                            verticalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.MusicNote,
+                                contentDescription = "Folk Music",
+                                tint = GoldBright,
+                                modifier = Modifier.size(26.dp)
+                            )
+                            Column {
+                                EnglishText(
+                                    text = "Folk Music",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.White,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    maxLines = 1
+                                )
+                                SindhiText(
+                                    text = "لوڪ گيت ۽ ساز",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Real Historical Places Showcase Card (Makli Tombs -> full-screen page)
             item {
                 Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                     HistoricalPlacesBanner(
-                        onClick = {
-                            selectedPhoto = HeritageItemDoc(
-                                id = "makli_necropolis",
-                                section = HeritageSection.TRADITION,
-                                titleEn = "Makli Historical Tombs",
-                                titleSd = "مڪلي جا تاريخي مقبرا",
-                                subtitleEn = "UNESCO World Heritage Site • Thatta",
-                                subtitleSd = "ٺٽي جو عالمي ثقافتي ورثو",
-                                meaningEn = "One of the largest historic funerary sites in the world, showcasing masterfully carved sandstone domes, arches, and blue tilework from the Samma, Arghun, and Mughal eras.",
-                                meaningSd = "ٺٽي ۾ واقع مڪلي دنيا جي وڏن تاريخي قبرستانن مان هڪ آهي، جتي سمن، ارغونن ۽ مغلن جي دور جي نفيس سنگتراشي ۽ گنبذ محفوظ آهن.",
-                                imageUrl = ""
-                            )
-                        }
+                        onClick = { openDetail(makliItem) }
                     )
                 }
             }
 
-            // 1. SHAH JO RISALO — Horizontal swipeable editorial quote cards with real green gold frame
+            // 1. SHAH JO RISALO — Horizontal swipeable editorial quote cards
             if (risaloItems.isNotEmpty()) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -222,14 +375,17 @@ fun SindhHeritageScreen(
                             horizontalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             items(risaloItems, key = { it.id }) { item ->
-                                RisaloQuoteCard(item = item)
+                                RisaloQuoteCard(
+                                    item = item,
+                                    onReadFull = { openDetail(item) }
+                                )
                             }
                         }
                     }
                 }
             }
 
-            // 2. RILLI & WOMEN ARTISANS — 2-column photo grid with real uploaded photos
+            // 2. RILLI & WOMEN ARTISANS — 2-column photo grid with full-screen reader
             if (artisanItems.isNotEmpty()) {
                 item {
                     HeritageSectionHeader(
@@ -256,7 +412,7 @@ fun SindhHeritageScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(if (pair.size == 1) 186.dp else 196.dp),
-                                onClick = { selectedPhoto = item }
+                                onClick = { openDetail(item) }
                             )
                         }
                     }
@@ -280,21 +436,24 @@ fun SindhHeritageScreen(
                             items(traditionItems, key = { it.id }) { item ->
                                 TraditionStoryCard(
                                     item = item,
-                                    onClick = { selectedPhoto = item }
+                                    onClick = {
+                                        when {
+                                            item.id.contains("otaq", ignoreCase = true) -> subScreen = HeritageSubScreen.OTAQ_STORIES
+                                            item.id.contains("folk", ignoreCase = true) || item.id.contains("music", ignoreCase = true) -> subScreen = HeritageSubScreen.FOLK_MUSIC
+                                            else -> openDetail(item)
+                                        }
+                                    }
                                 )
                             }
                         }
                     }
                 }
             }
-        }
-    }
 
-    selectedPhoto?.let { item ->
-        HeritageLightboxDialog(
-            item = item,
-            onDismiss = { selectedPhoto = null }
-        )
+            item {
+                DeveloperSignatureFooter(modifier = Modifier.padding(top = 8.dp))
+            }
+        }
     }
 }
 
@@ -367,7 +526,7 @@ private fun HeritagePhoto(
 }
 
 @Composable
-private fun MohenjoHeroBanner() {
+private fun MohenjoHeroBanner(onClick: () -> Unit = {}) {
     Surface(
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.78f)),
@@ -376,6 +535,7 @@ private fun MohenjoHeroBanner() {
             .fillMaxWidth()
             .height(188.dp)
             .clip(RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             SafeHeritageDrawableImage(
@@ -548,7 +708,10 @@ private fun HeritageSectionHeader(
 }
 
 @Composable
-private fun RisaloQuoteCard(item: HeritageItemDoc) {
+private fun RisaloQuoteCard(
+    item: HeritageItemDoc,
+    onReadFull: () -> Unit = {}
+) {
     var expanded by remember { mutableStateOf(false) }
 
     Surface(
@@ -703,6 +866,21 @@ private fun RisaloQuoteCard(item: HeritageItemDoc) {
                                 color = Color.White.copy(alpha = 0.96f),
                                 modifier = Modifier.fillMaxWidth()
                             )
+                        }
+                        Surface(
+                            onClick = onReadFull,
+                            shape = RoundedCornerShape(10.dp),
+                            color = GoldBright,
+                            modifier = Modifier.fillMaxWidth().height(40.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                EnglishText(
+                                    text = "Read Full Story →",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = EmeraldDark,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
                         }
                     }
                 }
@@ -877,100 +1055,3 @@ private fun TraditionStoryCard(
     }
 }
 
-@Composable
-private fun HeritageLightboxDialog(
-    item: HeritageItemDoc,
-    onDismiss: () -> Unit
-) {
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.78f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(220.dp)
-                ) {
-                    HeritagePhoto(item = item, modifier = Modifier.fillMaxSize())
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(6.dp)
-                            .size(48.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(Color.Black.copy(alpha = 0.54f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = "Close",
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-                    }
-                }
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    EnglishText(
-                        text = item.titleEn,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = EmeraldPrimary
-                    )
-                    SindhiText(
-                        text = item.titleSd,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = GoldDeep,
-                        fontWeight = FontWeight.Bold
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f))
-                    if (item.meaningSd.isNotBlank()) {
-                        SindhiText(
-                            text = item.meaningSd,
-                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                    if (item.meaningEn.isNotBlank()) {
-                        EnglishText(
-                            text = item.meaningEn,
-                            style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        TextButton(
-                            onClick = onDismiss,
-                            modifier = Modifier.height(48.dp)
-                        ) {
-                            EnglishText(
-                                text = "Close",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = EmeraldPrimary,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}

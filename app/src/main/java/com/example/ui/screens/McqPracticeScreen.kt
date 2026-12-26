@@ -193,17 +193,41 @@ fun McqPracticeScreen(
             .background(MaterialTheme.colorScheme.background)
             .testTag("mcq_practice_screen")
     ) {
-        // Curved Flagship Emerald Gradient Header with Circular Ring Timer & Streak Chip
+        // Curved Flagship Emerald Gradient Header with subtle Ajrak watermark, Circular Ring Timer & Streak Chip
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)),
-                    shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp)
-                )
-                .padding(top = topInset + 8.dp, bottom = 16.dp, start = 8.dp, end = 12.dp)
+                .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
+                .background(Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)))
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val step = 36.dp.toPx()
+                val r = 10.dp.toPx()
+                val stroke = Stroke(width = 1.dp.toPx())
+                var y = 0f
+                var row = 0
+                while (y < size.height + step) {
+                    var x = if (row % 2 == 0) 0f else step / 2f
+                    while (x < size.width + step) {
+                        val path = androidx.compose.ui.graphics.Path().apply {
+                            moveTo(x, y - r)
+                            lineTo(x + r, y)
+                            lineTo(x, y + r)
+                            lineTo(x - r, y)
+                            close()
+                        }
+                        drawPath(path, color = Color(0xFFD4AF37).copy(alpha = 0.08f), style = stroke)
+                        drawCircle(color = Color(0xFFD4AF37).copy(alpha = 0.06f), radius = 2.dp.toPx(), center = Offset(x, y))
+                        x += step
+                    }
+                    y += step * 0.72f
+                    row++
+                }
+            }
+            Column(
+                modifier = Modifier.padding(top = topInset + 8.dp, bottom = 16.dp, start = 8.dp, end = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,

@@ -111,6 +111,7 @@ fun AgricultureHubScreen(
     autoLaunchScanner: Boolean = false,
     onBack: () -> Unit,
     onOpenSettings: () -> Unit = {},
+    onOpenDiseaseGuide: () -> Unit = {},
     onUpgradeClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -309,6 +310,63 @@ fun AgricultureHubScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 116.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Crop Disease Guide / Kisan Bachao Quick Entry Card
+            item {
+                Surface(
+                    onClick = onOpenDiseaseGuide,
+                    shape = RoundedCornerShape(20.dp),
+                    color = Color(0xFFA94339),
+                    border = BorderStroke(1.5.dp, GoldBright),
+                    shadowElevation = 4.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("smart_kisan_open_disease_guide")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(44.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.18f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.HealthAndSafety,
+                                contentDescription = "Crop Disease Guide",
+                                tint = GoldBright,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            EnglishText(
+                                text = "Crop Disease Guide / Kisan Bachao",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            SindhiText(
+                                text = "فصلن جون بيماريون • دوائن تي فضول خرچ کان بچو",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFFFFF0B8),
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = "Open Guide",
+                            tint = GoldBright,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+            }
+
             // FLAGSHIP AI CROP DISEASE SCANNER BANNER CARD
             item {
                 Surface(

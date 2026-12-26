@@ -153,7 +153,11 @@ fun AiTutorScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = AppText.aiKeyMissingBanner(language),
+                        text = if (language == AppLanguage.SINDHI) {
+                            "مهرباني ڪري پنهنجي Gemini API Key شامل ڪريو (سيٽنگس مان محفوظ ڪريو)."
+                        } else {
+                            "Please add your Gemini API key in Settings to start chatting."
+                        },
                         style = MaterialTheme.typography.bodyMedium.copy(
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             fontWeight = FontWeight.Medium
@@ -165,7 +169,7 @@ fun AiTutorScreen(
                         modifier = Modifier.testTag("ai_tutor_open_settings_button")
                     ) {
                         Text(
-                            text = AppText.openSettingsAction(language),
+                            text = if (language == AppLanguage.SINDHI) "Key شامل ڪريو" else "Add Key",
                             style = MaterialTheme.typography.labelLarge.copy(
                                 color = MaterialTheme.colorScheme.primary
                             )

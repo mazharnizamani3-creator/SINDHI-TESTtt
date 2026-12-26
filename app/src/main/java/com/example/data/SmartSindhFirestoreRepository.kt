@@ -90,8 +90,8 @@ class SmartSindhFirestoreRepository(
 
     fun isCurrentUserAdmin(): Boolean {
         val user = auth?.currentUser ?: return false
-        val email = user.email?.trim()?.lowercase().orEmpty()
-        return user.isEmailVerified && email in SMART_SINDH_ADMIN_EMAILS
+        val email = user.email?.trim().orEmpty()
+        return user.isEmailVerified && email.equals(ADMIN_EMAIL, ignoreCase = true)
     }
 
     suspend fun upsertUserProfile(displayName: String, photoUrl: String?, languageCode: String): Result<Unit> {

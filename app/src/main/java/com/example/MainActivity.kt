@@ -1,12 +1,18 @@
 package com.example
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -17,10 +23,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -88,23 +97,36 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import android.util.Log
 import com.example.data.DailyWordCatalog
+import com.example.data.GeminiKeyStorage
+import com.example.data.GitHubContentSyncRepository
 import com.example.data.GrammarNotesRepository
+import com.example.data.LocationStorage
 import com.example.data.MockScheduleDoc
 import com.example.data.OpportunityCatalog
 import com.example.data.SindhCropCatalog
 import com.example.data.SmartSindhFirestoreRepository
+import com.example.data.WeatherAlertEngine
 import com.example.data.attemptAutoGoogleSignIn
 import com.example.data.performGoogleSignOut
 import com.example.data.safeCreateCredentialManager
 import com.example.data.safeGetFirebaseAuth
+import com.example.notifications.WeatherAlertWorker
 import com.example.ui.SmartSindhCloudViewModel
+import com.example.ui.components.DrawerSection
+import com.example.ui.components.SmartSindhDrawerContent
+import com.example.ui.screens.CropDiseaseGuideScreen
+import com.example.ui.screens.FolkMusicScreen
 import com.example.ui.screens.JobsScholarshipsScreen
+import com.example.ui.screens.MandatoryLocationSetupDialog
+import com.example.ui.screens.OtaqStoriesScreen
 import com.example.ui.screens.SindhHeritageScreen
 import com.example.ui.screens.SmartSindhAdminScreen
+import com.example.ui.screens.WeatherPrecautionsSheet
 import com.example.ui.theme.SindhTestTayariTheme
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.UserProfileChangeRequest
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -210,6 +232,22 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var jobsInitialTab by remember { mutableIntStateOf(0) }
     val bloodDonorRepository = remember(context) { BloodDonorRepository(context) }
     val bloodDonors by bloodDonorRepository.donors.collectAsStateWithLifecycle()
+    val gitHubSyncRepo = remember(context) { GitHubContentSyncRepository(context) }
+    val gitHubSyncState by gitHubSyncRepo.state.collectAsStateWithLifecycle()
+    var showLocationDialog by remember {
+        mutableStateOf(
+            try {
+                !LocationStorage.isLocationSet(context)
+            } catch (_: Exception) {
+                false
+            }
+        )
+    }
+    var isLocationMandatory by remember { mutableStateOf(showLocationDialog) }
+    var showWeatherPrecautions by remember { mutableStateOf(false) }
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { }
     val isGuestUser = currentUser?.isGuest == true
     val coroutineScope = rememberCoroutineScope()
 
@@ -325,8 +363,44 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    // Attempt silent Google sign-in once on launch if Firebase & client ID are properly configured
+    // Startup: GitHub content sync, saved location, periodic weather alerts, POST_NOTIFICATIONS, and silent Google sign-in
     LaunchedEffect(Unit) {
+        try {
+            LocationStorage.loadSavedLocation(context)?.let { saved ->
+                viewModel.selectLocation(saved)
+            }
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "Load saved location skipped: ${e.message}")
+        }
+
+        coroutineScope.launch {
+            try {
+                gitHubSyncRepo.syncNow(userInitiated = false)
+            } catch (e: Exception) {
+                Log.w("SmartSindhStartup", "GitHub sync skipped safely: ${e.message}")
+            }
+        }
+
+        try {
+            WeatherAlertWorker.schedulePeriodicCheck(context)
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "Weather worker scheduling skipped: ${e.message}")
+        }
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val granted = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+                if (!granted) {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            }
+        } catch (e: Exception) {
+            Log.w("SmartSindhStartup", "Notification permission check skipped: ${e.message}")
+        }
+
         try {
             val auth = safeGetFirebaseAuth(context)
             if (auth != null && auth.currentUser == null) {
@@ -344,6 +418,21 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
+    val activeWeatherAlert = remember(islamicWeatherState.weather, selectedLocation) {
+        try {
+            WeatherAlertEngine.evaluate(
+                weather = islamicWeatherState.weather,
+                cityFallback = selectedLocation?.nameEn ?: "Sindh"
+            )
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    val mergedRemoteMcqs = remember(liveMcqQuestions, gitHubSyncState.remoteMcqs) {
+        liveMcqQuestions + gitHubSyncState.remoteMcqs
+    }
+
     val requireSignedIn: (String, () -> Unit) -> Unit = { message, action ->
         if (isGuestUser && firebaseUser == null) {
             guestPromptMessage = message
@@ -359,11 +448,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         }
     }
 
-    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes, liveMcqQuestions) {
+    val questionCountsBySubject = remember(allQuestions, quizzesCatalogState.bundle.quizzes, mergedRemoteMcqs) {
         val fromQuizzes = quizzesCatalogState.bundle.quizzes.flatMap { it.questions }
         val extraRoom = allQuestions.filter { it.id !in 1..48 }
         val seen = mutableSetOf<String>()
-        (liveMcqQuestions + fromQuizzes + extraRoom)
+        (mergedRemoteMcqs + fromQuizzes + extraRoom)
             .filter { q ->
                 val key = q.questionEn.ifBlank { q.questionSd }.trim().lowercase()
                 key.isNotBlank() && seen.add(key)
@@ -398,6 +487,62 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
             }
         }
 
+        val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+        val activeDrawerSection = remember(currentRoute) {
+            when (currentRoute) {
+                NavRoutes.HOME -> DrawerSection.HOME
+                NavRoutes.HERITAGE_EXPLORER -> DrawerSection.HERITAGE
+                NavRoutes.OTAQ_STORIES -> DrawerSection.OTAQ_STORIES
+                NavRoutes.FOLK_MUSIC -> DrawerSection.FOLK_MUSIC
+                NavRoutes.TOPICS, NavRoutes.TESTS, NavRoutes.PRACTICE -> DrawerSection.QUIZ_MCQS
+                NavRoutes.CROP_DISEASE_GUIDE -> DrawerSection.CROP_DISEASE_GUIDE
+                NavRoutes.JOBS_SCHOLARSHIPS -> DrawerSection.JOBS_ALERTS
+                NavRoutes.BLOOD_DONATION -> DrawerSection.BLOOD_DONATION
+                NavRoutes.AI_TUTOR -> DrawerSection.AI_TUTOR
+                NavRoutes.PROFILE -> DrawerSection.PROFILE_LOCATION
+                NavRoutes.SUPPORT_CENTER -> DrawerSection.HELP_SUPPORT
+                else -> DrawerSection.HOME
+            }
+        }
+        val effectiveApiKey = remember(preferences.geminiApiKey) {
+            preferences.geminiApiKey.ifBlank { GeminiKeyStorage.loadApiKey(context) }
+        }
+
+        LaunchedEffect(effectiveApiKey) {
+            if (preferences.geminiApiKey.isBlank() && effectiveApiKey.isNotBlank()) {
+                viewModel.saveGeminiApiKey(effectiveApiKey)
+            }
+        }
+
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            gesturesEnabled = currentRoute == NavRoutes.HOME,
+            drawerContent = {
+                SmartSindhDrawerContent(
+                    userName = firebaseUser?.displayName ?: currentUser?.name ?: "Welcome Explorer",
+                    selectedSection = activeDrawerSection,
+                    onSelectSection = { section ->
+                        coroutineScope.launch { drawerState.close() }
+                        when (section) {
+                            DrawerSection.HOME -> navigateTopLevel(NavRoutes.HOME)
+                            DrawerSection.HERITAGE -> navController.navigate(NavRoutes.HERITAGE_EXPLORER)
+                            DrawerSection.OTAQ_STORIES -> navController.navigate(NavRoutes.OTAQ_STORIES)
+                            DrawerSection.FOLK_MUSIC -> navController.navigate(NavRoutes.FOLK_MUSIC)
+                            DrawerSection.QUIZ_MCQS -> navigateTopLevel(NavRoutes.TOPICS)
+                            DrawerSection.CROP_DISEASE_GUIDE -> navController.navigate(NavRoutes.CROP_DISEASE_GUIDE)
+                            DrawerSection.JOBS_ALERTS -> {
+                                jobsInitialTab = 0
+                                navController.navigate(NavRoutes.JOBS_SCHOLARSHIPS)
+                            }
+                            DrawerSection.BLOOD_DONATION -> navController.navigate(NavRoutes.BLOOD_DONATION)
+                            DrawerSection.AI_TUTOR -> navController.navigate(NavRoutes.AI_TUTOR)
+                            DrawerSection.PROFILE_LOCATION -> navigateTopLevel(NavRoutes.PROFILE)
+                            DrawerSection.HELP_SUPPORT -> navController.navigate(NavRoutes.SUPPORT_CENTER)
+                        }
+                    }
+                )
+            }
+        ) {
         Scaffold(
             modifier = Modifier.fillMaxSize()
         ) { _ ->
@@ -440,8 +585,63 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onRegister = { name, id, pass ->
-                                viewModel.startEmailSignUpWithOtp(name, id, pass) {
-                                    navController.navigate(NavRoutes.OTP_VERIFY)
+                                val cleanEmail = id.trim()
+                                val cleanName = name.trim().ifBlank { cleanEmail.substringBefore("@") }
+                                if (FirebaseApp.getApps(context.applicationContext).isEmpty()) {
+                                    Toast.makeText(
+                                        context,
+                                        "Firebase is not configured",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                } else {
+                                    val auth = safeGetFirebaseAuth(context)
+                                    if (auth == null) {
+                                        Toast.makeText(
+                                            context,
+                                            "Firebase is not configured",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    } else {
+                                        try {
+                                            auth.createUserWithEmailAndPassword(cleanEmail, pass)
+                                                .addOnSuccessListener { result ->
+                                                    val user = result.user
+                                                    if (user != null) {
+                                                        try {
+                                                            val profileUpdates = UserProfileChangeRequest.Builder()
+                                                                .setDisplayName(cleanName)
+                                                                .build()
+                                                            user.updateProfile(profileUpdates)
+                                                        } catch (_: Exception) { }
+                                                        try {
+                                                            user.sendEmailVerification()
+                                                        } catch (_: Exception) { }
+                                                        firebaseUser = user
+                                                        Toast.makeText(
+                                                            context,
+                                                            "Verification email sent to $cleanEmail — please check your inbox.",
+                                                            Toast.LENGTH_LONG
+                                                        ).show()
+                                                        navController.navigate(NavRoutes.HOME) {
+                                                            popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                                        }
+                                                    }
+                                                }
+                                                .addOnFailureListener { e ->
+                                                    Toast.makeText(
+                                                        context,
+                                                        e.localizedMessage ?: "Sign up failed. Please try again.",
+                                                        Toast.LENGTH_LONG
+                                                    ).show()
+                                                }
+                                        } catch (e: Exception) {
+                                            Toast.makeText(
+                                                context,
+                                                e.localizedMessage ?: "Unable to create account right now.",
+                                                Toast.LENGTH_LONG
+                                            ).show()
+                                        }
+                                    }
                                 }
                             },
                             onGuestLogin = {
@@ -452,7 +652,25 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onForgotPasswordEmail = { email, done ->
-                                viewModel.sendForgotPasswordEmail(email, done)
+                                val cleanEmail = email.trim()
+                                val auth = if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) {
+                                    safeGetFirebaseAuth(context)
+                                } else null
+                                if (auth != null) {
+                                    try {
+                                        auth.sendPasswordResetEmail(cleanEmail)
+                                            .addOnSuccessListener {
+                                                done("Password reset email sent to $cleanEmail")
+                                            }
+                                            .addOnFailureListener { e ->
+                                                done(e.localizedMessage ?: "Unable to send reset email.")
+                                            }
+                                    } catch (e: Exception) {
+                                        done(e.localizedMessage ?: "Unable to send reset email.")
+                                    }
+                                } else {
+                                    viewModel.sendForgotPasswordEmail(cleanEmail, done)
+                                }
                             },
                             onToggleLanguage = {
                                 val next = if (preferences.language == AppLanguage.SINDHI) {
@@ -500,16 +718,35 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             userName = firebaseUser?.displayName ?: currentUser?.name,
                             isGuest = firebaseUser == null && isGuestUser,
                             grammarChaptersCount = mergedGrammarChapters.size,
-                            totalMcqsCount = allQuestions.size + liveMcqQuestions.size,
+                            totalMcqsCount = allQuestions.size + mergedRemoteMcqs.size,
+                            activeWeatherAlert = activeWeatherAlert,
+                            isGitHubSyncing = gitHubSyncState.isSyncing,
+                            onSyncGitHub = {
+                                coroutineScope.launch {
+                                    try {
+                                        val result = gitHubSyncRepo.syncNow(userInitiated = true)
+                                        result.statusMessage?.let { msg ->
+                                            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                        }
+                                    } catch (_: Exception) {
+                                        Toast.makeText(context, "Sync skipped — using cached study material.", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            },
+                            onOpenWeatherPrecautions = { showWeatherPrecautions = true },
+                            onOpenLocationPicker = {
+                                isLocationMandatory = false
+                                showLocationDialog = true
+                            },
                             onOpenMcqs = { navigateTopLevel(NavRoutes.TOPICS) },
                             onOpenQuickQuiz = {
-                                viewModel.startQuickQuiz25(extraCloudQuestions = liveMcqQuestions) {
+                                viewModel.startQuickQuiz25(extraCloudQuestions = mergedRemoteMcqs) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
                             onOpenMockTest = {
                                 viewModel.startScheduledMockTest100(
-                                    extraCloudQuestions = liveMcqQuestions,
+                                    extraCloudQuestions = mergedRemoteMcqs,
                                     totalTarget = mockSchedule.totalQuestions.toInt(),
                                     perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
                                     titleSd = mockSchedule.titleSd,
@@ -546,6 +783,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenBloodDonation = { navController.navigate(NavRoutes.BLOOD_DONATION) },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
+                            onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
                             onToggleLanguage = {
                                 val next = if (preferences.language == AppLanguage.SINDHI) {
                                     AppLanguage.ENGLISH
@@ -568,13 +806,13 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 navController.navigate(NavRoutes.TEST_DETAIL)
                             },
                             onStartDailyQuiz = {
-                                viewModel.startQuickQuiz25(extraCloudQuestions = liveMcqQuestions) {
+                                viewModel.startQuickQuiz25(extraCloudQuestions = mergedRemoteMcqs) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
                             },
                             onOpenMockTest = {
                                 viewModel.startScheduledMockTest100(
-                                    extraCloudQuestions = liveMcqQuestions,
+                                    extraCloudQuestions = mergedRemoteMcqs,
                                     totalTarget = mockSchedule.totalQuestions.toInt(),
                                     perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
                                     titleSd = mockSchedule.titleSd,
@@ -816,10 +1054,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             language = preferences.language,
                             feature = agriFeature,
                             crops = mergedCrops,
-                            geminiApiKey = preferences.geminiApiKey,
+                            geminiApiKey = effectiveApiKey,
                             autoLaunchScanner = false,
                             onBack = { navController.popBackStack() },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
+                            onOpenDiseaseGuide = { navController.navigate(NavRoutes.CROP_DISEASE_GUIDE) },
                             onUpgradeClick = {}
                         )
                     }
@@ -830,11 +1069,30 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             language = preferences.language,
                             feature = agriFeature,
                             crops = mergedCrops,
-                            geminiApiKey = preferences.geminiApiKey,
+                            geminiApiKey = effectiveApiKey,
                             autoLaunchScanner = true,
                             onBack = { navController.popBackStack() },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
+                            onOpenDiseaseGuide = { navController.navigate(NavRoutes.CROP_DISEASE_GUIDE) },
                             onUpgradeClick = {}
+                        )
+                    }
+
+                    composable(NavRoutes.CROP_DISEASE_GUIDE) {
+                        CropDiseaseGuideScreen(
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.OTAQ_STORIES) {
+                        OtaqStoriesScreen(
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.FOLK_MUSIC) {
+                        FolkMusicScreen(
+                            onBack = { navController.popBackStack() }
                         )
                     }
 
@@ -937,7 +1195,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onDeleteOpportunity = { id -> cloudViewModel?.deleteOpportunity(id) },
                             onSaveHeritageItem = { id, item -> cloudViewModel?.saveHeritageItem(id, item) },
                             onDeleteHeritageItem = { id -> cloudViewModel?.deleteHeritageItem(id) },
-                            onSaveGeminiApiKey = { key -> viewModel.saveGeminiApiKey(key) }
+                            onSaveGeminiApiKey = { key ->
+                                GeminiKeyStorage.saveApiKey(context, key)
+                                viewModel.saveGeminiApiKey(key)
+                            }
                         )
                     }
 
@@ -1029,7 +1290,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     composable(NavRoutes.AI_TUTOR) {
                         AiTutorScreen(
                             language = preferences.language,
-                            hasApiKey = preferences.geminiApiKey.isNotBlank(),
+                            hasApiKey = effectiveApiKey.isNotBlank(),
                             state = aiTutorState,
                             onBack = { navController.popBackStack() },
                             onSendMessage = { viewModel.sendTutorMessage(it) },
@@ -1132,6 +1393,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 viewModel.startModeQuiz(QuizMode.MCQS_PRACTICE) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
+                            },
+                            selectedLocationLabel = selectedLocation?.nameEn,
+                            onOpenLocationPicker = {
+                                isLocationMandatory = false
+                                showLocationDialog = true
                             }
                         )
                     }
@@ -1171,6 +1437,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onNotificationsToggle = { viewModel.setNotificationsEnabled(it) },
                             onDarkModeToggle = { viewModel.setDarkMode(it) },
                             onOfflineModeToggle = { viewModel.setOfflineModeEnabled(it) },
+                            onSaveApiKey = { key ->
+                                GeminiKeyStorage.saveApiKey(context, key)
+                                viewModel.saveGeminiApiKey(key)
+                            },
+                            isAdminUser = isCloudAdmin,
                             onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
                             onChangePassword = { curr, newP, cb ->
                                 viewModel.changePassword(curr, newP) { ok, msg ->
@@ -1316,6 +1587,36 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     } else null
                 )
             }
+
+            if (showLocationDialog && currentRoute == NavRoutes.HOME) {
+                MandatoryLocationSetupDialog(
+                    isMandatory = isLocationMandatory,
+                    onLocationSelected = { place ->
+                        try {
+                            LocationStorage.saveLocation(context, place)
+                        } catch (_: Exception) { }
+                        viewModel.selectLocation(place)
+                        showLocationDialog = false
+                        isLocationMandatory = false
+                        Toast.makeText(
+                            context,
+                            "Weather location set to ${place.nameEn}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    },
+                    onDismiss = {
+                        if (!isLocationMandatory) showLocationDialog = false
+                    }
+                )
+            }
+
+            if (showWeatherPrecautions && activeWeatherAlert != null) {
+                WeatherPrecautionsSheet(
+                    alert = activeWeatherAlert,
+                    onDismiss = { showWeatherPrecautions = false }
+                )
+            }
+        }
         }
     }
 }

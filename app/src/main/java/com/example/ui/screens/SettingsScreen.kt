@@ -96,6 +96,7 @@ fun SettingsScreen(
     onDarkModeToggle: (Boolean) -> Unit,
     onOfflineModeToggle: (Boolean) -> Unit,
     onSaveApiKey: (String) -> Unit = {},
+    isAdminUser: Boolean = false,
     onOpenAdmin: () -> Unit,
     onChangePassword: (current: String, newPass: String, callback: (Boolean, String) -> Unit) -> Unit,
     onLogout: () -> Unit,
@@ -109,6 +110,8 @@ fun SettingsScreen(
     var showUpdatesDialog by remember { mutableStateOf(false) }
     var versionTapCount by remember { mutableIntStateOf(0) }
     var lastVersionTapAt by remember { mutableLongStateOf(0L) }
+    var apiKeyDraft by remember(preferences.geminiApiKey) { mutableStateOf(preferences.geminiApiKey) }
+    var showApiKey by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -225,17 +228,138 @@ fun SettingsScreen(
                 }
             }
 
-            // App Version & Updates Card + subtle Admin / Add Content row
+            // AI Tutor / Gemini API Key Card
             Card(
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.7f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag("settings_version_card")
+                    .testTag("settings_gemini_key_card")
             ) {
-                Column {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(36.dp)
+                                .clip(CircleShape)
+                                .background(GoldAccent.copy(alpha = 0.18f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Key,
+                                contentDescription = "Gemini API Key",
+                                tint = GoldDeep,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (lang == AppLanguage.SINDHI) "AI Tutor / Gemini API Key" else "AI Tutor / Gemini API Key",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                            )
+                            Text(
+                                text = if (preferences.geminiApiKey.isNotBlank()) {
+                                    if (lang == AppLanguage.SINDHI) "محفوظ ٿيل آهي ✓ (AI ٽيوٽر لاءِ تيار)" else "Key saved locally ✓ (Ready for AI Tutor)"
+                                } else {
+                                    if (lang == AppLanguage.SINDHI) "AI ٽيوٽر استعمال ڪرڻ لاءِ پنهنجي Gemini API Key هتي محفوظ ڪريو" else "Paste your Gemini API key to enable AI Tutor"
+                                },
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = if (preferences.geminiApiKey.isNotBlank()) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            )
+                        }
+                        if (preferences.geminiApiKey.isNotBlank()) {
+                            Icon(
+                                imageVector = Icons.Filled.CheckCircle,
+                                contentDescription = "Key saved",
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+
+                    OutlinedTextField(
+                        value = apiKeyDraft,
+                        onValueChange = { apiKeyDraft = it },
+                        label = { Text("Gemini API Key") },
+                        placeholder = { Text("AIza...") },
+                        singleLine = true,
+                        visualTransformation = if (showApiKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            IconButton(
+                                onClick = { showApiKey = !showApiKey },
+                                modifier = Modifier.testTag("settings_api_key_toggle_visibility")
+                            ) {
+                                Icon(
+                                    imageVector = if (showApiKey) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                                    contentDescription = if (showApiKey) "Hide API key" else "Show API key",
+                                    tint = EmeraldPrimary
+                                )
+                            }
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("settings_api_key_input")
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = { onSaveApiKey(apiKeyDraft.trim()) },
+                            shape = RoundedCornerShape(14.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = EmeraldPrimary,
+                                contentColor = Color.White
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .testTag("settings_save_api_key_button")
+                        ) {
+                            Text(
+                                text = if (lang == AppLanguage.SINDHI) "Key محفوظ ڪريو" else "Save Key",
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        if (preferences.geminiApiKey.isNotBlank() || apiKeyDraft.isNotBlank()) {
+                            OutlinedButton(
+                                onClick = {
+                                    apiKeyDraft = ""
+                                    onSaveApiKey("")
+                                },
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag("settings_clear_api_key_button")
+                            ) {
+                                Text(if (lang == AppLanguage.SINDHI) "صاف ڪريو" else "Clear")
+                            }
+                        }
+                    }
+                }
+            }
+
+            // App Version & Updates Card — strictly hidden from normal users (admin only)
+            if (isAdminUser) {
+                Card(
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.65f)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_version_card")
+                ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()

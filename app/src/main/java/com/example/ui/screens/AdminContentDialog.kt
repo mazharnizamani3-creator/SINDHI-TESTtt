@@ -82,9 +82,6 @@ fun rememberAdminFiveTapHandler(onUnlocked: () -> Unit): () -> Unit {
             tapCount = if (now - lastTapMs <= 5000L) tapCount + 1 else 1
             lastTapMs = now
             when (tapCount) {
-                2 -> android.widget.Toast.makeText(context, "Admin: 3 taps left", android.widget.Toast.LENGTH_SHORT).show()
-                3 -> android.widget.Toast.makeText(context, "Admin: 2 taps left", android.widget.Toast.LENGTH_SHORT).show()
-                4 -> android.widget.Toast.makeText(context, "Admin: 1 tap left", android.widget.Toast.LENGTH_SHORT).show()
                 5 -> {
                     tapCount = 0
                     lastTapMs = 0L
