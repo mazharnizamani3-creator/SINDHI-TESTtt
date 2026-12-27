@@ -34,6 +34,7 @@ import com.example.data.QuizMode
 import com.example.data.QuizReviewItem
 import com.example.data.QuizSessionConfig
 import com.example.data.QuizzesCatalogUiState
+import com.example.data.ScheduledExamSubmission
 import com.example.data.ScienceNoteCategory
 import com.example.data.ScienceNoteEntity
 import com.example.data.SindhCity
@@ -87,7 +88,11 @@ data class ActiveQuizState(
     val timedOutCount: Int = 0,
     val mistakesSavedCount: Int = 0,
     val reviewItems: List<QuizReviewItem> = emptyList(),
-    val resultSaved: Boolean = false
+    val resultSaved: Boolean = false,
+    val isScheduledExamMode: Boolean = false,
+    val scheduledMockId: String = "",
+    val scheduledResultDateLabel: String = "",
+    val pendingExamSubmission: ScheduledExamSubmission? = null
 ) {
     val currentQuestion: QuestionEntity?
         get() = questions.getOrNull(currentIndex)
@@ -1798,6 +1803,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         perQuestionSec: Int = 30,
         titleSd: String = "شيڊول ٿيل ماڪ ٽيسٽ (100 سوال)",
         titleEn: String = "Scheduled Mock Test (100 MCQs)",
+        isScheduledExamMode: Boolean = false,
+        scheduledMockId: String = "default_scheduled_mock",
+        scheduledResultDateLabel: String = "",
         onReady: () -> Unit
     ) {
         timerJob?.cancel()
@@ -1808,9 +1816,18 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 titleSd = titleSd,
                 titleEn = titleEn,
                 mode = QuizMode.MOCK_TEST,
-                durationSeconds = target * perQ
+                durationSeconds = target * perQ,
+                isScheduledExamMode = isScheduledExamMode,
+                scheduledMockId = scheduledMockId,
+                scheduledResultDateLabel = scheduledResultDateLabel
             )
-            _quizState.value = ActiveQuizState(config = cfg, isLoading = true)
+            _quizState.value = ActiveQuizState(
+                config = cfg,
+                isLoading = true,
+                isScheduledExamMode = isScheduledExamMode,
+                scheduledMockId = scheduledMockId,
+                scheduledResultDateLabel = scheduledResultDateLabel
+            )
             val loaded = buildBalancedShuffledPool(targetCount = target, extraCloudQuestions = extraCloudQuestions)
             if (loaded.isEmpty()) {
                 _quizState.value = ActiveQuizState(isLoading = false)
@@ -1829,11 +1846,15 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 selectedAnswers = emptyMap(),
                 remainingSeconds = duration,
                 totalDurationSeconds = duration,
-                perQuestionTimerEnabled = true,
+                perQuestionTimerEnabled = !isScheduledExamMode,
                 perQuestionDurationSeconds = perQ,
                 perQuestionSecondsLeft = perQ,
                 negativeMarkingEnabled = false,
-                isLoading = false
+                isLoading = false,
+                isScheduledExamMode = isScheduledExamMode,
+                scheduledMockId = scheduledMockId,
+                scheduledResultDateLabel = scheduledResultDateLabel,
+                pendingExamSubmission = null
             )
             startTimer()
             onReady()
@@ -1963,7 +1984,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun selectOption(optionIndex: Int) {
         val current = _quizState.value
         val question = current.currentQuestion ?: return
-        if (current.selectedAnswers.containsKey(question.id)) return // lock choice for instant feedback
+        // Normal mock/practice locks after answering for instant feedback; Exam mode allows changing options freely.
+        if (!current.isScheduledExamMode && current.selectedAnswers.containsKey(question.id)) return
         _quizState.update {
             it.copy(selectedAnswers = it.selectedAnswers + (question.id to optionIndex))
         }
@@ -2016,12 +2038,55 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun clearPendingExamSubmission() {
+        _quizState.update { it.copy(pendingExamSubmission = null) }
+    }
+
     fun finishQuiz() {
         timerJob?.cancel()
         val state = _quizState.value
         if (state.questions.isEmpty() || state.isFinished) return
         val cfg = state.config ?: return
         val total = state.questions.size
+
+        if (state.isScheduledExamMode) {
+            var correct = 0
+            val answerMap = linkedMapOf<String, Int>()
+            state.questions.forEach { q ->
+                val selected = state.selectedAnswers[q.id]
+                if (selected != null) {
+                    answerMap[q.id.toString()] = selected
+                    if (selected == q.correctIndex) correct++
+                }
+            }
+            val nowMs = System.currentTimeMillis()
+            val pending = ScheduledExamSubmission(
+                id = "sub_${nowMs}_${(1000..9999).random()}",
+                mockTestId = state.scheduledMockId.ifBlank { "default_scheduled_mock" },
+                mockTitle = cfg.titleEn.ifBlank { "Smart Sindh Scheduled Mock Test" },
+                selectedAnswers = answerMap,
+                score = correct,
+                totalQuestions = total,
+                submittedAtEpochMs = nowMs,
+                resultAnnouncementLabel = state.scheduledResultDateLabel,
+                status = "pending",
+                resultPublishedAtEpochMs = 0L
+            )
+            _quizState.update {
+                it.copy(
+                    isFinished = true,
+                    resultAttempt = null,
+                    finalScore = 0.0,
+                    timedOutCount = 0,
+                    mistakesSavedCount = 0,
+                    reviewItems = emptyList(),
+                    resultSaved = true,
+                    pendingExamSubmission = pending
+                )
+            }
+            return
+        }
+
         var correct = 0
         var wrong = 0
         var timedOut = 0

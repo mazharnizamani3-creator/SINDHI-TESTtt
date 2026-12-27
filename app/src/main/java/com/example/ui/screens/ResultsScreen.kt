@@ -102,11 +102,120 @@ fun ResultsScreen(
     timedOutCount: Int = 0,
     mistakesSavedCount: Int = 0,
     reviewItems: List<QuizReviewItem> = emptyList(),
+    isScheduledExamMode: Boolean = false,
+    resultAnnouncementLabel: String = "",
     onTryAgain: () -> Unit,
     onOpenHistory: () -> Unit,
     onBackHome: () -> Unit
 ) {
     BackHandler { onBackHome() }
+    if (isScheduledExamMode) {
+        val announcementText = resultAnnouncementLabel.trim()
+            .ifBlank { "the scheduled announcement date" }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(EmeraldDark, EmeraldPrimary, EmeraldDark)))
+                .statusBarsPadding()
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(horizontal = 24.dp, vertical = 32.dp)
+                .testTag("exam_submitted_confirmation_screen"),
+            contentAlignment = Alignment.Center
+        ) {
+            Card(
+                shape = RoundedCornerShape(28.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFFFFDF8)),
+                border = BorderStroke(2.dp, GoldAccent),
+                elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 460.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(76.dp)
+                            .clip(CircleShape)
+                            .background(EmeraldPrimary.copy(alpha = 0.12f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.CheckCircle,
+                            contentDescription = "Test Submitted",
+                            tint = EmeraldPrimary,
+                            modifier = Modifier.size(46.dp)
+                        )
+                    }
+                    EnglishText(
+                        text = "Submission Received",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = EmeraldDark,
+                        fontWeight = FontWeight.ExtraBold,
+                        textAlign = TextAlign.Center
+                    )
+                    EnglishText(
+                        text = "Thank you! Your test has been submitted successfully. Your result will be announced on $announcementText and forwarded to your registered email.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = Color(0xFF2B3531),
+                        textAlign = TextAlign.Center
+                    )
+                    com.example.ui.components.SindhiText(
+                        text = "مهرباني! توهان جي ٽيسٽ ڪاميابي سان جمع ٿي وئي آهي. توهان جو نتيجو مقرر تاريخ تي سڀني اميدوارن سان گڏ ظاهر ڪيو ويندو ۽ رجسٽرڊ اي ميل تي موڪليو ويندو.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = EmeraldPrimary,
+                        textAlign = TextAlign.Center
+                    )
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = GoldAccent.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.55f))
+                    ) {
+                        EnglishText(
+                            text = "Status: Pending Announcement",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = GoldDeep,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Button(
+                        onClick = onBackHome,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = EmeraldPrimary,
+                            contentColor = Color.White
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp)
+                            .testTag("exam_submitted_home_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Home,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        EnglishText(
+                            text = "Back to Home",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     val context = LocalContext.current
     var showReviewDialog by remember { mutableStateOf(false) }
 

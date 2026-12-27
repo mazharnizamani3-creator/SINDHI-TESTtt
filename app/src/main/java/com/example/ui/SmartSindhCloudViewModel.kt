@@ -1,12 +1,22 @@
 package com.example.ui
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AiActionLogDoc
+import com.example.data.AiActionType
+import com.example.data.AiAttachment
+import com.example.data.AiAttachmentKind
+import com.example.data.AiParsedCommand
 import com.example.data.BloodDonor
 import com.example.data.BloodDonorDoc
 import com.example.data.CropDiseaseDoc
 import com.example.data.CropGuideDoc
+import com.example.data.DynamicRemarksConfigDoc
+import com.example.data.FirebaseStorageUploadHelper
+import com.example.data.MediaOverrideDoc
+import com.example.data.PerformanceFeedbackHelper
 import com.example.data.DailyWordCatalog
 import com.example.data.DailyWordDoc
 import com.example.data.DailyWordItem
@@ -23,9 +33,11 @@ import com.example.data.NoticeDoc
 import com.example.data.OpportunityCatalog
 import com.example.data.OpportunityDoc
 import com.example.data.QuestionEntity
+import com.example.data.ScheduledExamSubmission
 import com.example.data.SindhCropCatalog
 import com.example.data.SindhCropInfo
 import com.example.data.SmartSindhFirestoreRepository
+import com.example.data.UserProfileDoc
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -163,6 +175,11 @@ class SmartSindhCloudViewModel(
             .map { it ?: MockScheduleDoc() }
             .toSafeState(MockScheduleDoc())
 
+    val certificateConfig: StateFlow<com.example.data.CertificateConfigDoc> =
+        repository.observeCertificateConfig()
+            .map { it ?: com.example.data.CertificateConfigDoc() }
+            .toSafeState(com.example.data.CertificateConfigDoc())
+
     val liveDailyWordDoc: StateFlow<DailyWordDoc?> =
         repository.observeDailyWord().toSafeState(null)
 
@@ -226,13 +243,88 @@ class SmartSindhCloudViewModel(
             }
             .toSafeState(emptyList())
 
+    val allUsers: StateFlow<List<UserProfileDoc>> = if (isAdmin) {
+        repository.observeAllUsers().toSafeState(emptyList())
+    } else {
+        MutableStateFlow(emptyList())
+    }
+
+    val allExamSubmissions: StateFlow<List<ScheduledExamSubmission>> = if (isAdmin) {
+        repository.observeAllExamSubmissions().toSafeState(emptyList())
+    } else {
+        MutableStateFlow(emptyList())
+    }
+
+    val myExamSubmissions: StateFlow<List<ScheduledExamSubmission>> =
+        repository.observeMyExamSubmissions(currentUserId).toSafeState(emptyList())
+
+    val aiActionLogs: StateFlow<List<AiActionLogDoc>> = if (isAdmin) {
+        repository.observeAiActionLogs().toSafeState(emptyList())
+    } else {
+        MutableStateFlow(emptyList())
+    }
+
+    val mediaOverrides: StateFlow<List<MediaOverrideDoc>> =
+        repository.observeMediaOverrides().toSafeState(emptyList())
+
+    val remarksConfig: StateFlow<DynamicRemarksConfigDoc?> =
+        repository.observeRemarksConfig().toSafeState(null)
+
     fun clearStatus() {
         _statusMessage.value = null
     }
 
-    fun syncProfile(displayName: String, photoUrl: String?, langCode: String) {
+    fun syncProfile(
+        displayName: String,
+        photoUrl: String?,
+        langCode: String,
+        email: String = "",
+        phone: String = "",
+        signupDateMillis: Long = 0L
+    ) {
         viewModelScope.launch {
-            repository.upsertUserProfile(displayName, photoUrl, langCode)
+            repository.upsertUserProfile(
+                displayName = displayName,
+                photoUrl = photoUrl,
+                languageCode = langCode,
+                email = email,
+                phone = phone,
+                signupDateMillis = signupDateMillis
+            )
+        }
+    }
+
+    fun submitScheduledExam(
+        submission: ScheduledExamSubmission,
+        onResult: (Boolean) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            repository.submitScheduledExam(submission)
+                .onSuccess {
+                    _statusMessage.value = "Exam submitted successfully!"
+                    onResult(true)
+                }
+                .onFailure {
+                    onResult(false)
+                }
+        }
+    }
+
+    fun publishAllExamResults(mockTestId: String? = null, onDone: (Int) -> Unit = {}) {
+        viewModelScope.launch {
+            repository.publishAllExamResults(mockTestId)
+                .onSuccess { count ->
+                    _statusMessage.value = if (count > 0) {
+                        "Announced $count candidate result(s)!"
+                    } else {
+                        "All results are already announced."
+                    }
+                    onDone(count)
+                }
+                .onFailure {
+                    _statusMessage.value = it.localizedMessage ?: "Failed to announce results."
+                    onDone(0)
+                }
         }
     }
 
@@ -342,6 +434,17 @@ class SmartSindhCloudViewModel(
         }
     }
 
+    fun saveCertificateConfig(config: com.example.data.CertificateConfigDoc, onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            repository.saveCertificateConfig(config)
+                .onSuccess {
+                    _statusMessage.value = "Certificate settings saved live!"
+                    onDone()
+                }
+                .onFailure { _statusMessage.value = it.localizedMessage ?: "Failed to save certificate settings." }
+        }
+    }
+
     fun saveDailyWord(word: DailyWordDoc, onDone: () -> Unit = {}) {
         viewModelScope.launch {
             repository.saveDailyWord(word)
@@ -427,6 +530,173 @@ class SmartSindhCloudViewModel(
                 .onSuccess { _statusMessage.value = "Donor removed from live directory." }
                 .onFailure { _statusMessage.value = it.localizedMessage ?: "Failed to delete donor." }
         }
+    }
+
+    suspend fun applyAiCommand(
+        context: Context,
+        prompt: String,
+        command: AiParsedCommand,
+        attachments: List<AiAttachment>,
+        adminEmail: String
+    ): Result<String> {
+        var mediaUrl = ""
+        var itemsAffected = 0L
+        val result: Result<String> = when (command.actionType) {
+            AiActionType.ADD_MCQS -> {
+                if (command.mcqs.isEmpty()) {
+                    Result.failure(IllegalArgumentException("No valid MCQs were extracted to save."))
+                } else {
+                    repository.batchSaveMcqs(command.mcqs).map { count ->
+                        itemsAffected = count.toLong()
+                        "Added $count MCQ(s) to Firestore live!"
+                    }
+                }
+            }
+            AiActionType.UPDATE_IMAGE -> {
+                val img = attachments.firstOrNull { it.kind == AiAttachmentKind.IMAGE }
+                    ?: return Result.failure(IllegalArgumentException("Attach an image file before saving."))
+                val slot = command.targetSlot.ifBlank { "home_banner" }
+                val upload = FirebaseStorageUploadHelper.uploadAdminMedia(context, img, slot)
+                upload.fold(
+                    onSuccess = { url ->
+                        mediaUrl = url
+                        repository.saveMediaOverride(
+                            MediaOverrideDoc(
+                                slot = slot,
+                                url = url,
+                                kind = "image",
+                                label = command.mediaLabel.ifBlank { img.displayName },
+                                mimeType = img.mimeType,
+                                updatedBy = adminEmail
+                            )
+                        ).map {
+                            itemsAffected = 1L
+                            "Uploaded image to '$slot' live!"
+                        }
+                    },
+                    onFailure = { Result.failure(it) }
+                )
+            }
+            AiActionType.UPDATE_AUDIO -> {
+                val audio = attachments.firstOrNull { it.kind == AiAttachmentKind.AUDIO }
+                    ?: return Result.failure(IllegalArgumentException("Attach an audio file before saving."))
+                val slot = command.targetSlot.ifBlank { "word_of_day_audio" }
+                val upload = FirebaseStorageUploadHelper.uploadAdminMedia(context, audio, slot)
+                upload.fold(
+                    onSuccess = { url ->
+                        mediaUrl = url
+                        repository.saveMediaOverride(
+                            MediaOverrideDoc(
+                                slot = slot,
+                                url = url,
+                                kind = "audio",
+                                label = command.mediaLabel.ifBlank { audio.displayName },
+                                mimeType = audio.mimeType,
+                                updatedBy = adminEmail
+                            )
+                        ).map {
+                            itemsAffected = 1L
+                            "Uploaded audio to '$slot' live!"
+                        }
+                    },
+                    onFailure = { Result.failure(it) }
+                )
+            }
+            AiActionType.UPDATE_ANNOUNCEMENT -> {
+                val draft = command.announcement
+                    ?: return Result.failure(IllegalArgumentException("No announcement changes were parsed."))
+                val current = mockSchedule.value
+                val merged = current.copy(
+                    titleEn = draft.titleEn.ifBlank { current.titleEn },
+                    titleSd = draft.titleSd.ifBlank { current.titleSd },
+                    testDateTimeLabel = draft.testDateTimeLabel.ifBlank { current.testDateTimeLabel },
+                    customMessage = draft.customMessage.ifBlank { current.customMessage },
+                    announcePopupEnabled = draft.announcePopupEnabled,
+                    enabled = draft.enabled
+                )
+                repository.saveMockSchedule(merged).map {
+                    itemsAffected = 1L
+                    "Scheduled Mock Test announcement updated live!"
+                }
+            }
+            AiActionType.UPDATE_CONTENT -> {
+                when (command.contentType.trim().lowercase()) {
+                    "remarks_config" -> {
+                        val draft = command.remarksConfig
+                            ?: return Result.failure(IllegalArgumentException("No remark updates found."))
+                        val cur = remarksConfig.value
+                        val merged = DynamicRemarksConfigDoc(
+                            below40 = draft.below40.ifBlank { cur?.below40.orEmpty() },
+                            range40to49 = draft.range40to49.ifBlank { cur?.range40to49.orEmpty() },
+                            range50to59 = draft.range50to59.ifBlank { cur?.range50to59.orEmpty() },
+                            range60to69 = draft.range60to69.ifBlank { cur?.range60to69.orEmpty() },
+                            range70to79 = draft.range70to79.ifBlank { cur?.range70to79.orEmpty() },
+                            range80to89 = draft.range80to89.ifBlank { cur?.range80to89.orEmpty() },
+                            range90plus = draft.range90plus.ifBlank { cur?.range90plus.orEmpty() }
+                        )
+                        repository.saveRemarksConfig(merged).map {
+                            PerformanceFeedbackHelper.applyDynamicRemarks(merged)
+                            itemsAffected = 1L
+                            "Motivational remarks updated live!"
+                        }
+                    }
+                    "certificate_config" -> {
+                        val draft = command.certificateConfig
+                            ?: return Result.failure(IllegalArgumentException("No certificate config updates found."))
+                        val cur = certificateConfig.value
+                        val merged = cur.copy(
+                            title1st = draft.title1st.ifBlank { cur.title1st },
+                            message1st = draft.message1st.ifBlank { cur.message1st },
+                            title2nd = draft.title2nd.ifBlank { cur.title2nd },
+                            message2nd = draft.message2nd.ifBlank { cur.message2nd },
+                            title3rd = draft.title3rd.ifBlank { cur.title3rd },
+                            message3rd = draft.message3rd.ifBlank { cur.message3rd },
+                            signatoryName = draft.signatoryName.ifBlank { cur.signatoryName },
+                            certificateBaseUrl = draft.certificateBaseUrl.ifBlank { cur.certificateBaseUrl },
+                            sendCertificateLinksInEmail = draft.sendCertificateLinksInEmail
+                        )
+                        repository.saveCertificateConfig(merged).map {
+                            itemsAffected = 1L
+                            "Certificate configuration updated live!"
+                        }
+                    }
+                    "opportunity" -> {
+                        val opp = command.opportunity
+                            ?: return Result.failure(IllegalArgumentException("No job/opportunity details found."))
+                        repository.saveOpportunity(null, opp).map {
+                            itemsAffected = 1L
+                            "Opportunity published live!"
+                        }
+                    }
+                    "notice" -> {
+                        val notice = command.notice
+                            ?: return Result.failure(IllegalArgumentException("No notice details found."))
+                        repository.saveNotice(null, notice).map {
+                            itemsAffected = 1L
+                            "Notice published live!"
+                        }
+                    }
+                    else -> Result.failure(IllegalArgumentException("Unsupported content type: ${command.contentType}"))
+                }
+            }
+        }
+
+        val status = if (result.isSuccess) "applied" else "failed"
+        val logSummary = result.getOrElse { it.localizedMessage ?: "Action failed" }
+        repository.logAiAction(
+            AiActionLogDoc(
+                prompt = prompt,
+                actionType = command.actionType.wireValue,
+                summary = if (result.isSuccess) command.summary.ifBlank { logSummary } else logSummary,
+                attachmentNames = attachments.map { it.displayName },
+                status = status,
+                adminEmail = adminEmail,
+                mediaUrl = mediaUrl,
+                itemsAffected = itemsAffected
+            )
+        )
+        _statusMessage.value = logSummary
+        return result
     }
 
     private fun CropDiseaseDoc.toReport(cropEn: String, cropSd: String): DiseaseScanReport =

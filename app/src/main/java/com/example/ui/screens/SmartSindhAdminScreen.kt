@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.data.AppLanguage
+import com.example.data.CertificateConfigDoc
 import com.example.data.CropDiseaseDoc
 import com.example.data.CropGuideDoc
 import com.example.data.DailyWordDoc
@@ -70,7 +71,10 @@ import com.example.data.McqDoc
 import com.example.data.MockScheduleDoc
 import com.example.data.NoticeDoc
 import com.example.data.OpportunityDoc
+import com.example.data.RegisteredUserRecord
+import com.example.data.ScheduledExamSubmission
 import com.example.data.SubjectId
+import com.example.data.WinnerCertificateRecord
 import com.example.ui.components.AjrakBorderStrip
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhiText
@@ -120,7 +124,14 @@ fun SmartSindhAdminScreen(
     onSaveGeminiApiKey: (String) -> Unit,
     scheduledMocks: List<com.example.data.ScheduledMockItem> = emptyList(),
     onSaveScheduledMock: (com.example.data.ScheduledMockItem) -> Unit = {},
-    onDeleteScheduledMock: (String) -> Unit = {}
+    onDeleteScheduledMock: (String) -> Unit = {},
+    registeredUsers: List<RegisteredUserRecord> = emptyList(),
+    examSubmissions: List<ScheduledExamSubmission> = emptyList(),
+    onPublishAllResults: (String) -> Unit = {},
+    certificateConfig: CertificateConfigDoc = CertificateConfigDoc(),
+    onSaveCertificateConfig: (CertificateConfigDoc) -> Unit = {},
+    onPreviewCertificate: (WinnerCertificateRecord) -> Unit = {},
+    onToast: (String) -> Unit = {}
 ) {
     BackHandler { onBack() }
 
@@ -213,7 +224,9 @@ fun SmartSindhAdminScreen(
             "Grammar",
             "Crops (${crops.size})",
             "Mock & Word",
-            "Notices & Key"
+            "Notices & Key",
+            "Users (${registeredUsers.size})",
+            "Scheduled Tests"
         )
 
         ScrollableTabRow(
@@ -230,59 +243,79 @@ fun SmartSindhAdminScreen(
             }
         }
 
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        Box(modifier = Modifier.weight(1f)) {
             when (selectedTab) {
-                0 -> AdminOpportunitiesTab(
-                    opportunities = opportunities,
-                    onSaveOpportunity = onSaveOpportunity,
-                    onDeleteOpportunity = onDeleteOpportunity
+                7 -> AdminUsersTab(
+                    users = registeredUsers,
+                    onToast = onToast
                 )
-                1 -> AdminHeritageTab(
-                    items = heritageItems,
-                    onSaveHeritageItem = onSaveHeritageItem,
-                    onDeleteHeritageItem = onDeleteHeritageItem
-                )
-                2 -> AdminMcqsTab(mcqs = mcqs, onSave = onSaveMcq, onDelete = onDeleteMcq)
-                3 -> AdminGrammarTab(
-                    chapters = chapters,
-                    topics = topics,
-                    onSaveChapter = onSaveChapter,
-                    onDeleteChapter = onDeleteChapter,
-                    onSaveTopic = onSaveTopic,
-                    onDeleteTopic = onDeleteTopic
-                )
-                4 -> AdminCropsTab(
-                    crops = crops,
-                    diseases = diseases,
-                    onSaveCrop = onSaveCrop,
-                    onDeleteCrop = onDeleteCrop,
-                    onSaveDisease = onSaveDisease,
-                    onDeleteDisease = onDeleteDisease
-                )
-                5 -> AdminMockAndWordTab(
+                8 -> AdminScheduledTestsTab(
                     mockSchedule = mockSchedule,
-                    dailyWord = dailyWord,
-                    onSaveMockSchedule = onSaveMockSchedule,
-                    onSaveDailyWord = onSaveDailyWord,
-                    scheduledMocks = scheduledMocks,
-                    onSaveScheduledMock = onSaveScheduledMock,
-                    onDeleteScheduledMock = onDeleteScheduledMock
+                    submissions = examSubmissions,
+                    certificateConfig = certificateConfig,
+                    onSaveSchedule = onSaveMockSchedule,
+                    onPublishAllResults = onPublishAllResults,
+                    onSaveCertificateConfig = onSaveCertificateConfig,
+                    onPreviewCertificate = onPreviewCertificate,
+                    onToast = onToast
                 )
-                else -> AdminNoticesAndKeyTab(
-                    notices = notices,
-                    geminiApiKey = geminiApiKey,
-                    onSaveNotice = onSaveNotice,
-                    onDeleteNotice = onDeleteNotice,
-                    onSaveGeminiApiKey = onSaveGeminiApiKey
-                )
+                else -> {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        when (selectedTab) {
+                            0 -> AdminOpportunitiesTab(
+                                opportunities = opportunities,
+                                onSaveOpportunity = onSaveOpportunity,
+                                onDeleteOpportunity = onDeleteOpportunity
+                            )
+                            1 -> AdminHeritageTab(
+                                items = heritageItems,
+                                onSaveHeritageItem = onSaveHeritageItem,
+                                onDeleteHeritageItem = onDeleteHeritageItem
+                            )
+                            2 -> AdminMcqsTab(mcqs = mcqs, onSave = onSaveMcq, onDelete = onDeleteMcq)
+                            3 -> AdminGrammarTab(
+                                chapters = chapters,
+                                topics = topics,
+                                onSaveChapter = onSaveChapter,
+                                onDeleteChapter = onDeleteChapter,
+                                onSaveTopic = onSaveTopic,
+                                onDeleteTopic = onDeleteTopic
+                            )
+                            4 -> AdminCropsTab(
+                                crops = crops,
+                                diseases = diseases,
+                                onSaveCrop = onSaveCrop,
+                                onDeleteCrop = onDeleteCrop,
+                                onSaveDisease = onSaveDisease,
+                                onDeleteDisease = onDeleteDisease
+                            )
+                            5 -> AdminMockAndWordTab(
+                                mockSchedule = mockSchedule,
+                                dailyWord = dailyWord,
+                                onSaveMockSchedule = onSaveMockSchedule,
+                                onSaveDailyWord = onSaveDailyWord,
+                                scheduledMocks = scheduledMocks,
+                                onSaveScheduledMock = onSaveScheduledMock,
+                                onDeleteScheduledMock = onDeleteScheduledMock
+                            )
+                            else -> AdminNoticesAndKeyTab(
+                                notices = notices,
+                                geminiApiKey = geminiApiKey,
+                                onSaveNotice = onSaveNotice,
+                                onDeleteNotice = onDeleteNotice,
+                                onSaveGeminiApiKey = onSaveGeminiApiKey
+                            )
+                        }
+                        Spacer(Modifier.height(24.dp))
+                    }
+                }
             }
-            Spacer(Modifier.height(24.dp))
         }
     }
 }

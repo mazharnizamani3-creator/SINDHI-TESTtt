@@ -59,6 +59,9 @@ service cloud.firestore {
     function isValidUserProfile(data) {
       return data.userId is string && data.userId.size() <= 128 &&
              isValidBoundedStr(data.displayName, 1, 100) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
+             (!('signupDateMillis' in data) || (data.signupDateMillis is int && data.signupDateMillis >= 0)) &&
              (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
              data.role in ['student', 'farmer'] &&
              (!('preferredLanguage' in data) || data.preferredLanguage in ['sd', 'en']) &&
@@ -150,10 +153,50 @@ service cloud.firestore {
       return isValidBoundedStr(data.titleSd, 1, 200) &&
              isValidBoundedStr(data.titleEn, 1, 200) &&
              data.scheduledStartEpochMs is int && data.scheduledStartEpochMs >= 0 &&
+             (!('testDateTimeLabel' in data) || (data.testDateTimeLabel is string && data.testDateTimeLabel.size() <= 120)) &&
+             (!('resultAnnouncementEpochMs' in data) || (data.resultAnnouncementEpochMs is int && data.resultAnnouncementEpochMs >= 0)) &&
+             (!('resultDateTimeLabel' in data) || (data.resultDateTimeLabel is string && data.resultDateTimeLabel.size() <= 120)) &&
+             (!('customMessage' in data) || (data.customMessage is string && data.customMessage.size() <= 600)) &&
+             (!('announcePopupEnabled' in data) || data.announcePopupEnabled is bool) &&
+             (!('resultsPublished' in data) || data.resultsPublished is bool) &&
              data.durationPerQuestionSec is int && data.durationPerQuestionSec >= 10 && data.durationPerQuestionSec <= 300 &&
              data.totalQuestions is int && data.totalQuestions >= 5 && data.totalQuestions <= 200 &&
              data.enabled is bool &&
              isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCertificateConfig(data) {
+      return isValidBoundedStr(data.title1st, 1, 160) &&
+             isValidBoundedStr(data.message1st, 1, 600) &&
+             isValidBoundedStr(data.title2nd, 1, 160) &&
+             isValidBoundedStr(data.message2nd, 1, 600) &&
+             isValidBoundedStr(data.title3rd, 1, 160) &&
+             isValidBoundedStr(data.message3rd, 1, 600) &&
+             isValidBoundedStr(data.signatoryName, 1, 120) &&
+             isValidBoundedStr(data.certificateBaseUrl, 0, 300) &&
+             data.sendCertificateLinksInEmail is bool &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidExamSubmission(data) {
+      return isValidBoundedStr(data.mockTestId, 1, 128) &&
+             isValidBoundedStr(data.mockTitle, 1, 200) &&
+             isValidBoundedStr(data.userId, 1, 128) &&
+             isValidBoundedStr(data.fullName, 1, 120) &&
+             isValidBoundedStr(data.email, 0, 160) &&
+             isValidBoundedStr(data.phone, 0, 32) &&
+             data.selectedAnswers is map &&
+             data.score is int && data.score >= 0 && data.score <= 500 &&
+             data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 500 &&
+             data.submittedAtEpochMs is int && data.submittedAtEpochMs > 0 &&
+             (!('resultAnnouncementLabel' in data) || (data.resultAnnouncementLabel is string && data.resultAnnouncementLabel.size() <= 120)) &&
+             data.status in ['pending', 'published'] &&
+             (!('resultPublishedAtEpochMs' in data) || (data.resultPublishedAtEpochMs is int && data.resultPublishedAtEpochMs >= 0)) &&
+             (!('percentage' in data) || (data.percentage is int && data.percentage >= 0 && data.percentage <= 100)) &&
+             (!('performanceRemark' in data) || (data.performanceRemark is string && data.performanceRemark.size() <= 500)) &&
+             (!('rankPosition' in data) || (data.rankPosition is int && data.rankPosition >= 0 && data.rankPosition <= 3)) &&
+             (!('positionLabel' in data) || (data.positionLabel is string && data.positionLabel.size() <= 40)) &&
+             (!('certificateId' in data) || (data.certificateId is string && data.certificateId.size() <= 80));
     }
 
     function isValidDailyWord(data) {
@@ -225,6 +268,38 @@ service cloud.firestore {
              isValidTimestamp(data.updatedAt);
     }
 
+    function isValidRemarksConfig(data) {
+      return isValidBoundedStr(data.below40, 1, 500) &&
+             isValidBoundedStr(data.range40to49, 1, 500) &&
+             isValidBoundedStr(data.range50to59, 1, 500) &&
+             isValidBoundedStr(data.range60to69, 1, 500) &&
+             isValidBoundedStr(data.range70to79, 1, 500) &&
+             isValidBoundedStr(data.range80to89, 1, 500) &&
+             isValidBoundedStr(data.range90plus, 1, 500) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMediaOverride(data) {
+      return isValidBoundedStr(data.url, 1, 1200) &&
+             data.kind in ['image', 'audio'] &&
+             isValidBoundedStr(data.label, 0, 160) &&
+             isValidBoundedStr(data.mimeType, 0, 120) &&
+             isValidBoundedStr(data.updatedBy, 0, 160) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAiActionLog(data) {
+      return isValidBoundedStr(data.prompt, 0, 2000) &&
+             isValidBoundedStr(data.actionType, 1, 64) &&
+             isValidBoundedStr(data.summary, 0, 1000) &&
+             isValidStringList(data.attachmentNames, 10) &&
+             data.status in ['applied', 'failed'] &&
+             isValidBoundedStr(data.adminEmail, 0, 160) &&
+             isValidBoundedStr(data.mediaUrl, 0, 1000) &&
+             data.itemsAffected is int && data.itemsAffected >= 0 && data.itemsAffected <= 10000 &&
+             isValidTimestamp(data.createdAt);
+    }
+
     // =====================================================
     // COLLECTION RULES
     // =====================================================
@@ -244,7 +319,7 @@ service cloud.firestore {
                        isOwner(userId) &&
                        incoming().userId == request.auth.uid &&
                        incoming().keys().hasAll(['userId', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
-                       incoming().keys().hasOnly(['userId', 'displayName', 'photoUrl', 'role', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'email', 'phone', 'signupDateMillis', 'photoUrl', 'role', 'preferredLanguage', 'createdAt', 'updatedAt']) &&
                        isValidUserProfile(incoming());
 
       allow update: if isValidId(userId) &&
@@ -252,7 +327,7 @@ service cloud.firestore {
                        isOwner(userId) &&
                        incoming().userId == existing().userId &&
                        incoming().createdAt == existing().createdAt &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'role', 'preferredLanguage', 'updatedAt']);
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'phone', 'signupDateMillis', 'photoUrl', 'role', 'preferredLanguage', 'updatedAt']);
 
       allow delete: if isValidId(userId) && isOwner(userId);
     }
@@ -395,11 +470,35 @@ service cloud.firestore {
       allow get: if isSignedIn();
       allow create: if isAdmin() &&
                        incoming().keys().hasAll(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']) &&
-                       incoming().keys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'testDateTimeLabel', 'resultAnnouncementEpochMs', 'resultDateTimeLabel', 'customMessage', 'announcePopupEnabled', 'resultsPublished', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']) &&
                        isValidMockSchedule(incoming());
       allow update: if isValidMockSchedule(incoming()) &&
                        isAdmin() &&
-                       incoming().diff(existing()).affectedKeys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']);
+                       incoming().diff(existing()).affectedKeys().hasOnly(['titleSd', 'titleEn', 'scheduledStartEpochMs', 'testDateTimeLabel', 'resultAnnouncementEpochMs', 'resultDateTimeLabel', 'customMessage', 'announcePopupEnabled', 'resultsPublished', 'durationPerQuestionSec', 'totalQuestions', 'enabled', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /app_config/certificate_config {
+      allow get: if isSignedIn();
+      allow create: if isAdmin() &&
+                       incoming().keys().hasAll([
+                         'title1st', 'message1st', 'title2nd', 'message2nd',
+                         'title3rd', 'message3rd', 'signatoryName',
+                         'certificateBaseUrl', 'sendCertificateLinksInEmail', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'title1st', 'message1st', 'title2nd', 'message2nd',
+                         'title3rd', 'message3rd', 'signatoryName',
+                         'certificateBaseUrl', 'sendCertificateLinksInEmail', 'updatedAt'
+                       ]) &&
+                       isValidCertificateConfig(incoming());
+      allow update: if isValidCertificateConfig(incoming()) &&
+                       isAdmin() &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title1st', 'message1st', 'title2nd', 'message2nd',
+                         'title3rd', 'message3rd', 'signatoryName',
+                         'certificateBaseUrl', 'sendCertificateLinksInEmail', 'updatedAt'
+                       ]);
       allow delete: if isAdmin();
     }
 
@@ -413,6 +512,69 @@ service cloud.firestore {
                        isAdmin() &&
                        incoming().diff(existing()).affectedKeys().hasOnly(['word', 'pronunciation', 'meaningEn', 'meaningSd', 'exampleEn', 'exampleSd', 'updatedAt']);
       allow delete: if isAdmin();
+    }
+
+    match /app_config/remarks_config {
+      allow get: if isSignedIn();
+      allow create: if isAdmin() &&
+                       incoming().keys().hasAll([
+                         'below40', 'range40to49', 'range50to59',
+                         'range60to69', 'range70to79', 'range80to89',
+                         'range90plus', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'below40', 'range40to49', 'range50to59',
+                         'range60to69', 'range70to79', 'range80to89',
+                         'range90plus', 'updatedAt'
+                       ]) &&
+                       isValidRemarksConfig(incoming());
+      allow update: if isAdmin() &&
+                       isValidRemarksConfig(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'below40', 'range40to49', 'range50to59',
+                         'range60to69', 'range70to79', 'range80to89',
+                         'range90plus', 'updatedAt'
+                       ]);
+      allow delete: if isAdmin();
+    }
+
+    // Dynamic Media Overrides (banners, logos, crop disease photos, audio clips)
+    match /media_overrides/{slot} {
+      allow get: if isValidId(slot) && isSignedIn();
+      allow list: if isSignedIn();
+
+      allow create: if isValidId(slot) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll(['url', 'kind', 'label', 'mimeType', 'updatedBy', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['url', 'kind', 'label', 'mimeType', 'updatedBy', 'updatedAt']) &&
+                       isValidMediaOverride(incoming());
+
+      allow update: if isValidId(slot) &&
+                       isAdmin() &&
+                       isValidMediaOverride(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['url', 'kind', 'label', 'mimeType', 'updatedBy', 'updatedAt']);
+
+      allow delete: if isValidId(slot) && isAdmin();
+    }
+
+    // Immutable Admin AI Action Audit Logs
+    match /ai_action_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(logId) &&
+                       isAdmin() &&
+                       incoming().keys().hasAll([
+                         'prompt', 'actionType', 'summary', 'attachmentNames',
+                         'status', 'adminEmail', 'mediaUrl', 'itemsAffected', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'prompt', 'actionType', 'summary', 'attachmentNames',
+                         'status', 'adminEmail', 'mediaUrl', 'itemsAffected', 'createdAt'
+                       ]) &&
+                       isValidAiActionLog(incoming());
+
+      allow update, delete: if false;
     }
 
     // Notices / Announcements
@@ -534,6 +696,47 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isValidId(donorId) && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    // Scheduled Mock Exam Announcements (Signed-in read, Admin write)
+    match /scheduled_mocks/{mockId} {
+      allow get: if isValidId(mockId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow write: if isValidId(mockId) && isAdmin();
+    }
+
+    // Scheduled Mock Exam Submissions (Owner creates as pending & reads own; Admin reads all & publishes)
+    match /exam_submissions/{submissionId} {
+      allow get: if isValidId(submissionId) && isSignedIn() && (isOwner(existing().userId) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+
+      allow create: if isValidId(submissionId) &&
+                       isSignedIn() &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'pending' &&
+                       incoming().keys().hasAll([
+                         'mockTestId', 'mockTitle', 'userId', 'fullName', 'email', 'phone',
+                         'selectedAnswers', 'score', 'totalQuestions', 'submittedAtEpochMs', 'status'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'mockTestId', 'mockTitle', 'userId', 'fullName', 'email', 'phone',
+                         'selectedAnswers', 'score', 'totalQuestions', 'submittedAtEpochMs',
+                         'resultAnnouncementLabel', 'status', 'resultPublishedAtEpochMs',
+                         'percentage', 'performanceRemark', 'rankPosition', 'positionLabel', 'certificateId'
+                       ]) &&
+                       isValidExamSubmission(incoming());
+
+      allow update: if isValidId(submissionId) &&
+                       isAdmin() &&
+                       isValidExamSubmission(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().submittedAtEpochMs == existing().submittedAtEpochMs &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'status', 'resultPublishedAtEpochMs', 'resultAnnouncementLabel',
+                         'percentage', 'performanceRemark', 'rankPosition', 'positionLabel', 'certificateId'
+                       ]);
+
+      allow delete: if isValidId(submissionId) && isAdmin();
     }
   }
 }

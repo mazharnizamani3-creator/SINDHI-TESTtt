@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -145,6 +146,7 @@ fun McqPracticeScreen(
         animationSpec = tween(320, easing = FastOutSlowInEasing),
         label = "quiz_progress"
     )
+    val isExamMode = quizState.isScheduledExamMode
     val selectedIndex = question?.let { quizState.selectedAnswers[it.id] }
     val answered = selectedIndex != null
 
@@ -261,33 +263,61 @@ fun McqPracticeScreen(
                         )
                     }
 
-                    // Live Streak Chip
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = if (currentStreak > 0) GoldAccent.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.10f),
-                        border = BorderStroke(
-                            0.9.dp,
-                            if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.22f)
-                        ),
-                        modifier = Modifier.testTag("quiz_streak_chip")
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    // Live Streak Chip (hidden in Scheduled Exam Mode to prevent revealing right/wrong answers)
+                    if (isExamMode) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = GoldAccent.copy(alpha = 0.22f),
+                            border = BorderStroke(0.9.dp, GoldBright),
+                            modifier = Modifier.testTag("quiz_exam_mode_chip")
                         ) {
-                            Icon(
-                                imageVector = Icons.Filled.LocalFireDepartment,
-                                contentDescription = "Answer Streak",
-                                tint = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.65f),
-                                modifier = Modifier.size(15.dp)
-                            )
-                            EnglishText(
-                                text = "$currentStreak Streak",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.8f),
-                                fontWeight = FontWeight.ExtraBold
-                            )
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Lock,
+                                    contentDescription = "Exam Mode",
+                                    tint = GoldBright,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                                EnglishText(
+                                    text = "Exam Mode",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = GoldBright,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                        }
+                    } else {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (currentStreak > 0) GoldAccent.copy(alpha = 0.24f) else Color.White.copy(alpha = 0.10f),
+                            border = BorderStroke(
+                                0.9.dp,
+                                if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.22f)
+                            ),
+                            modifier = Modifier.testTag("quiz_streak_chip")
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.LocalFireDepartment,
+                                    contentDescription = "Answer Streak",
+                                    tint = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.65f),
+                                    modifier = Modifier.size(15.dp)
+                                )
+                                EnglishText(
+                                    text = "$currentStreak Streak",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = if (currentStreak > 0) GoldBright else Color.White.copy(alpha = 0.8f),
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
                         }
                     }
 
@@ -395,7 +425,7 @@ fun McqPracticeScreen(
             val letters = listOf("A", "B", "C", "D")
             val shakeX = remember(question.id) { Animatable(0f) }
             LaunchedEffect(selectedIndex) {
-                if (selectedIndex != null && selectedIndex != question.correctIndex) {
+                if (!isExamMode && selectedIndex != null && selectedIndex != question.correctIndex) {
                     listOf(-18f, 18f, -14f, 14f, -8f, 8f, 0f).forEach { target ->
                         shakeX.animateTo(target, animationSpec = tween(40))
                     }
@@ -512,6 +542,7 @@ fun McqPracticeScreen(
 
                     val popScale by animateFloatAsState(
                         targetValue = when {
+                            isExamMode -> if (isSelected) 1.015f else 1f
                             answered && isCorrectOption -> 1.025f
                             answered && isSelected && !isCorrectOption -> 0.985f
                             else -> 1f
@@ -519,9 +550,10 @@ fun McqPracticeScreen(
                         animationSpec = spring(dampingRatio = 0.5f, stiffness = 420f),
                         label = "option_pop_$idx"
                     )
-                    val offsetX = if (answered && isSelected && !isCorrectOption) shakeX.value else 0f
+                    val offsetX = if (!isExamMode && answered && isSelected && !isCorrectOption) shakeX.value else 0f
 
                     val targetBorderColor = when {
+                        isExamMode -> if (isSelected) EmeraldPrimary else if (darkTheme) MaterialTheme.colorScheme.outline.copy(alpha = 0.55f) else CreamOutline
                         !answered -> if (darkTheme) MaterialTheme.colorScheme.outline.copy(alpha = 0.55f) else CreamOutline
                         isCorrectOption -> EmeraldPrimary
                         isSelected && !isCorrectOption -> AjrakRed
@@ -534,6 +566,7 @@ fun McqPracticeScreen(
                     )
 
                     val targetBgColor = when {
+                        isExamMode -> if (isSelected) EmeraldPrimary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surface
                         !answered -> MaterialTheme.colorScheme.surface
                         isCorrectOption -> if (darkTheme) EmeraldPrimary.copy(alpha = 0.32f) else EmeraldLightContainer.copy(alpha = 0.72f)
                         isSelected && !isCorrectOption -> if (darkTheme) AjrakRedDark.copy(alpha = 0.45f) else AjrakRed.copy(alpha = 0.13f)
@@ -546,6 +579,7 @@ fun McqPracticeScreen(
                     )
 
                     val targetBadgeBg = when {
+                        isExamMode -> if (isSelected) EmeraldPrimary else if (darkTheme) Color(0xFF2B3A35) else Color(0xFF1F2B27)
                         answered && isCorrectOption -> EmeraldPrimary
                         answered && isSelected && !isCorrectOption -> AjrakRed
                         else -> if (darkTheme) Color(0xFF2B3A35) else Color(0xFF1F2B27)
@@ -558,7 +592,10 @@ fun McqPracticeScreen(
 
                     Surface(
                         onClick = {
-                            if (!answered) {
+                            if (isExamMode) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelectOption(idx)
+                            } else if (!answered) {
                                 haptics.performHapticFeedback(
                                     if (idx == question.correctIndex) HapticFeedbackType.TextHandleMove
                                     else HapticFeedbackType.LongPress
@@ -568,9 +605,9 @@ fun McqPracticeScreen(
                         },
                         shape = RoundedCornerShape(18.dp),
                         color = bgColor,
-                        shadowElevation = if (answered && (isCorrectOption || isSelected)) 5.dp else 1.5.dp,
+                        shadowElevation = if ((isExamMode && isSelected) || (!isExamMode && answered && (isCorrectOption || isSelected))) 4.dp else 1.5.dp,
                         border = BorderStroke(
-                            width = if (answered && (isCorrectOption || isSelected)) 2.dp else 1.dp,
+                            width = if ((isExamMode && isSelected) || (!isExamMode && answered && (isCorrectOption || isSelected))) 2.dp else 1.dp,
                             color = borderColor
                         ),
                         modifier = Modifier
@@ -597,13 +634,13 @@ fun McqPracticeScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 when {
-                                    answered && isCorrectOption -> Icon(
+                                    !isExamMode && answered && isCorrectOption -> Icon(
                                         imageVector = Icons.Filled.Check,
                                         contentDescription = "Correct",
                                         tint = Color.White,
                                         modifier = Modifier.size(20.dp)
                                     )
-                                    answered && isSelected && !isCorrectOption -> Icon(
+                                    !isExamMode && answered && isSelected && !isCorrectOption -> Icon(
                                         imageVector = Icons.Filled.Close,
                                         contentDescription = "Wrong",
                                         tint = Color.White,
@@ -612,7 +649,7 @@ fun McqPracticeScreen(
                                     else -> EnglishText(
                                         text = letters.getOrElse(idx) { "" },
                                         style = MaterialTheme.typography.titleSmall,
-                                        color = GoldBright,
+                                        color = if (isExamMode && isSelected) Color.White else GoldBright,
                                         fontWeight = FontWeight.ExtraBold
                                     )
                                 }
@@ -622,10 +659,10 @@ fun McqPracticeScreen(
                                 secondText = optEn,
                                 preferSindhiFirst = language == AppLanguage.SINDHI,
                                 sindhiStyle = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = if ((isExamMode && isSelected) || (!isExamMode && answered && (isCorrectOption || isSelected))) FontWeight.Bold else FontWeight.Medium
                                 ),
                                 englishStyle = MaterialTheme.typography.bodyLarge.copy(
-                                    fontWeight = if (answered && (isCorrectOption || isSelected)) FontWeight.Bold else FontWeight.Medium
+                                    fontWeight = if ((isExamMode && isSelected) || (!isExamMode && answered && (isCorrectOption || isSelected))) FontWeight.Bold else FontWeight.Medium
                                 ),
                                 primaryColor = MaterialTheme.colorScheme.onSurface,
                                 secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -636,9 +673,9 @@ fun McqPracticeScreen(
                     }
                 }
 
-                // Clean Explanation Reveal Box after answering (Strict RTL / LTR & Zero Duplication)
+                // Clean Explanation Reveal Box after answering (hidden in Scheduled Exam Mode)
                 AnimatedVisibility(
-                    visible = answered,
+                    visible = answered && !isExamMode,
                     enter = fadeIn() + expandVertically()
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -879,7 +916,9 @@ fun McqPracticeScreen(
                             .testTag("next_question_button")
                     ) {
                         EnglishText(
-                            text = if (qNumber == total) "Submit" else "Next",
+                            text = if (qNumber == total) {
+                                if (isExamMode) "Submit Exam" else "Submit"
+                            } else "Next",
                             style = MaterialTheme.typography.labelLarge,
                             color = Color.White,
                             fontWeight = FontWeight.ExtraBold

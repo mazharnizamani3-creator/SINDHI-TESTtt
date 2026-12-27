@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
@@ -104,7 +105,7 @@ fun AuthScreen(
     feedback: AuthFeedback = AuthFeedback(),
     onGoogleAuthSuccess: (FirebaseUser) -> Unit = {},
     onLogin: (String, String) -> Unit = { _, _ -> },
-    onRegister: (String, String, String) -> Unit = { _, _, _ -> },
+    onRegister: (String, String, String, String) -> Unit = { _, _, _, _ -> },
     onGuestLogin: () -> Unit = {},
     onForgotPasswordEmail: (String, (String) -> Unit) -> Unit = { _, _ -> },
     onToggleLanguage: () -> Unit,
@@ -123,6 +124,7 @@ fun AuthScreen(
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = Login, 1 = Sign Up
     var fullName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
+    var phoneNumber by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var rememberMe by remember { mutableStateOf(true) }
@@ -353,6 +355,26 @@ fun AuthScreen(
                             .testTag("auth_name_input")
                     )
                     Spacer(modifier = Modifier.height(12.dp))
+                    OutlinedTextField(
+                        value = phoneNumber,
+                        onValueChange = { phoneNumber = it; localError = null },
+                        label = { EnglishText("Phone Number", color = CharcoalMuted) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Phone,
+                                contentDescription = null,
+                                tint = EmeraldPrimary
+                            )
+                        },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = authTextFieldColors(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("auth_phone_input")
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
                 }
 
                 // Email Address Field
@@ -504,7 +526,7 @@ fun AuthScreen(
                                 localError = "Enter a valid email and a password (4+ characters)."
                             } else {
                                 localError = null
-                                onRegister(fullName.trim(), trimmedEmail, trimmedPass)
+                                onRegister(fullName.trim(), trimmedEmail, phoneNumber.trim(), trimmedPass)
                             }
                         }
                     },

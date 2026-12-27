@@ -245,7 +245,10 @@ data class QuizSessionConfig(
     val mode: QuizMode,
     val subjectId: SubjectId? = null,
     val categoryId: ExamCategoryId? = null,
-    val durationSeconds: Int = 1200
+    val durationSeconds: Int = 1200,
+    val isScheduledExamMode: Boolean = false,
+    val scheduledMockId: String = "",
+    val scheduledResultDateLabel: String = ""
 )
 
 data class StudySummary(

@@ -97,27 +97,39 @@ import androidx.credentials.CredentialManager
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import android.util.Log
+import com.example.data.CertificateConfigDoc
+import com.example.data.CertificateConfigStorage
+import com.example.data.CertificateRankingHelper
 import com.example.data.DailyWordCatalog
 import com.example.data.GeminiKeyStorage
 import com.example.data.GitHubContentSyncRepository
 import com.example.data.GrammarNotesRepository
 import com.example.data.LocationStorage
 import com.example.data.MockScheduleDoc
+import com.example.data.ADMIN_EMAIL
 import com.example.data.OpportunityCatalog
+import com.example.data.RegisteredUserRecord
+import com.example.data.ScheduledExamLocalStorage
+import com.example.data.ScheduledExamSubmission
 import com.example.data.ScheduledMockItem
 import com.example.data.ScheduledMockStorage
 import com.example.data.SindhCropCatalog
 import com.example.data.SmartSindhFirestoreRepository
 import com.example.data.UserProfileStorage
 import com.example.data.WeatherAlertEngine
+import com.example.data.WinnerCertificateRecord
 import com.example.data.attemptAutoGoogleSignIn
 import com.example.data.performGoogleSignOut
 import com.example.data.safeCreateCredentialManager
 import com.example.data.safeGetFirebaseAuth
+import com.example.ui.screens.CertificateScreen
 import com.example.notifications.WeatherAlertWorker
 import com.example.ui.SmartSindhCloudViewModel
 import com.example.ui.components.DrawerSection
+import com.example.ui.components.ScheduledTestAnnouncementDialog
 import com.example.ui.components.SmartSindhDrawerContent
+import com.example.ui.components.announcementDisplayKey
+import com.example.ui.components.shouldShowTestAnnouncement
 import com.example.ui.screens.CropDiseaseGuideScreen
 import com.example.ui.screens.FolkMusicScreen
 import com.example.ui.screens.JobsScholarshipsScreen
@@ -237,6 +249,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     var guestPromptMessage by remember { mutableStateOf<String?>(null) }
     var jobsInitialTab by remember { mutableIntStateOf(0) }
     var savedProfile by remember { mutableStateOf(UserProfileStorage.loadProfile(context)) }
+    var localRegisteredUsers by remember { mutableStateOf(UserProfileStorage.loadAllRegisteredUsers(context)) }
+    var localExamSubmissions by remember { mutableStateOf(ScheduledExamLocalStorage.loadAll(context)) }
+    var dismissedAnnouncementKey by remember {
+        mutableStateOf(ScheduledExamLocalStorage.getLastDismissedAnnouncementKey(context))
+    }
     var scheduledMocks by remember { mutableStateOf(ScheduledMockStorage.loadAll(context)) }
     LaunchedEffect(Unit) {
         ScheduledMockStorage.fetchFromFirestoreSafe(context) { fetched ->
@@ -344,6 +361,14 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         ?: remember { mutableStateOf(SindhCropCatalog.defaultCrops) }
     val mockSchedule by cloudViewModel?.mockSchedule?.collectAsStateWithLifecycle()
         ?: remember { mutableStateOf(MockScheduleDoc()) }
+    var localCertificateConfig by remember { mutableStateOf(CertificateConfigStorage.load(context)) }
+    val cloudCertificateConfig by cloudViewModel?.certificateConfig?.collectAsStateWithLifecycle()
+        ?: remember { mutableStateOf(CertificateConfigDoc()) }
+    val effectiveCertificateConfig = remember(cloudCertificateConfig, localCertificateConfig) {
+        if (cloudCertificateConfig.updatedAt != null) cloudCertificateConfig else localCertificateConfig
+    }
+    var selectedCertificateRecord by remember { mutableStateOf<WinnerCertificateRecord?>(null) }
+    var handledCertificateDeepLink by remember { mutableStateOf<String?>(null) }
     val liveDailyWordDoc by cloudViewModel?.liveDailyWordDoc?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
     val activeDailyWord by cloudViewModel?.activeDailyWord?.collectAsStateWithLifecycle()
         ?: remember { mutableStateOf(DailyWordCatalog.getActiveWord(null)) }
@@ -355,16 +380,123 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val mergedHeritageItems by cloudViewModel?.mergedHeritageItems?.collectAsStateWithLifecycle()
         ?: remember { mutableStateOf(com.example.data.HeritageCatalog.defaultItems) }
     val liveBloodDonors by cloudViewModel?.liveBloodDonors?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudAllUsers by cloudViewModel?.allUsers?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudAllExamSubmissions by cloudViewModel?.allExamSubmissions?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudMyExamSubmissions by cloudViewModel?.myExamSubmissions?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
     val cloudStatusMessage by cloudViewModel?.statusMessage?.collectAsStateWithLifecycle() ?: remember { mutableStateOf<String?>(null) }
     val isCloudAdmin = cloudViewModel?.isAdmin == true
 
-    LaunchedEffect(signedInUid, preferences.language) {
+    LaunchedEffect(cloudAllExamSubmissions) {
+        if (cloudAllExamSubmissions.isNotEmpty()) {
+            localExamSubmissions = ScheduledExamLocalStorage.mergeRemote(context, cloudAllExamSubmissions)
+        }
+    }
+
+    LaunchedEffect(cloudMyExamSubmissions) {
+        if (cloudMyExamSubmissions.isNotEmpty()) {
+            localExamSubmissions = ScheduledExamLocalStorage.mergeRemote(context, cloudMyExamSubmissions)
+        }
+    }
+
+    val mergedRegisteredUsers = remember(cloudAllUsers, localRegisteredUsers) {
+        val byKey = linkedMapOf<String, RegisteredUserRecord>()
+        cloudAllUsers.forEach { doc ->
+            val email = doc.email.trim()
+            val key = email.lowercase().ifBlank { doc.userId.ifBlank { doc.id } }
+            byKey[key] = RegisteredUserRecord(
+                id = doc.userId.ifBlank { doc.id },
+                fullName = doc.displayName.ifBlank { email.substringBefore("@") },
+                email = email,
+                phone = doc.phone.trim(),
+                signupDateMillis = if (doc.signupDateMillis > 0L) doc.signupDateMillis else (doc.createdAt?.seconds ?: 0L) * 1000L,
+                role = doc.role.ifBlank { "student" }
+            )
+        }
+        localRegisteredUsers.forEach { local ->
+            val key = local.email.trim().lowercase().ifBlank { local.id }
+            val existing = byKey[key]
+            if (existing == null) {
+                byKey[key] = local
+            } else if (existing.phone.isBlank() && local.phone.isNotBlank()) {
+                byKey[key] = existing.copy(phone = local.phone)
+            }
+        }
+        byKey.values.sortedByDescending { it.signupDateMillis }
+    }
+
+    val mergedAdminExamSubmissions = remember(cloudAllExamSubmissions, localExamSubmissions) {
+        val byId = linkedMapOf<String, ScheduledExamSubmission>()
+        cloudAllExamSubmissions.forEach { if (it.id.isNotBlank()) byId[it.id] = it }
+        localExamSubmissions.forEach { local ->
+            val existing = byId[local.id]
+            val localHasMore = (local.status == "published" && existing?.status != "published") ||
+                (local.certificateId.isNotBlank() && existing?.certificateId.isNullOrBlank()) ||
+                (local.rankPosition in 1..3 && (existing?.rankPosition ?: 0) !in 1..3)
+            if (existing == null || localHasMore) {
+                byId[local.id] = local
+            }
+        }
+        CertificateRankingHelper.enrichWithRankings(
+            byId.values.sortedByDescending { it.submittedAtEpochMs }
+        )
+    }
+
+    val currentEffectiveUid = signedInUid ?: currentUser?.phoneOrEmail ?: savedProfile?.email.orEmpty()
+    val currentEffectiveEmail = firebaseUser?.email?.ifBlank { null }
+        ?: savedProfile?.email?.ifBlank { null }
+        ?: currentUser?.phoneOrEmail.orEmpty()
+
+    val myMergedExamSubmissions = remember(cloudMyExamSubmissions, localExamSubmissions, currentEffectiveUid, currentEffectiveEmail) {
+        val byId = linkedMapOf<String, ScheduledExamSubmission>()
+        cloudMyExamSubmissions.forEach { if (it.id.isNotBlank()) byId[it.id] = it }
+        localExamSubmissions.filter { item ->
+            (currentEffectiveUid.isNotBlank() && item.userId == currentEffectiveUid) ||
+                (currentEffectiveEmail.isNotBlank() && item.email.equals(currentEffectiveEmail, ignoreCase = true))
+        }.forEach { local ->
+            val existing = byId[local.id]
+            val localHasMore = (local.status == "published" && existing?.status != "published") ||
+                (local.certificateId.isNotBlank() && existing?.certificateId.isNullOrBlank()) ||
+                (local.rankPosition in 1..3 && (existing?.rankPosition ?: 0) !in 1..3)
+            if (existing == null || localHasMore) {
+                byId[local.id] = local
+            }
+        }
+        CertificateRankingHelper.enrichWithRankings(
+            byId.values.sortedByDescending { it.submittedAtEpochMs }
+        )
+    }
+
+    LaunchedEffect(quizState.pendingExamSubmission) {
+        val pending = quizState.pendingExamSubmission ?: return@LaunchedEffect
+        val fullName = firebaseUser?.displayName?.takeIf { it.isNotBlank() }
+            ?: savedProfile?.fullName?.takeIf { it.isNotBlank() }
+            ?: currentUser?.name?.takeIf { it.isNotBlank() }
+            ?: "Smart Sindh Candidate"
+        val email = firebaseUser?.email?.takeIf { it.isNotBlank() }
+            ?: savedProfile?.email?.takeIf { it.isNotBlank() }
+            ?: currentUser?.phoneOrEmail.orEmpty()
+        val phone = savedProfile?.phone.orEmpty()
+        val enriched = pending.copy(
+            userId = currentEffectiveUid.ifBlank { "local_candidate" },
+            fullName = fullName,
+            email = email,
+            phone = phone
+        )
+        localExamSubmissions = ScheduledExamLocalStorage.saveSubmission(context, enriched)
+        cloudViewModel?.submitScheduledExam(enriched)
+        viewModel.clearPendingExamSubmission()
+    }
+
+    LaunchedEffect(signedInUid, preferences.language, savedProfile?.phone, savedProfile?.fullName) {
         val user = firebaseUser
         if (signedInUid != null && user != null && cloudViewModel != null) {
             cloudViewModel.syncProfile(
-                displayName = user.displayName ?: currentUser?.name ?: "Smart Sindh User",
+                displayName = user.displayName ?: savedProfile?.fullName?.takeIf { it.isNotBlank() } ?: currentUser?.name ?: "Smart Sindh User",
                 photoUrl = user.photoUrl?.toString(),
-                langCode = if (preferences.language == AppLanguage.SINDHI) "sd" else "en"
+                langCode = if (preferences.language == AppLanguage.SINDHI) "sd" else "en",
+                email = user.email.orEmpty().ifBlank { savedProfile?.email.orEmpty() },
+                phone = savedProfile?.phone.orEmpty(),
+                signupDateMillis = savedProfile?.signupDateMillis ?: 0L
             )
         }
     }
@@ -484,6 +616,26 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = navBackStackEntry?.destination?.route ?: NavRoutes.SPLASH
 
+        LaunchedEffect(mergedAdminExamSubmissions, myMergedExamSubmissions, effectiveCertificateConfig) {
+            val intentUri = (context as? android.app.Activity)?.intent?.data ?: return@LaunchedEffect
+            if (intentUri.scheme.equals("smartsindh", ignoreCase = true) &&
+                intentUri.host.equals("certificate", ignoreCase = true)
+            ) {
+                val certId = intentUri.lastPathSegment?.takeIf { it.isNotBlank() }
+                    ?: intentUri.pathSegments.firstOrNull().orEmpty()
+                if (certId.isNotBlank() && handledCertificateDeepLink != certId) {
+                    val combined = (mergedAdminExamSubmissions + myMergedExamSubmissions).distinctBy { it.id }
+                    val found = CertificateRankingHelper.findCertificateById(certId, combined, effectiveCertificateConfig)
+                    if (found != null || combined.isNotEmpty()) {
+                        selectedCertificateRecord = found
+                        handledCertificateDeepLink = certId
+                        (context as? android.app.Activity)?.intent?.data = null
+                        navController.navigate(NavRoutes.CERTIFICATE)
+                    }
+                }
+            }
+        }
+
         val showBottomBar = currentRoute in setOf(
             NavRoutes.HOME,
             NavRoutes.TESTS,
@@ -590,33 +742,60 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 firebaseUser = user
                                 val gName = user.displayName?.takeIf { it.isNotBlank() }
                                     ?: user.email?.substringBefore("@").orEmpty()
-                                UserProfileStorage.saveProfile(context, gName, user.email.orEmpty())
+                                val gEmail = user.email.orEmpty()
+                                val gRole = if (gEmail.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
+                                UserProfileStorage.saveProfile(
+                                    context = context,
+                                    fullName = gName,
+                                    email = gEmail,
+                                    role = gRole
+                                )
                                 savedProfile = UserProfileStorage.loadProfile(context)
+                                localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                 navController.navigate(NavRoutes.HOME) {
                                     popUpTo(NavRoutes.AUTH) { inclusive = true }
                                 }
                             },
                             onLogin = { id, pass ->
                                 viewModel.login(id, pass) {
+                                    val cleanId = id.trim()
                                     val fallbackName = savedProfile?.fullName?.takeIf { it.isNotBlank() }
-                                        ?: id.trim().substringBefore("@")
-                                    UserProfileStorage.saveProfile(context, fallbackName, id.trim())
+                                        ?: cleanId.substringBefore("@")
+                                    val role = if (cleanId.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
+                                    UserProfileStorage.saveProfile(
+                                        context = context,
+                                        fullName = fallbackName,
+                                        email = cleanId,
+                                        role = role
+                                    )
                                     savedProfile = UserProfileStorage.loadProfile(context)
+                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                     navController.navigate(NavRoutes.HOME) {
                                         popUpTo(NavRoutes.AUTH) { inclusive = true }
                                     }
                                 }
                             },
-                            onRegister = { name, id, pass ->
+                            onRegister = { name, id, phone, pass ->
                                 val cleanEmail = id.trim()
+                                val cleanPhone = phone.trim()
                                 val cleanName = name.trim().ifBlank { cleanEmail.substringBefore("@") }
+                                val signupNow = System.currentTimeMillis()
+                                val role = if (cleanEmail.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
                                 val auth = if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) {
                                     safeGetFirebaseAuth(context)
                                 } else null
                                 if (auth == null) {
                                     // Smooth local account registration when Firebase is not active in this build
-                                    UserProfileStorage.saveProfile(context, cleanName, cleanEmail)
+                                    UserProfileStorage.saveProfile(
+                                        context = context,
+                                        fullName = cleanName,
+                                        email = cleanEmail,
+                                        phone = cleanPhone,
+                                        signupDateMillis = signupNow,
+                                        role = role
+                                    )
                                     savedProfile = UserProfileStorage.loadProfile(context)
+                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                     viewModel.register(cleanName, cleanEmail, pass) {
                                         navController.navigate(NavRoutes.HOME) {
                                             popUpTo(NavRoutes.AUTH) { inclusive = true }
@@ -638,8 +817,16 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                                         user.sendEmailVerification()
                                                     } catch (_: Exception) { }
                                                     firebaseUser = user
-                                                    UserProfileStorage.saveProfile(context, cleanName, cleanEmail)
+                                                    UserProfileStorage.saveProfile(
+                                                        context = context,
+                                                        fullName = cleanName,
+                                                        email = cleanEmail,
+                                                        phone = cleanPhone,
+                                                        signupDateMillis = signupNow,
+                                                        role = role
+                                                    )
                                                     savedProfile = UserProfileStorage.loadProfile(context)
+                                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                                     Toast.makeText(
                                                         context,
                                                         "Verification email sent to $cleanEmail — please check your inbox.",
@@ -649,7 +836,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                                         popUpTo(NavRoutes.AUTH) { inclusive = true }
                                                     }
                                                 }
-                                                }
+                                            }
                                             .addOnFailureListener { e ->
                                                 Toast.makeText(
                                                     context,
@@ -745,6 +932,31 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             totalMcqsCount = allQuestions.size + mergedRemoteMcqs.size,
                             activeWeatherAlert = activeWeatherAlert,
                             isGitHubSyncing = gitHubSyncState.isSyncing,
+                            showTestAnnouncementBanner = shouldShowTestAnnouncement(mockSchedule, System.currentTimeMillis()),
+                            myExamSubmissions = myMergedExamSubmissions,
+                            onOpenScheduledTest = {
+                                viewModel.startScheduledMockTest100(
+                                    extraCloudQuestions = mergedRemoteMcqs,
+                                    totalTarget = mockSchedule.totalQuestions.toInt(),
+                                    perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
+                                    titleSd = mockSchedule.titleSd,
+                                    titleEn = mockSchedule.titleEn,
+                                    isScheduledExamMode = true,
+                                    scheduledMockId = mockSchedule.id.ifBlank { "default_scheduled_mock" },
+                                    scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
+                                ) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenCertificate = { certId ->
+                                val combined = (myMergedExamSubmissions + mergedAdminExamSubmissions).distinctBy { it.id }
+                                selectedCertificateRecord = CertificateRankingHelper.findCertificateById(
+                                    certificateId = certId,
+                                    submissions = combined,
+                                    config = effectiveCertificateConfig
+                                )
+                                navController.navigate(NavRoutes.CERTIFICATE)
+                            },
                             onSyncGitHub = {
                                 coroutineScope.launch {
                                     try {
@@ -774,7 +986,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     totalTarget = mockSchedule.totalQuestions.toInt(),
                                     perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
                                     titleSd = mockSchedule.titleSd,
-                                    titleEn = mockSchedule.titleEn
+                                    titleEn = mockSchedule.titleEn,
+                                    isScheduledExamMode = true,
+                                    scheduledMockId = mockSchedule.id.ifBlank { "default_scheduled_mock" },
+                                    scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
                                 ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
@@ -831,7 +1046,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     totalTarget = mockItem.questionCount,
                                     perQuestionSec = perQ,
                                     titleSd = mockItem.title,
-                                    titleEn = mockItem.title
+                                    titleEn = mockItem.title,
+                                    isScheduledExamMode = true,
+                                    scheduledMockId = mockItem.id.ifBlank { "default_scheduled_mock" },
+                                    scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
                                 ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
@@ -852,7 +1070,10 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     totalTarget = mockSchedule.totalQuestions.toInt(),
                                     perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
                                     titleSd = mockSchedule.titleSd,
-                                    titleEn = mockSchedule.titleEn
+                                    titleEn = mockSchedule.titleEn,
+                                    isScheduledExamMode = true,
+                                    scheduledMockId = mockSchedule.id.ifBlank { "default_scheduled_mock" },
+                                    scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
                                 ) {
                                     navController.navigate(NavRoutes.PRACTICE)
                                 }
@@ -1261,6 +1482,26 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onSaveGeminiApiKey = { key ->
                                 GeminiKeyStorage.saveApiKey(context, key)
                                 viewModel.saveGeminiApiKey(key)
+                            },
+                            registeredUsers = mergedRegisteredUsers,
+                            examSubmissions = mergedAdminExamSubmissions,
+                            onPublishAllResults = { mockId ->
+                                localExamSubmissions = ScheduledExamLocalStorage.publishAllLocally(context, mockId)
+                                cloudViewModel?.publishAllExamResults(mockId)
+                                Toast.makeText(context, "All candidate results announced!", Toast.LENGTH_SHORT).show()
+                            },
+                            certificateConfig = effectiveCertificateConfig,
+                            onSaveCertificateConfig = { cfg ->
+                                localCertificateConfig = cfg
+                                CertificateConfigStorage.save(context, cfg)
+                                cloudViewModel?.saveCertificateConfig(cfg)
+                            },
+                            onPreviewCertificate = { rec ->
+                                selectedCertificateRecord = rec
+                                navController.navigate(NavRoutes.CERTIFICATE)
+                            },
+                            onToast = { msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                             }
                         )
                     }
@@ -1365,7 +1606,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     composable(NavRoutes.PRACTICE) {
                         LaunchedEffect(quizState.isFinished) {
                             if (quizState.isFinished &&
-                                quizState.resultAttempt != null &&
+                                (quizState.resultAttempt != null || quizState.isScheduledExamMode) &&
                                 navController.currentDestination?.route == NavRoutes.PRACTICE
                             ) {
                                 navController.navigate(NavRoutes.RESULTS) {
@@ -1405,6 +1646,8 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             timedOutCount = quizState.timedOutCount,
                             mistakesSavedCount = quizState.mistakesSavedCount,
                             reviewItems = quizState.reviewItems,
+                            isScheduledExamMode = quizState.isScheduledExamMode,
+                            resultAnnouncementLabel = quizState.scheduledResultDateLabel,
                             onTryAgain = {
                                 viewModel.retryLastQuiz {
                                     navController.navigate(NavRoutes.PRACTICE) {
@@ -1421,6 +1664,16 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 navController.navigate(NavRoutes.HOME) {
                                     popUpTo(NavRoutes.HOME) { inclusive = true }
                                 }
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.CERTIFICATE) {
+                        CertificateScreen(
+                            record = selectedCertificateRecord,
+                            onBack = { navController.popBackStack() },
+                            onToast = { msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                             }
                         )
                     }
@@ -1685,6 +1938,40 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                 WeatherPrecautionsSheet(
                     alert = activeWeatherAlert,
                     onDismiss = { showWeatherPrecautions = false }
+                )
+            }
+
+            val currentAnnouncementKey = remember(mockSchedule) { announcementDisplayKey(mockSchedule) }
+            val shouldShowScheduledPopup = shouldShowTestAnnouncement(mockSchedule, System.currentTimeMillis()) &&
+                dismissedAnnouncementKey != currentAnnouncementKey &&
+                !showLocationDialog &&
+                !showWeatherPrecautions &&
+                !preferences.maintenanceMode &&
+                currentRoute == NavRoutes.HOME
+
+            if (shouldShowScheduledPopup) {
+                ScheduledTestAnnouncementDialog(
+                    schedule = mockSchedule,
+                    onOpenScheduledTest = {
+                        dismissedAnnouncementKey = currentAnnouncementKey
+                        ScheduledExamLocalStorage.setLastDismissedAnnouncementKey(context, currentAnnouncementKey)
+                        viewModel.startScheduledMockTest100(
+                            extraCloudQuestions = mergedRemoteMcqs,
+                            totalTarget = mockSchedule.totalQuestions.toInt(),
+                            perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
+                            titleSd = mockSchedule.titleSd,
+                            titleEn = mockSchedule.titleEn,
+                            isScheduledExamMode = true,
+                            scheduledMockId = mockSchedule.id.ifBlank { "default_scheduled_mock" },
+                            scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
+                        ) {
+                            navController.navigate(NavRoutes.PRACTICE)
+                        }
+                    },
+                    onDismiss = {
+                        dismissedAnnouncementKey = currentAnnouncementKey
+                        ScheduledExamLocalStorage.setLastDismissedAnnouncementKey(context, currentAnnouncementKey)
+                    }
                 )
             }
         }

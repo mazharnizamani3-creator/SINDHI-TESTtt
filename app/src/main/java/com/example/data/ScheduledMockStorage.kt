@@ -65,7 +65,7 @@ object ScheduledMockStorage {
         val idx = current.indexOfFirst { it.id == item.id }
         if (idx >= 0) current[idx] = item else current.add(0, item)
         persistLocal(context, current)
-        trySyncFirestoreUpsert(item)
+        trySyncFirestoreUpsert(context, item)
         return current.sortedByDescending { it.startEpochMs }
     }
 
@@ -73,7 +73,10 @@ object ScheduledMockStorage {
         val updated = loadAll(context).filterNot { it.id == id }
         persistLocal(context, updated)
         try {
-            FirebaseFirestore.getInstance().collection(COLLECTION).document(id).delete()
+            SmartSindhFirestoreRepository.createConfiguredInstance(context)
+                .collection(COLLECTION)
+                .document(id)
+                .delete()
         } catch (_: Exception) { }
         return updated
     }
@@ -87,7 +90,8 @@ object ScheduledMockStorage {
 
     fun fetchFromFirestoreSafe(context: Context, onResult: (List<ScheduledMockItem>) -> Unit) {
         try {
-            FirebaseFirestore.getInstance().collection(COLLECTION)
+            SmartSindhFirestoreRepository.createConfiguredInstance(context)
+                .collection(COLLECTION)
                 .get()
                 .addOnSuccessListener { snap ->
                     val items = snap.documents.mapNotNull { doc ->
@@ -126,7 +130,7 @@ object ScheduledMockStorage {
         }
     }
 
-    private fun trySyncFirestoreUpsert(item: ScheduledMockItem) {
+    private fun trySyncFirestoreUpsert(context: Context, item: ScheduledMockItem) {
         try {
             val map = mapOf(
                 "title" to item.title,
@@ -138,7 +142,7 @@ object ScheduledMockStorage {
                 "active" to item.active,
                 "updatedAt" to System.currentTimeMillis()
             )
-            FirebaseFirestore.getInstance()
+            SmartSindhFirestoreRepository.createConfiguredInstance(context)
                 .collection(COLLECTION)
                 .document(item.id)
                 .set(map, SetOptions.merge())

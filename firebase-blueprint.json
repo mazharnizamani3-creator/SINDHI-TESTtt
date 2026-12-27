@@ -7,9 +7,12 @@
       "properties": {
         "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
         "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "phone": { "type": "string", "description": "User phone number" },
         "photoUrl": { "type": "string", "description": "Optional avatar URL" },
         "role": { "type": "string", "enum": ["student", "farmer"], "description": "Non-privileged user role" },
         "preferredLanguage": { "type": "string", "enum": ["sd", "en"], "description": "Preferred UI language" },
+        "signupDateMillis": { "type": "integer", "description": "Account signup epoch milliseconds" },
         "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation" },
         "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on change" }
       },
@@ -138,12 +141,58 @@
         "titleSd": { "type": "string" },
         "titleEn": { "type": "string" },
         "scheduledStartEpochMs": { "type": "integer" },
+        "testDateTimeLabel": { "type": "string" },
+        "resultAnnouncementEpochMs": { "type": "integer" },
+        "resultDateTimeLabel": { "type": "string" },
+        "customMessage": { "type": "string" },
+        "announcePopupEnabled": { "type": "boolean" },
+        "resultsPublished": { "type": "boolean" },
         "durationPerQuestionSec": { "type": "integer" },
         "totalQuestions": { "type": "integer" },
         "enabled": { "type": "boolean" },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["titleSd", "titleEn", "scheduledStartEpochMs", "durationPerQuestionSec", "totalQuestions", "enabled", "updatedAt"]
+    },
+    "ScheduledMock": {
+      "title": "ScheduledMock",
+      "description": "Scheduled Mock Test item readable by signed-in users and managed by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "dateTimeLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "resultDateTimeLabel": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "durationMinutes", "questionCount"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Scheduled Mock Test candidate submission held pending until admin publishes all results.",
+      "type": "object",
+      "properties": {
+        "mockTestId": { "type": "string" },
+        "mockTitle": { "type": "string" },
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "selectedAnswers": { "type": "object" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "submittedAtEpochMs": { "type": "integer" },
+        "resultAnnouncementLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "published"] },
+        "resultPublishedAtEpochMs": { "type": "integer" }
+      },
+      "required": [
+        "mockTestId", "mockTitle", "userId", "fullName", "email",
+        "selectedAnswers", "score", "totalQuestions", "submittedAtEpochMs", "status"
+      ]
     },
     "DailyWordConfig": {
       "title": "DailyWordConfig",
@@ -243,6 +292,14 @@
     "/opportunities/{opportunityId}": {
       "schema": { "$ref": "#/entities/OpportunityDoc" },
       "description": "Live jobs, scholarships, and internships readable by signed-in users, writable by admins."
+    },
+    "/scheduled_mocks/{mockId}": {
+      "schema": { "$ref": "#/entities/ScheduledMock" },
+      "description": "Scheduled Mock Test catalog readable by signed-in users, writable by admins."
+    },
+    "/exam_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmission" },
+      "description": "Scheduled Exam submissions created pending by owner, read by owner or admin, published by admin."
     }
   }
 }

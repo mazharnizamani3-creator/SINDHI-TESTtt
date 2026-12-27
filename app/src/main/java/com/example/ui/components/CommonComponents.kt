@@ -104,6 +104,7 @@ object NavRoutes {
     const val OTAQ_STORIES = "otaq_stories"
     const val FOLK_MUSIC = "folk_music"
     const val PAST_PAPERS = "past_papers"
+    const val CERTIFICATE = "certificate"
 }
 
 /** Wraps text containing English dates, numbers, or units with Unicode LTR isolate marks. */

@@ -101,11 +101,14 @@ import com.example.data.MockScheduleDoc
 import com.example.data.NoticeDoc
 import com.example.data.OpportunityCatalog
 import com.example.data.OpportunityDoc
+import com.example.data.ScheduledExamSubmission
 import com.example.data.SindhiDateHelper
 import com.example.data.StudySummary
 import com.example.ui.IslamicWeatherUiState
+import com.example.ui.components.CandidateExamStatusCard
 import com.example.ui.components.DeveloperSignatureFooter
 import com.example.ui.components.EnglishText
+import com.example.ui.components.ScheduledTestTopBanner
 import com.example.ui.components.SindhLandmarksSilhouette
 import com.example.ui.components.SindhiText
 import com.example.ui.theme.AjrakRed
@@ -149,6 +152,10 @@ fun HomeScreen(
     totalMcqsCount: Int = 0,
     activeWeatherAlert: ActiveWeatherAlert? = null,
     isGitHubSyncing: Boolean = false,
+    showTestAnnouncementBanner: Boolean = false,
+    myExamSubmissions: List<ScheduledExamSubmission> = emptyList(),
+    onOpenScheduledTest: () -> Unit = {},
+    onOpenCertificate: (String) -> Unit = {},
     onSyncGitHub: () -> Unit = {},
     onOpenWeatherPrecautions: () -> Unit = {},
     onOpenLocationPicker: () -> Unit = {},
@@ -421,6 +428,25 @@ fun HomeScreen(
                     WeatherWarningTopBanner(
                         alert = activeWeatherAlert,
                         onClick = onOpenWeatherPrecautions
+                    )
+                }
+            }
+
+            if (showTestAnnouncementBanner) {
+                item {
+                    ScheduledTestTopBanner(
+                        schedule = mockSchedule,
+                        onOpenScheduledTest = onOpenScheduledTest
+                    )
+                }
+            }
+
+            if (myExamSubmissions.isNotEmpty()) {
+                item {
+                    CandidateExamStatusCard(
+                        submission = myExamSubmissions.first(),
+                        language = language,
+                        onViewCertificate = onOpenCertificate
                     )
                 }
             }
