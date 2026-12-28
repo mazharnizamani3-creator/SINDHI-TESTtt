@@ -58,6 +58,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.data.AiActionLogDoc
+import com.example.data.AiAttachment
+import com.example.data.AiParsedCommand
 import com.example.data.AppLanguage
 import com.example.data.CertificateConfigDoc
 import com.example.data.CropDiseaseDoc
@@ -68,13 +71,19 @@ import com.example.data.GrammarChapterDoc
 import com.example.data.GrammarTopicDoc
 import com.example.data.HeritageItemDoc
 import com.example.data.McqDoc
+import com.example.data.MediaOverrideDoc
 import com.example.data.MockScheduleDoc
 import com.example.data.NoticeDoc
 import com.example.data.OpportunityDoc
 import com.example.data.RegisteredUserRecord
 import com.example.data.ScheduledExamSubmission
+import com.example.data.NovelItem
+import com.example.data.PoemItem
+import com.example.data.StoryItem
 import com.example.data.SubjectId
+import com.example.data.VideoItem
 import com.example.data.WinnerCertificateRecord
+import com.example.quran.QuranBroadcastState
 import com.example.ui.components.AjrakBorderStrip
 import com.example.ui.components.EnglishText
 import com.example.ui.components.SindhiText
@@ -131,7 +140,32 @@ fun SmartSindhAdminScreen(
     certificateConfig: CertificateConfigDoc = CertificateConfigDoc(),
     onSaveCertificateConfig: (CertificateConfigDoc) -> Unit = {},
     onPreviewCertificate: (WinnerCertificateRecord) -> Unit = {},
-    onToast: (String) -> Unit = {}
+    aiActionLogs: List<AiActionLogDoc> = emptyList(),
+    mediaOverrides: List<MediaOverrideDoc> = emptyList(),
+    onApplyAiCommand: suspend (
+        prompt: String,
+        command: AiParsedCommand,
+        attachments: List<AiAttachment>,
+        adminEmail: String
+    ) -> Result<String> = { _, _, _, _ ->
+        Result.failure(IllegalStateException("Sign in with your verified admin Google account to apply live AI updates."))
+    },
+    onToast: (String) -> Unit = {},
+    libraryNovels: List<NovelItem> = emptyList(),
+    libraryStories: List<StoryItem> = emptyList(),
+    libraryPoems: List<PoemItem> = emptyList(),
+    libraryVideos: List<VideoItem> = emptyList(),
+    onSaveNovel: (NovelItem) -> Unit = {},
+    onDeleteNovel: (String) -> Unit = {},
+    onSaveStory: (StoryItem) -> Unit = {},
+    onDeleteStory: (String) -> Unit = {},
+    onSavePoem: (PoemItem) -> Unit = {},
+    onDeletePoem: (String) -> Unit = {},
+    onSaveVideo: (VideoItem) -> Unit = {},
+    onDeleteVideo: (String) -> Unit = {},
+    quranBroadcastState: QuranBroadcastState = QuranBroadcastState(),
+    onSaveQuranBroadcastState: (QuranBroadcastState) -> Unit = {},
+    onPreviewLiveQuran: () -> Unit = {}
 ) {
     BackHandler { onBack() }
 
@@ -226,7 +260,10 @@ fun SmartSindhAdminScreen(
             "Mock & Word",
             "Notices & Key",
             "Users (${registeredUsers.size})",
-            "Scheduled Tests"
+            "Scheduled Tests",
+            "AI Assistant",
+            "Library",
+            "Live Quran"
         )
 
         ScrollableTabRow(
@@ -259,6 +296,50 @@ fun SmartSindhAdminScreen(
                     onPreviewCertificate = onPreviewCertificate,
                     onToast = onToast
                 )
+                9 -> AdminAiAssistantTab(
+                    existingMcqs = mcqs,
+                    aiActionLogs = aiActionLogs,
+                    mediaOverrides = mediaOverrides,
+                    signedInEmail = signedInEmail,
+                    onApplyAiCommand = onApplyAiCommand,
+                    onToast = onToast
+                )
+                10 -> Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    AdminLibraryManagerTab(
+                        novels = libraryNovels,
+                        stories = libraryStories,
+                        poems = libraryPoems,
+                        videos = libraryVideos,
+                        onSaveNovel = onSaveNovel,
+                        onDeleteNovel = onDeleteNovel,
+                        onSaveStory = onSaveStory,
+                        onDeleteStory = onDeleteStory,
+                        onSavePoem = onSavePoem,
+                        onDeletePoem = onDeletePoem,
+                        onSaveVideo = onSaveVideo,
+                        onDeleteVideo = onDeleteVideo
+                    )
+                    Spacer(Modifier.height(24.dp))
+                }
+                11 -> Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
+                    AdminQuranBroadcastTab(
+                        broadcastState = quranBroadcastState,
+                        signedInEmail = signedInEmail,
+                        onSaveBroadcastState = onSaveQuranBroadcastState,
+                        onPreviewLiveStream = onPreviewLiveQuran,
+                        onToast = onToast
+                    )
+                    Spacer(Modifier.height(24.dp))
+                }
                 else -> {
                     Column(
                         modifier = Modifier

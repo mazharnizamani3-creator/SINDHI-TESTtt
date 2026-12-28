@@ -816,17 +816,24 @@ class SindhTestRepository(
     }
 
     suspend fun registerLocalUser(name: String, identifier: String, password: String): Result<LocalUserEntity> {
-        val trimmedId = identifier.trim()
-        val trimmedName = name.trim().ifBlank { "Student" }
-        if (trimmedId.isBlank()) {
-            return Result.failure(IllegalArgumentException("Please enter phone number or email"))
+        val trimmedId = identifier.trim().lowercase()
+        val trimmedName = name.trim()
+        if (trimmedName.length < 2) {
+            return Result.failure(IllegalArgumentException("Please enter your full name."))
         }
-        if (password.length < 4) {
-            return Result.failure(IllegalArgumentException("Password must be at least 4 characters"))
+        if (trimmedId.isBlank() || !android.util.Patterns.EMAIL_ADDRESS.matcher(trimmedId).matches()) {
+            return Result.failure(IllegalArgumentException("Please enter a valid email address."))
+        }
+        val hasLetter = password.any { it.isLetter() }
+        val hasDigit = password.any { it.isDigit() }
+        if (password.length < 7 || !hasLetter || !hasDigit) {
+            return Result.failure(
+                IllegalArgumentException("Password must be at least 7 characters and include both letters and numbers.")
+            )
         }
         val existing = userDao.findByIdentifier(trimmedId)
         if (existing != null) {
-            return Result.failure(IllegalArgumentException("An account with this ID already exists"))
+            return Result.failure(IllegalArgumentException("An account with this email already exists. Please log in."))
         }
         val salt = generateSalt()
         val hash = hashPassword(password, salt)
@@ -839,7 +846,6 @@ class SindhTestRepository(
             isPremiumMember = false
         )
         val id = userDao.insertUser(newUser).toInt()
-        prefsRepo.setLoggedInUser(id)
         return Result.success(newUser.copy(id = id))
     }
 

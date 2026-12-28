@@ -1,5 +1,10 @@
 package com.example.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +37,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -64,15 +70,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.example.data.AppLanguage
 import com.example.data.AppReleaseInfo
 import com.example.data.UserPreferences
+import com.example.quran.QuranBroadcastScheduler
 import com.example.ui.AppText
 import com.example.ui.components.EmeraldHeaderBar
 import com.example.ui.theme.AccentEnglish
@@ -104,6 +113,7 @@ fun SettingsScreen(
 ) {
     val lang = preferences.language
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showLogoutConfirm by remember { mutableStateOf(false) }
     var showPasswordDialog by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showAboutDialog by remember { mutableStateOf(false) }
@@ -141,15 +151,69 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column {
-                    // Language selector
-                    SettingsActionRow(
-                        icon = Icons.Filled.Language,
-                        iconTint = GoldDeep,
-                        label = AppText.chooseLanguage(lang),
-                        trailingText = lang.nativeLabel,
-                        onClick = { showLanguageDialog = true },
-                        testTag = "settings_language_row"
-                    )
+                    // Clear Language Switcher (English | سنڌي)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                            .testTag("settings_language_row"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(GoldDeep.copy(alpha = 0.14f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Language,
+                                    contentDescription = AppText.chooseLanguage(lang),
+                                    tint = GoldDeep,
+                                    modifier = Modifier.size(19.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = AppText.chooseLanguage(lang),
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            )
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf(AppLanguage.ENGLISH, AppLanguage.SINDHI).forEach { opt ->
+                                val selected = lang == opt
+                                Surface(
+                                    onClick = { onLanguageChange(opt) },
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = if (selected) EmeraldPrimary else MaterialTheme.colorScheme.surfaceVariant,
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (selected) EmeraldPrimary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                    ),
+                                    modifier = Modifier
+                                        .height(48.dp)
+                                        .testTag(if (opt == AppLanguage.ENGLISH) "settings_lang_en" else "settings_lang_sd")
+                                ) {
+                                    Box(
+                                        modifier = Modifier.padding(horizontal = 12.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = if (opt == AppLanguage.ENGLISH) "English" else "سنڌي",
+                                            style = MaterialTheme.typography.labelLarge,
+                                            color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
                         modifier = Modifier.padding(horizontal = 16.dp)
@@ -163,6 +227,60 @@ fun SettingsScreen(
                         onCheckedChange = onNotificationsToggle,
                         testTag = "settings_notifications_switch"
                     )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                    // Daily Live Quran Notification (5:00 AM – 7:00 AM PKT)
+                    val quranContext = LocalContext.current
+                    var quranNotifEnabled by remember {
+                        mutableStateOf(QuranBroadcastScheduler.isNotifEnabled(quranContext))
+                    }
+                    val quranNotifPermLauncher = rememberLauncherForActivityResult(
+                        ActivityResultContracts.RequestPermission()
+                    ) { granted ->
+                        if (granted) {
+                            quranNotifEnabled = true
+                            QuranBroadcastScheduler.setNotifEnabled(quranContext, true)
+                        }
+                    }
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        SettingsSwitchRow(
+                            icon = Icons.Filled.Radio,
+                            iconTint = EmeraldPrimary,
+                            label = if (lang == AppLanguage.SINDHI) {
+                                "روزاني لائيو قرآن الرٽ (5:00–7:00 ص)"
+                            } else {
+                                "Daily Live Quran Alert (5–7 AM PKT)"
+                            },
+                            checked = quranNotifEnabled,
+                            onCheckedChange = { wantEnable ->
+                                if (wantEnable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    val hasPerm = ContextCompat.checkSelfPermission(
+                                        quranContext,
+                                        Manifest.permission.POST_NOTIFICATIONS
+                                    ) == PackageManager.PERMISSION_GRANTED
+                                    if (!hasPerm) {
+                                        quranNotifPermLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                        return@SettingsSwitchRow
+                                    }
+                                }
+                                quranNotifEnabled = wantEnable
+                                QuranBroadcastScheduler.setNotifEnabled(quranContext, wantEnable)
+                            },
+                            testTag = "settings_live_quran_notif_switch"
+                        )
+                        Text(
+                            text = if (lang == AppLanguage.SINDHI) {
+                                "انٽرنيٽ آن هئڻ تي 5 کان 7 وڳي تائين \"قرآن ٻڌو\" الرٽ ملندو."
+                            } else {
+                                "Sends \"Quran Suno\" alert during 5:00–7:00 AM PKT when connected."
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 64.dp, end = 16.dp, bottom = 10.dp)
+                        )
+                    }
                     HorizontalDivider(
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
                         modifier = Modifier.padding(horizontal = 16.dp)
@@ -415,12 +533,12 @@ fun SettingsScreen(
                 }
             }
 
-            // Soft light-green Logout button matching screenshot
+            // Red Logout button with confirmation dialog
             Surface(
-                onClick = onLogout,
+                onClick = { showLogoutConfirm = true },
                 shape = RoundedCornerShape(16.dp),
-                color = EmeraldLightContainer,
-                border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.22f)),
+                color = com.example.ui.theme.AjrakRed,
+                shadowElevation = 2.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp)
@@ -434,18 +552,57 @@ fun SettingsScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Logout,
                         contentDescription = null,
-                        tint = EmeraldDark,
+                        tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = AppText.logout(lang),
                         style = MaterialTheme.typography.titleMedium.copy(
-                            color = EmeraldDark,
+                            color = Color.White,
                             fontWeight = FontWeight.Bold
                         )
                     )
                 }
+            }
+
+            if (showLogoutConfirm) {
+                AlertDialog(
+                    onDismissRequest = { showLogoutConfirm = false },
+                    title = {
+                        Text(
+                            text = if (lang == AppLanguage.SINDHI) "لاگ آئوٽ جي تصديق" else "Log Out",
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = if (lang == AppLanguage.SINDHI) "ڇا توهان پڪ سان لاگ آئوٽ ڪرڻ چاهيو ٿا؟"
+                            else "Are you sure you want to log out?"
+                        )
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                showLogoutConfirm = false
+                                onLogout()
+                            },
+                            colors = ButtonDefaults.buttonColors(containerColor = com.example.ui.theme.AjrakRed),
+                            modifier = Modifier.testTag("settings_logout_confirm")
+                        ) {
+                            Text(
+                                text = AppText.logout(lang),
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showLogoutConfirm = false }) {
+                            Text(if (lang == AppLanguage.SINDHI) "منسوخ" else "Cancel")
+                        }
+                    }
+                )
             }
 
             Text(

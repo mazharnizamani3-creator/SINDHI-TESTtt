@@ -1,12 +1,16 @@
 package com.example
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
+import java.util.Calendar
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -98,16 +102,20 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import android.util.Log
 import com.example.data.CertificateConfigDoc
+import com.example.data.PerformanceFeedbackHelper
 import com.example.data.CertificateConfigStorage
 import com.example.data.CertificateRankingHelper
 import com.example.data.DailyWordCatalog
 import com.example.data.GeminiKeyStorage
 import com.example.data.GitHubContentSyncRepository
 import com.example.data.GrammarNotesRepository
+import com.example.data.LibraryMediaStorage
 import com.example.data.LocationStorage
 import com.example.data.MockScheduleDoc
 import com.example.data.ADMIN_EMAIL
+import com.example.data.NovelItem
 import com.example.data.OpportunityCatalog
+import com.example.data.PoemItem
 import com.example.data.RegisteredUserRecord
 import com.example.data.ScheduledExamLocalStorage
 import com.example.data.ScheduledExamSubmission
@@ -115,13 +123,18 @@ import com.example.data.ScheduledMockItem
 import com.example.data.ScheduledMockStorage
 import com.example.data.SindhCropCatalog
 import com.example.data.SmartSindhFirestoreRepository
+import com.example.data.StoryItem
 import com.example.data.UserProfileStorage
+import com.example.data.VideoItem
 import com.example.data.WeatherAlertEngine
 import com.example.data.WinnerCertificateRecord
 import com.example.data.attemptAutoGoogleSignIn
 import com.example.data.performGoogleSignOut
 import com.example.data.safeCreateCredentialManager
 import com.example.data.safeGetFirebaseAuth
+import com.example.ui.screens.LibraryWorldScreen
+import com.example.ui.screens.NovelReaderScreen
+import com.example.ui.screens.StoryReaderScreen
 import com.example.ui.screens.CertificateScreen
 import com.example.notifications.WeatherAlertWorker
 import com.example.ui.SmartSindhCloudViewModel
@@ -144,18 +157,40 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
+import com.example.quran.QuranBroadcastScheduler
+import com.example.quran.QuranBroadcastState
+import com.example.quran.QuranPlaybackManager
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        const val EXTRA_OPEN_LIVE_QURAN = "extra_open_live_quran"
+    }
+
+    private var pendingOpenLiveQuranIntent by mutableStateOf(false)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_OPEN_LIVE_QURAN, false)) {
+            pendingOpenLiveQuranIntent = true
+            intent.removeExtra(EXTRA_OPEN_LIVE_QURAN)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Defensive Firebase initialization so missing/blank google-services.json never crashes launch
+        // Initialize Firebase + App Check before Compose / ViewModels / AI calls
+        configureAppCheck(this, intent)
+        if (intent?.getBooleanExtra(EXTRA_OPEN_LIVE_QURAN, false) == true) {
+            pendingOpenLiveQuranIntent = true
+            intent?.removeExtra(EXTRA_OPEN_LIVE_QURAN)
+        }
         try {
-            if (FirebaseApp.getApps(this).isEmpty()) {
-                FirebaseApp.initializeApp(this)
-            }
+            QuranBroadcastScheduler.scheduleAll(this)
         } catch (e: Exception) {
-            Log.w("SmartSindhStartup", "FirebaseApp init skipped safely: ${e.message}")
+            Log.w("SmartSindhStartup", "QuranBroadcastScheduler fallback: ${e.message}")
         }
         try {
             enableEdgeToEdge()
@@ -172,7 +207,11 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             if (appViewModel != null) {
-                SindhTestTayariApp(viewModel = appViewModel)
+                SindhTestTayariApp(
+                    viewModel = appViewModel,
+                    openLiveQuranRequested = pendingOpenLiveQuranIntent,
+                    onConsumeOpenLiveQuranIntent = { pendingOpenLiveQuranIntent = false }
+                )
             } else {
                 SindhTestTayariTheme(darkTheme = false) {
                     Box(
@@ -207,7 +246,11 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun SindhTestTayariApp(viewModel: AppViewModel) {
+fun SindhTestTayariApp(
+    viewModel: AppViewModel,
+    openLiveQuranRequested: Boolean = false,
+    onConsumeOpenLiveQuranIntent: () -> Unit = {}
+) {
     val context = LocalContext.current
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
@@ -280,6 +323,77 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     ) { }
     val isGuestUser = currentUser?.isGuest == true
     val coroutineScope = rememberCoroutineScope()
+
+    // Entertainment & Literature World (Novels, Stories, Poetry, Videos) offline-first store
+    val libraryStorage = remember(context) { LibraryMediaStorage(context) }
+    var libraryUserState by remember { mutableStateOf(libraryStorage.loadUserState()) }
+    var libraryOverrides by remember { mutableStateOf(libraryStorage.loadOverrides()) }
+    val mergedNovels = remember(libraryOverrides) { LibraryMediaStorage.mergeNovels(libraryOverrides) }
+    val mergedStories = remember(libraryOverrides) { LibraryMediaStorage.mergeStories(libraryOverrides) }
+    val mergedPoems = remember(libraryOverrides) { LibraryMediaStorage.mergePoems(libraryOverrides) }
+    val mergedVideos = remember(libraryOverrides) { LibraryMediaStorage.mergeVideos(libraryOverrides) }
+    val dailyPoem = remember(mergedPoems) {
+        if (mergedPoems.isEmpty()) null
+        else {
+            val dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR)
+            mergedPoems[dayOfYear % mergedPoems.size]
+        }
+    }
+    var libraryInitialTab by remember { mutableIntStateOf(0) }
+    var activeNovelReader by remember { mutableStateOf<NovelItem?>(null) }
+    var activeStoryReader by remember { mutableStateOf<StoryItem?>(null) }
+
+    val copyTextToClipboard: (String, String) -> Unit = { text, msg ->
+        try {
+            val cb = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            cb?.setPrimaryClip(ClipData.newPlainText("Smart Sindh", text))
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+        } catch (_: Exception) {
+            Toast.makeText(context, "Unable to copy right now.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val shareTextWhatsApp: (String) -> Unit = { shareText ->
+        try {
+            val waIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, shareText)
+                setPackage("com.whatsapp")
+            }
+            if (waIntent.resolveActivity(context.packageManager) != null) {
+                context.startActivity(waIntent)
+            } else {
+                val fallback = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                context.startActivity(Intent.createChooser(fallback, "Share via Smart Sindh"))
+            }
+        } catch (_: Exception) {
+            try {
+                val fallback = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, shareText)
+                }
+                context.startActivity(Intent.createChooser(fallback, "Share via Smart Sindh"))
+            } catch (_: Exception) {
+                Toast.makeText(context, "No sharing app found.", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    val formatPoemForShare: (PoemItem) -> String = { poem ->
+        buildString {
+            append(poem.lines)
+            if (poem.meaning.isNotBlank()) {
+                append("\n\n")
+                append(poem.meaning)
+            }
+            append("\n— ")
+            append(poem.poet)
+            append("\n\nShared via Smart Sindh App")
+        }
+    }
 
     // Reactive Firebase Auth state — strictly guarded so missing google-services.json never crashes launch
     var firebaseUser by remember { mutableStateOf<FirebaseUser?>(null) }
@@ -384,7 +498,56 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
     val cloudAllExamSubmissions by cloudViewModel?.allExamSubmissions?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
     val cloudMyExamSubmissions by cloudViewModel?.myExamSubmissions?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
     val cloudStatusMessage by cloudViewModel?.statusMessage?.collectAsStateWithLifecycle() ?: remember { mutableStateOf<String?>(null) }
+    val cloudAiActionLogs by cloudViewModel?.aiActionLogs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudMediaOverrides by cloudViewModel?.mediaOverrides?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    val cloudRemarksConfig by cloudViewModel?.remarksConfig?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
     val isCloudAdmin = cloudViewModel?.isAdmin == true
+
+    // Quran & Daily Live Broadcast global state (offline-first SharedPreferences + Firestore sync)
+    var quranBroadcastState by remember(context) {
+        mutableStateOf(QuranBroadcastState.loadLocal(context))
+    }
+    var islamicHubInitialTab by remember { mutableIntStateOf(0) }
+    var autoOpenLiveQuran by remember { mutableStateOf(false) }
+
+    LaunchedEffect(cloudRepo, context) {
+        val repo = cloudRepo ?: return@LaunchedEffect
+        repo.observeQuranBroadcastState()
+            .catch { /* keep local mirror when offline or rules deny */ }
+            .collect { remote ->
+                val normalized = remote.normalized()
+                quranBroadcastState = normalized
+                QuranBroadcastState.saveLocal(context, normalized)
+            }
+    }
+
+    DisposableEffect(cloudRepo, coroutineScope, context) {
+        val callback: (Int, Int) -> Unit = { surah, ayah ->
+            val updated = quranBroadcastState.copy(
+                currentSurah = surah,
+                currentAyah = ayah,
+                lastTimestamp = System.currentTimeMillis()
+            ).normalized()
+            quranBroadcastState = updated
+            QuranBroadcastState.saveLocal(context, updated)
+            val repo = cloudRepo
+            if (repo != null) {
+                coroutineScope.launch {
+                    repo.saveQuranBroadcastCheckpoint(surah, ayah)
+                }
+            }
+        }
+        QuranPlaybackManager.onCheckpointPersist = callback
+        onDispose {
+            if (QuranPlaybackManager.onCheckpointPersist === callback) {
+                QuranPlaybackManager.onCheckpointPersist = null
+            }
+        }
+    }
+
+    LaunchedEffect(cloudRemarksConfig) {
+        PerformanceFeedbackHelper.applyDynamicRemarks(cloudRemarksConfig)
+    }
 
     LaunchedEffect(cloudAllExamSubmissions) {
         if (cloudAllExamSubmissions.isNotEmpty()) {
@@ -636,6 +799,19 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
             }
         }
 
+        LaunchedEffect(openLiveQuranRequested, currentRoute) {
+            if (openLiveQuranRequested && currentRoute != NavRoutes.SPLASH) {
+                islamicHubInitialTab = 1
+                autoOpenLiveQuran = true
+                onConsumeOpenLiveQuranIntent()
+                if (currentRoute != NavRoutes.ISLAMIC_WEATHER) {
+                    navController.navigate(NavRoutes.ISLAMIC_WEATHER) {
+                        launchSingleTop = true
+                    }
+                }
+            }
+        }
+
         val showBottomBar = currentRoute in setOf(
             NavRoutes.HOME,
             NavRoutes.TESTS,
@@ -757,51 +933,107 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 }
                             },
                             onLogin = { id, pass ->
-                                viewModel.login(id, pass) {
-                                    val cleanId = id.trim()
-                                    val fallbackName = savedProfile?.fullName?.takeIf { it.isNotBlank() }
-                                        ?: cleanId.substringBefore("@")
-                                    val role = if (cleanId.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
-                                    UserProfileStorage.saveProfile(
-                                        context = context,
-                                        fullName = fallbackName,
-                                        email = cleanId,
-                                        role = role
-                                    )
-                                    savedProfile = UserProfileStorage.loadProfile(context)
-                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
-                                    navController.navigate(NavRoutes.HOME) {
-                                        popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                val cleanId = id.trim()
+                                val auth = if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) {
+                                    safeGetFirebaseAuth(context)
+                                } else null
+                                if (auth != null && android.util.Patterns.EMAIL_ADDRESS.matcher(cleanId).matches()) {
+                                    viewModel.setAuthLoading(true)
+                                    try {
+                                        auth.signInWithEmailAndPassword(cleanId, pass)
+                                            .addOnSuccessListener { result ->
+                                                val user = result.user
+                                                firebaseUser = user
+                                                val resolvedName = user?.displayName?.takeIf { it.isNotBlank() }
+                                                    ?: savedProfile?.fullName?.takeIf { it.isNotBlank() }
+                                                    ?: cleanId.substringBefore("@")
+                                                val role = if (cleanId.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
+                                                UserProfileStorage.saveProfile(
+                                                    context = context,
+                                                    fullName = resolvedName,
+                                                    email = cleanId,
+                                                    role = role
+                                                )
+                                                savedProfile = UserProfileStorage.loadProfile(context)
+                                                localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
+                                                viewModel.setAuthLoading(false)
+                                                navController.navigate(NavRoutes.HOME) {
+                                                    popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                                }
+                                            }
+                                            .addOnFailureListener { fbErr ->
+                                                viewModel.setAuthLoading(false)
+                                                viewModel.login(cleanId, pass) {
+                                                    val fallbackName = savedProfile?.fullName?.takeIf { it.isNotBlank() }
+                                                        ?: cleanId.substringBefore("@")
+                                                    val role = if (cleanId.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
+                                                    UserProfileStorage.saveProfile(
+                                                        context = context,
+                                                        fullName = fallbackName,
+                                                        email = cleanId,
+                                                        role = role
+                                                    )
+                                                    savedProfile = UserProfileStorage.loadProfile(context)
+                                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
+                                                    navController.navigate(NavRoutes.HOME) {
+                                                        popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                                    }
+                                                }
+                                                if (fbErr.localizedMessage?.isNotBlank() == true) {
+                                                    Log.w("SmartSindhAuth", "Firebase sign-in fallback: ${fbErr.localizedMessage}")
+                                                }
+                                            }
+                                    } catch (_: Exception) {
+                                        viewModel.setAuthLoading(false)
+                                        viewModel.login(cleanId, pass) {
+                                            navController.navigate(NavRoutes.HOME) {
+                                                popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    viewModel.login(cleanId, pass) {
+                                        val fallbackName = savedProfile?.fullName?.takeIf { it.isNotBlank() }
+                                            ?: cleanId.substringBefore("@")
+                                        val role = if (cleanId.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
+                                        UserProfileStorage.saveProfile(
+                                            context = context,
+                                            fullName = fallbackName,
+                                            email = cleanId,
+                                            role = role
+                                        )
+                                        savedProfile = UserProfileStorage.loadProfile(context)
+                                        localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
+                                        navController.navigate(NavRoutes.HOME) {
+                                            popUpTo(NavRoutes.AUTH) { inclusive = true }
+                                        }
                                     }
                                 }
                             },
                             onRegister = { name, id, phone, pass ->
-                                val cleanEmail = id.trim()
+                                val cleanEmail = id.trim().lowercase()
                                 val cleanPhone = phone.trim()
-                                val cleanName = name.trim().ifBlank { cleanEmail.substringBefore("@") }
+                                val cleanName = name.trim()
                                 val signupNow = System.currentTimeMillis()
                                 val role = if (cleanEmail.equals(ADMIN_EMAIL, ignoreCase = true)) "admin" else "student"
                                 val auth = if (FirebaseApp.getApps(context.applicationContext).isNotEmpty()) {
                                     safeGetFirebaseAuth(context)
                                 } else null
                                 if (auth == null) {
-                                    // Smooth local account registration when Firebase is not active in this build
-                                    UserProfileStorage.saveProfile(
-                                        context = context,
-                                        fullName = cleanName,
-                                        email = cleanEmail,
-                                        phone = cleanPhone,
-                                        signupDateMillis = signupNow,
-                                        role = role
-                                    )
-                                    savedProfile = UserProfileStorage.loadProfile(context)
-                                    localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                     viewModel.register(cleanName, cleanEmail, pass) {
-                                        navController.navigate(NavRoutes.HOME) {
-                                            popUpTo(NavRoutes.AUTH) { inclusive = true }
-                                        }
+                                        UserProfileStorage.saveProfile(
+                                            context = context,
+                                            fullName = cleanName,
+                                            email = cleanEmail,
+                                            phone = cleanPhone,
+                                            signupDateMillis = signupNow,
+                                            role = role
+                                        )
+                                        savedProfile = UserProfileStorage.loadProfile(context)
+                                        localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
                                     }
                                 } else {
+                                    viewModel.setAuthLoading(true)
                                     try {
                                         auth.createUserWithEmailAndPassword(cleanEmail, pass)
                                             .addOnSuccessListener { result ->
@@ -816,7 +1048,6 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                                     try {
                                                         user.sendEmailVerification()
                                                     } catch (_: Exception) { }
-                                                    firebaseUser = user
                                                     UserProfileStorage.saveProfile(
                                                         context = context,
                                                         fullName = cleanName,
@@ -827,29 +1058,29 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                                     )
                                                     savedProfile = UserProfileStorage.loadProfile(context)
                                                     localRegisteredUsers = UserProfileStorage.loadAllRegisteredUsers(context)
+                                                    try {
+                                                        auth.signOut()
+                                                    } catch (_: Exception) { }
+                                                    firebaseUser = null
+                                                    viewModel.setAuthLoading(false)
+                                                    viewModel.setAuthSuccess("Account created successfully! Please log in.")
                                                     Toast.makeText(
                                                         context,
-                                                        "Verification email sent to $cleanEmail — please check your inbox.",
+                                                        "Account created! Verification email sent to $cleanEmail.",
                                                         Toast.LENGTH_LONG
                                                     ).show()
-                                                    navController.navigate(NavRoutes.HOME) {
-                                                        popUpTo(NavRoutes.AUTH) { inclusive = true }
-                                                    }
+                                                } else {
+                                                    viewModel.setAuthLoading(false)
+                                                    viewModel.setAuthError("Unable to create account right now.")
                                                 }
                                             }
                                             .addOnFailureListener { e ->
-                                                Toast.makeText(
-                                                    context,
-                                                    e.localizedMessage ?: "Sign up failed. Please try again.",
-                                                    Toast.LENGTH_LONG
-                                                ).show()
+                                                viewModel.setAuthLoading(false)
+                                                viewModel.setAuthError(e.localizedMessage ?: "Sign up failed. Please try again.")
                                             }
                                     } catch (e: Exception) {
-                                        Toast.makeText(
-                                            context,
-                                            e.localizedMessage ?: "Unable to create account right now.",
-                                            Toast.LENGTH_LONG
-                                        ).show()
+                                        viewModel.setAuthLoading(false)
+                                        viewModel.setAuthError(e.localizedMessage ?: "Unable to create account right now.")
                                     }
                                 }
                             },
@@ -1006,7 +1237,17 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
                             onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
                             onOpenCropScanner = { navController.navigate(NavRoutes.CROP_SCANNER) },
-                            onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
+                            onOpenIslamicWeather = {
+                                islamicHubInitialTab = 0
+                                autoOpenLiveQuran = false
+                                navController.navigate(NavRoutes.ISLAMIC_WEATHER)
+                            },
+                            quranBroadcastState = quranBroadcastState,
+                            onOpenLiveQuran = {
+                                islamicHubInitialTab = 1
+                                autoOpenLiveQuran = true
+                                navController.navigate(NavRoutes.ISLAMIC_WEATHER)
+                            },
                             onOpenCalendar = { navController.navigate(NavRoutes.CALENDAR) },
                             onOpenAiTutor = {
                                 requireSignedIn(
@@ -1028,6 +1269,26 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                     AppLanguage.SINDHI
                                 }
                                 viewModel.setLanguage(next)
+                            },
+                            dailyPoem = dailyPoem,
+                            isDailyPoemBookmarked = dailyPoem?.id in libraryUserState.bookmarkedPoemIds,
+                            onToggleDailyPoemBookmark = { id ->
+                                val nextSet = libraryUserState.bookmarkedPoemIds.toMutableSet().apply {
+                                    if (!add(id)) remove(id)
+                                }
+                                val updated = libraryUserState.copy(bookmarkedPoemIds = nextSet)
+                                libraryUserState = updated
+                                libraryStorage.saveUserState(updated)
+                            },
+                            onCopyPoem = { poem ->
+                                copyTextToClipboard(formatPoemForShare(poem), "Verse copied!")
+                            },
+                            onSharePoem = { poem ->
+                                shareTextWhatsApp(formatPoemForShare(poem))
+                            },
+                            onOpenPoetryTab = {
+                                libraryInitialTab = 2
+                                navigateTopLevel(NavRoutes.LIBRARY)
                             }
                         )
                     }
@@ -1130,16 +1391,66 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     }
 
                     composable(NavRoutes.LIBRARY) {
-                        LibraryHubScreen(
+                        LibraryWorldScreen(
                             language = preferences.language,
+                            initialTab = libraryInitialTab,
+                            novels = mergedNovels,
+                            stories = mergedStories,
+                            poems = mergedPoems,
+                            videos = mergedVideos,
+                            userState = libraryUserState,
                             scienceNotesCount = allScienceNotes.size,
                             lecturesCount = allLectures.size,
-                            bookmarkedCount = bookmarkedQuestions.size,
+                            bookmarkedMcqsCount = bookmarkedQuestions.size,
+                            onOpenNovel = { novel -> activeNovelReader = novel },
+                            onOpenStory = { story -> activeStoryReader = story },
+                            onToggleNovelBookmark = { id ->
+                                val nextSet = libraryUserState.bookmarkedNovelIds.toMutableSet().apply {
+                                    if (!add(id)) remove(id)
+                                }
+                                val updated = libraryUserState.copy(bookmarkedNovelIds = nextSet)
+                                libraryUserState = updated
+                                libraryStorage.saveUserState(updated)
+                            },
+                            onToggleStoryBookmark = { id ->
+                                val nextSet = libraryUserState.bookmarkedStoryIds.toMutableSet().apply {
+                                    if (!add(id)) remove(id)
+                                }
+                                val updated = libraryUserState.copy(bookmarkedStoryIds = nextSet)
+                                libraryUserState = updated
+                                libraryStorage.saveUserState(updated)
+                            },
+                            onToggleStoryLike = { id ->
+                                val nextSet = libraryUserState.likedStoryIds.toMutableSet().apply {
+                                    if (!add(id)) remove(id)
+                                }
+                                val updated = libraryUserState.copy(likedStoryIds = nextSet)
+                                libraryUserState = updated
+                                libraryStorage.saveUserState(updated)
+                            },
+                            onTogglePoemBookmark = { id ->
+                                val nextSet = libraryUserState.bookmarkedPoemIds.toMutableSet().apply {
+                                    if (!add(id)) remove(id)
+                                }
+                                val updated = libraryUserState.copy(bookmarkedPoemIds = nextSet)
+                                libraryUserState = updated
+                                libraryStorage.saveUserState(updated)
+                            },
+                            onCopyPoem = { poem ->
+                                copyTextToClipboard(formatPoemForShare(poem), "Verse copied!")
+                            },
+                            onSharePoemWhatsApp = { poem ->
+                                shareTextWhatsApp(formatPoemForShare(poem))
+                            },
                             onOpenScienceNotes = { navController.navigate(NavRoutes.SCIENCE_NOTES) },
                             onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
                             onOpenLectures = { navController.navigate(NavRoutes.LECTURES) },
                             onOpenBookmarks = { navController.navigate(NavRoutes.BOOKMARKS) },
-                            onOpenIslamicWeather = { navController.navigate(NavRoutes.ISLAMIC_WEATHER) },
+                            onOpenIslamicWeather = {
+                                islamicHubInitialTab = 0
+                                autoOpenLiveQuran = false
+                                navController.navigate(NavRoutes.ISLAMIC_WEATHER)
+                            },
                             onOpenAiTutor = { navController.navigate(NavRoutes.AI_TUTOR) }
                         )
                     }
@@ -1209,7 +1520,11 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onSearchLocations = { viewModel.searchLocations(it) },
                             onSelectLocation = { viewModel.selectLocation(it) },
                             onClearSearch = { viewModel.clearLocationSearchResults() },
-                            dailyHadiths = updatesBundleState.dailyHadiths
+                            dailyHadiths = updatesBundleState.dailyHadiths,
+                            initialTabIndex = islamicHubInitialTab,
+                            quranBroadcastState = quranBroadcastState,
+                            autoOpenLiveQuran = autoOpenLiveQuran,
+                            onConsumeAutoOpenLiveQuran = { autoOpenLiveQuran = false }
                         )
                     }
 
@@ -1500,8 +1815,130 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                                 selectedCertificateRecord = rec
                                 navController.navigate(NavRoutes.CERTIFICATE)
                             },
+                            aiActionLogs = cloudAiActionLogs,
+                            mediaOverrides = cloudMediaOverrides,
+                            onApplyAiCommand = { prompt, cmd, atts, email ->
+                                val vm = cloudViewModel
+                                if (vm == null || !isCloudAdmin) {
+                                    Result.failure(IllegalStateException("Sign in with your verified admin Google account to apply live AI updates."))
+                                } else {
+                                    vm.applyAiCommand(context, prompt, cmd, atts, email)
+                                }
+                            },
                             onToast = { msg ->
                                 Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                            },
+                            libraryNovels = mergedNovels,
+                            libraryStories = mergedStories,
+                            libraryPoems = mergedPoems,
+                            libraryVideos = mergedVideos,
+                            onSaveNovel = { novel ->
+                                val nextCustom = libraryOverrides.customNovels.filterNot { it.id == novel.id } + novel
+                                val updated = libraryOverrides.copy(
+                                    customNovels = nextCustom,
+                                    deletedNovelIds = libraryOverrides.deletedNovelIds - novel.id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Novel saved", Toast.LENGTH_SHORT).show()
+                            },
+                            onDeleteNovel = { id ->
+                                val updated = libraryOverrides.copy(
+                                    customNovels = libraryOverrides.customNovels.filterNot { it.id == id },
+                                    deletedNovelIds = libraryOverrides.deletedNovelIds + id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Novel removed", Toast.LENGTH_SHORT).show()
+                            },
+                            onSaveStory = { story ->
+                                val nextCustom = libraryOverrides.customStories.filterNot { it.id == story.id } + story
+                                val updated = libraryOverrides.copy(
+                                    customStories = nextCustom,
+                                    deletedStoryIds = libraryOverrides.deletedStoryIds - story.id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Story saved", Toast.LENGTH_SHORT).show()
+                            },
+                            onDeleteStory = { id ->
+                                val updated = libraryOverrides.copy(
+                                    customStories = libraryOverrides.customStories.filterNot { it.id == id },
+                                    deletedStoryIds = libraryOverrides.deletedStoryIds + id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Story removed", Toast.LENGTH_SHORT).show()
+                            },
+                            onSavePoem = { poem ->
+                                val nextCustom = libraryOverrides.customPoems.filterNot { it.id == poem.id } + poem
+                                val updated = libraryOverrides.copy(
+                                    customPoems = nextCustom,
+                                    deletedPoemIds = libraryOverrides.deletedPoemIds - poem.id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Poem saved", Toast.LENGTH_SHORT).show()
+                            },
+                            onDeletePoem = { id ->
+                                val updated = libraryOverrides.copy(
+                                    customPoems = libraryOverrides.customPoems.filterNot { it.id == id },
+                                    deletedPoemIds = libraryOverrides.deletedPoemIds + id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Poem removed", Toast.LENGTH_SHORT).show()
+                            },
+                            onSaveVideo = { video ->
+                                val nextCustom = libraryOverrides.customVideos.filterNot { it.id == video.id } + video
+                                val updated = libraryOverrides.copy(
+                                    customVideos = nextCustom,
+                                    deletedVideoIds = libraryOverrides.deletedVideoIds - video.id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Video saved", Toast.LENGTH_SHORT).show()
+                            },
+                            onDeleteVideo = { id ->
+                                val updated = libraryOverrides.copy(
+                                    customVideos = libraryOverrides.customVideos.filterNot { it.id == id },
+                                    deletedVideoIds = libraryOverrides.deletedVideoIds + id
+                                )
+                                libraryOverrides = updated
+                                libraryStorage.saveOverrides(updated)
+                                Toast.makeText(context, "Video removed", Toast.LENGTH_SHORT).show()
+                            },
+                            quranBroadcastState = quranBroadcastState,
+                            onSaveQuranBroadcastState = { next ->
+                                val normalized = next.copy(
+                                    lastTimestamp = System.currentTimeMillis(),
+                                    updatedBy = firebaseUser?.email ?: savedProfile?.email ?: "admin"
+                                ).normalized()
+                                quranBroadcastState = normalized
+                                QuranBroadcastState.saveLocal(context, normalized)
+                                try {
+                                    QuranBroadcastScheduler.scheduleAll(context)
+                                } catch (_: Exception) {
+                                }
+                                val repo = cloudRepo
+                                if (repo != null) {
+                                    coroutineScope.launch {
+                                        val res = repo.saveQuranBroadcastState(normalized)
+                                        val msg = if (res.isSuccess) {
+                                            "Live Quran Broadcast saved & synced!"
+                                        } else {
+                                            "Saved locally (cloud sync pending)."
+                                        }
+                                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                    }
+                                } else {
+                                    Toast.makeText(context, "Saved locally (sign in to sync globally).", Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            onPreviewLiveQuran = {
+                                islamicHubInitialTab = 1
+                                autoOpenLiveQuran = true
+                                navController.navigate(NavRoutes.ISLAMIC_WEATHER)
                             }
                         )
                     }
@@ -1720,7 +2157,28 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onOpenLocationPicker = {
                                 isLocationMandatory = false
                                 showLocationDialog = true
-                            }
+                            },
+                            onLanguageChange = { viewModel.setLanguage(it) },
+                            onLogout = {
+                                isAdminUnlocked = false
+                                UserProfileStorage.clear(context)
+                                savedProfile = null
+                                performGoogleSignOut(
+                                    credentialManager = safeCreateCredentialManager(context),
+                                    scope = coroutineScope,
+                                    onComplete = {
+                                        firebaseUser = null
+                                        viewModel.logout {
+                                            navController.navigate(NavRoutes.AUTH) {
+                                                popUpTo(0) { inclusive = true }
+                                            }
+                                        }
+                                    }
+                                )
+                            },
+                            photoUrl = firebaseUser?.photoUrl?.toString(),
+                            userEmail = firebaseUser?.email ?: savedProfile?.email?.takeIf { it.isNotBlank() } ?: currentUser?.phoneOrEmail,
+                            userRole = savedProfile?.role?.takeIf { it.isNotBlank() }
                         )
                     }
 
@@ -1793,7 +2251,7 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                     }
                 }
 
-                if (showBottomBar) {
+                if (showBottomBar && activeNovelReader == null && activeStoryReader == null) {
                     Box(modifier = Modifier.align(Alignment.BottomCenter)) {
                         SindhBottomNavBar(
                             currentRoute = currentRoute,
@@ -1801,6 +2259,63 @@ fun SindhTestTayariApp(viewModel: AppViewModel) {
                             onNavigate = navigateTopLevel
                         )
                     }
+                }
+
+                // Full-screen distraction-free Novel Reader overlay
+                activeNovelReader?.let { novel ->
+                    NovelReaderScreen(
+                        novel = novel,
+                        uiLanguage = preferences.language,
+                        initialChapterIndex = libraryUserState.resumeChapterByNovelId[novel.id] ?: 0,
+                        isBookmarked = novel.id in libraryUserState.bookmarkedNovelIds,
+                        onToggleBookmark = {
+                            val nextSet = libraryUserState.bookmarkedNovelIds.toMutableSet().apply {
+                                if (!add(novel.id)) remove(novel.id)
+                            }
+                            val updated = libraryUserState.copy(bookmarkedNovelIds = nextSet)
+                            libraryUserState = updated
+                            libraryStorage.saveUserState(updated)
+                        },
+                        onChapterChanged = { chapterIdx ->
+                            val nextMap = libraryUserState.resumeChapterByNovelId.toMutableMap().apply {
+                                put(novel.id, chapterIdx)
+                            }
+                            val updated = libraryUserState.copy(resumeChapterByNovelId = nextMap)
+                            libraryUserState = updated
+                            libraryStorage.saveUserState(updated)
+                        },
+                        onBack = { activeNovelReader = null }
+                    )
+                }
+
+                // Full-screen distraction-free Story Reader overlay
+                activeStoryReader?.let { story ->
+                    StoryReaderScreen(
+                        story = story,
+                        uiLanguage = preferences.language,
+                        isLiked = story.id in libraryUserState.likedStoryIds,
+                        isBookmarked = story.id in libraryUserState.bookmarkedStoryIds,
+                        onToggleLike = {
+                            val nextSet = libraryUserState.likedStoryIds.toMutableSet().apply {
+                                if (!add(story.id)) remove(story.id)
+                            }
+                            val updated = libraryUserState.copy(likedStoryIds = nextSet)
+                            libraryUserState = updated
+                            libraryStorage.saveUserState(updated)
+                        },
+                        onToggleBookmark = {
+                            val nextSet = libraryUserState.bookmarkedStoryIds.toMutableSet().apply {
+                                if (!add(story.id)) remove(story.id)
+                            }
+                            val updated = libraryUserState.copy(bookmarkedStoryIds = nextSet)
+                            libraryUserState = updated
+                            libraryStorage.saveUserState(updated)
+                        },
+                        onShare = {
+                            shareTextWhatsApp("${story.title}\nBy ${story.author}\n\n${story.content.take(400)}...\n\nRead more on Smart Sindh App")
+                        },
+                        onBack = { activeStoryReader = null }
+                    )
                 }
             }
 

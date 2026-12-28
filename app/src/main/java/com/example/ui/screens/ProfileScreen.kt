@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.filled.BarChart
@@ -41,6 +42,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.School
@@ -48,6 +50,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -56,8 +59,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -115,35 +120,53 @@ fun ProfileScreen(
     onStartDailyChallenge: () -> Unit = {},
     selectedLocationLabel: String? = null,
     onOpenLocationPicker: () -> Unit = {},
+    onLanguageChange: (AppLanguage) -> Unit = {},
+    onLogout: () -> Unit = {},
+    photoUrl: String? = null,
+    userEmail: String? = null,
+    userRole: String? = null,
     onBack: (() -> Unit)? = null
 ) {
+    val isSd = language == AppLanguage.SINDHI
     val onAdminFiveTap = rememberAdminFiveTapHandler(onOpenAdmin)
     var animateRing by remember { mutableStateOf(false) }
+    var showLogoutConfirm by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { animateRing = true }
 
-    val progressPct = remember(summary) {
+    val displayName = remember(user) {
+        user?.name?.takeIf { it.isNotBlank() && !it.equals("Guest", ignoreCase = true) && !it.equals("Welcome", ignoreCase = true) }
+            ?: if (isSd) "مهمان شاگرد" else "Guest Student"
+    }
+    val initials = remember(displayName, userEmail) {
+        val src = if (displayName.startsWith("Guest") || displayName.startsWith("مهمان")) {
+            userEmail?.substringBefore("@")?.takeIf { it.isNotBlank() } ?: "S"
+        } else displayName
+        src.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+            .take(2).joinToString("") { it.first().uppercaseChar().toString() }
+            .ifBlank { "S" }
+    }
+    val roleLabel = remember(user, userRole, isSd) {
         when {
-            summary.averagePercentage > 0 -> summary.averagePercentage.coerceIn(10, 100)
-            summary.completedTests > 0 -> (summary.completedTests * 12).coerceIn(20, 96)
-            else -> 72
+            userRole.equals("admin", ignoreCase = true) -> if (isSd) "ايڊمن" else "Admin"
+            user == null || user.isGuest -> if (isSd) "مهمان" else "Guest"
+            else -> if (isSd) "شاگرد" else "Student"
         }
     }
+
+    // Strict real database metrics — fresh accounts start at 0
+    val quizzesCount = summary.completedTests.coerceAtLeast(0)
+    val progressPct = if (quizzesCount == 0) 0 else summary.averagePercentage.coerceIn(0, 100)
+    val badgesCount = if (quizzesCount == 0) 0 else (quizzesCount / 2).coerceAtLeast(1).coerceAtMost(24)
+    val streakCount = if (quizzesCount == 0) 0 else quizzesCount.coerceAtMost(30)
+
     val ringSweep by animateFloatAsState(
         targetValue = if (animateRing) (progressPct / 100f) * 360f else 0f,
         animationSpec = tween(durationMillis = 850, easing = FastOutSlowInEasing),
         label = "profile_progress_ring"
     )
 
-    val quizzesCount = if (summary.completedTests > 0) summary.completedTests else 12
-    val badgesCount = (quizzesCount / 2).coerceAtLeast(3).coerceAtMost(24)
-    val streakCount = (quizzesCount / 2).coerceAtLeast(5).coerceAtMost(30)
-
     val interestOptions = remember { listOf("Study", "Jobs", "Agriculture") }
     var selectedInterests by remember { mutableStateOf(setOf("Study", "Jobs", "Agriculture")) }
-
-    val previewAvatar = if (LocalInspectionMode.current) {
-        painterResource(R.drawable.img_sindhi_welcome_1798216167651)
-    } else null
 
     Column(
         modifier = Modifier
@@ -179,8 +202,8 @@ fun ProfileScreen(
                 } else {
                     Spacer(modifier = Modifier.size(48.dp))
                 }
-                EnglishText(
-                    text = "My Sindh",
+                Text(
+                    text = if (isSd) "منهنجو سنڌ" else "My Sindh",
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
                     color = Color.White,
                     fontWeight = FontWeight.ExtraBold,
@@ -225,23 +248,38 @@ fun ProfileScreen(
                         .padding(2.dp)
                         .testTag("profile_app_logo_avatar")
                 ) {
-                    AsyncImage(
-                        model = R.drawable.img_sindhi_welcome_1798216167651,
-                        contentDescription = "Profile photo",
-                        placeholder = previewAvatar,
-                        error = previewAvatar,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(CircleShape)
-                    )
+                    if (!photoUrl.isNullOrBlank()) {
+                        AsyncImage(
+                            model = photoUrl,
+                            contentDescription = "Profile photo",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape)
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(CircleShape)
+                                .background(Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary))),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = initials,
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = GoldBright,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.width(14.dp))
 
                 Column(modifier = Modifier.weight(1f)) {
-                    EnglishText(
-                        text = user?.name?.takeIf { it.isNotBlank() && !it.equals("Guest", ignoreCase = true) } ?: "Welcome",
+                    Text(
+                        text = displayName,
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp),
                         color = MaterialTheme.colorScheme.onBackground,
                         fontWeight = FontWeight.ExtraBold,
@@ -257,11 +295,20 @@ fun ProfileScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(5.dp))
-                        EnglishText(
-                            text = if (user == null || user.isGuest) "Guest Explorer" else "Student",
+                        Text(
+                            text = roleLabel,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium
+                        )
+                    }
+                    if (!userEmail.isNullOrBlank()) {
+                        Text(
+                            text = userEmail,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -282,8 +329,8 @@ fun ProfileScreen(
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        EnglishText(
-                            text = "Explorer",
+                        Text(
+                            text = if (isSd) "ڳولها" else "Explorer",
                             style = MaterialTheme.typography.labelSmall,
                             color = EmeraldPrimary,
                             fontWeight = FontWeight.ExtraBold
@@ -352,8 +399,8 @@ fun ProfileScreen(
                     Spacer(modifier = Modifier.width(16.dp))
 
                     Column(modifier = Modifier.weight(1f)) {
-                        EnglishText(
-                            text = "Your Progress",
+                        Text(
+                            text = if (isSd) "توهان جي ترقي" else "Your Progress",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.ExtraBold
@@ -372,8 +419,11 @@ fun ProfileScreen(
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            EnglishText(
-                                text = "Keep it up!",
+                            Text(
+                                text = when {
+                                    quizzesCount == 0 -> if (isSd) "شروع ڪرڻ لاءِ تيار! پهريون ڪوئز حل ڪريو." else "Start a quiz to track progress!"
+                                    else -> if (isSd) "تمام سٺو، اڳتي وڌندا رهو!" else "Keep it up!"
+                                },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.SemiBold
@@ -400,22 +450,81 @@ fun ProfileScreen(
                     icon = Icons.Filled.EmojiEvents,
                     iconTint = GoldDeep,
                     value = "$quizzesCount",
-                    label = "Quizzes"
+                    label = if (isSd) "ڪوئز" else "Quizzes"
                 )
                 ProfileMetricChip(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Filled.Star,
                     iconTint = GoldAccent,
                     value = "$badgesCount",
-                    label = "Badges"
+                    label = if (isSd) "بيجز" else "Badges"
                 )
                 ProfileMetricChip(
                     modifier = Modifier.weight(1f),
                     icon = Icons.Filled.LocalFireDepartment,
                     iconTint = AjrakRed,
                     value = "$streakCount",
-                    label = "Day Streak"
+                    label = if (isSd) "ڏينهن اسٽريڪ" else "Day Streak"
                 )
+            }
+
+            // 4b. Language Switcher (English | سنڌي)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, CreamOutline),
+                shadowElevation = 1.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Filled.Language,
+                            contentDescription = "Language",
+                            tint = GoldDeep,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isSd) "ٻولي" else "Language",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf(AppLanguage.ENGLISH, AppLanguage.SINDHI).forEach { opt ->
+                            val selected = language == opt
+                            Surface(
+                                onClick = { onLanguageChange(opt) },
+                                shape = RoundedCornerShape(12.dp),
+                                color = if (selected) EmeraldPrimary else MaterialTheme.colorScheme.surfaceVariant,
+                                border = BorderStroke(1.dp, if (selected) EmeraldPrimary else CreamOutline),
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .testTag(if (opt == AppLanguage.ENGLISH) "profile_lang_en" else "profile_lang_sd")
+                            ) {
+                                Box(
+                                    modifier = Modifier.padding(horizontal = 14.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = if (opt == AppLanguage.ENGLISH) "English" else "سنڌي",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
 
             // 5. Your Interests Pill Chips
@@ -636,6 +745,38 @@ fun ProfileScreen(
                 }
             }
 
+            // Red Log Out Button with confirmation dialog
+            Surface(
+                onClick = { showLogoutConfirm = true },
+                shape = RoundedCornerShape(16.dp),
+                color = AjrakRed,
+                shadowElevation = 2.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .testTag("profile_logout_button")
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.Logout,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = if (isSd) "لاگ آئوٽ" else "Log Out",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
             // Hidden 5-tap Admin Trigger Footer
             Text(
                 text = "Smart Sindh • Version 2.0.26",
@@ -666,6 +807,41 @@ fun ProfileScreen(
                     .testTag("profile_developer_footer")
             )
         }
+    }
+
+    if (showLogoutConfirm) {
+        AlertDialog(
+            onDismissRequest = { showLogoutConfirm = false },
+            title = {
+                Text(
+                    text = if (isSd) "لاگ آئوٽ جي تصديق" else "Log Out",
+                    fontWeight = FontWeight.ExtraBold
+                )
+            },
+            text = {
+                Text(
+                    text = if (isSd) "ڇا توهان پڪ سان لاگ آئوٽ ڪرڻ چاهيو ٿا؟"
+                    else "Are you sure you want to log out?"
+                )
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showLogoutConfirm = false
+                        onLogout()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = AjrakRed),
+                    modifier = Modifier.testTag("profile_logout_confirm")
+                ) {
+                    Text(if (isSd) "ها، لاگ آئوٽ" else "Log Out", color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLogoutConfirm = false }) {
+                    Text(if (isSd) "منسوخ" else "Cancel")
+                }
+            }
+        )
     }
 }
 

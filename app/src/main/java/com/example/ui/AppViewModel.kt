@@ -100,7 +100,8 @@ data class ActiveQuizState(
 
 data class AuthFeedback(
     val isLoading: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val successMessage: String? = null
 )
 
 data class AiTutorUiState(
@@ -674,6 +675,22 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         _authFeedback.update { it.copy(errorMessage = null) }
     }
 
+    fun clearAuthSuccess() {
+        _authFeedback.update { it.copy(successMessage = null) }
+    }
+
+    fun setAuthLoading(loading: Boolean) {
+        _authFeedback.update { it.copy(isLoading = loading, errorMessage = if (loading) null else it.errorMessage) }
+    }
+
+    fun setAuthError(message: String) {
+        _authFeedback.value = AuthFeedback(isLoading = false, errorMessage = message)
+    }
+
+    fun setAuthSuccess(message: String) {
+        _authFeedback.value = AuthFeedback(isLoading = false, errorMessage = null, successMessage = message)
+    }
+
     fun login(identifier: String, password: String, onSuccess: () -> Unit) {
         viewModelScope.launch {
             _authFeedback.value = AuthFeedback(isLoading = true)
@@ -696,7 +713,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             val result = repository.registerLocalUser(name, identifier, password)
             result.fold(
                 onSuccess = {
-                    _authFeedback.value = AuthFeedback()
+                    _authFeedback.value = AuthFeedback(
+                        isLoading = false,
+                        successMessage = "Account created successfully! Please log in."
+                    )
                     onSuccess()
                 },
                 onFailure = { err ->

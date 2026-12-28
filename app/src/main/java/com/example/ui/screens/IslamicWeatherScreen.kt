@@ -116,6 +116,7 @@ import com.example.data.SindhiDateHelper
 import com.example.data.WeatherDailyForecast
 import com.example.notifications.PrayerNotificationPrefs
 import com.example.notifications.PrayerScheduler
+import com.example.quran.QuranBroadcastState
 import com.example.ui.AppText
 import com.example.ui.IslamicWeatherUiState
 import com.example.ui.components.AjrakAccentStrip
@@ -157,10 +158,21 @@ fun IslamicWeatherScreen(
     onSearchLocations: (String) -> Unit = {},
     onSelectLocation: (LocationPlace) -> Unit = {},
     onClearSearch: () -> Unit = {},
-    dailyHadiths: List<DailyHadithItem> = emptyList()
+    dailyHadiths: List<DailyHadithItem> = emptyList(),
+    initialTabIndex: Int = 0,
+    quranBroadcastState: QuranBroadcastState = QuranBroadcastState(),
+    autoOpenLiveQuran: Boolean = false,
+    onConsumeAutoOpenLiveQuran: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    var selectedHubTab by remember { mutableIntStateOf(0) } // 0=Prayer & Weather, 1=Holy Quran, 2=Daily Hadith
+    var selectedHubTab by remember { mutableIntStateOf(initialTabIndex.coerceIn(0, 2)) } // 0=Prayer & Weather, 1=Holy Quran, 2=Daily Hadith
+    LaunchedEffect(initialTabIndex, autoOpenLiveQuran) {
+        if (autoOpenLiveQuran) {
+            selectedHubTab = 1
+        } else if (initialTabIndex in 0..2) {
+            selectedHubTab = initialTabIndex
+        }
+    }
     var currentLat by remember(selectedLocation) { mutableDoubleStateOf(selectedLocation.lat) }
     var currentLon by remember(selectedLocation) { mutableDoubleStateOf(selectedLocation.lon) }
     var usingGps by remember { mutableStateOf(false) }
@@ -283,7 +295,12 @@ fun IslamicWeatherScreen(
 
         if (selectedHubTab == 1) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                HolyQuranTab(language = language)
+                HolyQuranTab(
+                    language = language,
+                    broadcastState = quranBroadcastState,
+                    autoOpenLive = autoOpenLiveQuran,
+                    onConsumeAutoOpenLive = onConsumeAutoOpenLiveQuran
+                )
             }
             return@Column
         }

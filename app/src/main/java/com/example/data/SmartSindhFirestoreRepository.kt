@@ -10,6 +10,8 @@ import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.example.quran.QuranBroadcastState
+import com.example.quran.QuranTranslationLang
 import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.PersistentCacheSettings
@@ -1054,6 +1056,81 @@ class SmartSindhFirestoreRepository(
             throw e
         } catch (e: Exception) {
             handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    // =====================================================
+    // LIVE QURAN BROADCAST BOOKMARK (quran_broadcast/state)
+    // =====================================================
+    fun observeQuranBroadcastState(): Flow<QuranBroadcastState> =
+        db.collection(QuranBroadcastState.COLLECTION)
+            .document(QuranBroadcastState.DOCUMENT)
+            .snapshots()
+            .map { snap ->
+                if (!snap.exists()) {
+                    QuranBroadcastState()
+                } else {
+                    QuranBroadcastState(
+                        currentSurah = (snap.getLong("currentSurah") ?: 1L).toInt(),
+                        currentAyah = (snap.getLong("currentAyah") ?: 1L).toInt(),
+                        lastTimestamp = snap.getLong("lastTimestamp") ?: 0L,
+                        isActive = snap.getBoolean("isActive") ?: true,
+                        startTime = snap.getString("startTime") ?: QuranBroadcastState.DEFAULT_START_TIME,
+                        endTime = snap.getString("endTime") ?: QuranBroadcastState.DEFAULT_END_TIME,
+                        translationLang = snap.getString("translationLang") ?: QuranTranslationLang.SINDHI.code,
+                        updatedBy = snap.getString("updatedBy").orEmpty()
+                    ).normalized()
+                }
+            }
+            .unwrapFirestoreError(OperationType.GET, "${QuranBroadcastState.COLLECTION}/${QuranBroadcastState.DOCUMENT}")
+
+    suspend fun saveQuranBroadcastState(state: QuranBroadcastState): Result<Unit> {
+        val clean = state.normalized()
+        val path = "${QuranBroadcastState.COLLECTION}/${QuranBroadcastState.DOCUMENT}"
+        return try {
+            requireUserId()
+            db.collection(QuranBroadcastState.COLLECTION)
+                .document(QuranBroadcastState.DOCUMENT)
+                .set(
+                    mapOf(
+                        "currentSurah" to clean.currentSurah.toLong(),
+                        "currentAyah" to clean.currentAyah.toLong(),
+                        "lastTimestamp" to clean.lastTimestamp.coerceAtLeast(0L),
+                        "isActive" to clean.isActive,
+                        "startTime" to clean.startTime,
+                        "endTime" to clean.endTime,
+                        "translationLang" to clean.translationLang,
+                        "updatedBy" to clean.updatedBy.trim().take(160)
+                    )
+                ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun saveQuranBroadcastCheckpoint(surah: Int, ayah: Int): Result<Unit> {
+        val path = "${QuranBroadcastState.COLLECTION}/${QuranBroadcastState.DOCUMENT}"
+        return try {
+            requireUserId()
+            val ref = db.collection(QuranBroadcastState.COLLECTION)
+                .document(QuranBroadcastState.DOCUMENT)
+            ref.update(
+                mapOf(
+                    "currentSurah" to surah.coerceIn(1, 114).toLong(),
+                    "currentAyah" to ayah.coerceIn(1, 286).toLong(),
+                    "lastTimestamp" to System.currentTimeMillis()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.UPDATE, path)
             Result.failure(e)
         }
     }

@@ -102,8 +102,20 @@ import com.example.data.NoticeDoc
 import com.example.data.OpportunityCatalog
 import com.example.data.OpportunityDoc
 import com.example.data.ScheduledExamSubmission
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.example.data.PoemItem
 import com.example.data.SindhiDateHelper
 import com.example.data.StudySummary
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.quran.QuranBroadcastState
+import com.example.quran.QuranPlaybackManager
 import com.example.ui.IslamicWeatherUiState
 import com.example.ui.components.CandidateExamStatusCard
 import com.example.ui.components.DeveloperSignatureFooter
@@ -176,7 +188,15 @@ fun HomeScreen(
     onOpenBloodDonation: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenAdmin: () -> Unit,
-    onToggleLanguage: () -> Unit
+    onToggleLanguage: () -> Unit,
+    dailyPoem: PoemItem? = null,
+    isDailyPoemBookmarked: Boolean = false,
+    onToggleDailyPoemBookmark: (String) -> Unit = {},
+    onCopyPoem: (PoemItem) -> Unit = {},
+    onSharePoem: (PoemItem) -> Unit = {},
+    onOpenPoetryTab: () -> Unit = {},
+    quranBroadcastState: QuranBroadcastState = QuranBroadcastState(),
+    onOpenLiveQuran: () -> Unit = {}
 ) {
     val cal = remember { Calendar.getInstance() }
     val hijriInfo = remember(cal) { SindhiDateHelper.computeHijriDate(cal, language) }
@@ -533,6 +553,33 @@ fun HomeScreen(
                     onPrev = { wordIndex = (wordIndex - 1 + wordsList.size) % wordsList.size },
                     onNext = { wordIndex = (wordIndex + 1) % wordsList.size }
                 )
+            }
+
+            // Live Quran Broadcast Banner (5:00 AM – 7:00 AM PKT)
+            item {
+                val quranPlayerState by QuranPlaybackManager.state.collectAsStateWithLifecycle()
+                QuranLiveBroadcastBannerCard(
+                    language = language,
+                    broadcastState = quranBroadcastState,
+                    playerState = quranPlayerState,
+                    onListenLive = onOpenLiveQuran,
+                    modifier = Modifier.testTag("home_live_quran_banner")
+                )
+            }
+
+            // Quote / Verse of the Day Card (اڄ جو بيت / شعر)
+            if (dailyPoem != null) {
+                item {
+                    FlagshipVerseOfTheDayCard(
+                        poem = dailyPoem,
+                        isSindhiUi = language == AppLanguage.SINDHI,
+                        isBookmarked = isDailyPoemBookmarked,
+                        onToggleBookmark = { onToggleDailyPoemBookmark(dailyPoem.id) },
+                        onCopy = { onCopyPoem(dailyPoem) },
+                        onShare = { onSharePoem(dailyPoem) },
+                        onOpenPoetry = onOpenPoetryTab
+                    )
+                }
             }
 
             // Quick Links Row: Jobs & Scholarships + Heritage Explorer + Quick Quiz
@@ -1426,3 +1473,213 @@ private fun CompactQuickChip(
         }
     }
 }
+
+@Composable
+private fun FlagshipVerseOfTheDayCard(
+    poem: PoemItem,
+    isSindhiUi: Boolean,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
+    onCopy: () -> Unit,
+    onShare: () -> Unit,
+    onOpenPoetry: () -> Unit
+) {
+    val contentDirection = if (poem.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+    val contentAlign = if (poem.language.isRtl) TextAlign.End else TextAlign.Start
+
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("home_verse_of_the_day_card"),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.2.dp, GoldAccent.copy(alpha = 0.55f)),
+        shadowElevation = 2.dp
+    ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // Emerald & Gold Header Strip
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Brush.horizontalGradient(listOf(EmeraldDark, EmeraldPrimary)))
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.FormatQuote,
+                        contentDescription = null,
+                        tint = GoldBright,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    if (isSindhiUi) {
+                        SindhiText(
+                            text = "اڄ جو بيت / شعر",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    } else {
+                        EnglishText(
+                            text = "Verse of the Day",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = GoldBright.copy(alpha = 0.22f)
+                ) {
+                    if (isSindhiUi) {
+                        SindhiText(
+                            text = poem.category.labelSd,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = GoldBright,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    } else {
+                        EnglishText(
+                            text = poem.category.labelEn,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = GoldBright,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Content respects the poem's own script direction
+                CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (poem.language.isRtl) {
+                            SindhiText(
+                                text = poem.lines,
+                                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 28.sp),
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = contentAlign,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        } else {
+                            EnglishText(
+                                text = poem.lines,
+                                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 24.sp),
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = contentAlign,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        if (poem.meaning.isNotBlank()) {
+                            EnglishText(
+                                text = poem.meaning,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = CharcoalMuted,
+                                textAlign = contentAlign,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        EnglishText(
+                            text = "— ${poem.poet}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = GoldDeep,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = contentAlign,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = onToggleBookmark,
+                            modifier = Modifier.testTag("home_verse_bookmark_button")
+                        ) {
+                            Icon(
+                                imageVector = if (isBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                contentDescription = if (isBookmarked) "Remove verse bookmark" else "Bookmark verse",
+                                tint = if (isBookmarked) GoldDeep else CharcoalMuted,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        IconButton(
+                            onClick = onCopy,
+                            modifier = Modifier.testTag("home_verse_copy_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ContentCopy,
+                                contentDescription = "Copy verse",
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                        IconButton(
+                            onClick = onShare,
+                            modifier = Modifier.testTag("home_verse_share_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Share,
+                                contentDescription = "Share verse on WhatsApp",
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = EmeraldPrimary.copy(alpha = 0.1f),
+                        border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.35f)),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable(onClick = onOpenPoetry)
+                            .testTag("home_open_poetry_button")
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            EnglishText(
+                                text = if (isSindhiUi) "سڄي شاعري" else "All Poetry",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = "Open Poetry",
+                                tint = EmeraldDark,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

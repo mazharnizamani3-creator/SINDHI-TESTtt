@@ -27,7 +27,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Email
+import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
@@ -51,6 +53,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -134,6 +137,17 @@ fun AuthScreen(
     var showForgotDialog by remember { mutableStateOf(false) }
     var forgotEmail by remember { mutableStateOf("") }
     var forgotResult by remember { mutableStateOf<String?>(null) }
+
+    val isSd = language == AppLanguage.SINDHI
+
+    // Redirect to Login tab after successful Sign Up
+    LaunchedEffect(feedback.successMessage) {
+        if (!feedback.successMessage.isNullOrBlank()) {
+            selectedTab = 0
+            password = ""
+            localError = null
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -227,15 +241,16 @@ fun AuthScreen(
 
                 Surface(
                     shape = RoundedCornerShape(100),
-                    color = CreamCard.copy(alpha = 0.94f),
-                    border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.25f)),
+                    color = CreamCard.copy(alpha = 0.96f),
+                    border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.30f)),
                     modifier = Modifier
+                        .height(48.dp)
                         .clip(RoundedCornerShape(100))
                         .clickable { onToggleLanguage() }
                         .testTag("auth_language_toggle")
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -244,9 +259,9 @@ fun AuthScreen(
                             tint = EmeraldPrimary,
                             modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(5.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         EnglishText(
-                            text = if (language == AppLanguage.SINDHI) "EN / سنڌي" else "سنڌي / EN",
+                            text = if (isSd) "English | سنڌي ✓" else "English ✓ | سنڌي",
                             style = MaterialTheme.typography.labelSmall,
                             color = EmeraldDark,
                             fontWeight = FontWeight.Bold
@@ -306,7 +321,7 @@ fun AuthScreen(
                             .padding(4.dp)
                     ) {
                         AuthPillSwitch(
-                            label = "Login",
+                            label = if (isSd) "لاگ ان" else "Login",
                             selected = selectedTab == 0,
                             modifier = Modifier
                                 .weight(1f)
@@ -318,7 +333,7 @@ fun AuthScreen(
                             }
                         )
                         AuthPillSwitch(
-                            label = "Sign Up",
+                            label = if (isSd) "سائين اپ" else "Sign Up",
                             selected = selectedTab == 1,
                             modifier = Modifier
                                 .weight(1f)
@@ -338,8 +353,8 @@ fun AuthScreen(
                 if (selectedTab == 1) {
                     OutlinedTextField(
                         value = fullName,
-                        onValueChange = { fullName = it; localError = null },
-                        label = { EnglishText("Full Name", color = CharcoalMuted) },
+                        onValueChange = { fullName = it; localError = null; onClearError() },
+                        label = { EnglishText(if (isSd) "پورو نالو" else "Full Name", color = CharcoalMuted) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Rounded.Person,
@@ -357,8 +372,8 @@ fun AuthScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedTextField(
                         value = phoneNumber,
-                        onValueChange = { phoneNumber = it; localError = null },
-                        label = { EnglishText("Phone Number", color = CharcoalMuted) },
+                        onValueChange = { phoneNumber = it; localError = null; onClearError() },
+                        label = { EnglishText(if (isSd) "فون نمبر" else "Phone Number", color = CharcoalMuted) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Rounded.Phone,
@@ -380,8 +395,8 @@ fun AuthScreen(
                 // Email Address Field
                 OutlinedTextField(
                     value = email,
-                    onValueChange = { email = it; localError = null },
-                    label = { EnglishText("Email Address", color = CharcoalMuted) },
+                    onValueChange = { email = it; localError = null; onClearError() },
+                    label = { EnglishText(if (isSd) "اي ميل ايڊريس" else "Email Address", color = CharcoalMuted) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Rounded.Email,
@@ -403,8 +418,8 @@ fun AuthScreen(
                 // Password Field with visibility toggle
                 OutlinedTextField(
                     value = password,
-                    onValueChange = { password = it; localError = null },
-                    label = { EnglishText("Password", color = CharcoalMuted) },
+                    onValueChange = { password = it; localError = null; onClearError() },
+                    label = { EnglishText(if (isSd) "پاسورڊ" else "Password", color = CharcoalMuted) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Rounded.Lock,
@@ -485,48 +500,125 @@ fun AuthScreen(
                     }
                 }
 
+                // Green Success Banner (e.g. after Sign Up)
+                if (!feedback.successMessage.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("auth_success_banner"),
+                        shape = RoundedCornerShape(12.dp),
+                        color = EmeraldPrimary.copy(alpha = 0.11f),
+                        border = BorderStroke(1.dp, EmeraldPrimary.copy(alpha = 0.45f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = "Success",
+                                tint = EmeraldPrimary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            EnglishText(
+                                text = feedback.successMessage,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+
                 // Inline Validation / Feedback Error
                 val errorText = localError ?: feedback.errorMessage
                 if (!errorText.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(6.dp))
                     Surface(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("auth_error_banner"),
                         shape = RoundedCornerShape(12.dp),
                         color = AjrakRed.copy(alpha = 0.10f),
                         border = BorderStroke(1.dp, AjrakRed.copy(alpha = 0.4f))
                     ) {
-                        EnglishText(
-                            text = errorText,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = AjrakRed,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(10.dp)
-                        )
+                        Row(
+                            modifier = Modifier.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ErrorOutline,
+                                contentDescription = "Error",
+                                tint = AjrakRed,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            EnglishText(
+                                text = errorText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = AjrakRed,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
                     }
+                }
+
+                if (selectedTab == 1) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    EnglishText(
+                        text = if (isSd) {
+                            "پاسورڊ گهٽ ۾ گهٽ 7 اکر هجي ۽ ان ۾ انگريزي اکر ۽ نمبر شامل هجن."
+                        } else {
+                            "Password must be at least 7 characters and include both letters and numbers."
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        color = CharcoalMuted,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Primary Emerald Submit Button: Login -> / Sign Up ->
                 Button(
+                    enabled = !feedback.isLoading && !isGoogleLoading,
                     onClick = {
+                        val trimmedName = fullName.trim()
                         val trimmedEmail = email.trim()
                         val trimmedPass = password.trim()
+                        val validEmail = android.util.Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()
                         if (selectedTab == 0) {
                             if (trimmedEmail.isBlank() || trimmedPass.isBlank()) {
-                                localError = "Please enter your email and password."
+                                localError = if (isSd) "مهرباني ڪري اي ميل ۽ پاسورڊ داخل ڪريو." else "Please enter your email and password."
+                            } else if (!validEmail) {
+                                localError = if (isSd) "مهرباني ڪري درست اي ميل ايڊريس لکو." else "Please enter a valid email address."
                             } else {
                                 localError = null
                                 onLogin(trimmedEmail, trimmedPass)
                             }
                         } else {
-                            if (fullName.trim().length < 2) {
-                                localError = "Please enter your full name."
-                            } else if (trimmedEmail.isBlank() || trimmedPass.length < 4) {
-                                localError = "Enter a valid email and a password (4+ characters)."
-                            } else {
-                                localError = null
-                                onRegister(fullName.trim(), trimmedEmail, phoneNumber.trim(), trimmedPass)
+                            val hasLetter = trimmedPass.any { it.isLetter() }
+                            val hasDigit = trimmedPass.any { it.isDigit() }
+                            when {
+                                trimmedName.length < 2 -> {
+                                    localError = if (isSd) "مهرباني ڪري پنهنجو پورو نالو لکو." else "Please enter your full name (at least 2 characters)."
+                                }
+                                !validEmail -> {
+                                    localError = if (isSd) "مهرباني ڪري درست اي ميل ايڊريس لکو." else "Please enter a valid email address."
+                                }
+                                trimmedPass.length < 7 || !hasLetter || !hasDigit -> {
+                                    localError = if (isSd) {
+                                        "پاسورڊ گهٽ ۾ گهٽ 7 اکر هجي، جنهن ۾ اکر ۽ نمبر ٻئي شامل هجن."
+                                    } else {
+                                        "Password must be at least 7 characters long and contain both letters and numbers."
+                                    }
+                                }
+                                else -> {
+                                    localError = null
+                                    onRegister(trimmedName, trimmedEmail, phoneNumber.trim(), trimmedPass)
+                                }
                             }
                         }
                     },
@@ -537,22 +629,47 @@ fun AuthScreen(
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = EmeraldPrimary,
-                        contentColor = Color.White
+                        contentColor = Color.White,
+                        disabledContainerColor = EmeraldPrimary.copy(alpha = 0.65f),
+                        disabledContentColor = Color.White
                     )
                 ) {
-                    EnglishText(
-                        text = if (selectedTab == 0) "Login" else "Sign Up",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = Color.White,
-                        fontWeight = FontWeight.ExtraBold
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        tint = GoldBright,
-                        modifier = Modifier.size(19.dp)
-                    )
+                    if (feedback.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            color = Color.White,
+                            strokeWidth = 2.2.dp
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        EnglishText(
+                            text = if (selectedTab == 1) {
+                                if (isSd) "اڪائونٽ ٺهي رهيو آهي..." else "Creating account..."
+                            } else {
+                                if (isSd) "سائين ان ٿي رهيو آهي..." else "Signing in..."
+                            },
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
+                    } else {
+                        EnglishText(
+                            text = if (selectedTab == 0) {
+                                if (isSd) "لاگ ان" else "Login"
+                            } else {
+                                if (isSd) "سائين اپ" else "Sign Up"
+                            },
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = GoldBright,
+                            modifier = Modifier.size(19.dp)
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(14.dp))

@@ -50,7 +50,7 @@ class PreferencesRepository(private val context: Context) {
         val city = SindhCity.entries.firstOrNull { it.name == cityName } ?: SindhCity.JAMSHORO
         val savedNotesUrl = prefs[Keys.REMOTE_NOTES_URL]?.trim().orEmpty()
         UserPreferences(
-            language = AppLanguage.fromCode(prefs[Keys.LANGUAGE] ?: AppLanguage.SINDHI.code),
+            language = AppLanguage.fromCode(prefs[Keys.LANGUAGE] ?: AppLanguage.ENGLISH.code),
             darkMode = prefs[Keys.DARK_MODE] ?: false,
             notificationsEnabled = prefs[Keys.NOTIFICATIONS] ?: true,
             offlineModeEnabled = prefs[Keys.OFFLINE_MODE] ?: true,
