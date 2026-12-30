@@ -4,6 +4,8 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.data.AdsConfig
+import com.example.data.AdsConfigHolder
 import com.example.data.AiActionLogDoc
 import com.example.data.AiActionType
 import com.example.data.AiAttachment
@@ -38,6 +40,8 @@ import com.example.data.SindhCropCatalog
 import com.example.data.SindhCropInfo
 import com.example.data.SmartSindhFirestoreRepository
 import com.example.data.UserProfileDoc
+import com.example.data.VideoCategory
+import com.example.data.VideoItem
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -269,6 +273,17 @@ class SmartSindhCloudViewModel(
 
     val remarksConfig: StateFlow<DynamicRemarksConfigDoc?> =
         repository.observeRemarksConfig().toSafeState(null)
+
+    val adsConfig: StateFlow<AdsConfig> =
+        repository.observeAdsConfig()
+            .map { remote ->
+                val cfg = remote ?: AdsConfigHolder.config.value
+                cfg
+            }
+            .toSafeState(AdsConfigHolder.config.value)
+
+    val libraryVideos: StateFlow<List<VideoItem>> =
+        repository.observeLibraryVideos().toSafeState(emptyList())
 
     fun clearStatus() {
         _statusMessage.value = null
@@ -532,12 +547,51 @@ class SmartSindhCloudViewModel(
         }
     }
 
+    fun saveAdsConfig(context: Context, config: AdsConfig, onDone: () -> Unit = {}) {
+        AdsConfig.saveLocal(context, config)
+        AdsConfigHolder.update(config)
+        viewModelScope.launch {
+            repository.saveAdsConfig(config)
+                .onSuccess {
+                    _statusMessage.value = "AdMob settings saved live!"
+                    onDone()
+                }
+                .onFailure {
+                    _statusMessage.value = "Saved locally (cloud sync pending)."
+                    onDone()
+                }
+        }
+    }
+
+    fun saveLibraryVideo(video: VideoItem, onDone: () -> Unit = {}) {
+        viewModelScope.launch {
+            repository.saveLibraryVideo(video)
+                .onSuccess {
+                    _statusMessage.value = "Video published to library live!"
+                    onDone()
+                }
+                .onFailure {
+                    _statusMessage.value = it.localizedMessage ?: "Saved locally (cloud sync pending)."
+                    onDone()
+                }
+        }
+    }
+
+    fun deleteLibraryVideo(id: String) {
+        viewModelScope.launch {
+            repository.deleteLibraryVideo(id)
+                .onSuccess { _statusMessage.value = "Video removed from cloud library." }
+                .onFailure { _statusMessage.value = it.localizedMessage ?: "Failed to remove video from cloud." }
+        }
+    }
+
     suspend fun applyAiCommand(
         context: Context,
         prompt: String,
         command: AiParsedCommand,
         attachments: List<AiAttachment>,
-        adminEmail: String
+        adminEmail: String,
+        onUploadProgress: (Int) -> Unit = {}
     ): Result<String> {
         var mediaUrl = ""
         var itemsAffected = 0L
@@ -597,6 +651,52 @@ class SmartSindhCloudViewModel(
                         ).map {
                             itemsAffected = 1L
                             "Uploaded audio to '$slot' live!"
+                        }
+                    },
+                    onFailure = { Result.failure(it) }
+                )
+            }
+            AiActionType.UPLOAD_VIDEO -> {
+                val videoAtt = attachments.firstOrNull { it.kind == AiAttachmentKind.VIDEO }
+                val draft = command.videoDraft
+                if (videoAtt == null && draft?.effectivePlayableUrl().isNullOrBlank()) {
+                    return Result.failure(IllegalArgumentException("Attach a video file or provide a valid video URL before saving."))
+                }
+                val finalUrlResult: Result<String> = if (videoAtt != null) {
+                    FirebaseStorageUploadHelper.uploadVideoWithProgress(
+                        context = context,
+                        uri = videoAtt.uri,
+                        displayName = videoAtt.displayName,
+                        mimeType = videoAtt.mimeType,
+                        folder = "videos",
+                        onProgress = onUploadProgress
+                    )
+                } else {
+                    Result.success(draft!!.effectivePlayableUrl())
+                }
+                finalUrlResult.fold(
+                    onSuccess = { url ->
+                        mediaUrl = url
+                        val baseTitle = draft?.title?.ifBlank { null }
+                            ?: command.mediaLabel.ifBlank { null }
+                            ?: videoAtt?.displayName?.substringBeforeLast('.')?.replace('_', ' ')?.ifBlank { "Smart Sindh Video" }
+                            ?: "Smart Sindh Video"
+                        val videoItem = VideoItem(
+                            id = draft?.id?.ifBlank { null } ?: "vid_ai_${System.currentTimeMillis()}",
+                            title = baseTitle,
+                            creator = draft?.creator?.ifBlank { "Smart Sindh" } ?: "Smart Sindh",
+                            category = draft?.category ?: VideoCategory.MOTIVATIONAL,
+                            youtubeUrl = url,
+                            durationLabel = draft?.durationLabel?.ifBlank { "Video" } ?: "Video",
+                            description = draft?.description?.ifBlank { command.summary } ?: command.summary,
+                            isCustom = true,
+                            videoUrl = url,
+                            thumbnailUrl = draft?.thumbnailUrl.orEmpty(),
+                            isDirectUpload = videoAtt != null
+                        )
+                        repository.saveLibraryVideo(videoItem).map {
+                            itemsAffected = 1L
+                            "Video '${videoItem.title}' uploaded & published live!"
                         }
                     },
                     onFailure = { Result.failure(it) }

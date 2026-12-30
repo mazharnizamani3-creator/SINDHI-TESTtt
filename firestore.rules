@@ -281,7 +281,7 @@ service cloud.firestore {
 
     function isValidMediaOverride(data) {
       return isValidBoundedStr(data.url, 1, 1200) &&
-             data.kind in ['image', 'audio'] &&
+             data.kind in ['image', 'audio', 'video'] &&
              isValidBoundedStr(data.label, 0, 160) &&
              isValidBoundedStr(data.mimeType, 0, 120) &&
              isValidBoundedStr(data.updatedBy, 0, 160) &&
@@ -538,7 +538,50 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Dynamic Media Overrides (banners, logos, crop disease photos, audio clips)
+    match /app_config/ads_config {
+      allow get: if isSignedIn();
+      allow create, update: if isAdmin() &&
+                               incoming().keys().hasOnly([
+                                 'adsEnabled', 'bannerEnabled', 'nativeEnabled',
+                                 'interstitialEnabled', 'bannerAdUnitId', 'nativeAdUnitId',
+                                 'interstitialAdUnitId', 'updatedAt'
+                               ]) &&
+                               incoming().adsEnabled is bool &&
+                               incoming().bannerEnabled is bool &&
+                               incoming().nativeEnabled is bool &&
+                               incoming().interstitialEnabled is bool &&
+                               isValidBoundedStr(incoming().bannerAdUnitId, 0, 120) &&
+                               isValidBoundedStr(incoming().nativeAdUnitId, 0, 120) &&
+                               isValidBoundedStr(incoming().interstitialAdUnitId, 0, 120) &&
+                               isValidTimestamp(incoming().updatedAt);
+      allow delete: if isAdmin();
+    }
+
+    // Uploaded Video Library Catalog (Signed-in read, Admin-only write)
+    match /library_videos/{videoId} {
+      allow get: if isValidId(videoId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isValidId(videoId) &&
+                               isAdmin() &&
+                               incoming().keys().hasOnly([
+                                 'title', 'creator', 'category', 'youtubeUrl',
+                                 'videoUrl', 'thumbnailUrl', 'durationLabel',
+                                 'description', 'isDirectUpload', 'updatedAt'
+                               ]) &&
+                               isValidBoundedStr(incoming().title, 1, 160) &&
+                               isValidBoundedStr(incoming().creator, 0, 120) &&
+                               isValidBoundedStr(incoming().category, 1, 64) &&
+                               isValidBoundedStr(incoming().youtubeUrl, 0, 1200) &&
+                               isValidBoundedStr(incoming().videoUrl, 0, 1200) &&
+                               isValidBoundedStr(incoming().thumbnailUrl, 0, 1200) &&
+                               isValidBoundedStr(incoming().durationLabel, 0, 40) &&
+                               isValidBoundedStr(incoming().description, 0, 1500) &&
+                               incoming().isDirectUpload is bool &&
+                               isValidTimestamp(incoming().updatedAt);
+      allow delete: if isValidId(videoId) && isAdmin();
+    }
+
+    // Dynamic Media Overrides (banners, logos, crop disease photos, audio clips, videos)
     match /media_overrides/{slot} {
       allow get: if isValidId(slot) && isSignedIn();
       allow list: if isSignedIn();
@@ -779,6 +822,238 @@ service cloud.firestore {
                        );
 
       allow delete: if docId == 'state' && isAdmin();
+    }
+
+    // =====================================================
+    // AI TEACHERS STUDIO (Owner-isolated authenticated records)
+    // =====================================================
+    function isValidTeacherOwnerDoc(data) {
+      return data.ownerUid is string &&
+             data.ownerUid == request.auth.uid &&
+             data.updatedAt is int && data.updatedAt >= 0;
+    }
+
+    match /teacher_studio_history/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                       isValidBoundedStr(incoming().toolId, 1, 64) &&
+                       isValidBoundedStr(incoming().title, 1, 200) &&
+                       isValidBoundedStr(incoming().content, 0, 100000);
+      allow update: if isValidId(docId) && isSignedIn() && isOwner(existing().ownerUid) &&
+                       isValidTeacherOwnerDoc(incoming()) &&
+                       incoming().ownerUid == existing().ownerUid;
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_favorites/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().text, 1, 30000);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_students/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().fullName, 1, 140) &&
+                               isValidBoundedStr(incoming().rollNumber, 0, 64) &&
+                               isValidBoundedStr(incoming().className, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_attendance/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().dateKey, 8, 20) &&
+                               isValidBoundedStr(incoming().className, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_schedules/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().subject, 1, 100) &&
+                               isValidBoundedStr(incoming().className, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_homework/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().title, 1, 200);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_results/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().studentName, 1, 140) &&
+                               isValidBoundedStr(incoming().className, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_evaluations/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               incoming().teacherApproved is bool &&
+                               isValidBoundedStr(incoming().studentName, 1, 140);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /teacher_training_progress/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() && isValidTeacherOwnerDoc(incoming()) &&
+                               isValidBoundedStr(incoming().courseId, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    // =====================================================
+    // ADVANCED KISAN ZONE (Scalable across provinces)
+    // =====================================================
+    match /kisan_mandi_rates/{rateId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(rateId) && isAdmin() &&
+                               isValidBoundedStr(incoming().cropNameEn, 1, 100) &&
+                               isValidBoundedStr(incoming().district, 1, 80) &&
+                               isValidBoundedStr(incoming().dateKey, 8, 20) &&
+                               isValidBoundedStr(incoming().sourceLabel, 1, 160);
+      allow delete: if isValidId(rateId) && isAdmin();
+    }
+
+    match /kisan_announcements/{docId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(docId) && isAdmin() &&
+                               isValidBoundedStr(incoming().titleEn, 1, 200);
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    match /kisan_academy_videos/{videoId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(videoId) && isAdmin() &&
+                               isValidBoundedStr(incoming().title, 1, 180);
+      allow delete: if isValidId(videoId) && isAdmin();
+    }
+
+    match /kisan_profiles/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn(); // Used safely for Kisan of the Week leaderboard display
+      allow create, update: if isValidId(userId) && isOwner(userId) &&
+                               incoming().ownerUid == request.auth.uid;
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /kisan_diagnoses/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() &&
+                               incoming().ownerUid == request.auth.uid &&
+                               isValidBoundedStr(incoming().cropType, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /kisan_community_posts/{postId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(postId) && isSignedIn() &&
+                       incoming().authorUid == request.auth.uid &&
+                       isValidBoundedStr(incoming().questionText, 3, 2500);
+      allow update: if isValidId(postId) && isSignedIn() && (
+                       isAdmin() ||
+                       isOwner(existing().authorUid) ||
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'likesCount', 'likedBy', 'commentsJson', 'reportsCount',
+                         'reportedBy', 'helpfulCommentId', 'updatedAt'
+                       ])
+                     );
+      allow delete: if isValidId(postId) && isSignedIn() && (isOwner(existing().authorUid) || isAdmin());
+    }
+
+    match /kisan_complaints/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(docId) && isSignedIn() &&
+                       incoming().ownerUid == request.auth.uid &&
+                       isValidBoundedStr(incoming().subject, 2, 180) &&
+                       isValidBoundedStr(incoming().details, 5, 3000);
+      allow update, delete: if isValidId(docId) && isAdmin();
+    }
+
+    // =====================================================
+    // DIGITAL PROVINCIAL PLATFORM (My Sindh, District, Jobs, Health, Labour, RSS)
+    // =====================================================
+    match /provincial_profiles/{userId} {
+      allow get: if isValidId(userId) && isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(userId) && isOwner(userId) &&
+                               incoming().ownerUid == request.auth.uid &&
+                               isValidBoundedStr(incoming().district, 1, 80) &&
+                               isValidBoundedStr(incoming().profession, 1, 60);
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /district_directory/{docId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(docId) && isAdmin() &&
+                               isValidBoundedStr(incoming().district, 1, 80) &&
+                               isValidBoundedStr(incoming().title, 1, 200);
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    match /job_applications/{docId} {
+      allow get: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create, update: if isValidId(docId) && isSignedIn() &&
+                               incoming().ownerUid == request.auth.uid &&
+                               isValidBoundedStr(incoming().jobTitle, 1, 200);
+      allow delete: if isValidId(docId) && isSignedIn() && (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /urgent_blood_requests/{docId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(docId) && isSignedIn() &&
+                       incoming().ownerUid == request.auth.uid &&
+                       incoming().bloodGroup in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] &&
+                       isValidBoundedStr(incoming().district, 1, 80) &&
+                       isValidBoundedStr(incoming().hospital, 1, 180);
+      allow update, delete: if isValidId(docId) && isSignedIn() &&
+                               (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /skilled_workers/{docId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(docId) && isSignedIn() &&
+                               incoming().ownerUid == request.auth.uid &&
+                               isValidBoundedStr(incoming().fullName, 1, 120) &&
+                               isValidBoundedStr(incoming().skill, 1, 80) &&
+                               isValidBoundedStr(incoming().district, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() &&
+                       (isOwner(existing().ownerUid) || isAdmin());
+    }
+
+    match /worker_jobs/{docId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(docId) && isSignedIn() &&
+                               (isAdmin() || incoming().ownerUid == request.auth.uid) &&
+                               isValidBoundedStr(incoming().title, 1, 180) &&
+                               isValidBoundedStr(incoming().district, 1, 80);
+      allow delete: if isValidId(docId) && isSignedIn() &&
+                       (isAdmin() || isOwner(existing().ownerUid));
+    }
+
+    match /rss_feeds/{feedId} {
+      allow get, list, create, update, delete: if isValidId(feedId) && isAdmin();
+    }
+
+    match /rss_pending_queue/{itemId} {
+      allow get, list, create, update, delete: if isValidId(itemId) && isAdmin();
     }
   }
 }

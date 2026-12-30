@@ -44,6 +44,7 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -159,7 +160,11 @@ fun NovelReaderScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = "${novel.author} • Ch ${chapterIndex + 1}/${safeChapters.size}",
+                            text = if (isSd) {
+                                "${novel.author} • باب ${chapterIndex + 1} / ${safeChapters.size}"
+                            } else {
+                                "${novel.author} • Chapter ${chapterIndex + 1} of ${safeChapters.size}"
+                            },
                             style = MaterialTheme.typography.labelSmall,
                             color = GoldBright,
                             maxLines = 1,
@@ -230,6 +235,14 @@ fun NovelReaderScreen(
                         }
                     }
                 }
+                LinearProgressIndicator(
+                    progress = { (chapterIndex + 1).toFloat() / safeChapters.size.coerceAtLeast(1) },
+                    color = GoldBright,
+                    trackColor = Color.White.copy(alpha = 0.2f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                )
             }
         }
 
@@ -353,17 +366,33 @@ fun NovelReaderScreen(
 fun StoryReaderScreen(
     story: StoryItem,
     uiLanguage: AppLanguage,
+    initialPageIndex: Int = 0,
     isLiked: Boolean,
     isBookmarked: Boolean,
     onToggleLike: () -> Unit,
     onToggleBookmark: () -> Unit,
+    onPageChanged: (Int) -> Unit = {},
     onShare: () -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler { onBack() }
 
+    val pages = remember(story.id, story.pages, story.content) {
+        story.resolvedPages().ifEmpty {
+            listOf(com.example.data.NovelChapter(title = story.title, content = story.content))
+        }
+    }
+    var pageIndex by remember(story.id) {
+        mutableIntStateOf(initialPageIndex.coerceIn(0, pages.lastIndex))
+    }
     var fontSizeSp by remember { mutableFloatStateOf(18f) }
     var nightMode by remember { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
+
+    LaunchedEffect(pageIndex) {
+        onPageChanged(pageIndex)
+        scrollState.scrollTo(0)
+    }
 
     val bg = if (nightMode) Color(0xFF0E1D17) else CreamBackground
     val cardBg = if (nightMode) Color(0xFF152A22) else CreamCard
@@ -373,6 +402,7 @@ fun StoryReaderScreen(
     val borderColor = if (nightMode) Color(0xFF28473B) else CreamOutline
     val contentDir = if (story.language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     val isSd = uiLanguage == AppLanguage.SINDHI
+    val activePage = pages[pageIndex]
 
     Column(
         modifier = Modifier
@@ -381,47 +411,95 @@ fun StoryReaderScreen(
             .testTag("story_reader_screen")
     ) {
         Surface(color = barBg, modifier = Modifier.fillMaxWidth()) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding())
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(
-                    onClick = onBack,
-                    modifier = Modifier.testTag("story_reader_back")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.testTag("story_reader_back")
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White)
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = if (isSd) story.category.labelSd else story.category.labelEn,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = GoldBright,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = if (isSd) {
+                                "${story.author} • صفحو ${pageIndex + 1} / ${pages.size}"
+                            } else {
+                                "${story.author} • Page ${pageIndex + 1} of ${pages.size}"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.88f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    IconButton(onClick = { fontSizeSp = (fontSizeSp - 2f).coerceAtLeast(14f) }) {
+                        Text("A-", color = Color.White, fontWeight = FontWeight.Bold)
+                    }
+                    IconButton(onClick = { fontSizeSp = (fontSizeSp + 2f).coerceAtMost(28f) }) {
+                        Text("A+", color = GoldBright, fontWeight = FontWeight.Bold)
+                    }
+                    IconButton(onClick = { nightMode = !nightMode }) {
+                        Icon(
+                            imageVector = if (nightMode) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                            contentDescription = if (nightMode) "Day Mode" else "Night Mode",
+                            tint = if (nightMode) GoldBright else Color.White
+                        )
+                    }
                 }
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = if (isSd) story.category.labelSd else story.category.labelEn,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = GoldBright,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = story.author,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.88f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+
+                if (pages.size > 1) {
+                    LazyRow(
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        itemsIndexed(pages) { idx, _ ->
+                            val selected = idx == pageIndex
+                            FilterChip(
+                                selected = selected,
+                                onClick = { pageIndex = idx },
+                                label = {
+                                    Text(
+                                        text = if (isSd) "صفحو ${idx + 1}" else "Pg ${idx + 1}",
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 12.sp
+                                    )
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = GoldAccent,
+                                    selectedLabelColor = EmeraldDark,
+                                    containerColor = Color.White.copy(alpha = 0.12f),
+                                    labelColor = Color.White
+                                ),
+                                border = null,
+                                modifier = Modifier.testTag("story_page_chip_$idx")
+                            )
+                        }
+                    }
                 }
-                IconButton(onClick = { fontSizeSp = (fontSizeSp - 2f).coerceAtLeast(14f) }) {
-                    Text("A-", color = Color.White, fontWeight = FontWeight.Bold)
-                }
-                IconButton(onClick = { fontSizeSp = (fontSizeSp + 2f).coerceAtMost(28f) }) {
-                    Text("A+", color = GoldBright, fontWeight = FontWeight.Bold)
-                }
-                IconButton(onClick = { nightMode = !nightMode }) {
-                    Icon(
-                        imageVector = if (nightMode) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                        contentDescription = if (nightMode) "Day Mode" else "Night Mode",
-                        tint = if (nightMode) GoldBright else Color.White
-                    )
-                }
+
+                LinearProgressIndicator(
+                    progress = { (pageIndex + 1).toFloat() / pages.size.coerceAtLeast(1) },
+                    color = GoldBright,
+                    trackColor = Color.White.copy(alpha = 0.2f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                )
             }
         }
 
@@ -431,7 +509,7 @@ fun StoryReaderScreen(
                 .fillMaxWidth()
                 .widthIn(max = 720.dp)
                 .align(Alignment.CenterHorizontally)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 16.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -459,22 +537,34 @@ fun StoryReaderScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "${story.readTimeMinutes} min read",
+                                text = "${story.readTimeMinutes} min read • ${if (isSd) "صفحو ${pageIndex + 1}/${pages.size}" else "Page ${pageIndex + 1}/${pages.size}"}",
                                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                                 color = mutedColor
                             )
                         }
-                        Text(
-                            text = story.title,
-                            style = MaterialTheme.typography.headlineSmall.copy(
-                                fontWeight = FontWeight.ExtraBold,
-                                lineHeight = 34.sp
-                            ),
-                            color = if (nightMode) GoldBright else EmeraldDark
-                        )
+                        if (pageIndex == 0) {
+                            Text(
+                                text = story.title,
+                                style = MaterialTheme.typography.headlineSmall.copy(
+                                    fontWeight = FontWeight.ExtraBold,
+                                    lineHeight = 34.sp
+                                ),
+                                color = if (nightMode) GoldBright else EmeraldDark
+                            )
+                        }
+                        if (activePage.title.isNotBlank() && activePage.title != story.title) {
+                            Text(
+                                text = activePage.title,
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    lineHeight = 28.sp
+                                ),
+                                color = if (nightMode) GoldBright.copy(alpha = 0.9f) else EmeraldPrimary
+                            )
+                        }
                         HorizontalDivider(color = borderColor)
                         Text(
-                            text = story.content,
+                            text = activePage.content,
                             style = MaterialTheme.typography.bodyLarge.copy(
                                 fontSize = fontSizeSp.sp,
                                 lineHeight = (fontSizeSp * 1.75f).sp
@@ -483,6 +573,57 @@ fun StoryReaderScreen(
                         )
                     }
                 }
+            }
+
+            if (pages.size > 1) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (pageIndex > 0) pageIndex-- },
+                        enabled = pageIndex > 0,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("story_prev_page")
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(if (isSd) "پوئتي صفحو" else "Previous Page", fontWeight = FontWeight.Bold)
+                    }
+                    Button(
+                        onClick = { if (pageIndex < pages.lastIndex) pageIndex++ else onBack() },
+                        colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary, contentColor = Color.White),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("story_next_page")
+                    ) {
+                        Text(
+                            if (pageIndex < pages.lastIndex) {
+                                if (isSd) "اڳيون صفحو" else "Next Page"
+                            } else {
+                                if (isSd) "ختم ڪريو" else "Finish"
+                            },
+                            fontWeight = FontWeight.Bold
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                    }
+                }
+                Text(
+                    text = if (isSd) {
+                        "توهان جو پڙهڻ جو صفحو پاڻمرادو محفوظ ٿي ويو آهي."
+                    } else {
+                        "Reading page saved automatically for Resume Reading."
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = mutedColor,
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                )
             }
         }
 

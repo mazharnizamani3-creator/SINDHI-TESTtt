@@ -105,6 +105,11 @@ object NavRoutes {
     const val FOLK_MUSIC = "folk_music"
     const val PAST_PAPERS = "past_papers"
     const val CERTIFICATE = "certificate"
+    const val PRIVACY_POLICY = "privacy_policy"
+    const val ABOUT_APP = "about_app"
+    const val TEACHERS_STUDIO = "teachers_studio"
+    const val KISAN_ZONE = "kisan_zone"
+    const val PROVINCIAL_PLATFORM = "provincial_platform"
 }
 
 /** Wraps text containing English dates, numbers, or units with Unicode LTR isolate marks. */

@@ -1003,7 +1003,11 @@ class SmartSindhFirestoreRepository(
         val path = "media_overrides/$safeSlot"
         return try {
             requireUserId()
-            val safeKind = if (doc.kind.equals("audio", ignoreCase = true)) "audio" else "image"
+            val safeKind = when {
+                doc.kind.equals("audio", ignoreCase = true) -> "audio"
+                doc.kind.equals("video", ignoreCase = true) -> "video"
+                else -> "image"
+            }
             db.collection("media_overrides").document(safeSlot).set(
                 mapOf(
                     "url" to doc.url.trim().take(1200),
@@ -1134,6 +1138,122 @@ class SmartSindhFirestoreRepository(
             Result.failure(e)
         }
     }
+
+    // =====================================================
+    // ADMOB READINESS CONFIG (app_config/ads_config)
+    // =====================================================
+    fun observeAdsConfig(): Flow<AdsConfig?> =
+        db.collection(AdsConfig.COLLECTION)
+            .document(AdsConfig.DOCUMENT)
+            .snapshots()
+            .map { snap ->
+                if (!snap.exists()) {
+                    null
+                } else {
+                    AdsConfig(
+                        adsEnabled = snap.getBoolean("adsEnabled") ?: false,
+                        bannerEnabled = snap.getBoolean("bannerEnabled") ?: true,
+                        nativeEnabled = snap.getBoolean("nativeEnabled") ?: true,
+                        bannerAdUnitId = snap.getString("bannerAdUnitId").orEmpty(),
+                        nativeAdUnitId = snap.getString("nativeAdUnitId").orEmpty(),
+                        updatedAt = snap.getLong("updatedAt") ?: 0L
+                    )
+                }
+            }
+            .unwrapFirestoreError(OperationType.GET, "${AdsConfig.COLLECTION}/${AdsConfig.DOCUMENT}")
+
+    suspend fun saveAdsConfig(config: AdsConfig): Result<Unit> {
+        val path = "${AdsConfig.COLLECTION}/${AdsConfig.DOCUMENT}"
+        return try {
+            requireUserId()
+            db.collection(AdsConfig.COLLECTION)
+                .document(AdsConfig.DOCUMENT)
+                .set(
+                    mapOf(
+                        "adsEnabled" to config.adsEnabled,
+                        "bannerEnabled" to config.bannerEnabled,
+                        "nativeEnabled" to config.nativeEnabled,
+                        "bannerAdUnitId" to config.bannerAdUnitId.trim().take(200),
+                        "nativeAdUnitId" to config.nativeAdUnitId.trim().take(200),
+                        "updatedAt" to System.currentTimeMillis()
+                    )
+                ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    // =====================================================
+    // LIBRARY VIDEOS (library_videos/{videoId})
+    // =====================================================
+    fun observeLibraryVideos(): Flow<List<VideoItem>> =
+        db.collection("library_videos")
+            .snapshots()
+            .map { snap ->
+                snap.documents.mapNotNull { doc ->
+                    val title = doc.getString("title")?.trim().orEmpty()
+                    val videoUrl = doc.getString("videoUrl")?.trim().orEmpty()
+                    val youtubeUrl = doc.getString("youtubeUrl")?.trim().orEmpty()
+                    if (title.isBlank() || (videoUrl.isBlank() && youtubeUrl.isBlank())) {
+                        null
+                    } else {
+                        VideoItem(
+                            id = doc.id,
+                            title = title,
+                            creator = doc.getString("creator")?.trim().orEmpty().ifBlank { "Smart Sindh" },
+                            category = VideoCategory.fromKey(doc.getString("category")),
+                            youtubeUrl = youtubeUrl.ifBlank { videoUrl },
+                            durationLabel = doc.getString("durationLabel")?.trim().orEmpty()
+                                .ifBlank { doc.getString("duration")?.trim().orEmpty() }
+                                .ifBlank { "Video" },
+                            description = doc.getString("description")?.trim().orEmpty(),
+                            isCustom = true,
+                            videoUrl = videoUrl.ifBlank { youtubeUrl },
+                            thumbnailUrl = doc.getString("thumbnailUrl")?.trim().orEmpty(),
+                            isDirectUpload = doc.getBoolean("isDirectUpload") ?: false
+                        )
+                    }
+                }
+            }
+            .unwrapFirestoreError(OperationType.LIST, "library_videos")
+
+    suspend fun saveLibraryVideo(video: VideoItem): Result<Unit> {
+        val safeId = video.id.trim()
+            .replace(Regex("[^a-zA-Z0-9_\\-]+"), "_")
+            .take(120)
+            .ifBlank { "vid_${System.currentTimeMillis()}" }
+        val path = "library_videos/$safeId"
+        val effectiveUrl = video.effectivePlayableUrl()
+        return try {
+            requireUserId()
+            db.collection("library_videos").document(safeId).set(
+                mapOf(
+                    "title" to video.title.trim().take(200),
+                    "creator" to video.creator.trim().take(120),
+                    "category" to video.category.key,
+                    "durationLabel" to video.durationLabel.trim().take(60),
+                    "youtubeUrl" to video.youtubeUrl.trim().ifBlank { effectiveUrl }.take(1200),
+                    "videoUrl" to video.videoUrl.trim().ifBlank { effectiveUrl }.take(1200),
+                    "thumbnailUrl" to video.thumbnailUrl.trim().take(1200),
+                    "description" to video.description.trim().take(1000),
+                    "isDirectUpload" to video.isDirectUpload,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+            ).await()
+            Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.WRITE, path)
+            Result.failure(e)
+        }
+    }
+
+    suspend fun deleteLibraryVideo(id: String): Result<Unit> = deleteById("library_videos", id)
 
     private suspend fun deleteById(collection: String, id: String): Result<Unit> {
         val path = "$collection/$id"

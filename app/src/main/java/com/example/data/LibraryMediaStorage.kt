@@ -24,12 +24,22 @@ class LibraryMediaStorage(context: Context) {
                 resumeMap[k] = resumeObj.optInt(k, 0).coerceAtLeast(0)
             }
         }
+        val resumeStoryMap = mutableMapOf<String, Int>()
+        val resumeStoryObj = obj.optJSONObject("resumeStoryPages")
+        if (resumeStoryObj != null) {
+            val keys = resumeStoryObj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                resumeStoryMap[k] = resumeStoryObj.optInt(k, 0).coerceAtLeast(0)
+            }
+        }
         LibraryUserState(
             bookmarkedNovelIds = obj.optJSONArray("bookmarkedNovels").toStringSet(),
             bookmarkedStoryIds = obj.optJSONArray("bookmarkedStories").toStringSet(),
             bookmarkedPoemIds = obj.optJSONArray("bookmarkedPoems").toStringSet(),
             likedStoryIds = obj.optJSONArray("likedStories").toStringSet(),
-            resumeChapterByNovelId = resumeMap
+            resumeChapterByNovelId = resumeMap,
+            resumePageByStoryId = resumeStoryMap
         )
     } catch (_: Exception) {
         LibraryUserState()
@@ -45,6 +55,9 @@ class LibraryMediaStorage(context: Context) {
                 val resumeObj = JSONObject()
                 state.resumeChapterByNovelId.forEach { (k, v) -> resumeObj.put(k, v) }
                 put("resumeChapters", resumeObj)
+                val resumeStoryObj = JSONObject()
+                state.resumePageByStoryId.forEach { (k, v) -> resumeStoryObj.put(k, v) }
+                put("resumeStoryPages", resumeStoryObj)
             }
             prefs.edit().putString(KEY_USER_STATE, obj.toString()).apply()
         } catch (_: Exception) {
@@ -153,6 +166,16 @@ class LibraryMediaStorage(context: Context) {
                 put("language", s.language.code)
                 put("readTimeMinutes", s.readTimeMinutes)
                 put("content", s.content)
+                if (s.pages.isNotEmpty()) {
+                    put("pages", JSONArray().apply {
+                        s.pages.forEach { p ->
+                            put(JSONObject().apply {
+                                put("title", p.title)
+                                put("content", p.content)
+                            })
+                        }
+                    })
+                }
             })
         }
     }
@@ -162,6 +185,20 @@ class LibraryMediaStorage(context: Context) {
         return buildList {
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
+                val pagesArr = o.optJSONArray("pages")
+                val pages = buildList {
+                    if (pagesArr != null) {
+                        for (p in 0 until pagesArr.length()) {
+                            val po = pagesArr.optJSONObject(p) ?: continue
+                            add(
+                                NovelChapter(
+                                    title = po.optString("title", "Page ${p + 1}"),
+                                    content = po.optString("content", "")
+                                )
+                            )
+                        }
+                    }
+                }
                 add(
                     StoryItem(
                         id = o.optString("id"),
@@ -171,7 +208,8 @@ class LibraryMediaStorage(context: Context) {
                         language = LitLanguage.fromCode(o.optString("language")),
                         readTimeMinutes = o.optInt("readTimeMinutes", 2).coerceAtLeast(1),
                         content = o.optString("content"),
-                        isCustom = true
+                        isCustom = true,
+                        pages = pages
                     )
                 )
             }
@@ -223,6 +261,9 @@ class LibraryMediaStorage(context: Context) {
                 put("youtubeUrl", v.youtubeUrl)
                 put("durationLabel", v.durationLabel)
                 put("description", v.description)
+                put("videoUrl", v.videoUrl)
+                put("thumbnailUrl", v.thumbnailUrl)
+                put("isDirectUpload", v.isDirectUpload)
             })
         }
     }
@@ -241,7 +282,10 @@ class LibraryMediaStorage(context: Context) {
                         youtubeUrl = o.optString("youtubeUrl"),
                         durationLabel = o.optString("durationLabel"),
                         description = o.optString("description"),
-                        isCustom = true
+                        isCustom = true,
+                        videoUrl = o.optString("videoUrl"),
+                        thumbnailUrl = o.optString("thumbnailUrl"),
+                        isDirectUpload = o.optBoolean("isDirectUpload", false)
                     )
                 )
             }

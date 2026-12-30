@@ -1,141 +1,132 @@
 package com.example.data
 
+private fun buildPagedStory(
+    id: String,
+    title: String,
+    author: String,
+    category: StoryCategory,
+    language: LitLanguage,
+    pages: List<NovelChapter>
+): StoryItem {
+    val joined = pages.joinToString("\n\n") { it.content }
+    val wordCount = joined.split(Regex("\\s+")).count { it.isNotBlank() }
+    val readMinutes = (wordCount / 110).coerceAtLeast(4)
+    return StoryItem(
+        id = id,
+        title = title,
+        author = author,
+        category = category,
+        language = language,
+        readTimeMinutes = readMinutes,
+        content = joined,
+        pages = pages
+    )
+}
+
 object StoriesStarterCatalog {
     val items: List<StoryItem> = listOf(
         // === SINDHI FOLK STORIES (لوڪ ڪهاڻيون) ===
-        StoryItem(
+        buildPagedStory(
             id = "story_folk_1",
             title = "عمر مارئي جي سچائي",
             author = "سنڌي لوڪ ادب",
             category = StoryCategory.SINDHI_FOLK,
             language = LitLanguage.SINDHI,
-            readTimeMinutes = 3,
-            content = "ملير جي سادي رهاڪو مارئيءَ کي عمر بادشاهه پنهنجي محل ۾ آڻي ریشمي لباس ۽ سونا زیور پيش ڪيا، پر مارئيءَ پنهنجي ڳوٺ جي ماڻهن ۽ وطن جي محبت کي وساري نه سگهي.\n\nهن چيو: \"منهنجي لاءِ ملير جي ڏهرن جي سادي پٽي محل جي ريشم کان وڌيڪ قيمتي آهي.\" آخرڪار عمر هن جي عظمت ۽ سچائي اڳيان جهڪي پيو ۽ کيس عزت سان واپس ملير موڪلي ڏنو. هيءَ ڪهاڻي وطن سان وفا ۽ خودداري جو اعليٰ سبق ڏئي ٿي."
+            pages = listOf(
+                NovelChapter("صفحو 1: ملير جا مارو", "ٿر جي سونهري دڙن ۾ ملير هڪ سادو پر محبتن ڀريو ڳوٺ هو. اتي جي ماڻهن وٽ وڏا محل نه هئا، پر سندن دلين ۾ سچائي، مهمان نوازي ۽ پنهنجي ڌرتيءَ لاءِ گهري محبت هئي. مارئي انهيءَ سادي ماحول ۾ وڏي ٿي هئي."),
+                NovelChapter("صفحو 2: عمر ڪوٽ جو محل", "هڪ ڏينهن عمر بادشاهه مارئيءَ کي عمر ڪوٽ جي وڏي محل ۾ آندو ۽ ريشمي لباس، سونا زيور ۽ لذيذ طعام پيش ڪيا. پر محل جون بلند ديوارون مارئيءَ لاءِ قيد مثل هيون."),
+                NovelChapter("صفحو 3: لوئيءَ جي قيمت", "مارئيءَ پنهنجي مٽيءَ ڀري لوئي سنڀالي رکي ۽ چيو: \"منهنجي لاءِ ملير جي ڏهرن جي سادي پٽي محل جي ريشم کان وڌيڪ قيمتي آهي. منهنجا مارو مينهن جو انتظار ڪري رهيا آهن.\""),
+                NovelChapter("صفحو 4: وفا ۽ خودداري", "مهينن تائين مارئيءَ پنهنجي عزم تان هڪ قدم به پوئتي نه هٽايو. هن جو صبر ۽ پنهنجي وطن سان محبت ڏسي عمر بادشاهه جي سوچ بدلجڻ لڳي."),
+                NovelChapter("صفحو 5: ملير ڏانهن واپسي", "آخرڪار عمر هن جي عظمت ۽ سچائي اڳيان جهڪي پيو ۽ کيس عزت ۽ احترام سان واپس ملير موڪلي ڏنو. هيءَ ڪهاڻي هميشه وطن سان وفا ۽ خودداري جو اعليٰ سبق ڏئي ٿي.")
+            )
         ),
-        StoryItem(
+        buildPagedStory(
             id = "story_folk_2",
             title = "سسئي پنهونءَ جي همت",
             author = "سنڌي لوڪ ادب",
             category = StoryCategory.SINDHI_FOLK,
             language = LitLanguage.SINDHI,
-            readTimeMinutes = 3,
-            content = "ڀنڀور جي راڻي سسئي جڏهن سجاڳ ٿي ته پنهونءَ جا ڀائر کيس مڪران ڏانهن کڻي ويا هئا. سسئي بنا ڪنهن ڊپ جي تپندڙ صحرا ۽ اڻانگا پهاڙ پار ڪرڻ لاءِ نڪري پئي.\n\nشاهه لطيف هن جي ارادي کي ساراهيندي چيو آهي ته جيڪي ماڻهو سچي نيت سان محنت ڪن ٿا، انهن اڳيان مشڪلاتون به هار مڃين ٿيون."
+            pages = listOf(
+                NovelChapter("صفحو 1: ڀنڀور جي صبح", "ڀنڀور هڪ رونق ڀريو شهر هو جتي سسئي پنهنجي نيڪ سڀاءُ سبب سڀني جي پياري هئي. جڏهن سندس شادي پنهونءَ سان ٿي ته سڄي شهر ۾ خوشين جا نغما گونجي اٿيا."),
+                NovelChapter("صفحو 2: خاموش قافلو", "پر رات جي اونداهيءَ ۾ پنهونءَ جا ڀائر کيس مڪران ڏانهن اٺن تي کڻي هليا ويا. صبح جو سسئي جاڳي ته پنهنجو ساٿي غائب ڏسي حيران ۽ پريشان ٿي وئي."),
+                NovelChapter("صفحو 3: صحرا ۽ پهاڙ", "ڪيترن ئي ماڻهن کيس روڪيو ته رستو خطرناڪ آهي، پر سسئي بنا ڪنهن ڊپ جي تپندڙ صحرا ۽ اڻانگا پهاڙ پار ڪرڻ لاءِ نڪري پئي."),
+                NovelChapter("صفحو 4: پيرن جا نشان", "سسئي جي هر وک سان وفا ۽ همت جو داستان لکيو پيو وڃي. شاهه عبداللطيف ڀٽائيءَ سندس ارادي کي ڀيٽا ڏيندي فرمايو آهي ته سچي جستجو وارا ڪڏهن به هار نٿا مڃين."),
+                NovelChapter("صفحو 5: ابدي سبق", "اڄ به جڏهن ڪو انسان مشڪلاتن سان وڙهندو آهي ته سسئيءَ جو صبر ۽ حوصلو کيس اڳتي وڌڻ جي طاقت ڏئي ٿو.")
+            )
         ),
-        StoryItem(
+        buildPagedStory(
             id = "story_folk_3",
             title = "مومل راڻو ۽ يقين",
             author = "سنڌي لوڪ ادب",
             category = StoryCategory.SINDHI_FOLK,
             language = LitLanguage.SINDHI,
-            readTimeMinutes = 3,
-            content = "ڪاڪ محل جي خوبصورت باغن ۽ حیرت انگيز رستن کي صرف راڻو ئي پنهنجي عقل ۽ حڪمت سان پار ڪري سگهيو. پر هڪ غلط فهميءَ سبب ٻنهي جي وچ ۾ فاصلا اچي ويا.\n\nهيءَ لوڪ ڪهاڻي سيکاري ٿي ته رشتن ۽ دوستيءَ ۾ اعتماد سڀ کان وڏو سهارو آهي، ۽ بغير تصديق جي ڪنهن به ڳالهه تي يقين نه ڪرڻ گهرجي."
+            pages = listOf(
+                NovelChapter("صفحو 1: ڪاڪ محل جا رنگ", "ڪاڪ محل پنهنجي خوبصورت باغن، طلسمي رستن ۽ سونهري چراغن سبب مشهور هو. ڪيترائي شهزادا ان جو راز سمجهڻ آيا، پر ناڪام موٽي ويا."),
+                NovelChapter("صفحو 2: راڻي جي حڪمت", "صرف راڻو ئي پنهنجي عقل، صبر ۽ حڪمت سان هر ڏکيو مرحلو پار ڪري سگهيو. هن جي ڏاهپ مومل جو دل جيتي ورتو."),
+                NovelChapter("صفحو 3: غلط فهميءَ جو ڌنڌ", "هڪ ڏينهن صرف هڪ چھوٹی غلط فهميءَ سبب راڻي بنا تصديق جي شڪ ڪري ورتو. ٻنهي جي وچ ۾ خاموشيءَ جي ديوار اچي وئي."),
+                NovelChapter("صفحو 4: دير سان سچ", "جڏهن حقيقت کلي ته ٻنهي کي احساس ٿيو ته جلديءَ ۾ ڪيل فيصلو رشتي کي ڪيترو نقصان پهچائي سگهي ٿو."),
+                NovelChapter("صفحو 5: اعتماد جي طاقت", "هيءَ لوڪ ڪهاڻي اسان کي سيکاري ٿي ته رشتن ۽ دوستيءَ ۾ اعتماد سڀ کان وڏو سهارو آهي، ۽ بغير تصديق جي ڪنهن به ڳالهه تي يقين نه ڪرڻ گهرجي.")
+            )
         ),
 
         // === MORAL STORIES ===
-        StoryItem(
+        buildPagedStory(
             id = "story_moral_1",
             title = "ايمانداري جو انعام",
             author = "اخلاقي ڪهاڻي",
             category = StoryCategory.MORAL,
             language = LitLanguage.SINDHI,
-            readTimeMinutes = 2,
-            content = "هڪ غريب ڪاٺو بازار مان واپس ايندي هڪ واپاريءَ جي سون جي ٿيلهي لڌي. هن گهر وڃڻ بدران فوري طور واپاريءَ کي ڳولي ٿيلهي واپس ڪئي.\n\nواپاري حيران ٿي ويو ۽ چيائين ته \"توکي خبر آهي ته ان ۾ منهنجي سڄي زندگيءَ جي ڪمائي هئي؟\" ڪاٺي مسڪرائيندي جواب ڏنو: \"مون کي اها دولت نه گهرجي جيڪا منهنجي ضمير کي آرام نه ڏئي.\" واپاريءَ هن کي پنهنجي دڪان جو ايماندار شراڪتدار بڻائي ڇڏيو."
+            pages = listOf(
+                NovelChapter("صفحو 1: بازار جو شام", "هڪ غريب پر محنتي ڪاٺو بازار مان واپس گهر اچي رهيو هو ته اوچتو هن کي رتيءَ جي ڍير ڀرسان هڪ ڳري ٿيلهي ملي."),
+                NovelChapter("صفحو 2: سون جا سڪا", "ٿيلهي کولي ڏٺائين ته ان ۾ چمڪندڙ سون جا سڪا هئا. هن هڪ لمحو به نه سوچيو ۽ دل ۾ پڪ ڪئي ته اها دولت امانت آهي."),
+                NovelChapter("صفحو 3: واپاريءَ جي ڳولا", "ڪاٺو گهر وڃڻ بدران فوري طور بازار ڏانهن موٽي آيو ۽ پريشان واپاريءَ کي ڳولي ٿيلهي سندس حوالي ڪئي."),
+                NovelChapter("صفحو 4: ضمير جو سک", "واپاري حيران ٿي ويو ۽ چيائين: \"توکي خبر آهي ته ان ۾ منهنجي سڄي زندگيءَ جي ڪمائي هئي؟\" ڪاٺي مرڪي چيو: \"مون کي اها دولت نه گهرجي جيڪا منهنجي ضمير کي آرام نه ڏئي.\""),
+                NovelChapter("صفحو 5: سچي ڪاميابي", "واپاريءَ هن کي پنهنجي دڪان جو ايماندار شراڪتدار بڻائي ڇڏيو. سچي ايمانداري هميشه انسان کي عزت ۽ برڪت عطا ڪري ٿي.")
+            )
         ),
-        StoryItem(
+        buildPagedStory(
             id = "story_moral_2",
             title = "پانی کی ایک بوند",
             author = "اخلاقی کہانی",
             category = StoryCategory.MORAL,
             language = LitLanguage.URDU,
-            readTimeMinutes = 2,
-            content = "شدید گرمی میں ایک کسان نے دیکھا کہ اس کے باغ کا ایک چھوٹا پودا مرجھا رہا ہے۔ اس کے پاس صرف ایک گلاس پانی تھا۔ سب نے کہا کہ اتنے تھوڑے پانی سے کیا ہوگا، مگر کسان نے خاموشی سے وہ پانی پودے کی جڑ میں ڈال دیا۔\n\nاگلے ہفتے بارش ہوئی اور وہی پودا مضبوط درخت بن کر پورے محلے کو سایہ دینے لگا۔ سبق یہ ہے کہ کوئی بھی نیکی چھوٹی نہیں ہوتی۔"
+            pages = listOf(
+                NovelChapter("صفحہ 1: شدید گرمی کا دن", "مئی کی تپتی دوپہر تھی۔ کھیتوں کے کنارے کھڑے تمام بڑے درخت بھی دھوپ سے کمہلا رہے تھے۔ ایک کسان نے اپنے باغ کے کونے میں ایک ننھے پودے کو مرجھاتے دیکھا۔"),
+                NovelChapter("صفحہ 2: صرف ایک گلاس پانی", "اس وقت کسان کے پاس پینے کے لیے صرف ایک گلاس پانی بچا تھا۔ پاس کھڑے دوست نے ہنس کر کہا: \"اتنے تھوڑے پانی سے کیا ہوگا؟\" مگر کسان نے کچھ نہ کہا۔"),
+                NovelChapter("صفحہ 3: خاموش نیکی", "اس نے وہ پانی آہستگی سے پودے کی جڑوں میں ڈال دیا۔ پودے کی خشک پتیوں میں جیسے نئی جان دوڑ گئی۔"),
+                NovelChapter("صفحہ 4: رحمت کی بارش", "اگلے ہی ہفتے آسمان پر کالے بادل چھا گئے اور جھما جھم بارش برسی۔ وہی چھوٹا پودا چند برسوں میں گھنا اور مضبوط درخت بن گیا۔"),
+                NovelChapter("صفحہ 5: سبق", "اب پورا محلہ اس درخت کے سایہ تلے بیٹھتا ہے۔ سبق یہ ہے کہ کوئی بھی نیکی کبھی چھوٹی یا بے کار نہیں ہوتی۔")
+            )
         ),
-        StoryItem(
+        buildPagedStory(
             id = "story_moral_3",
             title = "The Broken Lantern",
             author = "Smart Sindh Classics",
             category = StoryCategory.MORAL,
             language = LitLanguage.ENGLISH,
-            readTimeMinutes = 2,
-            content = "A blind man walked home every evening carrying a glowing oil lantern. A curious traveler asked him why he carried a light he could not see.\n\n\"I do not carry it for myself,\" the blind man smiled. \"I carry it so others do not stumble in the dark and fall into me.\" Generosity often protects the giver as much as the receiver."
+            pages = listOf(
+                NovelChapter("Page 1: Twilight Walk", "Every evening after sunset, a blind craftsman walked calmly along the narrow cobblestone lane toward his home. Even though he could not see the stars, he always carried a glowing brass oil lantern."),
+                NovelChapter("Page 2: A Curious Traveler", "One windy night a young traveler paused beside him and asked, \"Sir, forgive my curiosity—why carry a bright lantern when your eyes cannot see the road ahead?\""),
+                NovelChapter("Page 3: The Unexpected Answer", "The craftsman smiled gently. \"I do not carry this flame for myself,\" he replied. \"I carry it so that hurried travelers like you do not stumble in the dark and knock me down.\""),
+                NovelChapter("Page 4: Shared Light", "The traveler stood speechless for a long moment. He realized he had been hurrying through life thinking only about his own path, while the blind man quietly protected everyone around him."),
+                NovelChapter("Page 5: A Quiet Lesson", "From that night on, the traveler always checked that his own words and deeds carried warmth for others. Generosity protects the giver just as much as the receiver.")
+            )
         ),
 
         // === HISTORICAL STORIES ===
-        StoryItem(
+        buildPagedStory(
             id = "story_hist_1",
             title = "موهن جو دڙو: هڪ مهذب شهر",
             author = "تاريخي ورق",
             category = StoryCategory.HISTORICAL,
             language = LitLanguage.SINDHI,
-            readTimeMinutes = 3,
-            content = "اڄ کان ساڍا چار هزار سال اڳ سنڌو ماٿريءَ ۾ هڪ اهڙو شهر آباد هو جنهن جا رستا سڌا ۽ ڪشادا هئا، گهر پڪين سرن جا ٺهيل هئا ۽ پاڻيءَ جي نيڪال جو بهترين نظام موجود هو.\n\nموهن جو دڙو ثابت ڪري ٿو ته سنڌ قديم زماني کان علم، نظم و ضبط ۽ امن جو گهوارو رهي آهي. اڄ به هيءَ تاريخي جاءِ اسان کي پنهنجي شاندار ورثي تي فخر ڪرڻ سيکاري ٿي."
-        ),
-        StoryItem(
-            id = "story_hist_2",
-            title = "سندھ مدرسۃ الاسلام کا چراغ",
-            author = "تاریخی کہانی",
-            category = StoryCategory.HISTORICAL,
-            language = LitLanguage.URDU,
-            readTimeMinutes = 3,
-            content = "1885 میں حسن علی آفندی نے کراچی میں سندھ مدرسۃ الاسلام کی بنیاد رکھی تاکہ برصغیر کے نوجوان جدید تعلیم حاصل کر سکیں۔ کسی کو اس وقت اندازہ نہ تھا کہ اسی ادارے کے آنگن میں قائداعظم محمد علی جناح سمیت کئی عظیم رہنما تعلیم حاصل کریں گے۔\n\nیہ داستان ہمیں بتاتی ہے کہ ایک مخلص تعلیمی کوشش آنے والی صدیوں کی تاریخ بدل سکتی ہے۔"
-        ),
-        StoryItem(
-            id = "story_hist_3",
-            title = "The Great Wall of Ranikot",
-            author = "Sindh Heritage Series",
-            category = StoryCategory.HISTORICAL,
-            language = LitLanguage.ENGLISH,
-            readTimeMinutes = 3,
-            content = "Rising dramatically across the Kirthar range in Jamshoro stands Ranikot Fort, often celebrated as the largest fort in the world by circumference. Winding nearly thirty-two kilometers over jagged ridges, its stone ramparts guard hidden springs like Parri Jo Tar.\n\nNo one knows for certain who laid its earliest foundation, yet standing beneath its vast sky reminds every traveler of the courage and engineering vision etched into Sindh's hills."
-        ),
-
-        // === HORROR / THRILLER ===
-        StoryItem(
-            id = "story_thrill_1",
-            title = "پراڻي اسٽيشن جي آخري ريل",
-            author = "سسپينس ڪهاڻي",
-            category = StoryCategory.HORROR_THRILLER,
-            language = LitLanguage.SINDHI,
-            readTimeMinutes = 3,
-            content = "رات جو يارهين جو وقت هو. طارق هڪ سنسان ريلوي اسٽيشن تي گاڏيءَ جو انتظار ڪري رهيو هو ته اوچتو پٽڙيءَ تي هلڪي گھنٽيءَ جو آواز گونجيو.\n\nهن ٽارچ ٻاري ته پريان صرف ڪوهيڙو هو، پر بنچ تي رکيل هڪ پراڻو ٽڪيٽ کيس نظر آيو جنهن تي اڄ کان پنجاهه سال اڳ جي تاريخ لکيل هئي. ايتري ۾ چوڪيدار ڊوڙندو آيو ۽ چيائين: \"پٽ، اها پٽڙي ته ڏهاڪن کان بند آهي!\" طارق جي ساهه ۾ ساهه تڏهن آيو جڏهن صبح جو پهريون بس اسٽيشن تان نڪتو."
-        ),
-        StoryItem(
-            id = "story_thrill_2",
-            title = "بند کمرے کی دستک",
-            author = "سسپنس کہانی",
-            category = StoryCategory.HORROR_THRILLER,
-            language = LitLanguage.URDU,
-            readTimeMinutes = 3,
-            content = "بارش کی طوفانی رات میں دانش نے ایک پرانے ڈاک بنگلے میں پناہ لی۔ بجلی جا چکی تھی اور صرف موم بتی جل رہی تھی۔ ٹھیک بارہ بجے اوپری منزل کے مقفل کمرے سے تین ہلکی دستکیں سنائی دیں۔\n\nدانش کا دل دھڑکنے لگا۔ اس نے ہمت کر کے دروازہ کھولا اور دیکھا کہ ہوا کے تیز جھونکے سے ایک ٹوٹی ہوئی کھڑکی کی کنڈی بار بار دیوار سے ٹکرا رہی تھی اور میز پر ایک پرانا خط پڑا تھا۔ خوف کے سائے میں چھپے اس راز پر آخر وہ خود ہی مسکرا پڑا۔"
-        ),
-        StoryItem(
-            id = "story_thrill_3",
-            title = "Footsteps on the Rooftop",
-            author = "Late Night Reads",
-            category = StoryCategory.HORROR_THRILLER,
-            language = LitLanguage.ENGLISH,
-            readTimeMinutes = 3,
-            content = "Every Tuesday night at 2:10 AM, Bilal heard soft, rhythmic footsteps pacing across the cement roof above his study room. The stairs were locked from the inside, so nobody should have been up there.\n\nOne quiet night, holding his flashlight tightly, he unbolted the iron door and climbed up slowly. A gust of cool wind greeted him—and right beside the water tank stood a small stray owl dragging an old metal wind-chime it had claimed as a toy. Mystery solved, Bilal laughed under the quiet stars."
-        ),
-
-        // === SHORT READS ===
-        StoryItem(
-            id = "story_short_1",
-            title = "ٻه کپ چانهه",
-            author = "مختصر افسانه",
-            category = StoryCategory.SHORT_READS,
-            language = LitLanguage.SINDHI,
-            readTimeMinutes = 1,
-            content = "هڪ هوٽل تي نوجوان جلديءَ ۾ موبائل ڏسي رهيو هو. ڀرسان ويٺل بزرگ چيو: \"پٽ، چانهه ٺري ويندي، ۽ هي پل وري موٽي نه ايندو.\"\n\nنوجوان فون بند ڪري کيسي ۾ رکيو، ٻن منٽن ۾ ٻنهي اهڙي دلچسپ ڳالهه ٻولهه ڪئي جو هن کي زندگيءَ جي سڀ کان سٺي صلاح ملي وئي."
-        ),
-        StoryItem(
-            id = "story_short_2",
-            title = "The Empty Cup",
-            author = "Micro Fiction",
-            category = StoryCategory.SHORT_READS,
-            language = LitLanguage.ENGLISH,
-            readTimeMinutes = 1,
-            content = "A brilliant student visited a wise mentor and spoke for twenty minutes about everything he already knew. The mentor quietly poured tea until the cup overflowed onto the wooden tray.\n\n\"Stop! The cup is full,\" the student cried. The mentor smiled: \"Like this cup, a mind full of pride cannot hold a single drop of new wisdom.\" From that day, the student learned to listen first."
+            pages = listOf(
+                NovelChapter("صفحو 1: ساڍا چار هزار سال اڳ", "سنڌو درياهه جي ڪناري تي ساڍا چار هزار سال اڳ هڪ اهڙو شاندار شهر آباد هو جنهن جي منصوبابندي اڄ جي جديد دور جي ماہرن کي به حيران ڪري ڇڏي ٿي."),
+                NovelChapter("صفحو 2: رستا ۽ پڪيون سرون", "شهر جا رستا سڌا، ڪشادا ۽ هڪ ٻئي کي سڌي زاويي تي ڪٽيندا هئا. هر گهر پڪين سرن جو ٺهيل هو ۽ صاف هوا لاءِ کليل صحن هوندا هئا."),
+                NovelChapter("صفحو 3: وڏو غسل خانو", "گريٽ باٿ ان زماني جي مهندسيءَ جو لاجواب نمونو آهي، جنهن مان صاف پاڻيءَ ۽ صفائيءَ جي اعليٰ شعور جي خبر پوي ٿي."),
+                NovelChapter("صفحو 4: امن جو شهر", "کوٽائيءَ مان وڏا هٿيار گهٽ بلڪه رانديڪا، مٽيءَ جا ٿانو، مهرون ۽ واپار جون ترازو مليا آهن—جيڪو ظاهر ڪري ٿو ته هتان جا ماڻهو امن پسند ۽ محنتي هئا."),
+                NovelChapter("صفحو 5: اسان جو فخر", "موهن جو دڙو ثابت ڪري ٿو ته سنڌ قديم زماني کان علم، نظم و ضبط ۽ تهذيب جو گهوارو رهي آهي.")
+            )
         )
-    )
+    ) + StoriesStarterExtra.items
 }

@@ -18,11 +18,23 @@ object NovelsStarterCatalog {
                 ),
                 NovelChapter(
                     title = "باب ٻيو: ڪتابن جي دنيا",
-                    content = "شهر جي پراڻي لائبريريءَ جو دروازو کليو ته راشد کي ڪاغذن جي خوشبوءِ هڪ نئين جهان ۾ کڻي وئي. المارين تي شاهه عبداللطيف، سچل، ۽ جديد سائنس جا هزارين ڪتاب رکيل هئا.\n\nهڪ بوڙهي لائبريرين مرڪندي چيو: \"پٽ، جيڪو ماڻهو ڪتابن سان دوستي ڪري ٿو، اهو ڪڏهن به اڪيلو نٿو رهي. هر صفحو توکي هڪ نئون رستو ڏيکاريندو.\" راشد ان ڏينهن پنهنجو پاڻ سان واعدو ڪيو ته هو هڪ ڏينهن پنهنجي ڳوٺ ۾ به اهڙو ئي ڪتب خانو قائم ڪندو."
+                    content = "شهر جي پراڻي لائبريريءَ جو دروازو کليو ته راشد کي ڪاغذن جي خوشبوءِ هڪ نئين جهان ۾ کڻي وئي. المارين تي شاهه عبداللطيف، سچل، تاريخ ۽ جديد سائنس جا هزارين ڪتاب رکيل هئا.\n\nهڪ بوڙهي لائبريرين مرڪندي چيو: \"پٽ، جيڪو ماڻهو ڪتابن سان دوستي ڪري ٿو، اهو ڪڏهن به اڪيلو نٿو رهي. هر صفحو توکي هڪ نئون رستو ڏيکاريندو.\" راشد ان ڏينهن پنهنجي پاڻ سان واعدو ڪيو ته هو هڪ ڏينهن پنهنجي ڳوٺ ۾ به اهڙو ئي ڪتب خانو قائم ڪندو."
                 ),
                 NovelChapter(
-                    title = "باب ٽيون: روشنيءَ جو سفر",
-                    content = "ٽن سالن جي سخت محنت کان پوءِ راشد امتحان ۾ پهرئين پوزيشن حاصل ڪئي. جڏهن هو موٽي ڳوٺ آيو ته هن جي ٻيڙيءَ ۾ مٺائيءَ سان گڏ ڪتابن جا ٻه وڏا صندوق پڻ هئا.\n\nٻارڙا درياهه جي ڪناري تي گڏ ٿي ويا. اميد حسين جون اکيون خوشيءَ سان ڀرجي آيون. هن چيو: \"اڄ درياهه جي گونج رڳو لهرن جي ناهي، اها توهان سڀني جي مستقبل جي گونج آهي.\""
+                    title = "باب ٽيون: طوفاني شام ۽ امتحان",
+                    content = "سانوڻيءَ جي هڪ رات تيز هوا ۽ برسات ڳوٺ جا سڀئي ڏيئا وسائي ڇڏيا. راشد جي لالٽين جو تيل به ختم ٿيڻ تي هو، پر ايندڙ صبح سندس فزڪس جو امتحان هو.\n\nهن جي ماءُ پنهنجي پيتي مان هڪ پراڻو ڏيئو ڪڍي آندي ۽ چيائين: \"علم جي روشني تيل سان نه پر همت سان هلندي آهي.\" سڄي رات راشد ڏيئي جي هلڪي روشنيءَ ۾ پڙهندو رهيو، ۽ صبح جو سج هڪ نئين اعتماد سان اڀريو."
+                ),
+                NovelChapter(
+                    title = "باب چوٿون: ڳوٺ جو ننڍو مدرسو",
+                    content = "موڪلن دوران جڏهن راشد ڳوٺ موٽيو ته هن ڏٺو ته ننڍا ٻار شام جو راندين کان پوءِ اجايو وقت وڃائي رهيا آهن. هن اوطاق جي وڏي ڇپري هيٺ تڏا وڇايا ۽ کين سنڌي، انگريزي ۽ رياضيءَ جا بنيادي سبق سيکارڻ شروع ڪيا.\n\nپهرين ڏينهن رڳو پنج ٻار آيا، پر هفتي کان پوءِ ويهه شاگرد روزاني اچڻ لڳا. درياهه جي ملاحن به پنهنجين ڌيئرن کي خوشيءَ سان پڙهڻ لاءِ موڪليو."
+                ),
+                NovelChapter(
+                    title = "باب پنجون: يونيورسٽيءَ جو خط",
+                    content = "هڪ ڏينهن ٽپالي ڳوٺ ۾ سائیکل روڪي ۽ وڏي آواز ۾ پڪاريو: \"اميد حسين! توهان جي پٽ جو وڏو خط آيو آهي!\" لفافو کليو ته خبر پئي ته راشد کي صوبي جي بهترين يونيورسٽيءَ ۾ وظيفو مليو آهي.\n\nسڄي ڳوٺ ۾ مٺائي ورهائي وئي. اميد حسين جون اکيون خوشيءَ سان ڀرجي آيون ۽ هن چيو ته اڄ درياهه جون لهرون به اسان سان گڏ نچي رهيون آهن."
+                ),
+                NovelChapter(
+                    title = "باب ڇهون: روشنيءَ جو سفر",
+                    content = "ٽن سالن جي سخت محنت کان پوءِ راشد امتحان ۾ پهرئين پوزيشن حاصل ڪئي. جڏهن هو موٽي ڳوٺ آيو ته هن جي ٻيڙيءَ ۾ مٺائيءَ سان گڏ ڪتابن جا ٻه وڏا صندوق پڻ هئا.\n\nڳوٺ جي پهرئين ڪتب خاني جو نالو هن پنهنجي پيءُ جي نالي تي رکيو. اميد حسين ڀريل آواز ۾ چيو: \"اڄ درياهه جي گونج رڳو لهرن جي ناهي، اها توهان سڀني جي مستقبل جي گونج آهي.\""
                 )
             )
         ),
@@ -37,11 +49,27 @@ object NovelsStarterCatalog {
             chapters = listOf(
                 NovelChapter(
                     title = "باب پهريون: سانجهيءَ جا سر",
-                    content = "جڏهن سج ٿر جي دڙن پٺيان لهي ويو ته هوا ۾ ٿڌڪار ڦهلجي وئي. هڪ ننڍڙي ڳوٺ جي چوڪ تي مور پنهنجن پرن کي سمیٽي رهيا هئا. بوڙهو يڪتارو وڄائيندڙ فقير سڀني کي چئي رهيو هو ته جيئن اونداهيءَ کان پوءِ چنڊ اڀرندو آهي، تيئن ڏکين ڏينهن کان پوءِ خوشيون ضرور اينديون آهن."
+                    content = "جڏهن سج ٿر جي دڙن پٺيان لهي ويو ته هوا ۾ ٿڌڪار ڦهلجي وئي. هڪ ننڍڙي ڳوٺ جي چوڪ تي مور پنهنجن پرن کي سميٽي رهيا هئا. بوڙهو يڪتارو وڄائيندڙ فقير سڀني کي چئي رهيو هو ته جيئن اونداهيءَ کان پوءِ چنڊ اڀرندو آهي، تيئن ڏکين ڏينهن کان پوءِ خوشيون ضرور اينديون آهن."
                 ),
                 NovelChapter(
-                    title = "باب ٻيو: پهرين بوند",
-                    content = "رات جي آخري پهر ۾ اتر طرف کان ڪارا ڪڪر اٿيا. کنوڻ جي روشنيءَ ۾ سڄي ريت چانديءَ وانگر چمڪي پئي. جڏهن پهرين بوند زمين تي ڪري ته مٽيءَ مان اهڙي خوشبوءِ اٿي جو سڄو ڳوٺ جاڳي پيو. ٻارن ناچ ڪيو، عورتن خوشيءَ جا گيت ڳايا، ۽ ٿر نئين زندگيءَ سان ڀرجي ويو."
+                    title = "باب ٻيو: کوهه جو پاڻي",
+                    content = "سخت گرميءَ ۾ ڳوٺ جي کوهه جو پاڻي گهٽجي ويو هو. عورتون مٽڪا مٿي تي رکي ميلن کان پري وينديون هيون، پر پوءِ به سندن گيتن ۾ اداسي نه بلڪ صبر ۽ دعا هوندي هئي.\n\nننڍي ميران روز شام جو فقير جي ڀرسان ويهي يڪتاري جا سر ياد ڪندي هئي. هن جو آواز صاف ۽ دل کي ڇهندڙ هو."
+                ),
+                NovelChapter(
+                    title = "باب ٽيون: چانديءَ جهڙيون راتيون",
+                    content = "چوڏهينءَ جي رات سڄو رڻ پٽ چانديءَ جيان چمڪي پيو. ميران جي ڳايل لوڪ گيت ٻڌي ڀرسان ڳوٺن جا ماڻهو به اچي گڏ ٿيا. بوڙهي فقير مرڪي چيو: \"اهي سر رڳو وندر ناهن، اهي اسان جي ڌرتيءَ جي دعا آهن.\"\n\nانهيءَ رات سڀني گڏجي مٽيءَ جا نوان بند ٺاهڻ جو فيصلو ڪيو ته جيئن ايندڙ مينهن جو هڪ به قطرو ضايع نه وڃي."
+                ),
+                NovelChapter(
+                    title = "باب چوٿون: اتر جا ڪڪر",
+                    content = "آکاڙ جي مهيني جي آخري ڏينهن تي اتر کان تيز هوا هلي ۽ مور خوشيءَ مان ٽهوڪا ڏيڻ لڳا. آسمان تي ڪارا ڪڪر اچي گڏ ٿيا.\n\nڳوٺ جا سڀئي ماڻهو کليل ميدان ۾ بيهي ڏسي رهيا هئا. ميران پنهنجو يڪتارو کنيو ۽ سارنگ جو راڳ ڇيڙيو."
+                ),
+                NovelChapter(
+                    title = "باب پنجون: پهرين بوند",
+                    content = "رات جي آخري پهر ۾ کنوڻ جي روشنيءَ ۾ سڄي ريت چانديءَ وانگر چمڪي پئي. جڏهن پهرين بوند زمين تي ڪري ته مٽيءَ مان اهڙي سونهري خوشبوءِ اٿي جو سڄو ڳوٺ جاڳي پيو.\n\nٻارن ناچ ڪيو، عورتن خوشيءَ جا گيت ڳايا، ۽ ٺهيل بندن ۾ مٺو پاڻي گڏ ٿيڻ لڳو. ٿر هڪ نئين زندگيءَ سان ڀرجي ويو."
+                ),
+                NovelChapter(
+                    title = "باب ڇهون: سائي ڌرتي",
+                    content = "ٻن هفتن کان پوءِ ريتيلن دڙن تي ساوا گاهه ۽ پيلا گل ڦٽي نڪتا. ميران هاڻي پنهنجي ڳوٺ جي اسڪول ۾ ٻارن کي لوڪ شاعري ۽ موسيقي پڻ سيکاري ٿي.\n\nچنڊ اڄ به انهن ئي دڙن مٿان اڀري ٿو، پر هاڻي هن جي روشنيءَ ۾ اميد جا نوان خواب رقص ڪن ٿا."
                 )
             )
         ),
@@ -56,139 +84,29 @@ object NovelsStarterCatalog {
             chapters = listOf(
                 NovelChapter(
                     title = "باب پهريون: پراڻي ديوار",
-                    content = "ڪوٽ ڏجيءَ جي بلند ڀتين تان سج لهڻ جو نظارو شاندار هو. نوجوان تاريخدان سليم پنهنجي نوٽ بڪ ۾ قلعي جي نقشي جا خاڪا ٺاهي رهيو هو ته اوچتو کيس هڪ پٿر جي وچان چمڙي جو ننڍو ڊٻو نظر آيو."
+                    content = "ڪوٽ ڏجيءَ جي بلند ڀتين تان سج لهڻ جو نظارو شاندار هو. نوجوان تاريخدان سليم پنهنجي نوٽ بڪ ۾ قلعي جي نقشي جا خاڪا ٺاهي رهيو هو ته اوچتو کيس هڪ پٿر جي وچان چمڙي جو ننڍو ڊٻو نظر آيو.\n\nهن جي دل جي ڌڙڪن تيز ٿي وئي. هيءُ ڊٻو صديون کان مٽيءَ ۾ لڪيل هو."
                 ),
                 NovelChapter(
-                    title = "باب ٻيو: قديم پيغام",
-                    content = "ڊٻي اندر هڪ زرد ڪاغذ هو، جنهن تي لکيل هو: \"سڀ کان وڏو خزانو سون يا جواهر ناهي، پر اهو علم آهي جيڪو هڪ نسل ٻئي نسل تائين پهچائي ٿو.\" سليم مرڪي پيو؛ هن سمجهي ورتو ته حقيقي ورثو ڇا هوندو آهي."
-                )
-            )
-        ),
-
-        // === URDU NOVELS (RTL) ===
-        NovelItem(
-            id = "novel_ur_1",
-            title = "دریا کے اس پار",
-            author = "سمارٹ سندھ ادبی ڈیسک",
-            genre = "سماجی / جذباتی",
-            summary = "ایک چھوٹے سے قصبے کی استاد اور اس کے شاگردوں کی کہانی جنہوں نے وسائل کی کمی کے باوجود خواب پورے کیے۔",
-            language = LitLanguage.URDU,
-            coverColorHex = 0xFF2E4D3E,
-            chapters = listOf(
-                NovelChapter(
-                    title = "باب اول: پرانی کشتی",
-                    content = "دریا کے اس پار ایک چھوٹا سا گاؤں آباد تھا جہاں صرف ایک ہی کچا سکول تھا۔ صبح سویرے جب دھند چھٹتی تو استاد زاہدہ بچوں کے لیے تختی اور قلم تیار رکھتیں۔ ان کا یقین تھا کہ ایک پڑھا لکھا بچہ پورے خاندان کی تقدیر بدل سکتا ہے۔"
+                    title = "باب ٻيو: ٽي نشانيون",
+                    content = "ڊٻي اندر هڪ زرد رقعو هو جنهن تي ٽي عجيب نشانيون ٺهيل هيون: هڪ تلوار، هڪ قلم، ۽ هڪ پاڻيءَ جو گھڙو. هيٺان سنڌيءَ ۾ پراڻي رسم الخط ۾ هڪ سٽ لکيل هئي: \"سچو دروازو طاقت سان نه پر علم سان کلي ٿو.\"\n\nسليم سڄي رات هوٽل ۾ ويهي انهن نشانين جو مطلب ڳوليندو رهيو."
                 ),
                 NovelChapter(
-                    title = "باب دوم: پہلا خط",
-                    content = "برسوں بعد جب شہر سے ایک ڈاکیا بڑا سا لفافہ لے کر آیا تو پورا گاؤں جمع ہو گیا۔ خط میں لکھا تھا کہ اسی سکول کے ایک طالب علم نے صوبے بھر میں پہلی پوزیشن حاصل کی ہے۔ زاہدہ کی آنکھوں سے خوشی کے آنسو چھلک پڑے۔"
+                    title = "باب ٽيون: قلعي جو چوڪيدار",
+                    content = "ٻئي ڏينهن صبح جو سليم قلعي جي بوڙهي چوڪيدار چاچا قادر سان مليو. چاچا هن کي ٻڌايو ته صدين اڳ هتي وڏن عالمن جا قلمي نسخا محفوظ هوندا هئا.\n\n\"ڪي ماڻهو سمجهن ٿا ته رازن پٺيان سون هوندو آهي،\" چاچا مرڪي چيو، \"پر اسان جا وڏڙا علم کي سڀ کان وڏو زيور سمجهندا هئا.\""
                 ),
                 NovelChapter(
-                    title = "باب سوم: نیا سورج",
-                    content = "اگلے ہی مہینے گاؤں میں پکا سکول تعمیر ہوا اور کتابوں کی نئی الماری سجائی گئی۔ اب دریا کے اس پار صرف لہروں کی آواز نہیں بلکہ بچوں کے روشن مستقبل کی گونج بھی سنائی دیتی تھی۔"
-                )
-            )
-        ),
-        NovelItem(
-            id = "novel_ur_2",
-            title = "مکلی کی شامیں",
-            author = "سمارٹ سندھ ادبی ڈیسک",
-            genre = "تاریخی / فکری",
-            summary = "ٹھٹھہ اور مکلی کے خاموش پتھروں کے درمیان وقت، یادوں اور فنِ تعمیر کے سفر کا ایک مختصر ناولٹ۔",
-            language = LitLanguage.URDU,
-            coverColorHex = 0xFF5A3D2B,
-            chapters = listOf(
-                NovelChapter(
-                    title = "باب اول: سنگِ تراشی کی زبان",
-                    content = "مکلی کی پہاڑیوں پر جب شام کا سورج ڈوبتا ہے تو سرخ اور زرد پتھر سونے کی طرح چمکنے لگتے ہیں۔ فوٹوگرافر عمیر نے اپنے کیمرے کو روکا اور محسوس کیا کہ ہر نقش و نگار کسی گزرے زمانے کی خاموش شاعری ہے۔"
+                    title = "باب چوٿون: ڳجهو رستو",
+                    content = "چاچا قادر جي مدد سان سليم قلعي جي اترين برج هيٺان هڪ ننڍڙي محرابي ڪمري تائين پهتو، جتي تازي هوا اچڻ جو خاص رستو ٺهيل هو. ديوارن تي قديم نقشا ۽ تارن جون شڪلون ٺهيل هيون.\n\nهتي رکيل پٿر جي ميز تي ٽامو ٺهيل هڪ پراڻي تختي پئي هئي."
                 ),
                 NovelChapter(
-                    title = "باب دوم: وقت کی امانت",
-                    content = "چوکیدار بزرگ نے مسکراتے ہوئے کہا: \"بیٹا، ہم سب مسافر ہیں، لیکن ہنر اور خدمت ہمیشہ باقی رہتے ہیں۔\" عمیر نے اس شام اپنی ڈائری میں یہی جملہ سنہرے حروف کی طرح محفوظ کر لیا۔"
-                )
-            )
-        ),
-        NovelItem(
-            id = "novel_ur_3",
-            title = "خاموش منزل",
-            author = "سمارٹ سندھ ادبی ڈیسک",
-            genre = "مختصر ناول / حوصلہ",
-            summary = "ناکامیوں کے باوجود ڈٹے رہنے والے ایک نوجوان مصنف کی کہانی جو آخرکار اپنے لفظوں سے دنیا کا دل جیت لیتا ہے۔",
-            language = LitLanguage.URDU,
-            coverColorHex = 0xFF3E355C,
-            chapters = listOf(
-                NovelChapter(
-                    title = "باب اول: آخری مسودہ",
-                    content = "بارہ اشاعت گھروں سے انکار کے بعد سلمان کی میز پر صرف ایک پرانی لالٹین اور ایک آخری کاپی پڑی تھی۔ اس نے ہمت نہیں ہاری اور دوبارہ پہلا صفحہ کھولا۔"
+                    title = "باب پنجون: قديم پيغام",
+                    content = "سليم تختيءَ تان مٽي صاف ڪئي ته ان تي لکيل لفظ صاف ظاهر ٿي ويا: \"سڀ کان وڏو خزانو سون يا جواهر ناهي، پر اهو علم آهي جيڪو هڪ نسل ٻئي نسل تائين امن ۽ محبت سان پهچائي ٿو.\"\n\nسليم مرڪي پيو؛ کيس سمجهه ۾ اچي ويو ته حقيقي ورثو ڇا هوندو آهي."
                 ),
                 NovelChapter(
-                    title = "باب دوم: پہلی کتاب",
-                    content = "چھ ماہ بعد جب شہر کے کتاب میلے میں اس کی پہلی کتاب پر لوگوں کی قطار لگی تو سلمان نے صرف اتنا کہا: \"کامیابی وہیں سے شروع ہوتی ہے جہاں عام طور پر انسان ہار مان لیتا ہے۔\""
-                )
-            )
-        ),
-
-        // === ENGLISH NOVELS (LTR) ===
-        NovelItem(
-            id = "novel_en_1",
-            title = "Lanterns Over the Indus",
-            author = "Smart Sindh Original",
-            genre = "Historical Fiction",
-            summary = "A young mapmaker journeys from Sukkur to Thatta carrying a journal that connects three generations of river travelers.",
-            language = LitLanguage.ENGLISH,
-            coverColorHex = 0xFF144552,
-            chapters = listOf(
-                NovelChapter(
-                    title = "Chapter 1: The Brass Compass",
-                    content = "Before sunrise at Sukkur, the river looks like beaten bronze. Nadia slipped her grandfather's brass compass into her coat pocket and stepped onto the wooden pier.\n\nInside her canvas satchel lay a half-finished map marked with tiny blue stars—places where old river libraries once stood. Every star was a promise she meant to keep."
-                ),
-                NovelChapter(
-                    title = "Chapter 2: Pages of Salt and Silt",
-                    content = "At a quiet riverside courtyard in Sehwan, an elderly bookbinder unwrapped a cloth bundle containing hand-stitched poems.\n\n\"Paper survives storms when people remember why it was written,\" he told her softly. Nadia copied the faded verses into her notebook, listening to the distant chime of evening bells."
-                ),
-                NovelChapter(
-                    title = "Chapter 3: The Full Map",
-                    content = "Months later, as lanterns drifted along the water at Thatta, Nadia closed her journal. Her map was finally complete—not because she had charted every bend of the Indus, but because she had connected its living voices."
-                )
-            )
-        ),
-        NovelItem(
-            id = "novel_en_2",
-            title = "The Clockmaker of Hyderabad",
-            author = "Smart Sindh Original",
-            genre = "Mystery / Warm Fiction",
-            summary = "Every evening at six, an antique clock shop unlocks a forgotten memory for the person who steps inside.",
-            language = LitLanguage.ENGLISH,
-            coverColorHex = 0xFF6B4226,
-            chapters = listOf(
-                NovelChapter(
-                    title = "Chapter 1: The Seventh Chime",
-                    content = "Tucked behind the bustling bangle bazaar stood a narrow wooden door painted deep emerald. Inside, hundreds of brass clocks ticked in gentle harmony.\n\nFarooq, the apprentice, noticed that one pocket watch had stopped exactly at 6:07. Inscribed on its lid were four words: Never waste a kindness."
-                ),
-                NovelChapter(
-                    title = "Chapter 2: Borrowed Time",
-                    content = "When the watch's owner finally returned—a retired teacher searching for her late father's keepsake—Farooq gently wound the spring. The steady ticking filled the quiet room, reminding everyone that good deeds outlive every hour."
-                )
-            )
-        ),
-        NovelItem(
-            id = "novel_en_3",
-            title = "Beyond the Salt Flats (Excerpt)",
-            author = "Smart Sindh Original",
-            genre = "Adventure / Inspirational",
-            summary = "Two engineering students set out across the coastal plains of Badin to build a solar water filter for a fishing village.",
-            language = LitLanguage.ENGLISH,
-            coverColorHex = 0xFF285943,
-            chapters = listOf(
-                NovelChapter(
-                    title = "Chapter 1: Blue Prints in the Sand",
-                    content = "The afternoon wind carried salt across their cardboard prototype. \"It keeps collapsing,\" Adeel sighed, holding down the reflective foil.\n\nSana smiled and picked up a handful of dry reeds. \"Then let's build it the way the village builds its boats—with what the land already trusts.\""
-                ),
-                NovelChapter(
-                    title = "Chapter 2: First Clear Drop",
-                    content = "Two weeks later, children gathered around the humming solar frame as clear water trickled steadily into a clay pitcher. True innovation, Adeel realized, begins with listening."
+                    title = "باب ڇهون: نئين نسل جي امانت",
+                    content = "سليم ان سموري تحقيق کي محفوظ تصويرن ۽ مضمونن جي شڪل ۾ يونيورسٽيءَ جي لائبريريءَ حوالي ڪيو. اڄ به جڏهن شاگرد ڪوٽ ڏجي گهمڻ ايندا آهن ته هو سليم جي رهنمائي واري رسالي مان ان قديم علمي ورثي جي داستان پڙهندا آهن."
                 )
             )
         )
-    )
+    ) + NovelsStarterUrduEn.items
 }

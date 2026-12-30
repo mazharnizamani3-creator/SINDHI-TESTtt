@@ -1,11 +1,14 @@
 package com.example.ui.screens
 
+import android.graphics.Bitmap
+import android.media.MediaMetadataRetriever
 import android.media.MediaPlayer
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +39,7 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -45,6 +49,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -52,7 +57,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -61,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -88,7 +96,9 @@ import com.example.ui.theme.WrongRed
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -101,7 +111,8 @@ fun AdminAiAssistantTab(
         prompt: String,
         command: AiParsedCommand,
         attachments: List<AiAttachment>,
-        adminEmail: String
+        adminEmail: String,
+        onProgress: (Int) -> Unit
     ) -> Result<String>,
     onToast: (String) -> Unit
 ) {
@@ -112,6 +123,7 @@ fun AdminAiAssistantTab(
     var attachments by remember { mutableStateOf<List<AiAttachment>>(emptyList()) }
     var isProcessing by remember { mutableStateOf(false) }
     var isSaving by remember { mutableStateOf(false) }
+    var uploadProgress by remember { mutableIntStateOf(0) }
     var parseError by remember { mutableStateOf<String?>(null) }
     var pendingCommand by remember { mutableStateOf<AiParsedCommand?>(null) }
 
@@ -135,11 +147,16 @@ fun AdminAiAssistantTab(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri -> addAttachment(uri, AiAttachmentKind.AUDIO) }
 
+    val videoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri -> addAttachment(uri, AiAttachmentKind.VIDEO) }
+
     val quickPrompts = listOf(
         "Update mock test popup for Sunday 10 AM",
         "Add 5 Sindhi grammar MCQs from attached file",
         "Update home banner with attached image",
         "Upload Word of the Day audio clip",
+        "Upload attached video to Library Lectures",
         "Change 90%+ remark to congratulations message"
     )
 
@@ -271,6 +288,18 @@ fun AdminAiAssistantTab(
                             Spacer(Modifier.width(6.dp))
                             Text("Audio")
                         }
+                        OutlinedButton(
+                            onClick = {
+                                videoPicker.launch(
+                                    arrayOf("video/mp4", "video/quicktime", "video/webm", "video/*")
+                                )
+                            },
+                            modifier = Modifier.testTag("ai_attach_video_button")
+                        ) {
+                            Icon(Icons.Rounded.Videocam, contentDescription = "Attach video", modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Video")
+                        }
                     }
 
                     // Live preview chips for attached files
@@ -364,17 +393,22 @@ fun AdminAiAssistantTab(
                     command = cmd,
                     attachments = attachments,
                     isSaving = isSaving,
+                    uploadProgress = uploadProgress,
                     onConfirm = {
                         if (isSaving) return@AiConfirmationCard
                         isSaving = true
+                        uploadProgress = 0
                         scope.launch {
                             val res = onApplyAiCommand(
                                 promptText,
                                 cmd,
                                 attachments,
                                 signedInEmail.orEmpty()
-                            )
+                            ) { pct ->
+                                uploadProgress = pct
+                            }
                             isSaving = false
+                            uploadProgress = 0
                             res.onSuccess { msg ->
                                 pendingCommand = null
                                 promptText = ""
@@ -389,6 +423,7 @@ fun AdminAiAssistantTab(
                     onCancel = {
                         if (!isSaving) {
                             pendingCommand = null
+                            uploadProgress = 0
                             onToast("Cancelled — no changes were saved.")
                         }
                     }
@@ -469,10 +504,28 @@ private fun AttachmentPreviewChip(
     attachment: AiAttachment,
     onRemove: () -> Unit
 ) {
+    val context = LocalContext.current
     val icon = when (attachment.kind) {
         AiAttachmentKind.DOCUMENT -> Icons.Rounded.Description
         AiAttachmentKind.IMAGE -> Icons.Rounded.Image
         AiAttachmentKind.AUDIO -> Icons.Rounded.AudioFile
+        AiAttachmentKind.VIDEO -> Icons.Rounded.Videocam
+    }
+    var videoThumb by remember(attachment.uri, attachment.kind) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(attachment.uri, attachment.kind) {
+        if (attachment.kind == AiAttachmentKind.VIDEO) {
+            videoThumb = withContext(Dispatchers.IO) {
+                runCatching {
+                    val retriever = MediaMetadataRetriever()
+                    try {
+                        retriever.setDataSource(context, attachment.uri)
+                        retriever.getFrameAtTime(0)
+                    } finally {
+                        retriever.release()
+                    }
+                }.getOrNull()
+            }
+        }
     }
     val sizeLabel = remember(attachment.sizeBytes) {
         when {
@@ -491,7 +544,18 @@ private fun AttachmentPreviewChip(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 10.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
         ) {
-            Icon(icon, contentDescription = attachment.kind.label, tint = EmeraldPrimary, modifier = Modifier.size(18.dp))
+            if (videoThumb != null) {
+                Image(
+                    bitmap = videoThumb!!.asImageBitmap(),
+                    contentDescription = "Video thumbnail for ${attachment.displayName}",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                )
+            } else {
+                Icon(icon, contentDescription = attachment.kind.label, tint = EmeraldPrimary, modifier = Modifier.size(18.dp))
+            }
             Spacer(Modifier.width(6.dp))
             Text(
                 text = if (sizeLabel.isNotBlank()) "${attachment.displayName} ($sizeLabel)" else attachment.displayName,
@@ -520,12 +584,29 @@ private fun AiConfirmationCard(
     command: AiParsedCommand,
     attachments: List<AiAttachment>,
     isSaving: Boolean,
+    uploadProgress: Int = 0,
     onConfirm: () -> Unit,
     onCancel: () -> Unit
 ) {
     val context = LocalContext.current
     val imageAtt = remember(attachments) { attachments.firstOrNull { it.kind == AiAttachmentKind.IMAGE } }
     val audioAtt = remember(attachments) { attachments.firstOrNull { it.kind == AiAttachmentKind.AUDIO } }
+    val videoAtt = remember(attachments) { attachments.firstOrNull { it.kind == AiAttachmentKind.VIDEO } }
+    var videoPreviewThumb by remember(videoAtt?.uri) { mutableStateOf<Bitmap?>(null) }
+    LaunchedEffect(videoAtt?.uri) {
+        val vUri = videoAtt?.uri ?: return@LaunchedEffect
+        videoPreviewThumb = withContext(Dispatchers.IO) {
+            runCatching {
+                val retriever = MediaMetadataRetriever()
+                try {
+                    retriever.setDataSource(context, vUri)
+                    retriever.getFrameAtTime(0)
+                } finally {
+                    retriever.release()
+                }
+            }.getOrNull()
+        }
+    }
     var isPlayingAudio by remember { mutableStateOf(false) }
     var mediaPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
 
@@ -668,6 +749,60 @@ private fun AiConfirmationCard(
                         }
                     } else {
                         Text("No audio file attached yet — please attach an audio clip before saving.", color = AjrakRed, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                AiActionType.UPLOAD_VIDEO -> {
+                    val draft = command.videoDraft
+                    if (videoPreviewThumb != null) {
+                        Image(
+                            bitmap = videoPreviewThumb!!.asImageBitmap(),
+                            contentDescription = "Preview frame of attached video",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(150.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = draft?.title?.ifBlank { null } ?: videoAtt?.displayName ?: "Video Upload",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = EmeraldDark
+                            )
+                            Text(
+                                text = "Category: ${draft?.category?.labelEn ?: "Study & Motivation"}  •  Creator: ${draft?.creator?.ifBlank { "Smart Sindh" } ?: "Smart Sindh"}  •  Duration: ${draft?.durationLabel?.ifBlank { "Video" } ?: "Video"}",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (!draft?.description.isNullOrBlank()) {
+                                EnglishText(text = draft!!.description, style = MaterialTheme.typography.bodySmall)
+                            }
+                            if (videoAtt != null) {
+                                Text("File: ${videoAtt.displayName}", style = MaterialTheme.typography.labelSmall, color = EmeraldPrimary)
+                            } else if (!draft?.effectivePlayableUrl().isNullOrBlank()) {
+                                Text("URL: ${draft!!.effectivePlayableUrl()}", style = MaterialTheme.typography.labelSmall, color = EmeraldPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                    if (isSaving && uploadProgress > 0) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            LinearProgressIndicator(
+                                progress = { (uploadProgress / 100f).coerceIn(0f, 1f) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(8.dp)
+                                    .clip(RoundedCornerShape(4.dp)),
+                                color = EmeraldPrimary
+                            )
+                            Text("Uploading $uploadProgress%...", style = MaterialTheme.typography.labelSmall, color = EmeraldPrimary, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
                 AiActionType.UPDATE_ANNOUNCEMENT -> {

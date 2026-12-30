@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.LocationCity
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PersonPinCircle
 import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.SupportAgent
 import androidx.compose.material.icons.rounded.Work
 import androidx.compose.material3.HorizontalDivider
@@ -68,14 +69,18 @@ enum class DrawerSection(
     val tag: String
 ) {
     HOME("Home", "هوم", Icons.Rounded.Home, EmeraldPrimary, "drawer_home"),
+    EXPLORE_SERVICES("Explore All Services", "سڀ سهولتون", Icons.Rounded.Work, EmeraldDark, "drawer_explore_services"),
+    SINDH_AI("Sindh AI Assistant", "سنڌ AI", Icons.Rounded.AutoAwesome, Color(0xFF9A7712), "drawer_sindh_ai"),
     HERITAGE("Sindh Heritage", "سنڌ جي ورثي", Icons.Rounded.LocationCity, Color(0xFF9C5E12), "drawer_heritage"),
     OTAQ_STORIES("Otaq Stories", "اوطاق جون ڪهاڻيون", Icons.Rounded.AutoStories, EmeraldPrimary, "drawer_otaq_stories"),
     FOLK_MUSIC("Folk Music / Lok Geet", "لوڪ گيت", Icons.Rounded.MusicNote, AjrakRed, "drawer_folk_music"),
     QUIZ_MCQS("Quiz & MCQs", "ڪوئز ۽ ايم سي ڪيوز", Icons.Rounded.Quiz, Color(0xFF1D4E89), "drawer_quiz_mcqs"),
+    KISAN_ZONE("Digital Kisan Zone", "سمارٽ ڪسان زون", Icons.Rounded.Eco, EmeraldDark, "drawer_kisan_zone"),
     CROP_DISEASE_GUIDE("Crop Disease Guide / Kisan Bachao", "فصلن جون بيماريون", Icons.Rounded.Eco, Color(0xFF1C7C54), "drawer_crop_disease_guide"),
     JOBS_ALERTS("Jobs Alerts", "نوڪريون", Icons.Rounded.Work, EmeraldDark, "drawer_jobs_alerts"),
     BLOOD_DONATION("Blood Donation", "رت عطيو", Icons.Rounded.Bloodtype, AjrakRed, "drawer_blood_donation"),
     AI_TUTOR("AI Tutor", "اي آءِ ٽيوٽر", Icons.Rounded.AutoAwesome, Color(0xFF7B4B94), "drawer_ai_tutor"),
+    TEACHERS_STUDIO("AI Teachers Studio", "اي آءِ ٽيچرز اسٽوڊيو", Icons.Rounded.School, EmeraldDark, "drawer_teachers_studio"),
     PROFILE_LOCATION("Profile & Location", "پروفائيل ۽ لوڪيشن", Icons.Rounded.PersonPinCircle, EmeraldPrimary, "drawer_profile_location"),
     HELP_SUPPORT("Help & Support", "مدد ۽ رابطو", Icons.Rounded.SupportAgent, Color(0xFF0E6375), "drawer_help_support")
 }

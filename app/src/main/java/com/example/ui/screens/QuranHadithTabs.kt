@@ -82,11 +82,15 @@ import com.example.data.SurahMeta
 import com.example.quran.QuranApiRepository
 import com.example.quran.QuranBroadcastState
 import com.example.quran.QuranPlaybackManager
+import com.example.quran.QuranPlaybackPhase
 import com.example.quran.QuranRichAyah
 import com.example.quran.QuranTranslationLang
 import com.example.ui.components.AjrakAccentStrip
 import com.example.ui.components.AjrakGoldDivider
 import com.example.ui.components.LtrText
+import com.example.ui.components.OfflineRetryBanner
+import com.example.ui.components.QuranSurahSkeletonList
+import com.example.ui.components.rememberIsOnline
 import com.example.ui.theme.EmeraldDark
 import com.example.ui.theme.EmeraldPrimary
 import com.example.ui.theme.GoldAccent
@@ -120,6 +124,8 @@ fun HolyQuranTab(
     var ayahs by remember { mutableStateOf<List<QuranRichAyah>>(emptyList()) }
     var isLoading by remember { mutableStateOf(false) }
     var loadError by remember { mutableStateOf<String?>(null) }
+    var reloadNonce by remember { mutableStateOf(0) }
+    val isOnline by rememberIsOnline()
     val readerListState = rememberLazyListState()
 
     val startLiveStream: () -> Unit = {
@@ -171,12 +177,12 @@ fun HolyQuranTab(
         }
     }
 
-    LaunchedEffect(activeSurah?.number) {
+    LaunchedEffect(activeSurah?.number, reloadNonce) {
         val surah = activeSurah ?: return@LaunchedEffect
         isLoading = true
         loadError = null
         ayahs = emptyList()
-        val result = QuranApiRepository.fetchSurahRich(context, surah.number)
+        val result = QuranApiRepository.fetchSurahRich(context, surah.number, forceRefresh = reloadNonce > 0)
         result.fold(
             onSuccess = { ayahs = it },
             onFailure = {
@@ -280,7 +286,7 @@ fun HolyQuranTab(
                             onClick = {
                                 translationLang = lang
                                 showTranslation = true
-                                QuranPlaybackManager.setTranslationLang(lang)
+                                QuranPlaybackManager.setTranslationLangAndNotifyService(context, lang)
                             },
                             label = { Text(lang.labelNative, fontWeight = FontWeight.Bold) },
                             colors = FilterChipDefaults.filterChipColors(
@@ -298,49 +304,69 @@ fun HolyQuranTab(
                     )
                 }
 
+                // Dual-audio Voice translation toggle strip
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(EmeraldPrimary.copy(alpha = 0.05f))
+                        .padding(horizontal = 12.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = if (language == AppLanguage.SINDHI) {
+                            "عربي تلاوت بعد ${translationLang.labelNative} آواز ۾ ترجمو"
+                        } else {
+                            "Dual Audio: Arabic → ${translationLang.labelEn} Voice"
+                        },
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = EmeraldDark,
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = playerState.translationAudioEnabled,
+                        onCheckedChange = { QuranPlaybackManager.setTranslationAudioEnabled(context, it) },
+                        colors = SwitchDefaults.colors(checkedTrackColor = GoldDeep),
+                        modifier = Modifier.testTag("quran_dual_audio_switch")
+                    )
+                }
+
+                if (!isOnline) {
+                    OfflineRetryBanner(
+                        language = language,
+                        onRetry = { reloadNonce++ },
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    )
+                }
+
                 when {
                     isLoading -> {
-                        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                CircularProgressIndicator(color = EmeraldPrimary)
-                                Text(
-                                    text = if (language == AppLanguage.SINDHI) "سورت لوڊ ٿي رهي آهي..." else "Loading Surah & Translations...",
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                        }
+                        QuranSurahSkeletonList(
+                            count = 5,
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                     loadError != null -> {
-                        Box(
+                        Column(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth()
-                                .padding(24.dp),
-                            contentAlignment = Alignment.Center
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                            horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Card(
-                                shape = RoundedCornerShape(16.dp),
-                                border = BorderStroke(1.dp, GoldAccent),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                            OfflineRetryBanner(
+                                language = language,
+                                message = loadError.orEmpty(),
+                                onRetry = { reloadNonce++ }
+                            )
+                            OutlinedButton(
+                                onClick = { activeSurah = null },
+                                modifier = Modifier.height(48.dp)
                             ) {
-                                Column(
-                                    modifier = Modifier.padding(18.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                                ) {
-                                    Icon(Icons.Filled.MenuBook, contentDescription = null, tint = GoldDeep, modifier = Modifier.size(36.dp))
-                                    Text(
-                                        text = loadError.orEmpty(),
-                                        textAlign = TextAlign.Center,
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
-                                    OutlinedButton(onClick = { activeSurah = null }) {
-                                        Text(if (language == AppLanguage.SINDHI) "واپس وڃو" else "Back to Surahs")
-                                    }
-                                }
+                                Text(if (language == AppLanguage.SINDHI) "واپس وڃو" else "Back to Surahs")
                             }
                         }
                     }
@@ -424,12 +450,35 @@ fun HolyQuranTab(
                                                     )
                                                 }
                                                 if (isPlayingAyah) {
-                                                    Icon(
-                                                        Icons.Rounded.GraphicEq,
-                                                        contentDescription = "Currently reciting",
-                                                        tint = EmeraldPrimary,
-                                                        modifier = Modifier.size(18.dp)
-                                                    )
+                                                    Surface(
+                                                        shape = RoundedCornerShape(50),
+                                                        color = when (playerState.phase) {
+                                                            QuranPlaybackPhase.TRANSLATION_AUDIO,
+                                                            QuranPlaybackPhase.TRANSLATION_TTS -> GoldAccent.copy(alpha = 0.28f)
+                                                            else -> EmeraldPrimary.copy(alpha = 0.14f)
+                                                        }
+                                                    ) {
+                                                        Row(
+                                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                                            verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                                        ) {
+                                                            Icon(
+                                                                Icons.Rounded.GraphicEq,
+                                                                contentDescription = "Currently playing",
+                                                                tint = EmeraldDark,
+                                                                modifier = Modifier.size(14.dp)
+                                                            )
+                                                            Text(
+                                                                text = playerState.phase.labelEn,
+                                                                style = MaterialTheme.typography.labelSmall.copy(
+                                                                    color = EmeraldDark,
+                                                                    fontWeight = FontWeight.Bold,
+                                                                    fontSize = 10.sp
+                                                                )
+                                                            )
+                                                        }
+                                                    }
                                                 }
                                             }
                                             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -66,6 +66,11 @@ import com.example.ui.components.SindhBottomNavBar
 import com.example.data.PricingFeatureItem
 import com.example.ui.screens.AdminDashboardScreen
 import com.example.ui.screens.AdminPinDialog
+import com.example.kisan.ui.KisanViewModel
+import com.example.kisan.ui.KisanZoneHostScreen
+import com.example.provincial.data.ProvincialSection
+import com.example.provincial.ui.ProvincialViewModel
+import com.example.provincial.ui.screens.ProvincialHostScreen
 import com.example.ui.screens.AgricultureHubScreen
 import com.example.ui.screens.AiMcqGeneratorDialog
 import com.example.ui.screens.AiTutorScreen
@@ -157,9 +162,15 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.UserProfileChangeRequest
+import com.example.data.AdsConfig
+import com.example.data.AdsConfigHolder
+import com.example.ui.screens.AboutAppScreen
+import com.example.ui.screens.PrivacyPolicyScreen
 import com.example.quran.QuranBroadcastScheduler
 import com.example.quran.QuranBroadcastState
 import com.example.quran.QuranPlaybackManager
+import com.example.teachersstudio.ui.TeacherStudioHostScreen
+import com.example.teachersstudio.ui.TeacherStudioViewModel
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
@@ -183,6 +194,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Initialize Firebase + App Check before Compose / ViewModels / AI calls
         configureAppCheck(this, intent)
+        AdsConfigHolder.init(this)
         if (intent?.getBooleanExtra(EXTRA_OPEN_LIVE_QURAN, false) == true) {
             pendingOpenLiveQuranIntent = true
             intent?.removeExtra(EXTRA_OPEN_LIVE_QURAN)
@@ -255,6 +267,9 @@ fun SindhTestTayariApp(
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
     val currentUser by viewModel.currentUser.collectAsStateWithLifecycle()
     val studySummary by viewModel.studySummary.collectAsStateWithLifecycle()
+    val provincialVm: ProvincialViewModel = viewModel()
+    val mySindhProfile by provincialVm.profile.collectAsStateWithLifecycle()
+    var provincialInitialSection by remember { mutableStateOf<ProvincialSection?>(null) }
     val allAttempts by viewModel.allAttempts.collectAsStateWithLifecycle()
     val bookmarkedQuestions by viewModel.bookmarkedQuestions.collectAsStateWithLifecycle()
     val allQuestions by viewModel.allQuestions.collectAsStateWithLifecycle()
@@ -331,7 +346,7 @@ fun SindhTestTayariApp(
     val mergedNovels = remember(libraryOverrides) { LibraryMediaStorage.mergeNovels(libraryOverrides) }
     val mergedStories = remember(libraryOverrides) { LibraryMediaStorage.mergeStories(libraryOverrides) }
     val mergedPoems = remember(libraryOverrides) { LibraryMediaStorage.mergePoems(libraryOverrides) }
-    val mergedVideos = remember(libraryOverrides) { LibraryMediaStorage.mergeVideos(libraryOverrides) }
+    val localMergedVideos = remember(libraryOverrides) { LibraryMediaStorage.mergeVideos(libraryOverrides) }
     val dailyPoem = remember(mergedPoems) {
         if (mergedPoems.isEmpty()) null
         else {
@@ -501,6 +516,23 @@ fun SindhTestTayariApp(
     val cloudAiActionLogs by cloudViewModel?.aiActionLogs?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
     val cloudMediaOverrides by cloudViewModel?.mediaOverrides?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
     val cloudRemarksConfig by cloudViewModel?.remarksConfig?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(null) }
+    val cloudAdsConfig by cloudViewModel?.adsConfig?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(AdsConfig()) }
+    val cloudLibraryVideos by cloudViewModel?.libraryVideos?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(emptyList()) }
+    var localAdsConfig by remember(context) { mutableStateOf(AdsConfig.loadLocal(context)) }
+    val effectiveAdsConfig = remember(cloudAdsConfig, localAdsConfig) {
+        if (cloudAdsConfig.updatedAt >= localAdsConfig.updatedAt && cloudAdsConfig.updatedAt > 0L) cloudAdsConfig else localAdsConfig
+    }
+    LaunchedEffect(effectiveAdsConfig) {
+        AdsConfigHolder.update(effectiveAdsConfig)
+    }
+    val mergedVideos = remember(localMergedVideos, cloudLibraryVideos, libraryOverrides.deletedVideoIds) {
+        val byId = LinkedHashMap<String, VideoItem>()
+        localMergedVideos.forEach { byId[it.id] = it }
+        cloudLibraryVideos
+            .filterNot { it.id in libraryOverrides.deletedVideoIds }
+            .forEach { byId[it.id] = it }
+        byId.values.toList()
+    }
     val isCloudAdmin = cloudViewModel?.isAdmin == true
 
     // Quran & Daily Live Broadcast global state (offline-first SharedPreferences + Firestore sync)
@@ -834,14 +866,17 @@ fun SindhTestTayariApp(
         val activeDrawerSection = remember(currentRoute) {
             when (currentRoute) {
                 NavRoutes.HOME -> DrawerSection.HOME
+                NavRoutes.PROVINCIAL_PLATFORM -> DrawerSection.EXPLORE_SERVICES
                 NavRoutes.HERITAGE_EXPLORER -> DrawerSection.HERITAGE
                 NavRoutes.OTAQ_STORIES -> DrawerSection.OTAQ_STORIES
                 NavRoutes.FOLK_MUSIC -> DrawerSection.FOLK_MUSIC
                 NavRoutes.TOPICS, NavRoutes.TESTS, NavRoutes.PRACTICE -> DrawerSection.QUIZ_MCQS
+                NavRoutes.KISAN_ZONE -> DrawerSection.KISAN_ZONE
                 NavRoutes.CROP_DISEASE_GUIDE -> DrawerSection.CROP_DISEASE_GUIDE
                 NavRoutes.JOBS_SCHOLARSHIPS -> DrawerSection.JOBS_ALERTS
                 NavRoutes.BLOOD_DONATION -> DrawerSection.BLOOD_DONATION
                 NavRoutes.AI_TUTOR -> DrawerSection.AI_TUTOR
+                NavRoutes.TEACHERS_STUDIO -> DrawerSection.TEACHERS_STUDIO
                 NavRoutes.PROFILE -> DrawerSection.PROFILE_LOCATION
                 NavRoutes.SUPPORT_CENTER -> DrawerSection.HELP_SUPPORT
                 else -> DrawerSection.HOME
@@ -868,10 +903,19 @@ fun SindhTestTayariApp(
                         coroutineScope.launch { drawerState.close() }
                         when (section) {
                             DrawerSection.HOME -> navigateTopLevel(NavRoutes.HOME)
+                            DrawerSection.EXPLORE_SERVICES -> {
+                                provincialInitialSection = ProvincialSection.EXPLORE_HUB
+                                navController.navigate(NavRoutes.PROVINCIAL_PLATFORM)
+                            }
+                            DrawerSection.SINDH_AI -> {
+                                provincialInitialSection = ProvincialSection.SINDH_AI
+                                navController.navigate(NavRoutes.PROVINCIAL_PLATFORM)
+                            }
                             DrawerSection.HERITAGE -> navController.navigate(NavRoutes.HERITAGE_EXPLORER)
                             DrawerSection.OTAQ_STORIES -> navController.navigate(NavRoutes.OTAQ_STORIES)
                             DrawerSection.FOLK_MUSIC -> navController.navigate(NavRoutes.FOLK_MUSIC)
                             DrawerSection.QUIZ_MCQS -> navigateTopLevel(NavRoutes.TOPICS)
+                            DrawerSection.KISAN_ZONE -> navController.navigate(NavRoutes.KISAN_ZONE)
                             DrawerSection.CROP_DISEASE_GUIDE -> navController.navigate(NavRoutes.CROP_DISEASE_GUIDE)
                             DrawerSection.JOBS_ALERTS -> {
                                 jobsInitialTab = 0
@@ -879,6 +923,7 @@ fun SindhTestTayariApp(
                             }
                             DrawerSection.BLOOD_DONATION -> navController.navigate(NavRoutes.BLOOD_DONATION)
                             DrawerSection.AI_TUTOR -> navController.navigate(NavRoutes.AI_TUTOR)
+                            DrawerSection.TEACHERS_STUDIO -> navController.navigate(NavRoutes.TEACHERS_STUDIO)
                             DrawerSection.PROFILE_LOCATION -> navigateTopLevel(NavRoutes.PROFILE)
                             DrawerSection.HELP_SUPPORT -> navController.navigate(NavRoutes.SUPPORT_CENTER)
                         }
@@ -1235,7 +1280,7 @@ fun SindhTestTayariApp(
                             },
                             onOpenHeritage = { navController.navigate(NavRoutes.HERITAGE_EXPLORER) },
                             onOpenGrammarNotes = { navController.navigate(NavRoutes.GRAMMAR_NOTES) },
-                            onOpenAgriculture = { navController.navigate(NavRoutes.AGRICULTURE_HUB) },
+                            onOpenAgriculture = { navController.navigate(NavRoutes.KISAN_ZONE) },
                             onOpenCropScanner = { navController.navigate(NavRoutes.CROP_SCANNER) },
                             onOpenIslamicWeather = {
                                 islamicHubInitialTab = 0
@@ -1259,6 +1304,13 @@ fun SindhTestTayariApp(
                                 ) { navController.navigate(NavRoutes.AI_TUTOR) }
                             },
                             onOpenBloodDonation = { navController.navigate(NavRoutes.BLOOD_DONATION) },
+                            onOpenTeachersStudio = { navController.navigate(NavRoutes.TEACHERS_STUDIO) },
+                            userDistrict = mySindhProfile.district,
+                            userProfession = mySindhProfile.profession,
+                            onOpenProvincialPlatform = { sectionName ->
+                                provincialInitialSection = ProvincialSection.entries.firstOrNull { it.name == sectionName } ?: ProvincialSection.EXPLORE_HUB
+                                navController.navigate(NavRoutes.PROVINCIAL_PLATFORM)
+                            },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) },
                             onOpenAdmin = { navController.navigate(NavRoutes.ADMIN_DASHBOARD) },
                             onOpenDrawer = { coroutineScope.launch { drawerState.open() } },
@@ -1817,12 +1869,12 @@ fun SindhTestTayariApp(
                             },
                             aiActionLogs = cloudAiActionLogs,
                             mediaOverrides = cloudMediaOverrides,
-                            onApplyAiCommand = { prompt, cmd, atts, email ->
+                            onApplyAiCommand = { prompt, cmd, atts, email, onProgress ->
                                 val vm = cloudViewModel
                                 if (vm == null || !isCloudAdmin) {
                                     Result.failure(IllegalStateException("Sign in with your verified admin Google account to apply live AI updates."))
                                 } else {
-                                    vm.applyAiCommand(context, prompt, cmd, atts, email)
+                                    vm.applyAiCommand(context, prompt, cmd, atts, email, onProgress)
                                 }
                             },
                             onToast = { msg ->
@@ -1897,6 +1949,9 @@ fun SindhTestTayariApp(
                                 )
                                 libraryOverrides = updated
                                 libraryStorage.saveOverrides(updated)
+                                if (isCloudAdmin) {
+                                    cloudViewModel?.saveLibraryVideo(video)
+                                }
                                 Toast.makeText(context, "Video saved", Toast.LENGTH_SHORT).show()
                             },
                             onDeleteVideo = { id ->
@@ -1906,7 +1961,20 @@ fun SindhTestTayariApp(
                                 )
                                 libraryOverrides = updated
                                 libraryStorage.saveOverrides(updated)
+                                if (isCloudAdmin) {
+                                    cloudViewModel?.deleteLibraryVideo(id)
+                                }
                                 Toast.makeText(context, "Video removed", Toast.LENGTH_SHORT).show()
+                            },
+                            adsConfig = effectiveAdsConfig,
+                            onSaveAdsConfig = { cfg ->
+                                val stamped = cfg.copy(updatedAt = System.currentTimeMillis())
+                                localAdsConfig = stamped
+                                AdsConfig.saveLocal(context, stamped)
+                                if (isCloudAdmin) {
+                                    cloudViewModel?.saveAdsConfig(context, stamped)
+                                }
+                                Toast.makeText(context, "AdMob settings saved", Toast.LENGTH_SHORT).show()
                             },
                             quranBroadcastState = quranBroadcastState,
                             onSaveQuranBroadcastState = { next ->
@@ -2037,6 +2105,69 @@ fun SindhTestTayariApp(
                             onSendMessage = { viewModel.sendTutorMessage(it) },
                             onClearChat = { viewModel.clearTutorChat() },
                             onOpenSettings = { navigateTopLevel(NavRoutes.SETTINGS) }
+                        )
+                    }
+
+                    composable(NavRoutes.TEACHERS_STUDIO) {
+                        val studioVm: TeacherStudioViewModel = viewModel()
+                        TeacherStudioHostScreen(
+                            viewModel = studioVm,
+                            onExitStudio = { navController.popBackStack() },
+                            onNavigateToAuth = {
+                                navController.navigate(NavRoutes.AUTH)
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.KISAN_ZONE) {
+                        val kisanVm: KisanViewModel = viewModel()
+                        KisanZoneHostScreen(
+                            viewModel = kisanVm,
+                            academyVideos = mergedVideos,
+                            onBack = { navController.popBackStack() },
+                            onOpenLegacyDiseaseGuide = {
+                                navController.navigate(NavRoutes.CROP_DISEASE_GUIDE)
+                            }
+                        )
+                    }
+
+                    composable(NavRoutes.PROVINCIAL_PLATFORM) {
+                        ProvincialHostScreen(
+                            viewModel = provincialVm,
+                            initialSection = provincialInitialSection,
+                            opportunities = mergedOpportunities,
+                            studySummary = studySummary,
+                            onBack = { navController.popBackStack() },
+                            onOpenKisanZone = { navController.navigate(NavRoutes.KISAN_ZONE) },
+                            onOpenTeachersStudio = { navController.navigate(NavRoutes.TEACHERS_STUDIO) },
+                            onOpenHeritage = { navController.navigate(NavRoutes.HERITAGE_EXPLORER) },
+                            onOpenLegacyJobs = {
+                                jobsInitialTab = 0
+                                navController.navigate(NavRoutes.JOBS_SCHOLARSHIPS)
+                            },
+                            onOpenBloodDonors = { navController.navigate(NavRoutes.BLOOD_DONATION) },
+                            onOpenMcqs = { navigateTopLevel(NavRoutes.TOPICS) },
+                            onOpenTestsHub = { navigateTopLevel(NavRoutes.TESTS) },
+                            onOpenPastPapers = { navController.navigate(NavRoutes.PAST_PAPERS) },
+                            onOpenQuickQuiz = {
+                                viewModel.startQuickQuiz25(extraCloudQuestions = mergedRemoteMcqs) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            },
+                            onOpenMockTest = {
+                                viewModel.startScheduledMockTest100(
+                                    extraCloudQuestions = mergedRemoteMcqs,
+                                    totalTarget = mockSchedule.totalQuestions.toInt(),
+                                    perQuestionSec = mockSchedule.durationPerQuestionSec.toInt(),
+                                    titleSd = mockSchedule.titleSd,
+                                    titleEn = mockSchedule.titleEn,
+                                    isScheduledExamMode = true,
+                                    scheduledMockId = mockSchedule.id.ifBlank { "default_scheduled_mock" },
+                                    scheduledResultDateLabel = mockSchedule.resultDateTimeLabel
+                                ) {
+                                    navController.navigate(NavRoutes.PRACTICE)
+                                }
+                            }
                         )
                     }
 
@@ -2246,7 +2377,23 @@ fun SindhTestTayariApp(
                                     }
                                 )
                             },
-                            onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) }
+                            onOpenSupport = { navController.navigate(NavRoutes.SUPPORT_CENTER) },
+                            onOpenPrivacyPolicy = { navController.navigate(NavRoutes.PRIVACY_POLICY) },
+                            onOpenAboutApp = { navController.navigate(NavRoutes.ABOUT_APP) }
+                        )
+                    }
+
+                    composable(NavRoutes.PRIVACY_POLICY) {
+                        PrivacyPolicyScreen(
+                            language = preferences.language,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable(NavRoutes.ABOUT_APP) {
+                        AboutAppScreen(
+                            language = preferences.language,
+                            onBack = { navController.popBackStack() }
                         )
                     }
                 }
@@ -2293,8 +2440,17 @@ fun SindhTestTayariApp(
                     StoryReaderScreen(
                         story = story,
                         uiLanguage = preferences.language,
+                        initialPageIndex = libraryUserState.resumePageByStoryId[story.id] ?: 0,
                         isLiked = story.id in libraryUserState.likedStoryIds,
                         isBookmarked = story.id in libraryUserState.bookmarkedStoryIds,
+                        onPageChanged = { pageIdx ->
+                            val nextMap = libraryUserState.resumePageByStoryId.toMutableMap().apply {
+                                put(story.id, pageIdx)
+                            }
+                            val updated = libraryUserState.copy(resumePageByStoryId = nextMap)
+                            libraryUserState = updated
+                            libraryStorage.saveUserState(updated)
+                        },
                         onToggleLike = {
                             val nextSet = libraryUserState.likedStoryIds.toMutableSet().apply {
                                 if (!add(story.id)) remove(story.id)

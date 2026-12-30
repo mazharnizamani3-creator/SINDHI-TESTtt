@@ -27,7 +27,7 @@ object QuranApiRepository {
         File(context.filesDir, "quran_cache").apply { if (!exists()) mkdirs() }
 
     private fun surahCacheFile(context: Context, surahNumber: Int): File =
-        File(cacheDir(context), "surah_v2_$surahNumber.json")
+        File(cacheDir(context), "surah_v3_$surahNumber.json")
 
     fun fullSurahAudioUrl(surahNumber: Int): String =
         "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${surahNumber.coerceIn(1, 114)}.mp3"
@@ -48,53 +48,22 @@ object QuranApiRepository {
             if (cached.isNotEmpty()) return@withContext Result.success(cached)
         }
 
-        val online = runCatching {
-            val editions = "quran-uthmani,ar.alafasy,sd.amroti,ur.jalandhry,en.sahih"
-            val url = "https://api.alquran.cloud/v1/surah/$safeNumber/editions/$editions"
-            val req = Request.Builder().url(url).get().build()
-            client.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) error("HTTP ${resp.code}")
-                val body = resp.body?.string().orEmpty()
-                val dataArr = JSONObject(body).getJSONArray("data")
-                if (dataArr.length() < 5) error("Incomplete editions response")
-
-                val arText = dataArr.getJSONObject(0).getJSONArray("ayahs")
-                val arAudio = dataArr.getJSONObject(1).getJSONArray("ayahs")
-                val trSd = dataArr.getJSONObject(2).getJSONArray("ayahs")
-                val trUr = dataArr.getJSONObject(3).getJSONArray("ayahs")
-                val trEn = dataArr.getJSONObject(4).getJSONArray("ayahs")
-
-                val list = buildList {
-                    for (i in 0 until arText.length()) {
-                        val a = arText.getJSONObject(i)
-                        val au = arAudio.optJSONObject(i)
-                        val globalNum = a.optInt("number", 0)
-                        val rawAudio = au?.optString("audio").orEmpty()
-                            .replace("http://", "https://")
-                        val audioUrl = rawAudio.ifBlank {
-                            if (globalNum > 0) ayahAudioUrlFallback(globalNum) else ""
-                        }
-                        add(
-                            QuranRichAyah(
-                                numberInSurah = a.optInt("numberInSurah", i + 1),
-                                globalNumber = globalNum,
-                                arabic = a.optString("text"),
-                                audioUrl = audioUrl,
-                                translationSd = trSd.optJSONObject(i)?.optString("text").orEmpty(),
-                                translationUr = trUr.optJSONObject(i)?.optString("text").orEmpty(),
-                                translationEn = trEn.optJSONObject(i)?.optString("text").orEmpty()
-                            )
-                        )
-                    }
-                }
-                if (list.isNotEmpty()) {
-                    writeCache(cacheFile, list)
-                }
-                list
-            }
+        val online = fetchEditions(
+            safeNumber,
+            "quran-uthmani,ar.alafasy,sd.amroti,ur.jalandhry,en.sahih,ur.khan"
+        ).recoverCatching {
+            // Graceful fallback to 5 core editions if ur.khan endpoint fails
+            fetchEditions(
+                safeNumber,
+                "quran-uthmani,ar.alafasy,sd.amroti,ur.jalandhry,en.sahih"
+            ).getOrThrow()
         }
 
-        if (online.isSuccess) return@withContext online
+        if (online.isSuccess) {
+            val list = online.getOrNull().orEmpty()
+            if (list.isNotEmpty()) writeCache(cacheFile, list)
+            return@withContext online
+        }
 
         // Graceful fallback to cached file if force refresh failed
         if (cacheFile.exists() && cacheFile.length() > 20L) {
@@ -113,7 +82,8 @@ object QuranApiRepository {
                     audioUrl = "",
                     translationSd = it.translation,
                     translationUr = "",
-                    translationEn = ""
+                    translationEn = "",
+                    translationAudioUrl = QuranRichAyah.everyAyahUrduUrl(safeNumber, it.numberInSurah)
                 )
             }
             return@withContext Result.success(mapped)
@@ -121,6 +91,59 @@ object QuranApiRepository {
 
         online
     }
+
+    private fun fetchEditions(safeNumber: Int, editions: String): Result<List<QuranRichAyah>> =
+        runCatching {
+            val url = "https://api.alquran.cloud/v1/surah/$safeNumber/editions/$editions"
+            val req = Request.Builder().url(url).get().build()
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) error("HTTP ${resp.code}")
+                val body = resp.body?.string().orEmpty()
+                val dataArr = JSONObject(body).getJSONArray("data")
+                if (dataArr.length() < 5) error("Incomplete editions response")
+
+                val arText = dataArr.getJSONObject(0).getJSONArray("ayahs")
+                val arAudio = dataArr.getJSONObject(1).getJSONArray("ayahs")
+                val trSd = dataArr.getJSONObject(2).getJSONArray("ayahs")
+                val trUr = dataArr.getJSONObject(3).getJSONArray("ayahs")
+                val trEn = dataArr.getJSONObject(4).getJSONArray("ayahs")
+                val urAudio = if (dataArr.length() >= 6) {
+                    dataArr.getJSONObject(5).optJSONArray("ayahs")
+                } else null
+
+                buildList {
+                    for (i in 0 until arText.length()) {
+                        val a = arText.getJSONObject(i)
+                        val au = arAudio.optJSONObject(i)
+                        val globalNum = a.optInt("number", 0)
+                        val numInSurah = a.optInt("numberInSurah", i + 1)
+                        val rawAudio = au?.optString("audio").orEmpty()
+                            .replace("http://", "https://")
+                        val audioUrl = rawAudio.ifBlank {
+                            if (globalNum > 0) ayahAudioUrlFallback(globalNum) else ""
+                        }
+                        val rawUrAudio = urAudio?.optJSONObject(i)?.optString("audio").orEmpty()
+                            .replace("http://", "https://")
+                        val trAudioUrl = rawUrAudio.ifBlank {
+                            QuranRichAyah.cdnUrduAyahUrl(globalNum)
+                                .ifBlank { QuranRichAyah.everyAyahUrduUrl(safeNumber, numInSurah) }
+                        }
+                        add(
+                            QuranRichAyah(
+                                numberInSurah = numInSurah,
+                                globalNumber = globalNum,
+                                arabic = a.optString("text"),
+                                audioUrl = audioUrl,
+                                translationSd = trSd.optJSONObject(i)?.optString("text").orEmpty(),
+                                translationUr = trUr.optJSONObject(i)?.optString("text").orEmpty(),
+                                translationEn = trEn.optJSONObject(i)?.optString("text").orEmpty(),
+                                translationAudioUrl = trAudioUrl
+                            )
+                        )
+                    }
+                }
+            }
+        }
 
     private fun writeCache(file: File, items: List<QuranRichAyah>) {
         runCatching {
@@ -134,6 +157,7 @@ object QuranApiRepository {
                     put("sd", ayah.translationSd)
                     put("ur", ayah.translationUr)
                     put("en", ayah.translationEn)
+                    put("tu", ayah.translationAudioUrl)
                 })
             }
             file.writeText(arr.toString())
@@ -153,7 +177,8 @@ object QuranApiRepository {
                         audioUrl = o.optString("au").replace("http://", "https://"),
                         translationSd = o.optString("sd"),
                         translationUr = o.optString("ur"),
-                        translationEn = o.optString("en")
+                        translationEn = o.optString("en"),
+                        translationAudioUrl = o.optString("tu").replace("http://", "https://")
                     )
                 )
             }

@@ -196,7 +196,11 @@ fun HomeScreen(
     onSharePoem: (PoemItem) -> Unit = {},
     onOpenPoetryTab: () -> Unit = {},
     quranBroadcastState: QuranBroadcastState = QuranBroadcastState(),
-    onOpenLiveQuran: () -> Unit = {}
+    onOpenLiveQuran: () -> Unit = {},
+    onOpenTeachersStudio: () -> Unit = {},
+    userDistrict: String = "Hyderabad",
+    userProfession: String = "CITIZEN",
+    onOpenProvincialPlatform: (String) -> Unit = {}
 ) {
     val cal = remember { Calendar.getInstance() }
     val hijriInfo = remember(cal) { SindhiDateHelper.computeHijriDate(cal, language) }
@@ -536,6 +540,99 @@ fun HomeScreen(
                 }
             }
 
+            // Personalized Provincial Quick-Actions Strip (Dynamic by Profession)
+            item {
+                val quickActions: List<Pair<String, () -> Unit>> = when (userProfession.uppercase()) {
+                    "FARMER" -> listOf(
+                        "Kisan Zone" to onOpenAgriculture,
+                        "Livestock" to { onOpenProvincialPlatform("LIVESTOCK") },
+                        "My District" to { onOpenProvincialPlatform("MY_DISTRICT") }
+                    )
+                    "STUDENT" -> listOf(
+                        "Student Zone" to { onOpenProvincialPlatform("STUDENT_ZONE") },
+                        "Jobs & CV" to { onOpenProvincialPlatform("JOBS_PORTAL") },
+                        "Sindh AI" to { onOpenProvincialPlatform("SINDH_AI") }
+                    )
+                    "TEACHER" -> listOf(
+                        "Teachers Studio" to onOpenTeachersStudio,
+                        "Student Zone" to { onOpenProvincialPlatform("STUDENT_ZONE") },
+                        "Sindh AI" to { onOpenProvincialPlatform("SINDH_AI") }
+                    )
+                    "BUSINESS_OWNER", "WOMAN_ENTREPRENEUR" -> listOf(
+                        "Business Hub" to { onOpenProvincialPlatform("BUSINESS_HUB") },
+                        "Women Zone" to { onOpenProvincialPlatform("WOMEN_ZONE") },
+                        "Govt Services" to { onOpenProvincialPlatform("CITIZEN_SERVICES") }
+                    )
+                    "LABOURER" -> listOf(
+                        "Labour Zone" to { onOpenProvincialPlatform("LABOUR_ZONE") },
+                        "Health & Blood" to { onOpenProvincialPlatform("HEALTH_BLOOD") },
+                        "My District" to { onOpenProvincialPlatform("MY_DISTRICT") }
+                    )
+                    else -> listOf(
+                        "Explore Services" to { onOpenProvincialPlatform("EXPLORE_HUB") },
+                        "Govt Services" to { onOpenProvincialPlatform("CITIZEN_SERVICES") },
+                        "Sindh AI" to { onOpenProvincialPlatform("SINDH_AI") }
+                    )
+                }
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color(0xFFFFFCF5),
+                    border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.65f)),
+                    modifier = Modifier.fillMaxWidth().testTag("home_provincial_strip")
+                ) {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            EnglishText(
+                                text = "$userDistrict • My Sindh Hub",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = EmeraldDark,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            Surface(
+                                shape = RoundedCornerShape(50),
+                                color = EmeraldPrimary.copy(alpha = 0.1f),
+                                onClick = { onOpenProvincialPlatform("EXPLORE_HUB") },
+                                modifier = Modifier.height(48.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp)) {
+                                    EnglishText(
+                                        text = "All Services →",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = EmeraldPrimary,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                }
+                            }
+                        }
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            quickActions.forEach { (label, action) ->
+                                Surface(
+                                    shape = RoundedCornerShape(12.dp),
+                                    color = EmeraldPrimary,
+                                    onClick = action,
+                                    modifier = Modifier.weight(1f).height(48.dp)
+                                ) {
+                                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 6.dp)) {
+                                        EnglishText(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = Color.White,
+                                            fontWeight = FontWeight.Bold,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             // Highlighted Smart Sindh Mock Test Banner
             item {
                 FlagshipMockTestBanner(
@@ -636,6 +733,66 @@ fun HomeScreen(
                     onOpenCalendar = onOpenCalendar,
                     onChangeLocation = onOpenLocationPicker
                 )
+            }
+
+            // AI Teachers Studio Featured Banner Card
+            item {
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = EmeraldDark,
+                    border = BorderStroke(1.dp, GoldAccent),
+                    shadowElevation = 3.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable(onClick = onOpenTeachersStudio)
+                        .testTag("home_teachers_studio_card")
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Brush.horizontalGradient(listOf(EmeraldDark, EmeraldPrimary, RoyalEmerald)))
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(GoldAccent.copy(alpha = 0.24f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.School,
+                                contentDescription = "AI Teachers Studio",
+                                tint = GoldBright,
+                                modifier = Modifier.size(26.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            EnglishText(
+                                text = "AI Teachers Studio",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Color.White,
+                                fontWeight = FontWeight.ExtraBold
+                            )
+                            EnglishText(
+                                text = "Papers, Lessons, Answer Checker, Slides & Class Manager",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = GoldBright,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = "Open AI Teachers Studio",
+                            tint = GoldBright,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
             }
 
             // Extra Quick Row (Past Papers, AI Tutor, Settings)

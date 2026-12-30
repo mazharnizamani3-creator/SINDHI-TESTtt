@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material.icons.filled.Visibility
@@ -109,14 +110,15 @@ fun SettingsScreen(
     onOpenAdmin: () -> Unit,
     onChangePassword: (current: String, newPass: String, callback: (Boolean, String) -> Unit) -> Unit,
     onLogout: () -> Unit,
-    onOpenSupport: () -> Unit = {}
+    onOpenSupport: () -> Unit = {},
+    onOpenPrivacyPolicy: () -> Unit = {},
+    onOpenAboutApp: () -> Unit = {}
 ) {
     val lang = preferences.language
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showLogoutConfirm by remember { mutableStateOf(false) }
     var showPasswordDialog by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
-    var showAboutDialog by remember { mutableStateOf(false) }
     var showUpdatesDialog by remember { mutableStateOf(false) }
     var versionTapCount by remember { mutableIntStateOf(0) }
     var lastVersionTapAt by remember { mutableLongStateOf(0L) }
@@ -335,12 +337,24 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
+                    // Privacy Policy
+                    SettingsActionRow(
+                        icon = Icons.Filled.Policy,
+                        iconTint = EmeraldPrimary,
+                        label = if (lang == AppLanguage.SINDHI) "رازداري پاليسي" else "Privacy Policy",
+                        onClick = onOpenPrivacyPolicy,
+                        testTag = "settings_privacy_policy_row"
+                    )
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
                     // About App
                     SettingsActionRow(
                         icon = Icons.Filled.Info,
                         iconTint = AccentEnglish,
                         label = AppText.aboutApp(lang),
-                        onClick = { showAboutDialog = true },
+                        onClick = onOpenAboutApp,
                         testTag = "settings_about_row"
                     )
                 }
@@ -786,27 +800,6 @@ fun SettingsScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showUpdatesDialog = false }) {
-                    Text(if (lang == AppLanguage.SINDHI) "بند ڪريو" else "Close")
-                }
-            }
-        )
-    }
-
-    if (showAboutDialog) {
-        AlertDialog(
-            onDismissRequest = { showAboutDialog = false },
-            title = { Text(AppText.aboutApp(lang)) },
-            text = {
-                Text(
-                    if (lang == AppLanguage.SINDHI) {
-                        "سنڌ ٽيسٽ تياري v1.0.0\nSTS، SPSC، سنڌ پوليس، ٽيچنگ (PST/JEST) ۽ IBA سکر جي امتحانن جي تياري لاءِ ٻٽي ٻولي (سنڌي + انگلش) ايپ."
-                    } else {
-                        "Sindh Test Tayari v1.0.0\nA bilingual Sindhi & English exam preparation app tailored for STS, SPSC, Sindh Police, Teaching (PST/JEST), and IBA Sukkur tests."
-                    }
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { showAboutDialog = false }) {
                     Text(if (lang == AppLanguage.SINDHI) "بند ڪريو" else "Close")
                 }
             }

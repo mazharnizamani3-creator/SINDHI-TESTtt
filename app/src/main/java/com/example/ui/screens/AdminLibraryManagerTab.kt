@@ -154,7 +154,7 @@ fun AdminLibraryManagerTab(
             1 -> stories.forEach { item ->
                 AdminLibraryRow(
                     title = item.title,
-                    subtitle = "${item.category.labelEn} • ${item.language.labelEn}",
+                    subtitle = "${item.category.labelEn} • ${item.language.labelEn} • ${item.resolvedPages().size} pg",
                     onEdit = { editingStory = item; showStoryDialog = true },
                     onDelete = { onDeleteStory(item.id) }
                 )
@@ -168,9 +168,10 @@ fun AdminLibraryManagerTab(
                 )
             }
             3 -> videos.forEach { item ->
+                val tag = if (item.isDirectUpload) "Uploaded" else "Link"
                 AdminLibraryRow(
                     title = item.title,
-                    subtitle = "${item.category.labelEn} • ${item.youtubeUrl}",
+                    subtitle = "${item.category.labelEn} • $tag • ${item.effectivePlayableUrl()}",
                     onEdit = { editingVideo = item; showVideoDialog = true },
                     onDelete = { onDeleteVideo(item.id) }
                 )
@@ -254,127 +255,6 @@ private fun AdminLibraryRow(
 }
 
 @Composable
-private fun NovelEditorDialog(
-    initial: NovelItem?,
-    onDismiss: () -> Unit,
-    onSave: (NovelItem) -> Unit
-) {
-    var title by remember { mutableStateOf(initial?.title.orEmpty()) }
-    var author by remember { mutableStateOf(initial?.author.orEmpty()) }
-    var genre by remember { mutableStateOf(initial?.genre ?: "Fiction") }
-    var summary by remember { mutableStateOf(initial?.summary.orEmpty()) }
-    var chTitle by remember { mutableStateOf(initial?.chapters?.firstOrNull()?.title ?: "Chapter 1") }
-    var chContent by remember { mutableStateOf(initial?.chapters?.firstOrNull()?.content.orEmpty()) }
-    var lang by remember { mutableStateOf(initial?.language ?: LitLanguage.SINDHI) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Add Novel" else "Edit Novel", fontWeight = FontWeight.Bold) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Title") }, singleLine = true)
-                OutlinedTextField(value = author, onValueChange = { author = it }, label = { Text("Author") }, singleLine = true)
-                OutlinedTextField(value = genre, onValueChange = { genre = it }, label = { Text("Genre") }, singleLine = true)
-                OutlinedTextField(value = summary, onValueChange = { summary = it }, label = { Text("Summary") })
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LitLanguage.entries.forEach { l ->
-                        FilterChip(selected = lang == l, onClick = { lang = l }, label = { Text(l.labelEn) })
-                    }
-                }
-                OutlinedTextField(value = chTitle, onValueChange = { chTitle = it }, label = { Text("Chapter 1 Title") }, singleLine = true)
-                OutlinedTextField(value = chContent, onValueChange = { chContent = it }, label = { Text("Chapter 1 Content") }, minLines = 4)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val remaining = initial?.chapters?.drop(1).orEmpty()
-                    onSave(
-                        NovelItem(
-                            id = initial?.id ?: "novel_custom_${UUID.randomUUID().toString().take(8)}",
-                            title = title.trim().ifBlank { "Untitled Novel" },
-                            author = author.trim().ifBlank { "Smart Sindh" },
-                            genre = genre.trim().ifBlank { "Literature" },
-                            summary = summary.trim(),
-                            language = lang,
-                            coverColorHex = initial?.coverColorHex ?: 0xFF0B4F3A,
-                            chapters = listOf(NovelChapter(chTitle.trim().ifBlank { "Chapter 1" }, chContent.trim())) + remaining,
-                            isCustom = true
-                        )
-                    )
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
-    )
-}
-
-@Composable
-private fun StoryEditorDialog(
-    initial: StoryItem?,
-    onDismiss: () -> Unit,
-    onSave: (StoryItem) -> Unit
-) {
-    var title by remember { mutableStateOf(initial?.title.orEmpty()) }
-    var author by remember { mutableStateOf(initial?.author.orEmpty()) }
-    var content by remember { mutableStateOf(initial?.content.orEmpty()) }
-    var category by remember { mutableStateOf(initial?.category ?: StoryCategory.SINDHI_FOLK) }
-    var lang by remember { mutableStateOf(initial?.language ?: LitLanguage.SINDHI) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Add Story" else "Edit Story", fontWeight = FontWeight.Bold) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Title") }, singleLine = true)
-                OutlinedTextField(value = author, onValueChange = { author = it }, label = { Text("Author") }, singleLine = true)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LitLanguage.entries.forEach { l ->
-                        FilterChip(selected = lang == l, onClick = { lang = l }, label = { Text(l.labelEn) })
-                    }
-                }
-                StoryCategory.entries.chunked(2).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        row.forEach { cat ->
-                            FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat.labelEn) })
-                        }
-                    }
-                }
-                OutlinedTextField(value = content, onValueChange = { content = it }, label = { Text("Story Content") }, minLines = 4)
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    val words = content.trim().split(Regex("\\s+")).count { it.isNotBlank() }
-                    onSave(
-                        StoryItem(
-                            id = initial?.id ?: "story_custom_${UUID.randomUUID().toString().take(8)}",
-                            title = title.trim().ifBlank { "Untitled Story" },
-                            author = author.trim().ifBlank { "Smart Sindh" },
-                            category = category,
-                            language = lang,
-                            readTimeMinutes = (words / 140).coerceAtLeast(1),
-                            content = content.trim(),
-                            isCustom = true
-                        )
-                    )
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
-    )
-}
-
-@Composable
 private fun PoemEditorDialog(
     initial: PoemItem?,
     onDismiss: () -> Unit,
@@ -436,64 +316,3 @@ private fun PoemEditorDialog(
     )
 }
 
-@Composable
-private fun VideoEditorDialog(
-    initial: VideoItem?,
-    onDismiss: () -> Unit,
-    onSave: (VideoItem) -> Unit
-) {
-    var title by remember { mutableStateOf(initial?.title.orEmpty()) }
-    var creator by remember { mutableStateOf(initial?.creator.orEmpty()) }
-    var url by remember { mutableStateOf(initial?.youtubeUrl.orEmpty()) }
-    var duration by remember { mutableStateOf(initial?.durationLabel.orEmpty()) }
-    var desc by remember { mutableStateOf(initial?.description.orEmpty()) }
-    var category by remember { mutableStateOf(initial?.category ?: VideoCategory.SINDH_HERITAGE) }
-    var error by remember { mutableStateOf<String?>(null) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Add Video Link" else "Edit Video Link", fontWeight = FontWeight.Bold) },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Video Title") }, singleLine = true)
-                OutlinedTextField(value = creator, onValueChange = { creator = it }, label = { Text("Channel / Creator") }, singleLine = true)
-                OutlinedTextField(value = url, onValueChange = { url = it; error = null }, label = { Text("YouTube / HTTPS URL") }, singleLine = true)
-                OutlinedTextField(value = duration, onValueChange = { duration = it }, label = { Text("Duration (e.g. 10:15)") }, singleLine = true)
-                VideoCategory.entries.forEach { cat ->
-                    FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat.labelEn) })
-                }
-                OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("Description") })
-                if (!error.isNullOrBlank()) {
-                    Text(error!!, color = AjrakRed, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = {
-                    if (!isValidHttpUrl(url)) {
-                        error = "Please enter a valid http:// or https:// URL."
-                    } else {
-                        onSave(
-                            VideoItem(
-                                id = initial?.id ?: "vid_custom_${UUID.randomUUID().toString().take(8)}",
-                                title = title.trim().ifBlank { "Untitled Video" },
-                                creator = creator.trim().ifBlank { "Smart Sindh" },
-                                category = category,
-                                youtubeUrl = url.trim(),
-                                durationLabel = duration.trim(),
-                                description = desc.trim(),
-                                isCustom = true
-                            )
-                        )
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
-            ) { Text("Save") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
-    )
-}

@@ -20,15 +20,50 @@ service firebase.storage {
 
     function isAllowedAdminUpload() {
       return request.resource != null &&
-             request.resource.size <= 20 * 1024 * 1024 &&
-             request.resource.contentType.matches('image/.*|audio/.*|application/pdf|application/json|text/csv|text/plain');
+             request.resource.size <= 100 * 1024 * 1024 &&
+             request.resource.contentType.matches('image/.*|audio/.*|video/.*|application/pdf|application/json|text/csv|text/plain');
     }
 
-    // Admin-uploaded app media (banners, logos, crop photos, audio clips, documents)
+    function isAllowedVideoUpload() {
+      return request.resource != null &&
+             request.resource.size <= 100 * 1024 * 1024 &&
+             request.resource.contentType.matches('video/.*|image/.*');
+    }
+
+    // Admin-uploaded app media (banners, logos, crop photos, audio clips, videos, documents)
     match /admin_uploads/{folder}/{fileName} {
       allow read: if isSignedIn();
       allow create, update: if isVerifiedAdmin() && isAllowedAdminUpload();
       allow delete: if isVerifiedAdmin();
+    }
+
+    // Direct admin video uploads & optional thumbnails for the in-app Video Player
+    match /videos/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isVerifiedAdmin() && isAllowedVideoUpload();
+      allow delete: if isVerifiedAdmin();
+    }
+
+    // Teacher-uploaded answer sheets, textbook PDFs, and exported diagrams (owner-scoped)
+    match /teacher_sheets/{userId}/{fileName} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isVerifiedAdmin());
+      allow create, update: if isSignedIn() &&
+                               request.auth.uid == userId &&
+                               request.resource != null &&
+                               request.resource.size <= 25 * 1024 * 1024 &&
+                               request.resource.contentType.matches('image/.*|application/pdf');
+      allow delete: if isSignedIn() && (request.auth.uid == userId || isVerifiedAdmin());
+    }
+
+    // Kisan Zone uploaded crop photos (Crop Doctor & Community Q&A)
+    match /kisan_photos/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() &&
+                               request.auth.uid == userId &&
+                               request.resource != null &&
+                               request.resource.size <= 15 * 1024 * 1024 &&
+                               request.resource.contentType.matches('image/.*');
+      allow delete: if isSignedIn() && (request.auth.uid == userId || isVerifiedAdmin());
     }
   }
 }

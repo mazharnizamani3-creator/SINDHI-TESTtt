@@ -20,6 +20,8 @@ data class QuranPlayerState(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
     val translationLang: QuranTranslationLang = QuranTranslationLang.SINDHI,
+    val phase: QuranPlaybackPhase = QuranPlaybackPhase.IDLE,
+    val translationAudioEnabled: Boolean = true,
     val errorMessage: String? = null,
     val activeServiceRunning: Boolean = false
 )
@@ -33,7 +35,7 @@ object QuranPlaybackManager {
     val state: StateFlow<QuranPlayerState> = _state.asStateFlow()
 
     /**
-     * Optional hook set by MainActivity / App to mirror 7:00 AM auto-saved bookmark
+     * Optional hook set by MainActivity / App to mirror auto-saved bookmark
      * back to Firestore (`quran_broadcast/state`) when available.
      */
     var onCheckpointPersist: ((surahNumber: Int, ayahNumber: Int) -> Unit)? = null
@@ -46,12 +48,35 @@ object QuranPlaybackManager {
         _state.update { it.copy(translationLang = lang) }
     }
 
+    fun setTranslationLangAndNotifyService(context: Context, lang: QuranTranslationLang) {
+        _state.update { it.copy(translationLang = lang) }
+        if (_state.value.activeServiceRunning) {
+            val intent = Intent(context, QuranPlaybackService::class.java).apply {
+                action = QuranPlaybackService.ACTION_SET_LANG
+                putExtra(QuranPlaybackService.EXTRA_LANG, lang.code)
+            }
+            runCatching { context.startService(intent) }
+        }
+    }
+
+    fun setTranslationAudioEnabled(context: Context, enabled: Boolean) {
+        _state.update { it.copy(translationAudioEnabled = enabled) }
+        if (_state.value.activeServiceRunning) {
+            val intent = Intent(context, QuranPlaybackService::class.java).apply {
+                action = QuranPlaybackService.ACTION_SET_TRANSLATION_AUDIO
+                putExtra(QuranPlaybackService.EXTRA_TRANSLATION_AUDIO_ENABLED, enabled)
+            }
+            runCatching { context.startService(intent) }
+        }
+    }
+
     fun startPlayback(
         context: Context,
         surahNumber: Int,
         ayahNumber: Int = 1,
         isLiveMode: Boolean = false,
-        translationLang: QuranTranslationLang = _state.value.translationLang
+        translationLang: QuranTranslationLang = _state.value.translationLang,
+        translationAudioEnabled: Boolean = _state.value.translationAudioEnabled
     ) {
         val intent = Intent(context, QuranPlaybackService::class.java).apply {
             action = QuranPlaybackService.ACTION_PLAY_SURAH_AYAH
@@ -59,6 +84,7 @@ object QuranPlaybackManager {
             putExtra(QuranPlaybackService.EXTRA_AYAH, ayahNumber.coerceAtLeast(1))
             putExtra(QuranPlaybackService.EXTRA_LIVE_MODE, isLiveMode)
             putExtra(QuranPlaybackService.EXTRA_LANG, translationLang.code)
+            putExtra(QuranPlaybackService.EXTRA_TRANSLATION_AUDIO_ENABLED, translationAudioEnabled)
         }
         startServiceCompat(context, intent)
     }

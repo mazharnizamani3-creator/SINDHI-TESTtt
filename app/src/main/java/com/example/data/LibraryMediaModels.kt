@@ -90,8 +90,25 @@ data class StoryItem(
     val language: LitLanguage,
     val readTimeMinutes: Int,
     val content: String,
-    val isCustom: Boolean = false
-)
+    val isCustom: Boolean = false,
+    val pages: List<NovelChapter> = emptyList()
+) {
+    /** Returns multi-chapter/paginated pages when present, or splits legacy content cleanly. */
+    fun resolvedPages(): List<NovelChapter> {
+        if (pages.isNotEmpty()) return pages
+        val clean = content.trim()
+        if (clean.isEmpty()) return listOf(NovelChapter("Page 1", ""))
+        val paragraphs = clean.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() }
+        if (paragraphs.size <= 2) return listOf(NovelChapter("Page 1", clean))
+        val chunked = paragraphs.chunked(2)
+        return chunked.mapIndexed { idx, chunk ->
+            NovelChapter(
+                title = "Page ${idx + 1}",
+                content = chunk.joinToString("\n\n")
+            )
+        }
+    }
+}
 
 data class PoemItem(
     val id: String,
@@ -112,15 +129,23 @@ data class VideoItem(
     val youtubeUrl: String,
     val durationLabel: String = "",
     val description: String = "",
-    val isCustom: Boolean = false
-)
+    val isCustom: Boolean = false,
+    val videoUrl: String = "",
+    val thumbnailUrl: String = "",
+    val isDirectUpload: Boolean = false
+) {
+    /** Prefer direct uploaded MP4/MOV/WEBM stream URL when present, otherwise fall back to youtubeUrl. */
+    fun effectivePlayableUrl(): String =
+        videoUrl.trim().takeIf { it.isNotEmpty() } ?: youtubeUrl.trim()
+}
 
 data class LibraryUserState(
     val bookmarkedNovelIds: Set<String> = emptySet(),
     val bookmarkedStoryIds: Set<String> = emptySet(),
     val bookmarkedPoemIds: Set<String> = emptySet(),
     val likedStoryIds: Set<String> = emptySet(),
-    val resumeChapterByNovelId: Map<String, Int> = emptyMap()
+    val resumeChapterByNovelId: Map<String, Int> = emptyMap(),
+    val resumePageByStoryId: Map<String, Int> = emptyMap()
 )
 
 data class LibraryCatalogOverrides(

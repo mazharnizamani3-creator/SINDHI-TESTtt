@@ -1,7 +1,5 @@
 package com.example.ui.screens
 
-import android.content.Intent
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -64,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -73,6 +72,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.example.data.AppLanguage
 import com.example.data.LibraryUserState
 import com.example.data.LitLanguage
@@ -85,7 +85,11 @@ import com.example.data.VideoCategory
 import com.example.data.VideoItem
 import com.example.data.isValidHttpUrl
 import com.example.ui.AppText
+import com.example.ui.components.AdMobNativePlaceholderCard
+import com.example.ui.components.AdMobPlaceholderBanner
 import com.example.ui.components.EmeraldHeaderBar
+import com.example.ui.components.OfflineRetryBanner
+import com.example.ui.components.rememberIsOnline
 import com.example.ui.theme.AjrakRed
 import com.example.ui.theme.CharcoalMuted
 import com.example.ui.theme.CharcoalText
@@ -135,6 +139,8 @@ fun LibraryWorldScreen(
     var storyCategoryFilter by remember { mutableStateOf<StoryCategory?>(null) }
     var poetryCategoryFilter by remember { mutableStateOf<PoetryCategory?>(null) }
     var videoCategoryFilter by remember { mutableStateOf<VideoCategory?>(null) }
+    var activeVideo by remember { mutableStateOf<VideoItem?>(null) }
+    val isOnline by rememberIsOnline()
 
     val mainTabs = remember(isSd) {
         listOf(
@@ -282,17 +288,27 @@ fun LibraryWorldScreen(
                             )
                         }
                     } else {
-                        items(filteredNovels, key = { it.id }) { novel ->
-                            val savedChapter = userState.resumeChapterByNovelId[novel.id]
-                            val isBookmarked = novel.id in userState.bookmarkedNovelIds
-                            NovelCatalogCard(
-                                novel = novel,
-                                isSd = isSd,
-                                isBookmarked = isBookmarked,
-                                resumeChapterIndex = savedChapter,
-                                onToggleBookmark = { onToggleNovelBookmark(novel.id) },
-                                onOpen = { onOpenNovel(novel) }
-                            )
+                        filteredNovels.forEachIndexed { idx, novel ->
+                            item(key = novel.id) {
+                                val savedChapter = userState.resumeChapterByNovelId[novel.id]
+                                val isBookmarked = novel.id in userState.bookmarkedNovelIds
+                                NovelCatalogCard(
+                                    novel = novel,
+                                    isSd = isSd,
+                                    isBookmarked = isBookmarked,
+                                    resumeChapterIndex = savedChapter,
+                                    onToggleBookmark = { onToggleNovelBookmark(novel.id) },
+                                    onOpen = { onOpenNovel(novel) }
+                                )
+                            }
+                            if ((idx + 1) % 3 == 0 && idx < filteredNovels.lastIndex) {
+                                item(key = "novel_native_ad_$idx") {
+                                    AdMobNativePlaceholderCard()
+                                }
+                            }
+                        }
+                        item(key = "novels_banner_ad") {
+                            AdMobPlaceholderBanner()
                         }
                     }
                 }
@@ -337,16 +353,26 @@ fun LibraryWorldScreen(
                             )
                         }
                     } else {
-                        items(filteredStories, key = { it.id }) { story ->
-                            StoryCatalogCard(
-                                story = story,
-                                isSd = isSd,
-                                isLiked = story.id in userState.likedStoryIds,
-                                isBookmarked = story.id in userState.bookmarkedStoryIds,
-                                onToggleLike = { onToggleStoryLike(story.id) },
-                                onToggleBookmark = { onToggleStoryBookmark(story.id) },
-                                onOpen = { onOpenStory(story) }
-                            )
+                        filteredStories.forEachIndexed { idx, story ->
+                            item(key = story.id) {
+                                StoryCatalogCard(
+                                    story = story,
+                                    isSd = isSd,
+                                    isLiked = story.id in userState.likedStoryIds,
+                                    isBookmarked = story.id in userState.bookmarkedStoryIds,
+                                    onToggleLike = { onToggleStoryLike(story.id) },
+                                    onToggleBookmark = { onToggleStoryBookmark(story.id) },
+                                    onOpen = { onOpenStory(story) }
+                                )
+                            }
+                            if ((idx + 1) % 3 == 0 && idx < filteredStories.lastIndex) {
+                                item(key = "story_native_ad_$idx") {
+                                    AdMobNativePlaceholderCard()
+                                }
+                            }
+                        }
+                        item(key = "stories_banner_ad") {
+                            AdMobPlaceholderBanner()
                         }
                     }
                 }
@@ -432,27 +458,56 @@ fun LibraryWorldScreen(
                         }
                     }
 
+                    if (!isOnline) {
+                        item(key = "videos_offline_banner") {
+                            OfflineRetryBanner(
+                                language = language,
+                                onRetry = {
+                                    Toast.makeText(
+                                        context,
+                                        if (isOnline) "Connected!" else "Still offline — check internet connection.",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            )
+                        }
+                    }
+
                     val filteredVideos = videos.filter {
                         videoCategoryFilter == null || it.category == videoCategoryFilter
                     }
 
-                    items(filteredVideos, key = { it.id }) { video ->
-                        VideoCatalogCard(
-                            video = video,
-                            isSd = isSd,
-                            onWatch = {
-                                if (!isValidHttpUrl(video.youtubeUrl)) {
-                                    Toast.makeText(context, "Invalid video link.", Toast.LENGTH_SHORT).show()
-                                } else {
-                                    try {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(video.youtubeUrl.trim()))
-                                        context.startActivity(intent)
-                                    } catch (_: Exception) {
-                                        Toast.makeText(context, "No app available to open this video link.", Toast.LENGTH_SHORT).show()
+                    if (filteredVideos.isEmpty()) {
+                        item {
+                            EmptyLibraryCard(
+                                message = if (isSd) "ڪا به وڊيو نه ملي." else "No videos found for this filter."
+                            )
+                        }
+                    } else {
+                        filteredVideos.forEachIndexed { idx, video ->
+                            item(key = video.id) {
+                                VideoCatalogCard(
+                                    video = video,
+                                    isSd = isSd,
+                                    onWatch = {
+                                        val playable = video.effectivePlayableUrl()
+                                        if (!isValidHttpUrl(playable)) {
+                                            Toast.makeText(context, "Invalid video link.", Toast.LENGTH_SHORT).show()
+                                        } else {
+                                            activeVideo = video
+                                        }
                                     }
+                                )
+                            }
+                            if ((idx + 1) % 3 == 0 && idx < filteredVideos.lastIndex) {
+                                item(key = "video_native_ad_$idx") {
+                                    AdMobNativePlaceholderCard()
                                 }
                             }
-                        )
+                        }
+                        item(key = "videos_banner_ad") {
+                            AdMobPlaceholderBanner()
+                        }
                     }
                 }
 
@@ -522,6 +577,11 @@ fun LibraryWorldScreen(
             }
         }
     }
+
+    ActiveVideoOverlayHost(
+        video = activeVideo,
+        onDismiss = { activeVideo = null }
+    )
 }
 
 @Composable
@@ -883,21 +943,69 @@ private fun VideoCatalogCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(56.dp)
-                    .clip(RoundedCornerShape(16.dp))
+                    .size(width = 86.dp, height = 60.dp)
+                    .clip(RoundedCornerShape(14.dp))
                     .background(Brush.linearGradient(listOf(EmeraldDark, EmeraldPrimary))),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = "Watch video", tint = GoldBright, modifier = Modifier.size(30.dp))
+                if (video.thumbnailUrl.isNotBlank() && isValidHttpUrl(video.thumbnailUrl)) {
+                    AsyncImage(
+                        model = video.thumbnailUrl,
+                        contentDescription = video.title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black.copy(alpha = 0.28f))
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.45f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.PlayArrow,
+                        contentDescription = "Play video in app",
+                        tint = GoldBright,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(
-                    text = video.title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = CharcoalText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = video.title,
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = CharcoalText,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (video.isDirectUpload) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = EmeraldPrimary.copy(alpha = 0.14f)
+                        ) {
+                            Text(
+                                text = if (isSd) "اپ لوڊ" else "Uploaded",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 10.sp
+                                ),
+                                color = EmeraldDark,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
+                }
                 Text(
                     text = "${if (isSd) video.category.labelSd else video.category.labelEn}${if (video.durationLabel.isNotBlank()) " • ${video.durationLabel}" else ""}",
                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
@@ -914,6 +1022,16 @@ private fun VideoCatalogCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun ActiveVideoOverlayHost(
+    video: VideoItem?,
+    onDismiss: () -> Unit
+) {
+    if (video != null) {
+        InAppVideoPlayerDialog(video = video, onDismiss = onDismiss)
     }
 }
 

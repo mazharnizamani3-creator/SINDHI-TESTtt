@@ -59,8 +59,10 @@ object AiAdminCommandParser {
            - Choose a clean snake_case targetSlot such as: home_banner, app_logo, heritage_cover, crop_disease_melon, crop_disease_cotton, crop_disease_tomato, crop_disease_wheat, crop_disease_rice, crop_disease_mango, crop_disease_sugarcane, crop_disease_onion.
         3. "update_audio" — When an audio file is attached or requested to update an app audio slot.
            - Choose a clean snake_case targetSlot such as: word_of_day_audio, folk_music_audio, heritage_audio.
-        4. "update_announcement" — Update the Scheduled Mock Test announcement/popup (app_config/mock_schedule).
-        5. "update_content" — Edit app content. Set contentType to one of:
+        4. "upload_video" — When a video file (.mp4/.mov/.webm) is attached or requested to publish a video to the Smart Sindh Video Library.
+           - Fill the "video" object with title, creator, category (poetry_recitals, sindh_heritage, or motivational), durationLabel, and description.
+        5. "update_announcement" — Update the Scheduled Mock Test announcement/popup (app_config/mock_schedule).
+        6. "update_content" — Edit app content. Set contentType to one of:
            - "remarks_config" (fill remarks object for percentage remarks)
            - "certificate_config" (fill certificate object)
            - "opportunity" (fill opportunity object for a job/scholarship/internship)
@@ -101,7 +103,7 @@ object AiAdminCommandParser {
     private val commandSchema = Schema.obj(
         properties = mapOf(
             "actionType" to Schema.enumeration(
-                listOf("add_mcqs", "update_image", "update_audio", "update_announcement", "update_content"),
+                listOf("add_mcqs", "update_image", "update_audio", "upload_video", "update_announcement", "update_content"),
                 description = "The action to apply"
             ),
             "summary" to Schema.string(description = "Clear summary of changes to preview before saving"),
@@ -172,11 +174,22 @@ object AiAdminCommandParser {
                     "active" to Schema.boolean()
                 ),
                 optionalProperties = listOf("titleSd", "bodySd", "badgeText", "active")
+            ),
+            "video" to Schema.obj(
+                properties = mapOf(
+                    "title" to Schema.string(),
+                    "creator" to Schema.string(),
+                    "category" to Schema.string(description = "poetry_recitals, sindh_heritage, or motivational"),
+                    "durationLabel" to Schema.string(),
+                    "description" to Schema.string(),
+                    "youtubeUrl" to Schema.string()
+                ),
+                optionalProperties = listOf("creator", "category", "durationLabel", "description", "youtubeUrl")
             )
         ),
         optionalProperties = listOf(
             "targetSlot", "contentType", "mediaLabel", "mcqs",
-            "announcement", "remarks", "certificate", "opportunity", "notice"
+            "announcement", "remarks", "certificate", "opportunity", "notice", "video"
         )
     )
 
@@ -313,7 +326,11 @@ object AiAdminCommandParser {
             val isTextDoc = mime.contains("json") || mime.contains("csv") || mime == "text/plain" ||
                 att.displayName.endsWith(".json", true) || att.displayName.endsWith(".csv", true)
 
-            if (isTextDoc) {
+            if (att.kind == AiAttachmentKind.VIDEO && att.sizeBytes > 15L * 1024L * 1024L) {
+                textParts.add(
+                    "Note: Attached video '${att.displayName}' (${att.sizeBytes / (1024L * 1024L)} MB) will be uploaded directly to Firebase Storage after admin confirmation; inline frames were skipped for size."
+                )
+            } else if (isTextDoc) {
                 val textData = context.contentResolver.openInputStream(att.uri)?.use { stream ->
                     stream.bufferedReader(Charsets.UTF_8).readText()
                 } ?: return Result.failure(IllegalStateException("Could not read ${att.displayName}."))
@@ -397,6 +414,7 @@ object AiAdminCommandParser {
         val defaultSlot = when (actionType) {
             AiActionType.UPDATE_IMAGE -> "home_banner"
             AiActionType.UPDATE_AUDIO -> "word_of_day_audio"
+            AiActionType.UPLOAD_VIDEO -> "video_library"
             AiActionType.ADD_MCQS -> "mcqs"
             AiActionType.UPDATE_ANNOUNCEMENT -> "mock_schedule"
             AiActionType.UPDATE_CONTENT -> contentType.ifBlank { "content" }
@@ -522,7 +540,35 @@ object AiAdminCommandParser {
             )
         }
 
+        val videoDraft = root.optJSONObject("video")?.let { o ->
+            VideoItem(
+                id = "vid_${System.currentTimeMillis()}",
+                title = o.optString("title", "").trim().take(160),
+                creator = o.optString("creator", "Smart Sindh").trim().ifBlank { "Smart Sindh" }.take(120),
+                category = VideoCategory.fromKey(o.optString("category", "motivational")),
+                youtubeUrl = o.optString("youtubeUrl", "").trim().take(1200),
+                durationLabel = o.optString("durationLabel", "").trim().take(40),
+                description = o.optString("description", "").trim().take(1500),
+                isCustom = true,
+                isDirectUpload = attachments.any { it.kind == AiAttachmentKind.VIDEO }
+            )
+        } ?: if (attachments.any { it.kind == AiAttachmentKind.VIDEO }) {
+            val att = attachments.first { it.kind == AiAttachmentKind.VIDEO }
+            VideoItem(
+                id = "vid_${System.currentTimeMillis()}",
+                title = mediaLabel.ifBlank { att.displayName.substringBeforeLast('.') },
+                creator = "Smart Sindh",
+                category = VideoCategory.MOTIVATIONAL,
+                youtubeUrl = "",
+                durationLabel = "",
+                description = summary,
+                isCustom = true,
+                isDirectUpload = true
+            )
+        } else null
+
         val effectiveAction = when {
+            attachments.any { it.kind == AiAttachmentKind.VIDEO } -> AiActionType.UPLOAD_VIDEO
             actionType == AiActionType.UPDATE_IMAGE && attachments.none { it.kind == AiAttachmentKind.IMAGE } ->
                 AiActionType.UPDATE_IMAGE
             else -> actionType
@@ -540,6 +586,7 @@ object AiAdminCommandParser {
             certificateConfig = certDraft,
             opportunity = oppDraft,
             notice = noticeDraft,
+            videoDraft = videoDraft,
             mediaLabel = mediaLabel.ifBlank { targetSlot.replace('_', ' ').replaceFirstChar { it.uppercase() } },
             rawJson = rawJson
         )

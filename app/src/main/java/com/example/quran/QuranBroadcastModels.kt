@@ -46,9 +46,17 @@ enum class QuranTranslationLang(
     }
 }
 
+enum class QuranPlaybackPhase(val labelEn: String, val labelSd: String) {
+    IDLE("Ready", "تيار"),
+    LOADING("Buffering…", "لوڊ ٿي رهيو آهي…"),
+    ARABIC_TILAWAT("Arabic Tilawat", "عربي تلاوت"),
+    TRANSLATION_AUDIO("Translation Audio", "ترجمو آڊيو"),
+    TRANSLATION_TTS("Translation Voice", "ترجمو آواز")
+}
+
 /**
  * Enriched Ayah model carrying Arabic Uthmani script, multi-language translations,
- * and per-ayah Mishary Rashid Alafasy Tilawat audio URL.
+ * per-ayah Mishary Rashid Alafasy Tilawat audio URL, and optional Urdu translation audio URL.
  */
 data class QuranRichAyah(
     val numberInSurah: Int,
@@ -57,12 +65,29 @@ data class QuranRichAyah(
     val audioUrl: String,
     val translationSd: String,
     val translationUr: String,
-    val translationEn: String
+    val translationEn: String,
+    val translationAudioUrl: String = ""
 ) {
     fun translationFor(lang: QuranTranslationLang): String = when (lang) {
         QuranTranslationLang.SINDHI -> translationSd.ifBlank { translationUr.ifBlank { translationEn } }
         QuranTranslationLang.URDU -> translationUr.ifBlank { translationEn.ifBlank { translationSd } }
         QuranTranslationLang.ENGLISH -> translationEn.ifBlank { translationUr.ifBlank { translationSd } }
+    }
+
+    fun urduTranslationAudioFallback(surahNumber: Int): String =
+        everyAyahUrduUrl(surahNumber, numberInSurah)
+
+    companion object {
+        fun cdnUrduAyahUrl(globalAyahNumber: Int): String =
+            if (globalAyahNumber > 0) {
+                "https://cdn.islamic.network/quran/audio/64/ur.khan/$globalAyahNumber.mp3"
+            } else ""
+
+        fun everyAyahUrduUrl(surahNumber: Int, ayahInSurah: Int): String {
+            val sss = surahNumber.coerceIn(1, 114).toString().padStart(3, '0')
+            val aaa = ayahInSurah.coerceAtLeast(1).toString().padStart(3, '0')
+            return "https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${sss}${aaa}.mp3"
+        }
     }
 }
 

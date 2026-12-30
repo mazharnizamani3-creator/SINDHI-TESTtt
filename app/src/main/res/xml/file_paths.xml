@@ -3,4 +3,10 @@
     <cache-path
         name="certificates_cache"
         path="certificates/" />
+    <cache-path
+        name="teacher_exports_cache"
+        path="teacher_exports/" />
+    <cache-path
+        name="kisan_photos_cache"
+        path="kisan_photos/" />
 </paths>

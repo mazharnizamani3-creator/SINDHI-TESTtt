@@ -10,7 +10,8 @@ import com.google.firebase.firestore.ServerTimestamp
 enum class AiAttachmentKind(val label: String) {
     DOCUMENT("Document"),
     IMAGE("Image"),
-    AUDIO("Audio")
+    AUDIO("Audio"),
+    VIDEO("Video")
 }
 
 data class AiAttachment(
@@ -25,6 +26,7 @@ enum class AiActionType(val wireValue: String, val label: String) {
     ADD_MCQS("add_mcqs", "Add MCQs"),
     UPDATE_IMAGE("update_image", "Update Image"),
     UPDATE_AUDIO("update_audio", "Update Audio"),
+    UPLOAD_VIDEO("upload_video", "Upload Video"),
     UPDATE_ANNOUNCEMENT("update_announcement", "Update Announcement"),
     UPDATE_CONTENT("update_content", "Update Content");
 
@@ -56,6 +58,7 @@ data class AiParsedCommand(
     val certificateConfig: CertificateConfigDoc? = null,
     val opportunity: OpportunityDoc? = null,
     val notice: NoticeDoc? = null,
+    val videoDraft: VideoItem? = null,
     val mediaLabel: String = "",
     val rawJson: String = ""
 )

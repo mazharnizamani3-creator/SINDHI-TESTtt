@@ -41,6 +41,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +60,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.data.AdsConfig
 import com.example.data.AiActionLogDoc
 import com.example.data.AiAttachment
 import com.example.data.AiParsedCommand
@@ -146,8 +149,9 @@ fun SmartSindhAdminScreen(
         prompt: String,
         command: AiParsedCommand,
         attachments: List<AiAttachment>,
-        adminEmail: String
-    ) -> Result<String> = { _, _, _, _ ->
+        adminEmail: String,
+        onProgress: (Int) -> Unit
+    ) -> Result<String> = { _, _, _, _, _ ->
         Result.failure(IllegalStateException("Sign in with your verified admin Google account to apply live AI updates."))
     },
     onToast: (String) -> Unit = {},
@@ -165,7 +169,9 @@ fun SmartSindhAdminScreen(
     onDeleteVideo: (String) -> Unit = {},
     quranBroadcastState: QuranBroadcastState = QuranBroadcastState(),
     onSaveQuranBroadcastState: (QuranBroadcastState) -> Unit = {},
-    onPreviewLiveQuran: () -> Unit = {}
+    onPreviewLiveQuran: () -> Unit = {},
+    adsConfig: AdsConfig = AdsConfig(),
+    onSaveAdsConfig: (AdsConfig) -> Unit = {}
 ) {
     BackHandler { onBack() }
 
@@ -263,7 +269,9 @@ fun SmartSindhAdminScreen(
             "Scheduled Tests",
             "AI Assistant",
             "Library",
-            "Live Quran"
+            "Quran & Ads",
+            "Kisan Zone",
+            "RSS & Queue"
         )
 
         ScrollableTabRow(
@@ -338,8 +346,20 @@ fun SmartSindhAdminScreen(
                         onPreviewLiveStream = onPreviewLiveQuran,
                         onToast = onToast
                     )
+                    Spacer(Modifier.height(16.dp))
+                    AdminAdMobReadinessCard(
+                        adsConfig = adsConfig,
+                        onSaveAdsConfig = onSaveAdsConfig,
+                        onToast = onToast
+                    )
                     Spacer(Modifier.height(24.dp))
                 }
+                12 -> AdminKisanZoneTab(onToast = onToast)
+                13 -> AdminProvincialFeedsTab(
+                    onSaveNotice = onSaveNotice,
+                    onSaveOpportunity = onSaveOpportunity,
+                    onToast = onToast
+                )
                 else -> {
                     Column(
                         modifier = Modifier
@@ -664,6 +684,121 @@ private fun AdminMcqsTab(
                 IconButton(onClick = { onDelete(m.id) }) {
                     Icon(Icons.Rounded.Delete, contentDescription = "Delete MCQ", tint = WrongRed)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AdminAdMobReadinessCard(
+    adsConfig: AdsConfig,
+    onSaveAdsConfig: (AdsConfig) -> Unit,
+    onToast: (String) -> Unit
+) {
+    var adsEnabled by remember(adsConfig.updatedAt, adsConfig.adsEnabled) { mutableStateOf(adsConfig.adsEnabled) }
+    var bannerEnabled by remember(adsConfig.updatedAt, adsConfig.bannerEnabled) { mutableStateOf(adsConfig.bannerEnabled) }
+    var nativeEnabled by remember(adsConfig.updatedAt, adsConfig.nativeEnabled) { mutableStateOf(adsConfig.nativeEnabled) }
+    var bannerUnitId by remember(adsConfig.updatedAt, adsConfig.bannerAdUnitId) { mutableStateOf(adsConfig.bannerAdUnitId) }
+    var nativeUnitId by remember(adsConfig.updatedAt, adsConfig.nativeAdUnitId) { mutableStateOf(adsConfig.nativeAdUnitId) }
+
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, GoldAccent.copy(alpha = 0.55f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("admin_admob_readiness_card")
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            EnglishText(
+                text = "Google AdMob Readiness",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = EmeraldPrimary
+            )
+            EnglishText(
+                text = "Disabled by default (ADS_ENABLED=false). Toggle on and paste your real AdMob Ad Unit IDs once your app is approved.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Enable Ads Slots", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                Switch(
+                    checked = adsEnabled,
+                    onCheckedChange = { adsEnabled = it },
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = EmeraldPrimary),
+                    modifier = Modifier.testTag("admin_ads_enabled_switch")
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Banner Slots (Library)", style = MaterialTheme.typography.bodyMedium)
+                Switch(
+                    checked = bannerEnabled,
+                    onCheckedChange = { bannerEnabled = it },
+                    enabled = adsEnabled,
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = EmeraldPrimary)
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Native Card Slots", style = MaterialTheme.typography.bodyMedium)
+                Switch(
+                    checked = nativeEnabled,
+                    onCheckedChange = { nativeEnabled = it },
+                    enabled = adsEnabled,
+                    colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = EmeraldPrimary)
+                )
+            }
+            OutlinedTextField(
+                value = bannerUnitId,
+                onValueChange = { bannerUnitId = it },
+                label = { Text("Banner Ad Unit ID (optional)") },
+                placeholder = { Text("ca-app-pub-xxxxxxxxxxxxxxxx/xxxxxxxxxx") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            OutlinedTextField(
+                value = nativeUnitId,
+                onValueChange = { nativeUnitId = it },
+                label = { Text("Native Ad Unit ID (optional)") },
+                placeholder = { Text("ca-app-pub-xxxxxxxxxxxxxxxx/xxxxxxxxxx") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Button(
+                onClick = {
+                    val updated = AdsConfig(
+                        adsEnabled = adsEnabled,
+                        bannerEnabled = bannerEnabled,
+                        nativeEnabled = nativeEnabled,
+                        bannerAdUnitId = bannerUnitId.trim(),
+                        nativeAdUnitId = nativeUnitId.trim(),
+                        updatedAt = System.currentTimeMillis()
+                    )
+                    onSaveAdsConfig(updated)
+                    onToast(if (adsEnabled) "AdMob slots enabled." else "AdMob slots hidden (default).")
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("admin_save_ads_config_button")
+            ) {
+                Icon(Icons.Rounded.Save, contentDescription = null, tint = GoldBright, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("Save AdMob Settings", color = Color.White, fontWeight = FontWeight.Bold)
             }
         }
     }

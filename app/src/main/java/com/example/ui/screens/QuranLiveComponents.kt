@@ -355,15 +355,17 @@ fun QuranAudioPlayerBar(
                             }
                         }
                         LtrText(
-                            text = if (playerState.isBuffering) {
-                                "Buffering Tilawat..."
-                            } else if (!playerState.errorMessage.isNullOrBlank()) {
-                                playerState.errorMessage
-                            } else {
-                                "Ayah ${playerState.ayahNumber}/${playerState.totalAyahsInSurah} • ${playerState.translationLang.labelEn} • Background Audio"
+                            text = when {
+                                playerState.isBuffering -> if (playerState.phase == com.example.quran.QuranPlaybackPhase.TRANSLATION_AUDIO) {
+                                    "Buffering ${playerState.translationLang.labelEn} translation audio…"
+                                } else {
+                                    "Buffering Arabic Tilawat…"
+                                }
+                                !playerState.errorMessage.isNullOrBlank() -> playerState.errorMessage
+                                else -> "Ayah ${playerState.ayahNumber}/${playerState.totalAyahsInSurah} • ${playerState.phase.labelEn} • ${playerState.translationLang.labelEn}"
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
-                                color = if (!playerState.errorMessage.isNullOrBlank()) Color(0xFFFCA5A5) else GoldBright.copy(alpha = 0.9f)
+                                color = if (!playerState.errorMessage.isNullOrBlank()) Color(0xFFFCA5A5) else GoldBright.copy(alpha = 0.92f)
                             ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
